@@ -23,6 +23,7 @@ Na dúvida, use sonnet.
 
 ## Esforço (`effort`)
 - Não defina `effort` em subagentes a menos que o usuário peça explicitamente.
+- Exceção: os agentes do redesign em `.claude/agents/` (`diretor-de-design`, `levantador`, `implementador`, `revisor`) já trazem `effort` no frontmatter por escolha do usuário. Mantenha esses valores e não passe outro `effort` ao chamá-los.
 
 ## Comunicação
 - Ao delegar a um subagente, diga na resposta qual modelo usei e por quê, quando isso afetar custo ou qualidade.

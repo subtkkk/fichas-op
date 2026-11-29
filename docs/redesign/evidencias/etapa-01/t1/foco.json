@@ -1,0 +1,2870 @@
+[
+ {
+  "tela": "modal-regras-opcionais",
+  "tema": "escuro",
+  "viewport": "390x844",
+  "alvo": null,
+  "alvoInfo": null,
+  "alcanceTab": null,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "input",
+    "id": "regra-sem-sanidade",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     58,
+     177,
+     20,
+     20
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-modal-regras-opcionais-escuro-390x844-1.png",
+    "tag": "input",
+    "id": "regra-nex-nivel",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     58,
+     412,
+     20,
+     20
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-modal-regras-opcionais-escuro-390x844-2.png",
+    "tag": "summary",
+    "id": null,
+    "classe": "",
+    "texto": "Texto do livro: NEX & Experiência",
+    "dentroDeDialogo": true,
+    "rect": [
+     54,
+     673,
+     282,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-modal-regras-opcionais-escuro-390x844-3.png",
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Pronto",
+    "dentroDeDialogo": true,
+    "rect": [
+     39,
+     755,
+     312,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-modal-regras-opcionais-escuro-390x844-4.png",
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Central Arquivo 4 Fic",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     390,
+     3369
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(236, 230, 218)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-modal-regras-opcionais-escuro-390x844-5.png",
+    "tag": "dialog",
+    "id": "dialogo-regras",
+    "classe": "dialogo dialogo--regras",
+    "texto": "Regras opcionais Valem só para esta fich",
+    "dentroDeDialogo": true,
+    "rect": [
+     18,
+     24,
+     354,
+     796
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": null,
+  "focoProgramatico": null
+ },
+ {
+  "tela": "modal-regras-opcionais",
+  "tema": "escuro",
+  "viewport": "1440x900",
+  "alvo": null,
+  "alvoInfo": null,
+  "alcanceTab": null,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "input",
+    "id": "regra-sem-sanidade",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     480,
+     149,
+     20,
+     20
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(236, 230, 218)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-modal-regras-opcionais-escuro-1440x900-1.png",
+    "tag": "input",
+    "id": "regra-nex-nivel",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     480,
+     737,
+     20,
+     20
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-modal-regras-opcionais-escuro-1440x900-2.png",
+    "tag": "summary",
+    "id": null,
+    "classe": "",
+    "texto": "Texto do livro: NEX & Experiência",
+    "dentroDeDialogo": true,
+    "rect": [
+     476,
+     737,
+     488,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-modal-regras-opcionais-escuro-1440x900-3.png",
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Pronto",
+    "dentroDeDialogo": true,
+    "rect": [
+     905,
+     819,
+     74,
+     36
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-modal-regras-opcionais-escuro-1440x900-4.png",
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Dossiê ORDEM PARANORM",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     1440,
+     900
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(236, 230, 218)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-modal-regras-opcionais-escuro-1440x900-5.png",
+    "tag": "dialog",
+    "id": "dialogo-regras",
+    "classe": "dialogo dialogo--regras",
+    "texto": "Regras opcionais Valem só para esta fich",
+    "dentroDeDialogo": true,
+    "rect": [
+     440,
+     24,
+     560,
+     852
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": null,
+  "focoProgramatico": null
+ },
+ {
+  "tela": "modal-regras-opcionais",
+  "tema": "claro",
+  "viewport": "390x844",
+  "alvo": null,
+  "alvoInfo": null,
+  "alcanceTab": null,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "input",
+    "id": "regra-sem-sanidade",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     58,
+     177,
+     20,
+     20
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-modal-regras-opcionais-claro-390x844-1.png",
+    "tag": "input",
+    "id": "regra-nex-nivel",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     58,
+     412,
+     20,
+     20
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-modal-regras-opcionais-claro-390x844-2.png",
+    "tag": "summary",
+    "id": null,
+    "classe": "",
+    "texto": "Texto do livro: NEX & Experiência",
+    "dentroDeDialogo": true,
+    "rect": [
+     54,
+     673,
+     282,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-modal-regras-opcionais-claro-390x844-3.png",
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Pronto",
+    "dentroDeDialogo": true,
+    "rect": [
+     39,
+     755,
+     312,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-modal-regras-opcionais-claro-390x844-4.png",
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Central Arquivo 4 Fic",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     390,
+     3369
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 26, 21)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-modal-regras-opcionais-claro-390x844-5.png",
+    "tag": "dialog",
+    "id": "dialogo-regras",
+    "classe": "dialogo dialogo--regras",
+    "texto": "Regras opcionais Valem só para esta fich",
+    "dentroDeDialogo": true,
+    "rect": [
+     18,
+     24,
+     354,
+     796
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": null,
+  "focoProgramatico": null
+ },
+ {
+  "tela": "modal-regras-opcionais",
+  "tema": "claro",
+  "viewport": "1440x900",
+  "alvo": null,
+  "alvoInfo": null,
+  "alcanceTab": null,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "input",
+    "id": "regra-sem-sanidade",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     480,
+     149,
+     20,
+     20
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 26, 21)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-modal-regras-opcionais-claro-1440x900-1.png",
+    "tag": "input",
+    "id": "regra-nex-nivel",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     480,
+     737,
+     20,
+     20
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-modal-regras-opcionais-claro-1440x900-2.png",
+    "tag": "summary",
+    "id": null,
+    "classe": "",
+    "texto": "Texto do livro: NEX & Experiência",
+    "dentroDeDialogo": true,
+    "rect": [
+     476,
+     737,
+     488,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-modal-regras-opcionais-claro-1440x900-3.png",
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Pronto",
+    "dentroDeDialogo": true,
+    "rect": [
+     905,
+     819,
+     74,
+     36
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-modal-regras-opcionais-claro-1440x900-4.png",
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Dossiê ORDEM PARANORM",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     1440,
+     900
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 26, 21)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-modal-regras-opcionais-claro-1440x900-5.png",
+    "tag": "dialog",
+    "id": "dialogo-regras",
+    "classe": "dialogo dialogo--regras",
+    "texto": "Regras opcionais Valem só para esta fich",
+    "dentroDeDialogo": true,
+    "rect": [
+     440,
+     24,
+     560,
+     852
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": null,
+  "focoProgramatico": null
+ },
+ {
+  "tela": "modal-regras-opcionais",
+  "tema": "contraste",
+  "viewport": "390x844",
+  "alvo": null,
+  "alvoInfo": null,
+  "alcanceTab": null,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "input",
+    "id": "regra-sem-sanidade",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     58,
+     177,
+     20,
+     20
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-modal-regras-opcionais-contraste-390x844-1.png",
+    "tag": "input",
+    "id": "regra-nex-nivel",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     58,
+     412,
+     20,
+     20
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-modal-regras-opcionais-contraste-390x844-2.png",
+    "tag": "summary",
+    "id": null,
+    "classe": "",
+    "texto": "Texto do livro: NEX & Experiência",
+    "dentroDeDialogo": true,
+    "rect": [
+     54,
+     673,
+     282,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-modal-regras-opcionais-contraste-390x844-3.png",
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Pronto",
+    "dentroDeDialogo": true,
+    "rect": [
+     39,
+     755,
+     312,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-modal-regras-opcionais-contraste-390x844-4.png",
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Central Arquivo 4 Fic",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     390,
+     3369
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(255, 255, 255)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-modal-regras-opcionais-contraste-390x844-5.png",
+    "tag": "dialog",
+    "id": "dialogo-regras",
+    "classe": "dialogo dialogo--regras",
+    "texto": "Regras opcionais Valem só para esta fich",
+    "dentroDeDialogo": true,
+    "rect": [
+     18,
+     24,
+     354,
+     796
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": null,
+  "focoProgramatico": null
+ },
+ {
+  "tela": "modal-regras-opcionais",
+  "tema": "contraste",
+  "viewport": "1440x900",
+  "alvo": null,
+  "alvoInfo": null,
+  "alcanceTab": null,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "input",
+    "id": "regra-sem-sanidade",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     480,
+     149,
+     20,
+     20
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(255, 255, 255)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-modal-regras-opcionais-contraste-1440x900-1.png",
+    "tag": "input",
+    "id": "regra-nex-nivel",
+    "classe": "",
+    "texto": "",
+    "dentroDeDialogo": true,
+    "rect": [
+     480,
+     737,
+     20,
+     20
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-modal-regras-opcionais-contraste-1440x900-2.png",
+    "tag": "summary",
+    "id": null,
+    "classe": "",
+    "texto": "Texto do livro: NEX & Experiência",
+    "dentroDeDialogo": true,
+    "rect": [
+     476,
+     737,
+     488,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-modal-regras-opcionais-contraste-1440x900-3.png",
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Pronto",
+    "dentroDeDialogo": true,
+    "rect": [
+     903,
+     819,
+     76,
+     36
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-modal-regras-opcionais-contraste-1440x900-4.png",
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Dossiê ORDEM PARANORM",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     1440,
+     900
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(255, 255, 255)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-modal-regras-opcionais-contraste-1440x900-5.png",
+    "tag": "dialog",
+    "id": "dialogo-regras",
+    "classe": "dialogo dialogo--regras",
+    "texto": "Regras opcionais Valem só para esta fich",
+    "dentroDeDialogo": true,
+    "rect": [
+     440,
+     24,
+     560,
+     852
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": null,
+  "focoProgramatico": null
+ },
+ {
+  "tela": "central-nova-ficha",
+  "tema": "escuro",
+  "viewport": "390x844",
+  "alvo": "Registrar novo agente",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Registrar novo agente",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Central Arquivo 4 Fic",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     390,
+     1822
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(236, 230, 218)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-central-nova-ficha-escuro-390x844-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-central-nova-ficha-escuro-390x844-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "",
+    "dentroDeDialogo": false,
+    "rect": [
+     12,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-central-nova-ficha-escuro-390x844-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     64,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-central-nova-ficha-escuro-390x844-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     110,
+     6,
+     61,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-central-nova-ficha-escuro-390x844-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "Ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     173,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario botao--grande",
+    "texto": "Registrar novo agente",
+    "dentroDeDialogo": false,
+    "rect": [
+     16,
+     452,
+     358,
+     46
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario botao--grande",
+   "texto": "Registrar novo agente",
+   "dentroDeDialogo": false,
+   "rect": [
+    16,
+    452,
+    358,
+    46
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(227, 197, 138)",
+   "outlineOffset": "2px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "central-nova-ficha",
+  "tema": "escuro",
+  "viewport": "1440x900",
+  "alvo": "Registrar novo agente",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Registrar novo agente",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Dossiê ORDEM PARANORM",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     1440,
+     1265
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(236, 230, 218)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-central-nova-ficha-escuro-1440x900-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     43
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-central-nova-ficha-escuro-1440x900-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "Dossiê ORDEM PARANORMAL",
+    "dentroDeDialogo": false,
+    "rect": [
+     32,
+     11,
+     180,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-central-nova-ficha-escuro-1440x900-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     236,
+     11,
+     99,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-central-nova-ficha-escuro-1440x900-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     339,
+     11,
+     129,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-central-nova-ficha-escuro-1440x900-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "FICHA Marcos Valente",
+    "dentroDeDialogo": false,
+    "rect": [
+     472,
+     11,
+     201,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario botao--grande",
+    "texto": "Registrar novo agente",
+    "dentroDeDialogo": false,
+    "rect": [
+     32,
+     469,
+     210,
+     48
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario botao--grande",
+   "texto": "Registrar novo agente",
+   "dentroDeDialogo": false,
+   "rect": [
+    32,
+    469,
+    210,
+    48
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(227, 197, 138)",
+   "outlineOffset": "2px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "central-nova-ficha",
+  "tema": "claro",
+  "viewport": "390x844",
+  "alvo": "Registrar novo agente",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Registrar novo agente",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Central Arquivo 4 Fic",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     390,
+     1822
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 26, 21)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-central-nova-ficha-claro-390x844-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-central-nova-ficha-claro-390x844-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "",
+    "dentroDeDialogo": false,
+    "rect": [
+     12,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-central-nova-ficha-claro-390x844-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     64,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-central-nova-ficha-claro-390x844-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     110,
+     6,
+     61,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-central-nova-ficha-claro-390x844-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "Ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     173,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario botao--grande",
+    "texto": "Registrar novo agente",
+    "dentroDeDialogo": false,
+    "rect": [
+     16,
+     452,
+     358,
+     46
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario botao--grande",
+   "texto": "Registrar novo agente",
+   "dentroDeDialogo": false,
+   "rect": [
+    16,
+    452,
+    358,
+    46
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(122, 90, 20)",
+   "outlineOffset": "2px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "central-nova-ficha",
+  "tema": "claro",
+  "viewport": "1440x900",
+  "alvo": "Registrar novo agente",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Registrar novo agente",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Dossiê ORDEM PARANORM",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     1440,
+     1265
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 26, 21)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-central-nova-ficha-claro-1440x900-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     43
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-central-nova-ficha-claro-1440x900-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "Dossiê ORDEM PARANORMAL",
+    "dentroDeDialogo": false,
+    "rect": [
+     32,
+     11,
+     180,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-central-nova-ficha-claro-1440x900-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     236,
+     11,
+     99,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-central-nova-ficha-claro-1440x900-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     339,
+     11,
+     129,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-central-nova-ficha-claro-1440x900-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "FICHA Marcos Valente",
+    "dentroDeDialogo": false,
+    "rect": [
+     472,
+     11,
+     201,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario botao--grande",
+    "texto": "Registrar novo agente",
+    "dentroDeDialogo": false,
+    "rect": [
+     32,
+     469,
+     210,
+     48
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario botao--grande",
+   "texto": "Registrar novo agente",
+   "dentroDeDialogo": false,
+   "rect": [
+    32,
+    469,
+    210,
+    48
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(122, 90, 20)",
+   "outlineOffset": "2px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "central-nova-ficha",
+  "tema": "contraste",
+  "viewport": "390x844",
+  "alvo": "Registrar novo agente",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Registrar novo agente",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Central Arquivo 4 Fic",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     390,
+     1822
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(255, 255, 255)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-central-nova-ficha-contraste-390x844-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-central-nova-ficha-contraste-390x844-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "",
+    "dentroDeDialogo": false,
+    "rect": [
+     12,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-central-nova-ficha-contraste-390x844-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     64,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-central-nova-ficha-contraste-390x844-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     110,
+     6,
+     61,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-central-nova-ficha-contraste-390x844-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "Ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     173,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario botao--grande",
+    "texto": "Registrar novo agente",
+    "dentroDeDialogo": false,
+    "rect": [
+     16,
+     452,
+     358,
+     46
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario botao--grande",
+   "texto": "Registrar novo agente",
+   "dentroDeDialogo": false,
+   "rect": [
+    16,
+    452,
+    358,
+    46
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "4px",
+   "outlineColor": "rgb(255, 216, 77)",
+   "outlineOffset": "3px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "central-nova-ficha",
+  "tema": "contraste",
+  "viewport": "1440x900",
+  "alvo": "Registrar novo agente",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Registrar novo agente",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Dossiê ORDEM PARANORM",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     1440,
+     1265
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(255, 255, 255)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-central-nova-ficha-contraste-1440x900-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     43
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-central-nova-ficha-contraste-1440x900-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "Dossiê ORDEM PARANORMAL",
+    "dentroDeDialogo": false,
+    "rect": [
+     32,
+     11,
+     180,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-central-nova-ficha-contraste-1440x900-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     236,
+     11,
+     99,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-central-nova-ficha-contraste-1440x900-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     339,
+     11,
+     129,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-central-nova-ficha-contraste-1440x900-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "FICHA Marcos Valente",
+    "dentroDeDialogo": false,
+    "rect": [
+     472,
+     11,
+     201,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario botao--grande",
+    "texto": "Registrar novo agente",
+    "dentroDeDialogo": false,
+    "rect": [
+     32,
+     469,
+     212,
+     48
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario botao--grande",
+   "texto": "Registrar novo agente",
+   "dentroDeDialogo": false,
+   "rect": [
+    32,
+    469,
+    212,
+    48
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "4px",
+   "outlineColor": "rgb(255, 216, 77)",
+   "outlineOffset": "3px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "arquivo-nova-ficha",
+  "tema": "escuro",
+  "viewport": "390x844",
+  "alvo": "Nova ficha",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Nova ficha",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Central Arquivo 4 Fic",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     390,
+     2220
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(236, 230, 218)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-390x844-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-390x844-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "",
+    "dentroDeDialogo": false,
+    "rect": [
+     12,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-390x844-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     64,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-390x844-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     110,
+     6,
+     61,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-390x844-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "Ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     173,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Nova ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     16,
+     206,
+     179,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario",
+   "texto": "Nova ficha",
+   "dentroDeDialogo": false,
+   "rect": [
+    16,
+    206,
+    179,
+    44
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(227, 197, 138)",
+   "outlineOffset": "2px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "arquivo-nova-ficha",
+  "tema": "escuro",
+  "viewport": "1440x900",
+  "alvo": "Nova ficha",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Nova ficha",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Dossiê ORDEM PARANORM",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     1440,
+     924
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(236, 230, 218)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-1440x900-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     43
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-1440x900-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "Dossiê ORDEM PARANORMAL",
+    "dentroDeDialogo": false,
+    "rect": [
+     32,
+     11,
+     180,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-1440x900-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     236,
+     11,
+     99,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-1440x900-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     339,
+     11,
+     129,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-arquivo-nova-ficha-escuro-1440x900-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "FICHA Marcos Valente",
+    "dentroDeDialogo": false,
+    "rect": [
+     472,
+     11,
+     201,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Nova ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     993,
+     185,
+     122,
+     36
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(227, 197, 138)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario",
+   "texto": "Nova ficha",
+   "dentroDeDialogo": false,
+   "rect": [
+    993,
+    185,
+    122,
+    36
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(227, 197, 138)",
+   "outlineOffset": "2px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "arquivo-nova-ficha",
+  "tema": "claro",
+  "viewport": "390x844",
+  "alvo": "Nova ficha",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Nova ficha",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Central Arquivo 4 Fic",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     390,
+     2220
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 26, 21)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-arquivo-nova-ficha-claro-390x844-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-arquivo-nova-ficha-claro-390x844-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "",
+    "dentroDeDialogo": false,
+    "rect": [
+     12,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-arquivo-nova-ficha-claro-390x844-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     64,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-arquivo-nova-ficha-claro-390x844-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     110,
+     6,
+     61,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-arquivo-nova-ficha-claro-390x844-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "Ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     173,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Nova ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     16,
+     206,
+     179,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario",
+   "texto": "Nova ficha",
+   "dentroDeDialogo": false,
+   "rect": [
+    16,
+    206,
+    179,
+    44
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(122, 90, 20)",
+   "outlineOffset": "2px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "arquivo-nova-ficha",
+  "tema": "claro",
+  "viewport": "1440x900",
+  "alvo": "Nova ficha",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Nova ficha",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Dossiê ORDEM PARANORM",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     1440,
+     924
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(28, 26, 21)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-arquivo-nova-ficha-claro-1440x900-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     43
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-arquivo-nova-ficha-claro-1440x900-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "Dossiê ORDEM PARANORMAL",
+    "dentroDeDialogo": false,
+    "rect": [
+     32,
+     11,
+     180,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-arquivo-nova-ficha-claro-1440x900-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     236,
+     11,
+     99,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-arquivo-nova-ficha-claro-1440x900-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     339,
+     11,
+     129,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-arquivo-nova-ficha-claro-1440x900-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "FICHA Marcos Valente",
+    "dentroDeDialogo": false,
+    "rect": [
+     472,
+     11,
+     201,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Nova ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     993,
+     185,
+     122,
+     36
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(122, 90, 20)",
+    "outlineOffset": "2px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario",
+   "texto": "Nova ficha",
+   "dentroDeDialogo": false,
+   "rect": [
+    993,
+    185,
+    122,
+    36
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "3px",
+   "outlineColor": "rgb(122, 90, 20)",
+   "outlineOffset": "2px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "arquivo-nova-ficha",
+  "tema": "contraste",
+  "viewport": "390x844",
+  "alvo": "Nova ficha",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Nova ficha",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Central Arquivo 4 Fic",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     390,
+     2220
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(255, 255, 255)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-390x844-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-390x844-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "",
+    "dentroDeDialogo": false,
+    "rect": [
+     12,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-390x844-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     64,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-390x844-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     110,
+     6,
+     61,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-390x844-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "Ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     173,
+     6,
+     44,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Nova ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     16,
+     206,
+     179,
+     44
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario",
+   "texto": "Nova ficha",
+   "dentroDeDialogo": false,
+   "rect": [
+    16,
+    206,
+    179,
+    44
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "4px",
+   "outlineColor": "rgb(255, 216, 77)",
+   "outlineOffset": "3px",
+   "focusVisible": true
+  }
+ },
+ {
+  "tela": "arquivo-nova-ficha",
+  "tema": "contraste",
+  "viewport": "1440x900",
+  "alvo": "Nova ficha",
+  "alvoInfo": {
+   "n": 1,
+   "rotulo": "Nova ficha",
+   "acaoApp": "nova-ficha"
+  },
+  "alcanceTab": 8,
+  "errosPagina": [],
+  "passos": [
+   {
+    "n": 0,
+    "tag": "body",
+    "id": null,
+    "classe": "",
+    "texto": "Ir para o conteúdo Dossiê ORDEM PARANORM",
+    "dentroDeDialogo": false,
+    "rect": [
+     0,
+     0,
+     1440,
+     924
+    ],
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(255, 255, 255)",
+    "outlineOffset": "0px",
+    "focusVisible": false
+   },
+   {
+    "n": 1,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-1440x900-1.png",
+    "tag": "a",
+    "id": null,
+    "classe": "pular",
+    "texto": "Ir para o conteúdo",
+    "dentroDeDialogo": false,
+    "rect": [
+     10,
+     10,
+     160,
+     43
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 2,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-1440x900-2.png",
+    "tag": "a",
+    "id": null,
+    "classe": "marca",
+    "texto": "Dossiê ORDEM PARANORMAL",
+    "dentroDeDialogo": false,
+    "rect": [
+     32,
+     11,
+     180,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 3,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-1440x900-3.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Central",
+    "dentroDeDialogo": false,
+    "rect": [
+     236,
+     11,
+     99,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 4,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-1440x900-4.png",
+    "tag": "a",
+    "id": null,
+    "classe": "nav-global__item",
+    "texto": "Arquivo 4",
+    "dentroDeDialogo": false,
+    "rect": [
+     339,
+     11,
+     129,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   },
+   {
+    "n": 5,
+    "arquivo": "foco-arquivo-nova-ficha-contraste-1440x900-5.png",
+    "tag": "a",
+    "id": "nav-ficha",
+    "classe": "nav-global__item nav-global__item--ficha",
+    "texto": "FICHA Marcos Valente",
+    "dentroDeDialogo": false,
+    "rect": [
+     472,
+     11,
+     201,
+     38
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "passosAlvo": [
+   {
+    "n": 8,
+    "tag": "button",
+    "id": null,
+    "classe": "botao botao--primario",
+    "texto": "Nova ficha",
+    "dentroDeDialogo": false,
+    "rect": [
+     987,
+     185,
+     124,
+     36
+    ],
+    "outlineStyle": "solid",
+    "outlineWidth": "4px",
+    "outlineColor": "rgb(255, 216, 77)",
+    "outlineOffset": "3px",
+    "focusVisible": true
+   }
+  ],
+  "focoProgramatico": {
+   "tag": "button",
+   "id": null,
+   "classe": "botao botao--primario",
+   "texto": "Nova ficha",
+   "dentroDeDialogo": false,
+   "rect": [
+    987,
+    185,
+    124,
+    36
+   ],
+   "outlineStyle": "solid",
+   "outlineWidth": "4px",
+   "outlineColor": "rgb(255, 216, 77)",
+   "outlineOffset": "3px",
+   "focusVisible": true
+  }
+ }
+]

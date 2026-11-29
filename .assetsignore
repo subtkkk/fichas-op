@@ -8,3 +8,4 @@ wrangler.jsonc
 .impeccable
 node_modules
 *.md
+docs

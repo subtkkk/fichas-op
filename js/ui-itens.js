@@ -31,6 +31,7 @@ window.OP = window.OP || {};
   let versaoLivro = 0;                   // muda quando o conteúdo do livro chega ou some
   let focoPendente = null;               // id da melhoria nova: foco no nome depois de desenhar
   let focoModPendente = null;            // id do modificador novo: foco na fonte depois de desenhar
+  let focoBonusPendente = null;          // id do bônus novo: foco no valor depois de desenhar
 
   const NOMES_CLASSE = { modificacao: 'Modificação', maldicao: 'Maldição', regalia: 'Regalia' };
   const LIMITE_MODIFICADOR = 20;         // o mesmo de js/calc.js (valorDoModificador)
@@ -80,6 +81,14 @@ window.OP = window.OP || {};
 
   function caminhoDaMelhoria(indiceItem, indiceMelhoria) {
     return 'inventario.itens.' + indiceItem + '.melhorias.' + indiceMelhoria;
+  }
+
+  function caminhoDoBonus(indiceItem, indiceBonus) {
+    return 'inventario.itens.' + indiceItem + '.bonus.' + indiceBonus;
+  }
+
+  function bonusDoItem(item) {
+    return Array.isArray(item.bonus) ? item.bonus.filter(function (b) { return b && typeof b === 'object'; }) : [];
   }
 
   function caminhoDoModificador(indiceItem, indiceMod) {
@@ -167,7 +176,9 @@ window.OP = window.OP || {};
       });
     }
     if (quantidade !== 1) chips.push({ texto: '× ' + quantidade, classe: 'item__chip', titulo: 'Quantidade ' + quantidade });
-    if (item.tipo === 'protecao' && item.equipada === true) chips.push({ texto: 'equipada', classe: 'item__chip item__chip--equipada', titulo: 'Proteção equipada' });
+    if (item.equipada === true && OP.calc.itemEquipavel(item)) {
+      chips.push({ texto: item.tipo === 'protecao' ? 'equipada' : 'equipado', classe: 'item__chip item__chip--equipada', titulo: item.tipo === 'protecao' ? 'Proteção equipada' : 'Item equipado: os bônus dele valem' });
+    }
     const avisos = d.melhorias.filter(function (x) { return !x.vale || !x.ok; }).length;
     if (avisos) chips.push({ texto: 'aviso', classe: 'item__chip item__chip--aviso', titulo: 'Aviso: ' + avisos + (avisos === 1 ? ' melhoria com problema' : ' melhorias com problema') });
     return chips;
@@ -398,6 +409,75 @@ window.OP = window.OP || {};
     return li;
   }
 
+  /* ------------------------------------------------------------------------
+     Bônus do item equipado (edição)
+     ------------------------------------------------------------------------ */
+
+  const ALVOS_BONUS = [
+    { id: 'rd', nome: 'RD' },
+    { id: 'def', nome: 'Defesa' },
+    { id: 'per', nome: 'Perícia' }
+  ];
+  const LIMITE_BONUS = 50;
+
+  function OPCOES_TIPO_RD() {
+    return [{ id: 'todos', nome: 'todos os tipos' }, { id: 'fisico', nome: 'dano físico' }].concat(OP.data.tiposDano.map(function (t) { return { id: t.id, nome: t.nome }; }));
+  }
+
+  function criarSelect(classe, rotulo, opcoes, valor, aoMudar) {
+    const select = criar('select', 'controle ' + classe);
+    select.setAttribute('aria-label', rotulo);
+    opcoes.forEach(function (o) {
+      const opcao = criar('option', '', o.nome);
+      opcao.value = o.id;
+      select.appendChild(opcao);
+    });
+    select.value = valor;
+    select.addEventListener('change', function () { aoMudar(select.value); });
+    return select;
+  }
+
+  function criarLinhaBonus(indiceItem, b, indiceBonus) {
+    const li = criar('li', 'mod bonus');
+    li.setAttribute('data-bonus', b.id);
+    const caminho = caminhoDoBonus(indiceItem, indiceBonus);
+
+    li.appendChild(criarSelect('bonus__alvo', 'Tipo de bônus', ALVOS_BONUS, b.alvo, function (v) { OP.state.atualizar(caminho + '.alvo', v); }));
+    if (b.alvo === 'rd') {
+      li.appendChild(criarSelect('bonus__qual', 'Tipo de dano da RD', OPCOES_TIPO_RD(), b.tipo || 'todos', function (v) { OP.state.atualizar(caminho + '.tipo', v); }));
+    } else if (b.alvo === 'per') {
+      const opcoes = [{ id: '', nome: 'Escolha a perícia' }].concat(OP.data.pericias.map(function (p) { return { id: p.id, nome: p.nome }; }));
+      li.appendChild(criarSelect('bonus__qual', 'Perícia do bônus', opcoes, b.pericia || '', function (v) { OP.state.atualizar(caminho + '.pericia', v); }));
+    }
+
+    const valor = criar('input', 'controle controle--numero bonus__valor');
+    valor.type = 'number';
+    valor.step = '1';
+    valor.inputMode = 'numeric';
+    valor.min = String(-LIMITE_BONUS);
+    valor.max = String(LIMITE_BONUS);
+    valor.setAttribute('aria-label', 'Valor do bônus');
+    valor.setAttribute('data-bonus-valor', b.id);
+    valor.value = String(Math.trunc(OP.calc.numero(b.valor)));
+    valor.addEventListener('input', function () {
+      const n = Math.trunc(Number(valor.value));
+      if (valor.value.trim() !== '' && Number.isFinite(n)) OP.state.atualizar(caminho + '.valor', Math.min(LIMITE_BONUS, Math.max(-LIMITE_BONUS, n)));
+    });
+    valor.addEventListener('change', function () {
+      valor.value = String(Math.trunc(OP.calc.numero(OP.state.obter(caminho + '.valor'))));
+    });
+    li.appendChild(valor);
+
+    const remover = criar('button', 'botao-icone botao-icone--perigo');
+    remover.type = 'button';
+    remover.setAttribute('data-bonus-remover', b.id);
+    remover.title = 'Remover bônus';
+    remover.appendChild(criarIconeRemover());
+    remover.appendChild(criar('span', 'visualmente-oculto', 'Remover bônus'));
+    li.appendChild(remover);
+    return li;
+  }
+
   /** "+1 (Poder X), −2 (Habilidade Y)": o texto dos modificadores no papel. */
   function textoImpressoDosModificadores(item) {
     const lista = modificadores(item);
@@ -477,6 +557,29 @@ window.OP = window.OP || {};
     return secao;
   }
 
+  /** "RD 2 · todos os tipos", "Defesa +1", "Furtividade +2". */
+  function textoDoBonus(b) {
+    const v = Math.trunc(OP.calc.numero(b.valor));
+    if (b.alvo === 'def') return 'Defesa ' + sinal(v);
+    if (b.alvo === 'per') {
+      const p = OP.data.pericias.find(function (x) { return x.id === b.pericia; });
+      return (p ? p.nome : 'Perícia (escolha)') + ' ' + sinal(v);
+    }
+    const t = OPCOES_TIPO_RD().find(function (x) { return x.id === b.tipo; });
+    return 'RD ' + v + ' · ' + (t ? t.nome : 'todos os tipos');
+  }
+
+  function criarBonusDaVisao(item) {
+    const lista = bonusDoItem(item);
+    const secao = criarSecaoVisao(item.equipada === true ? 'Quando equipado (valendo)' : 'Quando equipado (não equipado)', lista.length);
+    const ul = criar('ul', 'visao__mods');
+    lista.forEach(function (b) {
+      ul.appendChild(criar('li', 'visao__mod', textoDoBonus(b)));
+    });
+    secao.appendChild(ul);
+    return secao;
+  }
+
   function criarAtalhosDaVisao(item, quantidade) {
     const atalhos = criar('div', 'visao__atalhos');
     const qtd = criar('div', 'passo visao__quantidade');
@@ -495,8 +598,9 @@ window.OP = window.OP || {};
     qtd.appendChild(valor);
     qtd.appendChild(mais);
     atalhos.appendChild(qtd);
-    if (item.tipo === 'protecao') {
-      const equipar = criar('button', 'botao botao--pequeno' + (item.equipada === true ? ' botao--ativo' : ''), item.equipada === true ? 'Equipada' : 'Equipar');
+    if (OP.calc.itemEquipavel(item)) {
+      const feminino = item.tipo === 'protecao';
+      const equipar = criar('button', 'botao botao--pequeno' + (item.equipada === true ? ' botao--ativo' : ''), item.equipada === true ? (feminino ? 'Equipada' : 'Equipado') : 'Equipar');
       equipar.type = 'button';
       equipar.setAttribute('data-item-equipar', '');
       equipar.setAttribute('aria-pressed', String(item.equipada === true));
@@ -536,6 +640,7 @@ window.OP = window.OP || {};
       filhos.push(secao);
     }
     if (modificadores(item).length) filhos.push(criarModificadoresDaVisao(item));
+    if (bonusDoItem(item).length) filhos.push(criarBonusDaVisao(item));
     filhos.push(criarAtalhosDaVisao(item, quantidade));
     OP.ui.substituirFilhos(caixa, filhos);
   }
@@ -549,7 +654,8 @@ window.OP = window.OP || {};
       versaoLivro, item.catalogo, item.tipo, item.grupo,
       (item.melhorias || []).map(function (m) { return [m.id, m.classe, m.chave, m.elemento, efeitosAbertos[m.id] === true]; }),
       d.melhorias.map(function (x) { return [x.vale, x.ok, x.motivo]; }),
-      modificadores(item).map(function (m) { return m.id; })
+      modificadores(item).map(function (m) { return m.id; }),
+      bonusDoItem(item).map(function (b) { return [b.id, b.alvo, b.tipo, b.pericia]; })
     ]);
   }
 
@@ -592,6 +698,8 @@ window.OP = window.OP || {};
     }
     definirTexto(linha.querySelector('[data-mods-impresso]'), textoImpressoDosModificadores(item));
     mods.toggleAttribute('data-sem-mods', modificadores(item).length === 0);
+    const secaoBonus = linha.querySelector('.item__bonus');
+    if (secaoBonus) secaoBonus.toggleAttribute('data-sem-bonus', bonusDoItem(item).length === 0);
     definirTexto(painel.querySelector('[data-resumo-melhorias]'), textoResumo(item, d));
 
     const assinatura = assinaturaDoItem(item, d);
@@ -618,6 +726,16 @@ window.OP = window.OP || {};
     OP.ui.substituirFilhos(listaMods, modificadores(item).map(function (m, j) {
       return criarLinhaModificador(indiceItem, m, j);
     }));
+    const listaBonus = linha.querySelector('[data-lista-bonus]');
+    if (listaBonus) {
+      OP.ui.substituirFilhos(listaBonus, bonusDoItem(item).map(function (b, j) {
+        return criarLinhaBonus(indiceItem, b, j);
+      }));
+      if (focoBonusPendente) {
+        const campo = listaBonus.querySelector('[data-bonus-valor="' + focoBonusPendente + '"]');
+        if (campo) { campo.focus(); focoBonusPendente = null; }
+      }
+    }
     if (focoModPendente) {
       const campo = listaMods.querySelector('[data-mod-fonte="' + focoModPendente + '"]');
       if (campo) { campo.focus(); focoModPendente = null; }
@@ -634,6 +752,11 @@ window.OP = window.OP || {};
       }
       const nome = linha.querySelector('[data-melhoria-nome="' + m.id + '"]');
       if (nome && nome !== document.activeElement && nome.value !== m.nome) nome.value = m.nome;
+    });
+    bonusDoItem(item).forEach(function (b) {
+      const valor = linha.querySelector('[data-bonus-valor="' + b.id + '"]');
+      const texto = String(Math.trunc(OP.calc.numero(b.valor)));
+      if (valor && valor !== document.activeElement && valor.value !== texto) valor.value = texto;
     });
     modificadores(item).forEach(function (m) {
       const valor = linha.querySelector('[data-mod-valor="' + m.id + '"]');
@@ -730,6 +853,20 @@ window.OP = window.OP || {};
     OP.state.atualizar('inventario.itens.' + achado.indice + '.modCategoria', modificadores(achado.item).concat([novo]));
   }
 
+  function adicionarBonus(idItem) {
+    const achado = itemPorId(idItem);
+    if (!achado) return;
+    const novo = OP.state.novoBonusItem({ alvo: 'rd', tipo: 'todos', valor: 1 });
+    focoBonusPendente = novo.id;
+    OP.state.atualizar('inventario.itens.' + achado.indice + '.bonus', bonusDoItem(achado.item).concat([novo]));
+  }
+
+  function removerBonus(idItem, idBonus) {
+    const achado = itemPorId(idItem);
+    if (!achado) return;
+    OP.ui.removerDeLista('inventario.itens.' + achado.indice + '.bonus', idBonus);
+  }
+
   function removerModificador(idItem, idMod) {
     const achado = itemPorId(idItem);
     if (!achado) return;
@@ -785,6 +922,10 @@ window.OP = window.OP || {};
       OP.app.redesenhar(OP.state.ficha);
       return;
     }
+    el = dentro('[data-bonus-adicionar]');
+    if (el) return adicionarBonus(itemDoElemento(el));
+    el = dentro('[data-bonus-remover]');
+    if (el) return removerBonus(itemDoElemento(el), el.getAttribute('data-bonus-remover'));
     el = dentro('[data-mod-adicionar]');
     if (el) return adicionarModificador(itemDoElemento(el));
     el = dentro('[data-mod-remover]');

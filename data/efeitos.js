@@ -11,6 +11,9 @@
    - trilha: habilidades já liberadas pelo NEX (ou estágio);
    - poder: poderes de classe, gerais e paranormais adicionados na lista de habilidades;
    - ritual: rituais adicionados na lista de rituais (só ativavel, usos e formas).
+   - item: itens EQUIPADOS do inventário. Os passivos vêm do campo "ef" do item no catálogo
+     (conteúdo "itens", tools/gerar-arsenal.mjs) e dos bônus que a pessoa deu ao item
+     (inventario.itens[].bonus: RD, Defesa, perícia). Itens não dão "treino".
 
    Cada fonte pode ter:
    {
@@ -51,6 +54,7 @@
      { k: 'treino', id }                     recebe treinamento na perícia; se já é treinada, +2 nela.
                                              Em vez de id: { escolha: 'idDaEscolha' }
      { k: 'rd', tipo, v }                    resistência a dano: id de OP.data.tiposDano, 'todos' ou 'fisico'
+     { k: 'bloqueio', v }                    soma à redução de dano do Bloqueio (ex.: { atr: 'vig' }); só vale com o Bloqueio disponível
      { k: 'dt', v }                          DT dos rituais
      { k: 'limitePE', v }                    limite de PE por turno
      { k: 'carga', v }                       capacidade de carga (espaços)

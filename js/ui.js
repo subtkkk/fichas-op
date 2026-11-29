@@ -862,6 +862,17 @@ window.OP = window.OP || {};
           '</div>' +
         '</div>' +
         '<p class="item__mods-impresso" data-mods-impresso></p>' +
+        // Equipar e bônus: o que o item dá enquanto equipado (vestimentas, braçadeiras...); a lista é montada em js/ui-itens.js
+        '<div class="item__bonus">' +
+          '<p class="item__mods-titulo"><span>Quando equipado</span>' +
+            '<span class="item__mods-ajuda">RD, Defesa ou bônus em perícia que o item dá enquanto está equipado. Os números são os seus.</span></p>' +
+          '<label class="caixa item__bonus-equipar"><input type="checkbox" data-campo="' + caminho + '.equipada" data-tipo="booleano">' +
+            '<span>Equipado</span></label>' +
+          '<ul class="item__mods-lista" data-lista-bonus aria-label="Bônus do item equipado"></ul>' +
+          '<div class="item__melhorias-acoes">' +
+            '<button type="button" class="botao botao--pequeno botao--fantasma" data-bonus-adicionar>+ Bônus</button>' +
+          '</div>' +
+        '</div>' +
       '</div>';
   }
 
@@ -1314,6 +1325,7 @@ window.OP = window.OP || {};
     'inventario.itens': { removido: 'Item removido', semNome: 'item sem nome' },
     'inventario.itens.melhorias': { removido: 'Melhoria removida', semNome: 'melhoria sem nome' },
     'inventario.itens.modCategoria': { removido: 'Modificador de categoria removido', semNome: 'modificador de categoria', campoNome: 'fonte' },
+    'inventario.itens.bonus': { removido: 'Bônus do item removido', semNome: 'bônus do item' },
     'habilidades': { removido: 'Habilidade removida', semNome: 'habilidade sem nome' },
     'rituais': { removido: 'Ritual removido', semNome: 'ritual sem nome' },
     'condicoes.ativas': { removido: 'Condição removida', semNome: 'condição', chave: 'uid' },
@@ -2133,7 +2145,7 @@ window.OP = window.OP || {};
       const elementos = refs.elementosItens[item.id];
       if (!elementos) return;
       if (elementos.linha.dataset.tipoItem !== item.tipo) elementos.linha.dataset.tipoItem = item.tipo;
-      elementos.linha.classList.toggle('item--equipada', item.tipo === 'protecao' && item.equipada === true);
+      elementos.linha.classList.toggle('item--equipada', item.equipada === true && OP.calc.itemEquipavel(item));
     });
     refs.itensVazio.hidden = ficha.inventario.itens.length > 0;
   }

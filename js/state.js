@@ -56,9 +56,11 @@ window.OP = window.OP || {};
   const MAX_RD = 50;       // entradas de RD (redução de dano)
   const MAX_MELHORIAS = 30; // melhorias por item
   const MAX_MOD_CATEGORIA = 20; // modificadores de categoria por item
+  const MAX_BONUS_ITEM = 10; // bônus de um item equipado (RD, Defesa, perícia)
   const LIMITES_LISTA = {
     'inventario.itens[].melhorias': MAX_MELHORIAS,
     'inventario.itens[].modCategoria': MAX_MOD_CATEGORIA,
+    'inventario.itens[].bonus': MAX_BONUS_ITEM,
     'condicoes.ativas': MAX_CONDICOES,
     'efeitos.ativos': 100,
     'efeitos.preparados': 100,
@@ -81,7 +83,10 @@ window.OP = window.OP || {};
     'inventario.itens[].melhorias[].nome': 120,
     'inventario.itens[].melhorias[].chave': 80,
     'inventario.itens[].melhorias[].nota': 500,
-    'inventario.itens[].modCategoria[].fonte': 200
+    'inventario.itens[].modCategoria[].fonte': 200,
+    'inventario.itens[].bonus[].alvo': 10,
+    'inventario.itens[].bonus[].tipo': 20,
+    'inventario.itens[].bonus[].pericia': 40
   };
 
   const ouvintes = [];
@@ -286,6 +291,7 @@ window.OP = window.OP || {};
       catalogo: '',               // chave do item no livro (js/livro.js); liga o item ao texto e aos dados do livro
       melhorias: [],              // modificações, maldições e regalias (ver melhoriaPadrao)
       modCategoria: [],           // modificadores de categoria de outras fontes (ver modCategoriaPadrao)
+      bonus: [],                  // o que o item dá enquanto equipado: RD, Defesa, perícia (ver bonusItemPadrao)
       descricao: ''
     };
   }
@@ -305,6 +311,15 @@ window.OP = window.OP || {};
    */
   function modCategoriaPadrao() {
     return { id: '', valor: 0, fonte: '' };
+  }
+
+  /**
+   * Bônus de um item que vale enquanto ele está equipado (vestimentas, braçadeiras, amuletos...).
+   * alvo: 'rd' (tipo: id de OP.data.tiposDano, 'todos' ou 'fisico'), 'def' (Defesa) ou
+   * 'per' (pericia: id da perícia). valor: inteiro com sinal. Os números são da pessoa (nada do livro).
+   */
+  function bonusItemPadrao() {
+    return { id: '', alvo: 'rd', valor: 0, tipo: 'todos', pericia: '' };
   }
 
   /**
@@ -593,6 +608,7 @@ window.OP = window.OP || {};
     'inventario.itens': itemPadrao,
     'inventario.itens.melhorias': melhoriaPadrao,
     'inventario.itens.modCategoria': modCategoriaPadrao,
+    'inventario.itens.bonus': bonusItemPadrao,
     ataques: ataquePadrao,
     habilidades: habilidadePadrao,
     rituais: ritualPadrao,
@@ -631,11 +647,16 @@ window.OP = window.OP || {};
     return criarComMolde(modCategoriaPadrao, 'cat', dados);
   }
 
+  function novoBonusItem(dados) {
+    return criarComMolde(bonusItemPadrao, 'bon', dados);
+  }
+
   /** Item completo; as melhorias e os modificadores ganham ids únicos e o limite por item. */
   function novoItem(dados) {
     const item = criarComMolde(itemPadrao, 'item', dados);
     item.melhorias = normalizarLista(item.melhorias, novaMelhoria, 'mel').slice(0, MAX_MELHORIAS);
     item.modCategoria = normalizarLista(item.modCategoria, novoModCategoria, 'cat').slice(0, MAX_MOD_CATEGORIA);
+    item.bonus = normalizarLista(item.bonus, novoBonusItem, 'bon').slice(0, MAX_BONUS_ITEM);
     return item;
   }
 
@@ -1524,6 +1545,7 @@ window.OP = window.OP || {};
     novoItem: novoItem,
     novaMelhoria: novaMelhoria,
     novoModCategoria: novoModCategoria,
+    novoBonusItem: novoBonusItem,
     novoAtaque: novoAtaque,
     novaRd: novaRd,
     novaHabilidade: novaHabilidade,

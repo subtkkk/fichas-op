@@ -135,7 +135,7 @@ window.OP = window.OP || {};
       ['Defesa', defesaConta, d.total],
       ['Esquiva', esquiva.disponivel ? d.total + ' Defesa ' + (esquiva.bonus < 0 ? '− ' : '+ ') + Math.abs(esquiva.bonus) + ' Reflexos = ' + esquiva.defesaComEsquiva : requisito(reacoes.esquiva),
         esquiva.disponivel ? esquiva.defesaComEsquiva : '—'],
-      ['Bloqueio', bloqueio.disponivel ? 'bônus de Fortitude = ' + bloqueio.reducao + ' de dano reduzido' : requisito(reacoes.bloqueio),
+      ['Bloqueio', bloqueio.disponivel ? 'bônus de Fortitude' + (bloqueio.efeitos ? ' ' + bloqueio.pericia + ' + poderes ' + bloqueio.efeitos : '') + ' = ' + bloqueio.reducao + ' de dano reduzido' : requisito(reacoes.bloqueio),
         bloqueio.disponivel ? 'reduz ' + bloqueio.reducao : '—']
     ];
     const desl = calc.deslocamento;
@@ -147,7 +147,13 @@ window.OP = window.OP || {};
         const tipo = achar(OP.data.tiposDano, id);
         return tipo ? tipo.nome : id;
       }).join(', '), rd.nome];
-    });
+    }).concat((calc.rd.automaticas || []).map(function (rd) {
+      const todos = rd.tipos.length === OP.data.tiposDano.length;
+      return [rd.valor, todos ? 'todos os tipos' : rd.tipos.map(function (id) {
+        const tipo = achar(OP.data.tiposDano, id);
+        return tipo ? tipo.nome : id;
+      }).join(', '), rd.nome + ' (automática)'];
+    }));
     return secao('Vitais', [
       tabela(['Vital', 'Máximo'], linhas),
       lista([item('Limite de ' + (semSan ? 'PD' : 'PE') + ' por turno', calc.nex.limitePE)]),
@@ -392,6 +398,17 @@ window.OP = window.OP || {};
     return saida;
   }
 
+  /** "RD 2 contra todos os tipos", "Defesa +1", "Furtividade +2": os bônus que a pessoa deu ao item. */
+  function linhasDosBonus(i) {
+    return (Array.isArray(i.bonus) ? i.bonus : []).filter(function (b) { return b && typeof b === 'object' && Math.trunc(Number(b.valor)) !== 0; }).map(function (b) {
+      const v = Math.trunc(Number(b.valor));
+      if (b.alvo === 'def') return 'Defesa ' + sinal(v);
+      if (b.alvo === 'per') { const p = achar(OP.data.pericias, b.pericia); return (p ? p.nome : 'perícia') + ' ' + sinal(v); }
+      const tipo = b.tipo === 'todos' ? 'todos os tipos' : b.tipo === 'fisico' ? 'dano físico' : ((achar(OP.data.tiposDano, b.tipo) || {}).nome || b.tipo);
+      return 'RD ' + v + ' contra ' + tipo;
+    });
+  }
+
   /** Bloco de um item: tudo que a ficha guarda sobre ele, o texto do livro (se liberado), a descrição da pessoa e as melhorias. */
   function detalheDoItem(i, calc) {
     const d = calc.inventario.itens[i.id];
@@ -413,7 +430,8 @@ window.OP = window.OP || {};
       item('Quantidade', qtd !== 1 ? qtd : ''),
       protecao && d ? item('Defesa', sinal(d.defesaEfetiva) + (d.defesaEfetiva !== d.defesaBase ? ' (base ' + sinal(d.defesaBase) + ')' : '')) : null,
       protecao ? item('Penalidade de carga', Number(i.penalidade) > 0 ? '−' + Number(i.penalidade) + ' em perícias com penalidade de carga' : '') : null,
-      protecao ? item('Equipada', i.equipada ? 'sim' : 'não') : null,
+      protecao || OP.calc.itemEquipavel(i) ? item('Equipada', i.equipada ? 'sim' : 'não') : null,
+      item('Bônus quando equipado', linhasDosBonus(i).join('; ')),
       kit ? item('Perícia do kit', kit.nome) : null,
       item('No livro', cabecalho)
     ]);
@@ -448,7 +466,7 @@ window.OP = window.OP || {};
         i.equipada ? 'sim' : 'não', melhorias.join(', ')];
     });
     const comDetalhe = itens.filter(function (i) {
-      return texto(i.descricao) || (Array.isArray(i.melhorias) && i.melhorias.length) || OP.calc.modificadoresDoItem(i).length || blocosDoLivro(i.catalogo) || i.tipo === 'protecao' || i.tipo === 'kit' || OP.calc.grupoDoItem(i);
+      return texto(i.descricao) || (Array.isArray(i.melhorias) && i.melhorias.length) || OP.calc.modificadoresDoItem(i).length || blocosDoLivro(i.catalogo) || i.tipo === 'protecao' || linhasDosBonus(i).length || i.tipo === 'kit' || OP.calc.grupoDoItem(i);
     });
     const dependeDoLivro = itens.some(function (i) { return i.catalogo || (Array.isArray(i.melhorias) && i.melhorias.some(function (m) { return m && m.chave; })); });
     return secao('Inventário', [

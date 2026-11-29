@@ -761,6 +761,53 @@ window.OP = window.OP || {};
     });
   }
 
+  // Naturezas de item que se vestem ou se carregam no corpo (podem ser equipadas mesmo sem ser proteção)
+  const NATUREZAS_VESTIVEIS = ['acessorio', 'paranormal', 'amaldicoado'];
+
+  function bonusManuaisDoItem(item) {
+    return item && Array.isArray(item.bonus) ? item.bonus.filter(function (b) { return b !== null && typeof b === 'object'; }) : [];
+  }
+
+  /**
+   * Efeitos passivos que o livro (conteúdo protegido) dá ao item equipado: o "ef" do item no
+   * catálogo, já validado por js/livro.js e guardado em OP.data.efeitos com a chave do item.
+   */
+  function passivosDoItemDoLivro(item) {
+    const ef = item && typeof item.catalogo === 'string' && item.catalogo ? definicoesEfeitos()[item.catalogo] : null;
+    return ef && Array.isArray(ef.passivos) ? ef.passivos.filter(function (e) { return e && e.k !== 'treino'; }) : [];
+  }
+
+  /**
+   * O item pode ser equipado? Proteções sempre; e também acessórios (vestimentas), itens
+   * paranormais e amaldiçoados, e qualquer item com bônus (da pessoa ou do livro).
+   */
+  function itemEquipavel(item) {
+    if (!item || typeof item !== 'object') return false;
+    return item.tipo === 'protecao' || NATUREZAS_VESTIVEIS.indexOf(item.grupo) !== -1 ||
+      bonusManuaisDoItem(item).length > 0 || passivosDoItemDoLivro(item).length > 0;
+  }
+
+  /** Bônus manual do item → efeito passivo (formato de data/efeitos.js). */
+  function passivoDoBonus(b) {
+    const v = Math.trunc(numero(b.valor));
+    if (!v) return null;
+    if (b.alvo === 'def') return { k: 'def', v: v };
+    if (b.alvo === 'rd') return { k: 'rd', tipo: b.tipo === 'fisico' || tipoDanoValido(b.tipo) ? b.tipo : 'todos', v: v };
+    if (b.alvo === 'per') return idPericiaValido(b.pericia) ? { k: 'per', id: b.pericia, v: v } : null;
+    return null;
+  }
+
+  /** Fontes de efeitos dos itens equipados: [{ chave, nome, tipo: 'item', base, def: { passivos } }]. */
+  function fontesDeItens(ficha) {
+    return itensDaFicha(ficha).filter(function (item) {
+      return item.equipada === true && itemEquipavel(item);
+    }).map(function (item) {
+      const passivos = passivosDoItemDoLivro(item).concat(bonusManuaisDoItem(item).map(passivoDoBonus).filter(Boolean));
+      const nome = typeof item.nome === 'string' && item.nome.trim() ? item.nome.trim() : 'Item sem nome';
+      return { chave: 'item:' + item.id, nome: nome, tipo: 'item', base: 'progressao', def: { passivos: passivos } };
+    }).filter(function (fonte) { return fonte.def.passivos.length > 0; });
+  }
+
   /** Itens do tipo proteção marcados como equipados. */
   function protecoesEquipadas(ficha) {
     return itensDaFicha(ficha).filter(function (item) {
@@ -1325,12 +1372,19 @@ window.OP = window.OP || {};
     return periciaBonus(ficha, definicaoReacao(idReacao).pericia);
   }
 
-  /** Bloqueio: com Fortitude treinada, reduz o dano de um ataque pelo bônus de Fortitude. */
+  /**
+   * Bloqueio: com Fortitude treinada, reduz o dano de um ataque pelo bônus de Fortitude
+   * mais o que poderes e habilidades somam ao Bloqueio (efeito "bloqueio", ex.: um atributo).
+   */
   function bloqueio(ficha) {
     const disponivel = reacaoDisponivel(ficha, 'bloqueio');
+    const pericia = disponivel ? Math.max(0, bonusDaReacao(ficha, 'bloqueio')) : 0;
+    const efeitos = disponivel ? numero(efeitosDaFicha(ficha).bloqueio) : 0;
     return {
       disponivel: disponivel,
-      reducao: disponivel ? Math.max(0, bonusDaReacao(ficha, 'bloqueio')) : 0
+      pericia: pericia,
+      efeitos: efeitos,
+      reducao: disponivel ? Math.max(0, pericia + efeitos) : 0
     };
   }
 
@@ -1409,12 +1463,30 @@ window.OP = window.OP || {};
     });
   }
 
+  /** Ids de tipo de dano cobertos por um tipo de efeito: um id, 'todos' ou 'fisico'. */
+  function tiposDoEfeitoRd(tipo) {
+    if (tipo === 'todos') return OP.data.tiposDano.map(function (t) { return t.id; });
+    if (tipo === 'fisico') return GRUPO_FISICO.slice();
+    return tipoDanoValido(tipo) ? [tipo] : [];
+  }
+
   /**
-   * Estado da RD: a lista, quantas valem (valor > 0 e ao menos um tipo marcado)
-   * e o total por tipo (as RD que cobrem o tipo se somam).
+   * RD que a ficha calcula sozinha: efeitos "rd" de poderes, habilidades e itens equipados.
+   * [{ nome, valor, tipos: [ids], tipo: 'todos' | 'fisico' | id }], uma por fonte e tipo.
+   */
+  function rdAutomaticas(ficha) {
+    return efeitosDaFicha(ficha).rdFontes.map(function (f) {
+      return { nome: f.nome, valor: Math.trunc(numero(f.v)), tipo: f.tipo, tipos: tiposDoEfeitoRd(f.tipo) };
+    }).filter(function (rd) { return rd.valor > 0 && rd.tipos.length > 0; });
+  }
+
+  /**
+   * Estado da RD: a lista (manual), as automáticas (efeitos e itens), quantas valem
+   * (valor > 0 e ao menos um tipo) e o total por tipo (as RD que cobrem o tipo se somam).
    */
   function estadoRd(ficha) {
     const lista = listaRd(ficha);
+    const automaticas = rdAutomaticas(ficha);
     const porTipo = {};
     let ativas = 0;
     lista.forEach(function (rd) {
@@ -1422,7 +1494,11 @@ window.OP = window.OP || {};
       ativas += 1;
       rd.tipos.forEach(function (idTipo) { porTipo[idTipo] = (porTipo[idTipo] || 0) + rd.valor; });
     });
-    return { lista: lista, ativas: ativas, porTipo: porTipo };
+    automaticas.forEach(function (rd) {
+      ativas += 1;
+      rd.tipos.forEach(function (idTipo) { porTipo[idTipo] = (porTipo[idTipo] || 0) + rd.valor; });
+    });
+    return { lista: lista, automaticas: automaticas, ativas: ativas, porTipo: porTipo };
   }
 
   /** Quantas RD valem (valor maior que 0 e ao menos um tipo de dano marcado). */
@@ -3408,8 +3484,10 @@ window.OP = window.OP || {};
     return {
       ativo: false,
       pv: 0, pe: 0, san: 0, def: 0, desl: 0, dt: 0, limitePE: 0, carga: 0, cura: 0, danoRitual: 0, curaRitual: 0,
+      bloqueio: 0,          // soma à redução do Bloqueio
       per: {},
       rd: {},
+      rdFontes: [],         // { chave, nome, tipo, v }: cada RD com a fonte (para a lista de RD)
       dadosPericia: {},     // id da perícia → d20
       dadosTodasPericias: 0,
       dadosAtributo: {},
@@ -3474,7 +3552,12 @@ window.OP = window.OP || {};
           texto = 'treinamento em ' + ids.map(nomePericiaEf).join(', ') + ' (ou +2 se já treinada)';
           break;
         }
-        case 'rd': somarMapa(r.rd, ef.tipo, v); texto = 'RD ' + (ef.tipo === 'todos' ? 'a todo dano' : ef.tipo) + ' ' + sinalNum(v); break;
+        case 'rd':
+          somarMapa(r.rd, ef.tipo, v);
+          r.rdFontes.push({ chave: fonte.chave, nome: fonte.nome + (sufixo || ''), tipo: ef.tipo, v: v });
+          texto = 'RD ' + (ef.tipo === 'todos' ? 'a todo dano' : ef.tipo) + ' ' + sinalNum(v);
+          break;
+        case 'bloqueio': r.bloqueio += v; texto = 'Bloqueio ' + sinalNum(v) + ' (redução de dano)'; break;
         case 'dados': {
           if (ef.alvo === 'pericia') {
             if (ef.id === 'todas' || ef.id === undefined) r.dadosTodasPericias += v;
@@ -3509,9 +3592,11 @@ window.OP = window.OP || {};
   function efeitosDaFicha(ficha) {
     const r = efeitosNeutrosDaFicha();
     const fontes = fontesEfeitos(ficha);
-    if (!fontes.length) return r;
+    const itens = fontesDeItens(ficha); // itens equipados com bônus valem mesmo sem o conteúdo do livro
+    if (!fontes.length && !itens.length) return r;
     r.ativo = true;
     fontes.forEach(function (fonte) { aplicarPassivos(ficha, fonte, fonte.def.passivos, r); });
+    itens.forEach(function (fonte) { aplicarPassivos(ficha, fonte, fonte.def.passivos, r, ' (item)'); });
     listaDeEfeitos(ficha, 'ativos').forEach(function (ativo) {
       const fonte = fontes.find(function (f) { return f.chave === ativo.chave; });
       const a = fonte && fonte.def.ativavel;
@@ -3828,7 +3913,7 @@ window.OP = window.OP || {};
   /* ---------- Validação das definições (usada ao carregar e nos testes) ---------- */
 
   const REGEX_DADOS = /^\s*(\d*d\d+|\d+)(\s*[+-]\s*(\d*d\d+|\d+))*\s*$/i;
-  const KINDS_VALOR = ['pv', 'pe', 'san', 'def', 'desl', 'dt', 'limitePE', 'carga', 'cura', 'danoRitual', 'curaRitual', 'per', 'treino', 'rd', 'dados', 'ataque', 'dano', 'margem', 'custoRitual'];
+  const KINDS_VALOR = ['pv', 'pe', 'san', 'def', 'desl', 'dt', 'limitePE', 'carga', 'cura', 'danoRitual', 'curaRitual', 'per', 'treino', 'rd', 'bloqueio', 'dados', 'ataque', 'dano', 'margem', 'custoRitual'];
 
   function problemaValor(v, onde) {
     if (typeof v === 'number') return Number.isFinite(v) ? '' : onde + ': número inválido';
@@ -4239,6 +4324,9 @@ window.OP = window.OP || {};
     derivadasPericia: derivadasPericia,
     resistenciasAtivas: resistenciasAtivas,
     estadoRd: estadoRd,
+    rdAutomaticas: rdAutomaticas,
+    itemEquipavel: itemEquipavel,
+    fontesDeItens: fontesDeItens,
     // Etapa 10
     condicoesEfetivas: condicoesEfetivas,
     modificadoresCondicoes: modificadoresCondicoes,

@@ -7684,7 +7684,8 @@ body.arrastando-arquivo::after {
     "det  det  det"
     "desc desc desc"
     "mel  mel  mel"
-    "mods mods mods";
+    "mods mods mods"
+    "bonus bonus bonus";
   align-items: end;
   padding: 12px 14px;
   border-color: var(--acento-linha);
@@ -7702,6 +7703,7 @@ body.arrastando-arquivo::after {
 .item__descricao { grid-area: desc; }
 .item__melhorias { grid-area: mel; }
 .item__mods { grid-area: mods; }
+.item__bonus { grid-area: bonus; }
 
 .item > div,
 .item > p {
@@ -7715,7 +7717,8 @@ body.arrastando-arquivo::after {
 .item__detalhes,
 .item__descricao,
 .item__melhorias,
-.item__mods {
+.item__mods,
+.item__bonus {
   margin-top: 10px;
 }
 
@@ -7754,6 +7757,7 @@ body.arrastando-arquivo::after {
 .item[data-modo="resumo"] .item__descricao,
 .item[data-modo="resumo"] .item__melhorias,
 .item[data-modo="resumo"] .item__mods,
+.item[data-modo="resumo"] .item__bonus,
 .item[data-modo="resumo"] .item__mods-impresso,
 .item[data-modo="resumo"] [data-remover-item],
 .item[data-modo="edicao"] .item__topo,
@@ -8084,7 +8088,8 @@ body.arrastando-arquivo::after {
       "det  det  det  det"
       "desc desc desc desc"
       "mel  mel  mel  mel"
-      "mods mods mods mods";
+      "mods mods mods mods"
+      "bonus bonus bonus bonus";
   }
 }
 
@@ -8262,8 +8267,9 @@ body.arrastando-arquivo::after {
   margin-bottom: 8px;
 }
 
-/* ---- Modificar categoria (edição) ---- */
-.item__mods {
+/* ---- Modificar categoria e bônus do item equipado (edição) ---- */
+.item__mods,
+.item__bonus {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -8324,6 +8330,33 @@ body.arrastando-arquivo::after {
   flex: 1 1 0;
   min-width: 0;
   width: auto;
+}
+
+/* Bônus do item equipado: tipo de bônus, qual (tipo de dano ou perícia), valor e remover */
+.bonus {
+  flex-wrap: wrap;
+}
+
+.item .bonus__alvo {
+  flex: 0 1 112px;
+  width: auto;
+  min-width: 0;
+}
+
+.item .bonus__qual {
+  flex: 1 1 140px;
+  width: auto;
+  min-width: 0;
+}
+
+.item .bonus__valor {
+  flex: 0 0 72px;
+  width: 72px;
+}
+
+/* A proteção já tem o "Equipada" nos campos dela */
+.item[data-tipo-item="protecao"] .item__bonus-equipar {
+  display: none;
 }
 
 .melhoria__categoria {
@@ -13731,7 +13764,8 @@ body {
       "det  det  det  det"
       "desc desc desc desc"
       "mel  mel  mel  mel"
-      "mods mods mods mods";
+      "mods mods mods mods"
+      "bonus bonus bonus bonus";
     gap: 6px 6px;
     padding: 10px 12px;
   }

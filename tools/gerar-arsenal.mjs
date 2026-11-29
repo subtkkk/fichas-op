@@ -16,7 +16,10 @@
    ITEM    { t:'item', num, fonte, pag, tipo, grupo, cat, esp, catTexto?, espTexto?, elemento?, uso?,
              arma?: { prof, emp, pericia, dano, danoAlt?, danoTexto?, margem, mult, critTexto, alcance,
                       tipoDano, tiposDano, municao?, capacidade? },
-             protecao?: { def, pen }, limite? }
+             protecao?: { def, pen }, limite?, ef? }
+     - ef: efeitos passivos que valem enquanto o item está EQUIPADO, no formato de data/efeitos.js
+       ({ passivos: [{ k: 'rd', tipo: 'todos', v: 2 }, { k: 'per', id: 'furtividade', v: 2 }] }).
+       Vem só do ajustes.json (o livro diz isso em frases). Itens com "ef" podem ser equipados na ficha.
    MELHORIA { t:'melhoria', cls, grupo, fonte, pag, elemento?, max?, aj?, so?, somente?, tambem?, exclui? }
      - cls: 'modificacao' | 'maldicao' | 'regalia' (data/melhorias.js decide quanto soma à categoria)
      - so: restringe as naturezas do grupo; somente: só estes itens (chaves); tambem: aceita também
@@ -24,7 +27,7 @@
        max: quantas vezes pode entrar no mesmo item (padrão 1);
        aj: ajustes numéricos que a ficha aplica { esp, def, ataque, dano, margem }.
    O ajustes.json (opcional, escrito à mão, também FORA do repositório) completa o que o texto do
-   livro só diz em frases: { itens: { <chave>: { grupo?, tipo?, ... } }, melhorias: { <chave>: { aj?, so?, ... } } }.
+   livro só diz em frases: { itens: { <chave>: { grupo?, tipo?, esp?, ef? } }, melhorias: { <chave>: { aj?, so?, ... } } }.
 
    NADA do livro entra no repositório: guarde o JSON bruto e a pasta de saída fora dele.
    ========================================================================== */
@@ -371,6 +374,11 @@ itens.forEach(function (it) {
   if (a.grupo) { if (!grupoItem(a.grupo)) problemas.push('Ajuste: natureza inválida "' + a.grupo + '" em ' + it.chave); else it.meta.grupo = a.grupo; }
   if (a.tipo) it.meta.tipo = a.tipo;
   if (a.esp !== undefined) it.meta.esp = a.esp;
+  if (a.ef !== undefined) {
+    const passivos = a.ef && Array.isArray(a.ef.passivos) ? a.ef.passivos : null;
+    if (!passivos || !passivos.every((e) => e && typeof e === 'object' && typeof e.k === 'string')) problemas.push('Ajuste: "ef" inválido em ' + it.chave + ' (use { passivos: [{ k, v, ... }] })');
+    else it.meta.ef = { passivos: passivos };
+  }
 });
 Object.keys(ajItens).forEach(function (k) { if (!itens.some((i) => i.chave === k)) problemas.push('Ajuste para item que não existe: ' + k); });
 

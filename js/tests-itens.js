@@ -393,7 +393,91 @@ window.OP = window.OP || {};
           OP.livro._esquecerTextos(['tt-faca', 'tt-mod']);
           OP.data.catalogo = original;
         }
-      }, esperado: 'true|true|true|true|true|true|true|true' }
+      }, esperado: 'true|true|true|true|true|true|true|true' },
+
+      // ---- Itens equipados com bônus, RD automática e Bloqueio com efeitos (chaves inventadas) ----
+      { nome: 'Item equipável: proteção, acessório (vestimenta) e item com bônus sim; item geral sem natureza e sem bônus não', obtido: function () {
+        return [calc.itemEquipavel(item({ tipo: 'protecao' })), calc.itemEquipavel(item({ grupo: 'acessorio' })),
+          calc.itemEquipavel(item({ bonus: [{ alvo: 'def', valor: 1 }] })), calc.itemEquipavel(item({ nome: 'Corda' })), calc.itemEquipavel(item({ grupo: 'arma-cac', tipo: 'arma' }))].join('|');
+      }, esperado: 'true|true|true|false|false' },
+      { nome: 'Bônus do item: ganha id, molde completo e no máximo 10 por item', obtido: function () {
+        const muitos = []; for (let i = 0; i < 12; i++) muitos.push({ alvo: 'def', valor: 1 });
+        const i1 = item({ bonus: [{ alvo: 'rd', valor: 2 }] });
+        return [i1.bonus[0].id.indexOf('bon-') === 0, i1.bonus[0].tipo, i1.bonus[0].pericia, item({ bonus: muitos }).bonus.length].join('|');
+      }, esperado: 'true|todos||10' },
+      { nome: 'RD de um acessório: só conta equipado; entra no total por tipo e na contagem de RD ativas', obtido: function () {
+        const f = fichaDeTeste({});
+        f.inventario.itens.push(item({ nome: 'Braçadeira T', grupo: 'acessorio', bonus: [{ alvo: 'rd', tipo: 'todos', valor: 2 }] }));
+        const antes = calc.estadoRd(f);
+        f.inventario.itens[0].equipada = true;
+        const depois = calc.estadoRd(f);
+        return [antes.porTipo.fogo || 0, antes.ativas, depois.porTipo.fogo, depois.porTipo.cortante, depois.ativas, depois.automaticas[0].nome].join('|');
+      }, esperado: '0|0|2|2|1|Braçadeira T (item)' },
+      { nome: 'RD do item soma com a RD manual do mesmo tipo; "dano físico" cobre só os físicos', obtido: function () {
+        const f = fichaDeTeste({});
+        f.defesa.rd.push(OP.state.novaRd ? OP.state.novaRd({ valor: 3, tipos: { cortante: true } }) : { id: 'rd-t', nome: '', valor: 3, tipos: { cortante: true } });
+        f.inventario.itens.push(item({ nome: 'Ombreira T', grupo: 'acessorio', equipada: true, bonus: [{ alvo: 'rd', tipo: 'fisico', valor: 1 }] }));
+        const rd = calc.estadoRd(f);
+        return [rd.porTipo.cortante, rd.porTipo.impacto, rd.porTipo.fogo || 0, rd.ativas].join('|');
+      }, esperado: '4|1|0|2' },
+      { nome: 'Vestimenta equipada: Defesa e bônus em perícia valem; desequipada, não', obtido: function () {
+        const f = fichaDeTeste({});
+        const defesa0 = calc.defesaTotal(f);
+        const furt0 = calc.periciaBonus(f, 'furtividade');
+        f.inventario.itens.push(item({ nome: 'Casaco T', grupo: 'acessorio', equipada: true, bonus: [{ alvo: 'def', valor: 1 }, { alvo: 'per', pericia: 'furtividade', valor: 2 }, { alvo: 'per', pericia: '', valor: 5 }] }));
+        const com = [calc.defesaTotal(f) - defesa0, calc.periciaBonus(f, 'furtividade') - furt0];
+        f.inventario.itens[0].equipada = false;
+        return com.concat([calc.defesaTotal(f) - defesa0, calc.periciaBonus(f, 'furtividade') - furt0]).join('|');
+      }, esperado: '1|2|0|0' },
+      { nome: 'Item do livro com "ef": a RD do catálogo vale com o item equipado, mesmo sem bônus da pessoa', obtido: function () {
+        const efeitos = OP.data.efeitos;
+        OP.data.efeitos = { 'i-bracadeira-t': { passivos: [{ k: 'rd', tipo: 'fisico', v: 2 }, { k: 'treino', id: 'luta' }] } };
+        try {
+          const f = fichaDeTeste({});
+          f.inventario.itens.push(item({ nome: 'Braçadeira do livro T', catalogo: 'i-bracadeira-t', equipada: true }));
+          const rd = calc.estadoRd(f);
+          return [calc.itemEquipavel(f.inventario.itens[0]), rd.porTipo.balistico, rd.porTipo.fogo || 0, calc.grauEfetivo ? calc.grauEfetivo(f, 'luta') : 0].join('|');
+        } finally {
+          OP.data.efeitos = efeitos;
+        }
+      }, esperado: 'true|2|0|0' },
+      { nome: 'Efeito "bloqueio" (ex.: + Vigor) soma à redução do Bloqueio só com Fortitude treinada; o formato é aceito na validação', obtido: function () {
+        const efeitos = OP.data.efeitos;
+        const cat = OP.data.catalogo;
+        OP.data.efeitos = { 'hab-casca-t': { passivos: [{ k: 'bloqueio', v: { atr: 'vig' } }] } };
+        OP.data.catalogo = { origens: {}, trilhas: { 'combatente-tropa-de-choque': { '10': 'hab-casca-t' } }, classe: {}, poderes: [], rituais: [] };
+        try {
+          const treinado = fichaDeTeste({ classe: 'combatente', nex: 10, trilha: 'combatente-tropa-de-choque', atributos: { vig: 3 }, pericias: { fortitude: { grau: 1 } } });
+          const sem = fichaDeTeste({ classe: 'combatente', nex: 10, trilha: 'combatente-tropa-de-choque', atributos: { vig: 3 } });
+          const b = calc.bloqueio(treinado);
+          return [b.pericia, b.efeitos, b.reducao, calc.bloqueio(sem).reducao, calc.validarEfeitos('hab-casca-t', OP.data.efeitos['hab-casca-t']).length].join('|');
+        } finally {
+          OP.data.efeitos = efeitos;
+          OP.data.catalogo = cat;
+        }
+      }, esperado: '5|3|8|0|0' },
+      { nome: 'RD de poderes e habilidades (efeito "rd") aparece nas RD automáticas com o nome da fonte', obtido: function () {
+        const efeitos = OP.data.efeitos;
+        const cat = OP.data.catalogo;
+        OP.data.efeitos = { 'pod-pele-t': { passivos: [{ k: 'rd', tipo: 'fogo', v: 5 }] } };
+        OP.data.catalogo = { origens: {}, trilhas: {}, classe: {}, poderes: [{ id: 'pod-pele-t', nome: 'Pele T', tipo: 'geral' }], rituais: [] };
+        try {
+          const f = fichaDeTeste({ classe: 'combatente', nex: 10 });
+          f.habilidades.push(OP.state.novaHabilidade({ nome: 'Pele T', catalogo: 'pod-pele-t' }));
+          const rd = calc.estadoRd(f);
+          return [rd.porTipo.fogo, rd.automaticas.length, rd.automaticas[0].tipos.join(',')].join('|');
+        } finally {
+          OP.data.efeitos = efeitos;
+          OP.data.catalogo = cat;
+        }
+      }, esperado: '5|1|fogo' },
+      { nome: 'Markdown: o item equipável mostra "Equipada" e os bônus; a RD do item entra na tabela de RD como automática', obtido: function () {
+        const f = OP.state.criarFichaVazia();
+        Object.assign(f.identificacao, { classe: 'combatente', nex: 5 });
+        f.inventario.itens.push(item({ nome: 'Braçadeira T', grupo: 'acessorio', equipada: true, bonus: [{ alvo: 'rd', tipo: 'todos', valor: 2 }, { alvo: 'per', pericia: 'furtividade', valor: 1 }] }));
+        const md = OP.exportarMd.gerar(f);
+        return [md.indexOf('- **Bônus quando equipado:** RD 2 contra todos os tipos; Furtividade +1') !== -1, md.indexOf('Braçadeira T (item) (automática)') !== -1].join('|');
+      }, esperado: 'true|true' }
     ];
   }
 

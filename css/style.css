@@ -2892,7 +2892,7 @@ body[data-vista="ficha"] .rodape {
 
 .app-pronto .selo-no {
   --dur-atmosfera: 1.2s;
-  animation: acender var(--dur-atmosfera) var(--curva-saida) both calc(var(--dur-1) * 13 / 3);
+  animation: acender var(--dur-atmosfera) var(--curva-saida) both var(--dur-3);
 }
 
 .app-pronto .selo-elementos__giro {
@@ -4997,7 +4997,7 @@ body.arrastando-arquivo::after {
 
 .progressao__linha--atual th {
   color: var(--acento);
-  box-shadow: inset 2px 0 0 var(--acento);
+  box-shadow: var(--filete);
 }
 
 .progressao__linha--atual td {
@@ -5536,6 +5536,7 @@ body.arrastando-arquivo::after {
 
 .recurso__atual {
   width: 2.5em;
+  min-height: 44px; /* --t-nome fluido (28 a 40) já deu 43,5 px a 1280; não pode piorar contra a baseline */
   padding: 0 var(--e1);
   font: 600 var(--t-nome)/1.08 var(--fonte-mono);
   font-variant-numeric: tabular-nums;
@@ -5866,7 +5867,7 @@ body.arrastando-arquivo::after {
 }
 
 .teste--treinado {
-  box-shadow: inset 2px 0 0 var(--acento);
+  box-shadow: var(--filete);
 }
 
 .teste__ir {
@@ -6083,7 +6084,7 @@ body.arrastando-arquivo::after {
 }
 
 .pericia--treinada > .pericia__nome {
-  box-shadow: inset 2px 0 0 var(--acento);
+  box-shadow: var(--filete);
 }
 
 .pericia__nome {
@@ -9261,10 +9262,10 @@ html[data-transicao="tema"]::view-transition-new(root) {
   animation: dado-cair var(--dur-3) var(--curva-saida) both;
 }
 
-.dado:nth-child(2) { animation-delay: calc(var(--dur-1) * 1 / 3); }
-.dado:nth-child(3) { animation-delay: calc(var(--dur-1) * 2 / 3); }
-.dado:nth-child(4) { animation-delay: var(--dur-1); }
-.dado:nth-child(5) { animation-delay: calc(var(--dur-1) * 4 / 3); }
+.dado:nth-child(2) { animation-delay: var(--dur-1); }
+.dado:nth-child(3) { animation-delay: calc(var(--dur-1) * 2); }
+.dado:nth-child(4) { animation-delay: calc(var(--dur-1) * 3); }
+.dado:nth-child(5) { animation-delay: calc(var(--dur-1) * 4); }
 
 @keyframes dado-cair {
   from { opacity: 0; transform: translateY(-8px) rotate(-12deg); }
@@ -9460,7 +9461,7 @@ html[data-transicao="tema"]::view-transition-new(root) {
 }
 
 .historico__item--critico {
-  box-shadow: inset 2px 0 0 var(--acento);
+  box-shadow: var(--filete);
 }
 
 .historico__item--evento {
@@ -10020,7 +10021,7 @@ html[data-transicao="tema"]::view-transition-new(root) {
   left: 0;
   width: 100%;
   max-height: min(78dvh, 640px);
-  padding-bottom: env(safe-area-inset-bottom, calc(0 * var(--e1)));
+  padding-bottom: env(safe-area-inset-bottom, 0);
   border-bottom: 0;
   border-radius: var(--raio-4) var(--raio-4) 0 0;
 }
@@ -10285,13 +10286,13 @@ html[data-transicao="tema"]::view-transition-new(root) {
 
   .avisos-app {
     right: var(--e3);
-    bottom: calc(var(--e4) + env(safe-area-inset-bottom, calc(0 * var(--e1))));
+    bottom: calc(var(--e4) + env(safe-area-inset-bottom, 0));
     left: var(--e3);
     width: auto;
   }
 
   body[data-vista="ficha"] .avisos-app {
-    bottom: calc(calc(21 * var(--e1)) + env(safe-area-inset-bottom, calc(0 * var(--e1))));
+    bottom: calc(calc(21 * var(--e1)) + env(safe-area-inset-bottom, 0));
   }
 
   /* Ajuste do vital: gaveta presa embaixo, ao alcance do polegar */
@@ -10309,7 +10310,7 @@ html[data-transicao="tema"]::view-transition-new(root) {
   }
 
   .dialogo--vital .vital-folha {
-    padding-bottom: calc(var(--e5) + env(safe-area-inset-bottom, calc(0 * var(--e1))));
+    padding-bottom: calc(var(--e5) + env(safe-area-inset-bottom, 0));
   }
 
   /* Ficha: faixa de vitais compacta */
@@ -11133,7 +11134,7 @@ html[data-transicao="tema"]::view-transition-new(root) {
 
 :root[data-tema="contraste"] :focus-visible {
   outline: var(--foco-largura) solid var(--cor-foco);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 :root[data-tema="contraste"] .atmosfera,

@@ -961,7 +961,7 @@
       "refersTo": "stamp",
       "description": "Selos de fonte e requisito nas perícias; o carimbo só na capa do dossiê.",
       "html": "<div style=\"display:flex;gap:10px;align-items:center\"><span class=\"ds-selo ds-selo--fonte\">Livro</span><span class=\"ds-selo ds-selo--requer\">Treino</span><span class=\"ds-carimbo\">CONFIDENCIAL</span></div>",
-      "css": ".ds-selo{display:inline-flex;align-items:center;padding:2px 7px;font:600 12px/1.4 var(--fonte-mono, IBM Plex Mono, monospace);letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px}.ds-selo--fonte{color:var(--ok, #82b38c)}.ds-selo--requer{color:var(--aviso, #e2b354);border-color:rgba(226,179,84,.34)}.ds-carimbo{padding:5px 9px 4px;font:700 11px/1 var(--fonte-mono, IBM Plex Mono, monospace);letter-spacing:.12em;color:var(--carimbo, #c94a40);border:1.5px solid currentColor;border-radius:3px;transform:rotate(-3deg);opacity:.88}"
+      "css": ".ds-selo{display:inline-flex;align-items:center;padding:2px 7px;font:600 12px/1.4 var(--fonte-mono, IBM Plex Mono, monospace);letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px}.ds-selo--fonte{color:var(--ok, #82b38c)}.ds-selo--requer{color:var(--aviso, #e2b354);border-color:rgba(226,179,84,.34)}.ds-carimbo{padding:5px 9px 4px;font:700 12px/1 var(--fonte-mono, IBM Plex Mono, monospace);letter-spacing:.12em;color:var(--carimbo, #c94a40);border:1.5px solid currentColor;border-radius:3px;transform:rotate(-3deg);opacity:.88}"
     },
     {
       "name": "Cartão de agente",

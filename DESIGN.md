@@ -41,17 +41,17 @@ colors:
 typography:
   display:
     fontFamily: "Cormorant Garamond, Cormorant, Georgia, Times New Roman, serif"
-    fontSize: "clamp(52px, 6.6vw, 98px)"
+    fontSize: "clamp(40px, 5vw, 72px)"
     fontWeight: 500
     lineHeight: 0.9
   headline:
     fontFamily: "Cormorant Garamond, Cormorant, Georgia, Times New Roman, serif"
-    fontSize: "clamp(40px, 4.8vw, 66px)"
+    fontSize: "clamp(36px, 4vw, 56px)"
     fontWeight: 500
     lineHeight: 0.95
   title:
     fontFamily: "Cormorant Garamond, Cormorant, Georgia, Times New Roman, serif"
-    fontSize: "31px"
+    fontSize: "30px"
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "0.005em"
@@ -254,9 +254,9 @@ Os tokens acima descrevem o tema **Escuro**, que continua sendo o padrão de ide
 **Character:** uma serifa editorial de alto contraste para o que tem nome (agentes, seções, títulos), contra uma sans técnica e uma mono de máquina de escrever para o que é dado. O par lê como um dossiê datilografado com capa impressa.
 
 ### Hierarchy
-- **Display** (500, `clamp(52px, 6.6vw, 98px)`, 0.9): o título da Central. Uma ocorrência por tela; o itálico da mesma família destaca uma palavra.
-- **Headline** (500, `clamp(40px, 4.8vw, 66px)`, 0.95): o título do Arquivo. O nome do agente na capa do dossiê usa a mesma voz em 600, `clamp(38px, 4.4vw, 62px)`.
-- **Title** (600, 31px, 1.05): títulos de seção da ficha, sempre precedidos pela etiqueta numerada da seção. Siglas de atributo e de recurso usam a mesma família em 26 a 27px.
+- **Display** (500, `clamp(40px, 5vw, 72px)`, 0.9): o título da Central. Uma ocorrência por tela; o itálico da mesma família destaca uma palavra.
+- **Headline** (500, `clamp(36px, 4vw, 56px)`, 0.95): o título do Arquivo. O nome do agente na capa do dossiê usa a mesma voz em 600, `clamp(28px, 3vw, 40px)`.
+- **Title** (600, 30px, 1.05): títulos de seção da ficha, sempre precedidos pela etiqueta numerada da seção. Siglas de atributo e de recurso usam a mesma família em 24px.
 - **Body** (400, 15px, 1.5): textos, descrições e listas. Campos (`input`, `select`, `textarea`) ficam em 16px em todas as larguras, para o iOS não aplicar zoom.
 - **Control** (600, 14px): rótulos de botões, abas e navegação.
 - **Label** (600, 12px, tracking 0.08em, caixa alta): rótulos de bloco, sobretítulos, códigos de registro, carimbos e selos. 12px é o piso de todo texto funcional (vale também no tamanho "Pequeno", raiz de 14px); o tracking vai de 0.02em a no máximo 0.12em conforme o espaço.
@@ -288,7 +288,7 @@ Piso: todo token de texto usa `max(12px, …rem)`. Os 45 tamanhos soltos que o C
 
 **A Regra do Rótulo de Arquivo.** Rótulo é sempre mono, caixa alta e espaçado (no máximo 0.12em), em `papel-3`, e nunca menor que 12px. Se precisa de destaque, ganha cor de acento, não tamanho.
 
-**A Regra da Divisória.** Cada seção da ficha abre com a etiqueta de pasta numerada (o mesmo número do índice) e o título na voz da capa, de 30 a 42px conforme a largura da ficha. Há mais ar acima do título do que abaixo.
+**A Regra da Divisória.** Cada seção da ficha abre com a etiqueta de pasta numerada (o mesmo número do índice) e o título na voz da capa, em 30px (`--t-titulo`) nas páginas largas. Há mais ar acima do título do que abaixo.
 
 ## Layout
 
@@ -353,7 +353,7 @@ Variáveis CSS não entram em `@media`: os cortes são constantes documentadas, 
 
 ## Espaçamento, raio, elevação, camadas e movimento
 
-**Espaçamento.** Base 4: `--e0-5` (2), `--e1` (4), `--e1-5` (6), `--e2` (8, espaço mínimo entre alvos de toque), `--e2-5` (10), `--e3` (12), `--e3-5` (14), `--e4` (16), `--e5` (20), `--e6` (24), `--e8` (32), `--e10` (40), `--e12` (48), `--e16` (64). Papéis: `--gutter`, `--pad-controle` (`0 --e3-5`; pequeno `0 --e2-5`), `--pad-cartao` (`--e4`), `--gap-alvos` (`--e2`), `--gap-grupo` (`--e3`), `--gap-secao` (`--e8`). Valor literal em `px` só para bordas e fios de 1 a 2px e tamanhos de ícone; o resto arredonda para o token mais próximo (empate vai para o menor).
+**Espaçamento.** Base 4: `--e0-5` (2), `--e1` (4), `--e1-5` (6), `--e2` (8, espaço mínimo entre alvos de toque), `--e2-5` (10), `--e3` (12), `--e3-5` (14), `--e4` (16), `--e5` (20), `--e6` (24), `--e8` (32), `--e10` (40), `--e12` (48), `--e16` (64). Papéis: `--gutter`, `--pad-controle` (`0 --e3-5`; pequeno `0 --e2-5`), `--pad-cartao` (`--e4`), `--gap-alvos` (`--e2`), `--gap-grupo` (`--e3`), `--gap-secao` (`--e8`). Valor literal em `px` só para bordas e fios de 1 a 2px e tamanhos de ícone; o resto arredonda para o token mais próximo (empate vai para o menor). Meio passo (`calc(var(--e0-5) * -0.5)`) é o 1px exato; deslocamentos e tamanhos acima de 64px (que não têm token) são múltiplos exatos de `--e1`, escritos `calc(N * var(--e1))`. O zero é sempre `0`.
 
 **Raio.** `--raio-1` 3px (campos, selos, chips, barras), `--raio-2` 6px (botões, abas, navegação), `--raio-3` 10px (cartões, painéis, janelas; teto), `--raio-4` 16px (só os cantos de cima da gaveta inferior), `--raio-pilula` 999px (contadores, interruptores, medidores), `--raio-circulo` 50% (monograma, selo redondo, ponto de status), `--raio-reto` 0. A forma orgânica decorativa do tema Sangue fica como literal.
 

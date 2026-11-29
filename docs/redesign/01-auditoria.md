@@ -2,7 +2,7 @@
 
 Autor: diretor-de-design · 2026-11-29 · base: código da `main` com o commit `fde13f8`, servido localmente (ver `DECISOES.md`).
 
-**Evidências.** Capturas em `docs/redesign/evidencias/fase0/`, citadas só pelo nome do arquivo (`<tela>__<viewport>__<tema>.png`). Medidas de `checks.json` e `relatorio.md` da mesma pasta. Código como `arquivo:linha` no estado atual do repositório.
+**Evidências.** Capturas em `docs/redesign/evidencias/fase0/`, citadas só pelo nome do arquivo (`<tela>__<viewport>__<tema>.png`). Medidas de `checks.json` e `relatorio.md` da mesma pasta; a medição de overflow refeita contra a largura pedida está em `docs/redesign/evidencias/fase0-overflow/checks.json` (citada como `fase0-overflow/checks.json`). Código como `arquivo:linha` no estado atual do repositório.
 
 **Convenções.** "Celular" = 390×844; "desktop" = 1440×900; tema escuro, salvo indicação. Severidade: **bloqueante** (impede a tarefa ou quebra a tela), **maior** (dificuldade real ou falha WCAG 2.2 AA), **menor** (atrito com caminho alternativo).
 
@@ -19,9 +19,9 @@ Autor: diretor-de-design · 2026-11-29 · base: código da `main` com o commit `
 5. O que fica preso na tela passa de 25% da altura em 320 px, em paisagem e no Inventário, chegando a 53% (P-02). Tablets e notebooks até 1279 px recebem o layout de celular esticado (P-06).
 6. "Regras opcionais" é um rótulo de 11 px a 70% de opacidade (3,33:1) solto no canto do cartão; não existe busca nem "Ir para" de funções (P-07, P-08).
 7. Acessibilidade: label-in-name (axe sério) em 218 das 299 capturas; títulos H1 29 px, H2 95 px, H3 11 px; texto abaixo de 12 px em todas as telas (P-10 a P-13). Foco visível e contraste das cores-base estão bons.
-8. Totais: 32 problemas (1 bloqueante, 14 maiores, 17 menores), 16 oportunidades sem mudança estrutural, matriz com 65 funções: 13 fora da meta de toques, 10 escondidas, nenhuma rara achável por busca.
+8. Totais: 32 problemas (1 bloqueante, 14 maiores, 17 menores), 16 oportunidades sem mudança estrutural, matriz com 66 funções: 13 fora da meta de toques, 10 escondidas, nenhuma rara achável por busca.
 9. Stack: HTML, CSS e JS puros, sem build, tokens de cor por tema já existentes. Riscos do redesign: testes que leem o DOM (79 consultas em `js/tests-etapa10.js`), impressão, atalhos 1–9 e `data-pagina` duplicado.
-10. Apêndice A: 18 hipóteses; 12 confirmadas, 3 confirmadas em parte, 3 refutadas (seção 1.0).
+10. Apêndice A: 18 hipóteses; 12 confirmadas, 4 confirmadas em parte, 2 refutadas (seção 1.0).
 
 **Cobertura da Seção 7:** item 1 → Anexo A; 2 → Anexo B; 3 → Anexo C; 4 → Anexo D; 5 e 6 → Anexo E; 7 → seção 1 e Anexo G; 8 → Anexo F; 9 → seção 2; 10 → seção 3.
 
@@ -49,21 +49,21 @@ Autor: diretor-de-design · 2026-11-29 · base: código da `main` com o commit `
 | H14 | Ficha mobile: resumo fixo cortando as barras de vitais | **Confirmada em parte.** Em 390 as barras aparecem inteiras; em 320 o máximo quebra de linha e o "/70" da SAN sai da tela; em paisagem as barras somem (P-15). | `ficha-ocultista-resumo__320x568__escuro.png`; `ficha-combatente-resumo__844x390__escuro.png` |
 | H15 | Navegação só por ícones sem rótulo | **Confirmada** (P-05). | `central-fichas__390x844__escuro.png` |
 | H16 | Pager "Resumo 1/9" pouco claro | **Confirmada** (P-04). | `ficha-combatente-resumo__390x844__escuro.png` |
-| H17 | Botões de ícone pequenos | **Refutada para o alvo:** com toque, `.botao-icone` e os botões da barra têm 44 px (`css/style.css:11338-11346`); no celular não há alvo <44 px além de caixas de seleção e falsos positivos. Procede só para o glifo (16 px) e a falta de rótulo. | `checks.json` alvos 390x844 |
-| H18 | 1 imagem sem `alt` | **Refutada.** `#bio-imagem` nasce `hidden` com `alt=""` e recebe "Retrato de <nome>" ao carregar. | `index.html:1113`; `js/ui-biografia.js:55-70` |
+| H17 | Botões de ícone pequenos | **Confirmada em parte.** Com toque, `.botao-icone` e os botões da barra têm 44 px (`css/style.css:11338-11346`), mas no celular ficam abaixo de 44 px o Fechar do aviso (32×32 px, `css/style.css:3673-3685`, P-09), os botões Escolher do seletor (96×38 px, `css/style.css:15332-15349`, P-10) e os botões Patente e Carga do Inventário (174×40, 163×40 e 96×40 px, `css/style.css:7552-7557`, P-16). Procede também para o glifo (16 px) e a falta de rótulo. | `checks.json` alvos 390x844 (`toast-ok`, `toast-erro`, `modal-seletor`, `ficha-combatente-inventario`, `ficha-especialista-inventario`) |
+| H18 | 1 imagem sem `alt` | **Refutada.** `#bio-imagem` nasce `hidden` com `alt=""` e recebe "Retrato de <nome>" ao carregar. | `index.html:1114`; `js/ui-biografia.js:55-70` |
 
 ### 1.1 Bloqueante
 
 **P-01 · bloqueante · Página Agente estoura a largura no celular e desloca os diálogos**
 - Tela: ficha › Agente em 320, 360, 390 e 430 px; diálogos abertos a partir dela.
-- Evidência: `checks.json` registra `janela.innerWidth` 500/501 em `ficha-combatente-agente` e `ficha-nova-agente` nos quatro viewports de celular (a viewport de layout cresceu); os PNGs têm 500–501 px de largura (`ficha-combatente-agente__390x844__escuro.png`). Diálogos deslocados com o Fechar fora da tela: `modal-regras-opcionais__390x844__escuro.png`, `modal-seletor__390x844__escuro.png`, `modal-compartilhar__390x844__escuro.png`, `modal-fontes-ficha__390x844__escuro.png`, `modal-tema-ficha__390x844__escuro.png`. Causa provável: a fileira Compartilhar · Exportar · Baixar .md · Imprimir/PDF não quebra linha (`css/style.css:4348-4351`; `index.html:1214-1229`).
+- Evidência: `checks.json` registra `janela.innerWidth` 500/501 em `ficha-combatente-agente` e `ficha-nova-agente` nos quatro viewports de celular (a viewport de layout cresceu); os PNGs têm 500–501 px de largura (`ficha-combatente-agente__390x844__escuro.png`). Diálogos deslocados com o Fechar fora da tela: `modal-regras-opcionais__390x844__escuro.png`, `modal-seletor__390x844__escuro.png`, `modal-compartilhar__390x844__escuro.png`, `modal-fontes-ficha__390x844__escuro.png`, `modal-tema-ficha__390x844__escuro.png`. Causa medida (`fase0-overflow/checks.json`, `culpados`): `div.dossie__acoes` vai de x=16 a x=500 (484 px) e `button#botao-imprimir` termina em x=500 nos quatro celulares, com excesso de 180 px em 320, 140 em 360, 111 em 390 e 70 em 430; em 320 também `button#botao-exportar-md` passa da borda (até x=359). A regra `.dossie__acoes` é `display: flex` com `gap: 6px` e sem `flex-wrap` (`css/style.css:4348-4351`), e os `.botao` têm `flex: none` e `white-space: nowrap` (`css/style.css:941-953`): a fileira Compartilhar · Exportar · Baixar .md · Imprimir/PDF (`index.html:1214-1229`) fica numa linha só, de 484 px.
 - Impacto: no aparelho real a página encolhe ou rola para o lado; justo as funções de preparação e raras da ficha (regras opcionais, origem, compartilhar, fontes, tema) ficam cortadas. O check de overflow da Fase 0 marcou 0 porque comparou o documento com a viewport já alargada (registrado em `DECISOES.md`).
 
 ### 1.2 Maiores
 
 **P-02 · maior · O que fica preso na tela passa de 25% da altura**
 - Tela: ficha no celular, paisagem e tablet.
-- Evidência (`checks.json`, campo `fixos`): faixa de vitais 114 px + "Último resultado" 52 px + dock 65 px. Em 320×568: 166 px no topo (29%) e 231 px no total (41%); no Inventário, com a faixa de patente/carga (73 px), 304 px (53,5%) e três camadas presas. Em 390×844 no Inventário: 239 px no topo (28%). Em 844×390: 135 px (35%); no Inventário 208 px (53%). Em 1024×768 no Inventário: barra + vitais + resultado + faixa + dock = 427 px (56%). Capturas: `ficha-combatente-inventario__320x568__escuro.png`, `ficha-combatente-inventario__844x390__escuro.png`, `ficha-combatente-inventario__1024x768__escuro.png`.
+- Evidência (`checks.json`, campo `fixos`; método único: soma das alturas dos elementos presos dividida pela altura da viewport, sem contar os intervalos entre eles): faixa de vitais 114 px + "Último resultado" 52 px + dock 65 px. Em 320×568: 166 px no topo (29%) e 231 px no total (41%); no Inventário, com a faixa de patente/carga (73 px), 304 px (53,5%) e três camadas presas. Em 390×844 no Inventário: 239 px no topo (28%). Em 844×390: 135 px (35%); no Inventário 208 px (53%). Em 1024×768 no Inventário: barra 61 + vitais 141 + resultado 52 + faixa 57 + dock 65 = 376 px (49%). Capturas: `ficha-combatente-inventario__320x568__escuro.png`, `ficha-combatente-inventario__844x390__escuro.png`, `ficha-combatente-inventario__1024x768__escuro.png`.
 - Impacto: na mesa, com o celular em pé, sobra metade da tela para o conteúdo; em paisagem o dock corta a lista no meio (`ficha-combatente-inventario__844x390`). O "Último resultado" vazio ocupa 52 px com o texto "Role uma perícia…" antes de qualquer rolagem.
 
 **P-03 · maior · Ações de jogo fora do alcance de 1 toque no celular**
@@ -83,7 +83,7 @@ Autor: diretor-de-design · 2026-11-29 · base: código da `main` com o commit `
 
 **P-06 · maior · 768 a 1279 px recebem o layout de celular esticado**
 - Tela: ficha em tablet retrato, tablet paisagem e notebook pequeno.
-- Evidência: corte único em `LARGURA_COMPUTADOR = 1280` (`js/ui-paginas.js:33`); em 1024×768, uma página por vez, dock de ~875 px de largura, d20 alinhados à esquerda deixando a direita vazia e 56% de tela presa no Inventário (`ficha-combatente-resumo__1024x768__escuro.png`, `ficha-combatente-inventario__1024x768__escuro.png`); em 768×1024 o mesmo com grandes áreas vazias (`ficha-combatente-resumo__768x1024__escuro.png`).
+- Evidência: corte único em `LARGURA_COMPUTADOR = 1280` (`js/ui-paginas.js:33`); em 1024×768, uma página por vez, dock de ~875 px de largura, d20 alinhados à esquerda deixando a direita vazia e 49% de tela presa no Inventário (`ficha-combatente-resumo__1024x768__escuro.png`, `ficha-combatente-inventario__1024x768__escuro.png`); em 768×1024 o mesmo com grandes áreas vazias (`ficha-combatente-resumo__768x1024__escuro.png`).
 - Impacto: quem usa notebook de 1024–1279 px ou tablet perde a visão em colunas que o desktop tem, sem ganhar a ergonomia do celular.
 
 **P-07 · maior · "Regras opcionais" pouco visível e com contraste insuficiente**
@@ -98,12 +98,12 @@ Autor: diretor-de-design · 2026-11-29 · base: código da `main` com o commit `
 
 **P-09 · maior · Avisos (toasts) cobrem o conteúdo**
 - Tela: todas.
-- Evidência: desktop no canto inferior esquerdo, sobre Defesa e testes e Perícias (`toast-ok__1440x900__escuro.png`; `css/style.css:3582-3592`); celular acima do dock, sobre o cartão Iniciativa (`toast-ok__390x844__escuro.png`, `toast-erro__390x844__escuro.png`). Erro dura 8 s (`js/ui-app.js:25`).
+- Evidência: desktop no canto inferior esquerdo, sobre Defesa e testes e Perícias (`toast-ok__1440x900__escuro.png`; `css/style.css:3582-3592`); celular acima do dock, sobre o cartão Iniciativa (`toast-ok__390x844__escuro.png`, `toast-erro__390x844__escuro.png`). Erro dura 8 s (`js/ui-app.js:25`). O Fechar do aviso (`button.aviso-app__fechar`, `js/ui-app.js:315`) mede 32×32 px também com toque (`css/style.css:3673-3685`; `checks.json`, alvos de `toast-ok` e `toast-erro` 390x844), abaixo dos 44 px da meta.
 - Impacto: cobre botões de rolar durante a cena; WCAG 2.4.11 quando o foco está sob o aviso.
 
 **P-10 · maior · Diálogos no celular em três formatos, e editores longos em cartão flutuante**
 - Tela: diálogos em ≤599 px.
-- Evidência: tela cheia para Descansar, Aparência, Sobre, Ajuda e Fontes (`css/style.css:11372-11384`; `modal-descansar__390x844__escuro.png`); gaveta para ajuste de vital, índice e seletor (`css/style.css:10264-10272`; `js/ui-seletor.js:24`; `modal-vital-pv__390x844__escuro.png`); cartão centrado para os demais (`modal-rd__390x844`, `modal-patente__390x844`, `modal-editar-pericias__390x844`, `modal-confirmar__390x844`, escuro). "Editar perícias" rola 28 linhas dentro do cartão, sem busca, com a caixa "Conc." de 15×15 px sem rótulo visível ao lado (28 alvos <24 px em `checks.json`, WCAG 2.5.8).
+- Evidência: tela cheia para Descansar, Aparência, Sobre, Ajuda e Fontes (`css/style.css:11372-11384`; `modal-descansar__390x844__escuro.png`); gaveta para ajuste de vital, índice e seletor (`css/style.css:10264-10272`; `js/ui-seletor.js:24`; `modal-vital-pv__390x844__escuro.png`); cartão centrado para os demais (`modal-rd__390x844`, `modal-patente__390x844`, `modal-editar-pericias__390x844`, `modal-confirmar__390x844`, escuro). "Editar perícias" rola 28 linhas dentro do cartão, sem busca, com a caixa "Conc." de 15×15 px sem rótulo visível ao lado (28 alvos <24 px em `checks.json`, WCAG 2.5.8). Na gaveta do seletor, cada botão Escolher (`button.livro-acao--primaria`) mede 96×38 px com toque (`css/style.css:15332-15349, 15956-15959`; `checks.json` registra 61 alvos <44 px em `modal-seletor` 390x844).
 - Impacto: três posições do Fechar e três comportamentos de rolagem para o mesmo tipo de tarefa; os editores mais usados na criação são os menos confortáveis.
 
 **P-11 · maior · Hierarquia de títulos invertida**
@@ -133,7 +133,7 @@ Autor: diretor-de-design · 2026-11-29 · base: código da `main` com o commit `
 
 ### 1.3 Menores
 
-**P-16 · menor · Botões que parecem leitura** — Defesa, Esquiva, Bloqueio e RD abrem o cálculo, mas em repouso são números numa célula (a área clicável é a célula inteira via `::after`, `css/style.css:15414-15450`; `ficha-combatente-resumo__390x844__escuro.png`). Patente "Operador" e Carga "7/20" são botões com sublinhado pontilhado (`ficha-combatente-inventario__390x844__escuro.png`). Impacto: o jogador não descobre o cálculo nem os diálogos de patente e carga. Os alvos <24 px que o `checks.json` atribui a `.derivado__abrir` são falsos positivos (ver `DECISOES.md`).
+**P-16 · menor · Botões que parecem leitura** — Defesa, Esquiva, Bloqueio e RD abrem o cálculo, mas em repouso são números numa célula (a área clicável é a célula inteira via `::after`, `css/style.css:15414-15450`; `ficha-combatente-resumo__390x844__escuro.png`). Patente "Operador" e Carga "7/20" são botões com sublinhado pontilhado (`ficha-combatente-inventario__390x844__escuro.png`) e, com toque, ficam abaixo de 44 px: 174×40 e 96×40 px (163×40 a Patente da ficha especialista; `css/style.css:7552-7557`; `checks.json`, alvos de `ficha-combatente-inventario` e `ficha-especialista-inventario` 390x844). Impacto: o jogador não descobre o cálculo nem os diálogos de patente e carga. Os alvos <24 px que o `checks.json` atribui a `.derivado__abrir` são falsos positivos (ver `DECISOES.md`).
 
 **P-17 · menor · Ícones de perícia sem texto** — capelo, cadeado, maleta e fita ao lado do nome, letras "T" e "V" e seta no atributo, explicados só no balão "Legenda" (`ficha-combatente-pericias__390x844__escuro.png`; `index.html:563`). Impacto: custo de leitura em cada linha.
 
@@ -208,8 +208,8 @@ Autor: diretor-de-design · 2026-11-29 · base: código da `main` com o commit `
 | Buscar perícia, Só treinadas, Legenda | Topo de Perícias | 0 | 1 | 1 toque | ok | busca presa no topo da lista |
 | Rolar ataque, dano, Crítico | Combate › Ataques | 0 | 2 | M escondida | **falha M** | Combate a 1 toque na navegação inferior |
 | Condições e estados (adicionar, rodadas, remover, aplicar efeitos) | Combate, abaixo dos ataques (`index.html:626-740`) | 0 +r | 2 +r | M escondida | **falha M** | condições no topo de Combate; ativas como selo na faixa de vitais |
-| Descansar | Combate › Condições (`index.html:631`) | 0 +r | 2 +r | M escondida | **falha M** | ação a 1 toque a partir da faixa de vitais |
-| Passar rodada, Fim da cena | Combate › Condições (`index.html:633-634`) | 0 +r | 2 +r | M escondida | **falha M** | junto de Descansar |
+| Descansar | Combate › Condições (`index.html:631`) | 0 | 2 +r | M escondida | **falha M** | ação a 1 toque a partir da faixa de vitais |
+| Passar rodada, Fim da cena | Combate › Condições (`index.html:633-634`) | 0 | 2 +r | M escondida | **falha M** | junto de Descansar |
 | Novo turno (PE por turno) | Fim da página Rituais (`index.html:971`) | 1 +r | 2 +r | escondida | **falha D e M** | ao lado de "Turno 0/8" na faixa de vitais |
 | Morrendo (turnos) | Combate, com PV 0 (`js/ui-condicoes.js:113`) | 0 +r | 2 +r | contextual | **falha M** | estado e contador na faixa de vitais |
 | Conjurar ritual | Aba/página Rituais | 1 | 2 | 1/2 toques | **falha M** | destino "Poderes" (Habilidades + Rituais) a 1 toque |
@@ -230,6 +230,7 @@ Autor: diretor-de-design · 2026-11-29 · base: código da `main` com o commit `
 | Função | Onde está hoje | D | M | Visibilidade | Meta | Proposta |
 |---|---|---|---|---|---|---|
 | Criar ficha | Central (herói/vazio) e Arquivo | 0 | 0 | visível (paisagem: abaixo da dobra) | ok | herói compacto (O-12) |
+| Identificação (nome do agente e jogador) | Faixa do agente (D); topo da página Agente (M) (`index.html:328-356`) | 0 | 1 | D visível, Jogador sem rótulo visível e sobre o NEX (P-14); M 1 toque no nome da faixa de vitais (`index.html:447`) | ok | rótulo visível para Jogador (O-14) |
 | Escolher origem, classe e trilha | Faixa do agente (D); página Agente (M); seletor | 0 | 1 | D visível; M 1 toque no nome da faixa | ok | chamada "Escolha a classe" também no D (P-29) |
 | Editar atributos, modo livre | Lápis de 16 px com selo (`index.html:406`) | 0 | 0 | visível, pequeno | ok | lápis com rótulo |
 | Editar perícias (grau, outros, concedida, bônus) | Lápis em Perícias | 0 | 1 | 1 toque | ok | busca dentro do editor (P-10) |
@@ -276,7 +277,7 @@ Autor: diretor-de-design · 2026-11-29 · base: código da `main` com o commit `
 | Ficha compartilhada: entrar, salvar cópia, sair | Faixa (`index.html:140-145`) | 0 | 0 | contextual; não verificado | ok | manter |
 | Falha ao salvar → Backup agora; outra aba → Recarregar | Faixas (`index.html:130-135`) | 0 | 0 | contextual | ok | manter |
 
-**Contagem:** 65 funções (24 de jogo, 20 de preparação, 21 raras). Fora da meta de toques: 13 (11 de jogo, 2 de preparação). Escondidas apesar de alcançáveis: 10 (Defesa, RD, Status no M, Patente, Carga, Verificações, Regras opcionais, Termos, Ajuda de teclado, Atalhos). Raras acháveis por busca: 0 de 21.
+**Contagem:** 66 funções (24 de jogo, 21 de preparação, 21 raras). Fora da meta de toques: 13 (11 de jogo, 2 de preparação). Escondidas apesar de alcançáveis: 10 (Defesa, RD, Status no M, Patente, Carga, Verificações, Regras opcionais, Termos, Ajuda de teclado, Atalhos). Raras acháveis por busca: 0 de 21.
 
 ---
 
@@ -431,12 +432,12 @@ Reutilizados de forma consistente: `.dialogo` (18 diálogos), `.botao` e variant
 | 360×740 · 390×844 · 430×932 | página única + dock | Agente estoura para 500 px (P-01); 20–36% presos | `ficha-combatente-*__390x844` |
 | 844×390 | página única + dock | barra não presa; barras de vitais somem; CTA da Central abaixo da dobra; 35–53% presos | `ficha-combatente-resumo__844x390`, `central-fichas__844x390` |
 | 768×1024 | celular esticado | dock largo, áreas vazias, "Turno" desalinha PE | `ficha-combatente-resumo__768x1024` |
-| 1024×768 | celular esticado | 56% presos no Inventário; d20 alinhados à esquerda | `ficha-combatente-resumo__1024x768`, `ficha-combatente-inventario__1024x768` |
+| 1024×768 | celular esticado | 49% presos no Inventário; d20 alinhados à esquerda | `ficha-combatente-resumo__1024x768`, `ficha-combatente-inventario__1024x768` |
 | 1280×800 | 3 colunas | truncamentos; título "Defesa e testes" some | `ficha-combatente-inventario__1280x800` |
 | 1440×900 | 3 colunas | colisões (P-14); mostrador em fileira | `ficha-combatente-combate__1440x900` |
 | 1920×1080 · 2560×1440 | 3 colunas, largura máxima | mostrador do pentagrama aparece; margens laterais amplas, texto continua 13–14 px | `ficha-combatente-combate__1920x1080`, `__2560x1440` |
 
-**Celular × desktop.** Desktop: tudo do Resumo e das Perícias visível ao mesmo tempo, abas para o resto, ±1 direto nos vitais, rótulos na barra, atalhos de teclado, sem rolagem da página. Celular: uma página por vez em fila, vitais presos e ajustados por gaveta, barra só de ícones que some na ficha, perícias com edição no lápis, diálogos em três formatos. O celular hoje é o desktop serializado em 9 páginas, não uma proposta própria; o que já é próprio do celular e funciona: gaveta do vital, folha do índice, linhas de perícia de 50 px, alvos de 44 px no toque, `font-size` de 16 px nos campos (`css/style.css:11359-11368`), `inputmode` nos números, `dvh` e `safe-area` em parte (`css/style.css:617, 9989-9990, 10255-10279`). Falta `visualViewport` para o teclado virtual (grep sem ocorrências em `js/`).
+**Celular × desktop.** Desktop: tudo do Resumo e das Perícias visível ao mesmo tempo, abas para o resto, ±1 direto nos vitais, rótulos na barra, atalhos de teclado, sem rolagem da página. Celular: uma página por vez em fila, vitais presos e ajustados por gaveta, barra só de ícones que some na ficha, perícias com edição no lápis, diálogos em três formatos. O celular hoje é o desktop serializado em 9 páginas, não uma proposta própria; o que já é próprio do celular e funciona: gaveta do vital, folha do índice, linhas de perícia de 50 px, alvos de 44 px no toque (com as exceções de H17), `font-size` de 16 px nos campos (`css/style.css:11359-11368`), `inputmode` nos números, `dvh` e `safe-area` em parte (`css/style.css:617, 9989-9990, 10255-10279`). Falta `visualViewport` para o teclado virtual (grep sem ocorrências em `js/`).
 
 ## Anexo F · Consistência visual entre telas (item 8)
 
@@ -447,8 +448,8 @@ Consistente: paleta, três vozes, raios pequenos, botões primários em ouro, ca
 | Checagem | Resultado | Evidência |
 |---|---|---|
 | Console e rede | Só o 404 de `/api/eu` esperado sem Worker | `relatorio.md` |
-| Overflow horizontal | 0 pelo check; real em Agente (P-01) e em 320 px (P-15) | `checks.json` `innerWidth` |
-| Alvos <44 px no toque | Celular sem alvos reais <44 px além de caixas de seleção (15–20 px dentro de rótulos clicáveis, aceitáveis) e "Conc." em Editar perícias (P-10) | `checks.json` |
+| Overflow horizontal | 0 pelo check da baseline; no check refeito contra a largura pedida, Agente estoura 70 a 180 px nos 4 celulares (P-01); real também em 320 px (P-15) | `checks.json` `innerWidth`; `fase0-overflow/checks.json` |
+| Alvos <44 px no toque | Reais no celular: Fechar do aviso (32 px, P-09), Escolher do seletor (38 px, P-10), Patente e Carga (40 px, P-16) e "Conc." em Editar perícias (15 px, P-10). Caixas de seleção de 15–20 px dentro de rótulos clicáveis são aceitáveis | `checks.json` alvos 390x844 |
 | Alvos <24 px (2.5.8) | Reais: "Conc." (15 px) e "regras opcionais" no desktop (15 px de altura, com espaçamento). Falsos positivos: `.derivado__abrir`, `.cartao-agente__link`, `select` de 1 px substituídos pelo seletor próprio | `css/style.css:15420-15450, 3494-3512` |
 | Texto <12 px | Todas as telas (P-13) | `relatorio.md` |
 | axe sério/crítico | 1 regra: label-content-name-mismatch (P-12); sem violação de contraste | `relatorio.md` |

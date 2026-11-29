@@ -258,6 +258,37 @@ const MEDIR = (larguraPedida) => {
     return tot;
   };
   out.fixos = { elementos: fixos.slice(0, 12), topoPx: soma(topo), topoPct: Math.round(soma(topo) / IH * 1000) / 10, rodapePx: soma(rodape), rodapePct: Math.round(soma(rodape) / IH * 1000) / 10 };
+
+  // campos de formulário < 16px (iOS dá zoom ao focar; B.3)
+  const cp = [];
+  let totalCampos = 0;
+  escopo.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea').forEach(el => {
+    if (!visivel(el)) return;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 2 || r.height <= 2) return;
+    totalCampos++;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs < 16) cp.push({ el: seletorDe(el), px: Math.round(fs * 100) / 100 });
+  });
+  out.camposPequenos = { total: totalCampos, elementos: cp.length, exemplos: cp.slice(0, 8) };
+
+  // retângulos das seções (comparação com a baseline); coordenadas de documento (x, y + rolagem)
+  const secoes = {};
+  const contagem = {};
+  const addSecao = (el, tipo) => {
+    if (!visivel(el)) return;
+    const r = el.getBoundingClientRect();
+    const h = el.querySelector('h1,h2,h3,h4,summary,legend');
+    let chave = el.id ? '#' + el.id : tipo + '[' + (h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 28) : (el.dataset && (el.dataset.secao || el.dataset.zona || el.dataset.pagina)) || 'sem-titulo') + ']';
+    if (!el.id) { contagem[chave] = (contagem[chave] || 0) + 1; if (contagem[chave] > 1) chave += '#' + contagem[chave]; }
+    if (secoes[chave]) chave += '~' + Object.keys(secoes).length;
+    secoes[chave] = { x: Math.round(r.left + window.scrollX), y: Math.round(r.top + window.scrollY), w: Math.round(r.width), h: Math.round(r.height) };
+  };
+  document.querySelectorAll('.secao').forEach(el => addSecao(el, '.secao'));
+  document.querySelectorAll('.zona').forEach(el => addSecao(el, '.zona'));
+  document.querySelectorAll('.pagina-painel').forEach(el => addSecao(el, '.pagina-painel'));
+  if (dialogoAberto) addSecao(dialogoAberto, 'dialogo');
+  out.secoes = secoes;
   return out;
 };
 
@@ -420,8 +451,8 @@ function relatorio(dados) {
   if (dados.testes) L.push(`OP.runTests(): ${dados.testes.erro ? 'erro ' + dados.testes.erro : `${dados.testes.total} testes, ${dados.testes.aprovados} aprovados, ${dados.testes.falhas} falhas`}`);
   L.push('');
   L.push('Por viewport (tema escuro; telas = capturas; "n/T" = telas afetadas/telas; máx = maior contagem numa tela):');
-  L.push('| viewport | telas | overflow-x n/T (máx px) | alvos<44 n/T (máx) | alvos<24 n/T (máx) | texto<12px n/T (máx) | axe grave/crítico regras (nós) | erros console | req. falhas | fixo topo% / rodapé% (máx) | LCP máx ms | CLS máx |');
-  L.push('|---|---|---|---|---|---|---|---|---|---|---|---|');
+  L.push('| viewport | telas | overflow-x n/T (máx px) | alvos<44 n/T (máx) | alvos<24 n/T (máx) | texto<12px n/T (máx) | campos<16px n/T (máx) | axe grave/crítico regras (nós) | erros console | req. falhas | fixo topo% / rodapé% (máx) | LCP máx ms | CLS máx |');
+  L.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const v of veps) {
     const g = c.filter(x => x.viewport === v && x.tema === 'escuro' && x.tipo === 'principal' && !x.erro);
     if (!g.length) continue;
@@ -430,7 +461,7 @@ function relatorio(dados) {
     const axeRegras = new Set(); let axeNos = 0;
     g.forEach(x => (x.axe && x.axe.graves || []).forEach(a => { axeRegras.add(a.id); axeNos += a.contagem; }));
     const ml = g.filter(x => x.lcpMs != null).map(x => x.lcpMs);
-    L.push(`| ${v} | ${g.length} | ${cnt(x => x.overflow.excesso)}/${g.length} (${mx(x => x.overflow.excesso)}) | ${cnt(x => x.alvos.menor44)}/${g.length} (${mx(x => x.alvos.menor44)}) | ${cnt(x => x.alvos.menor24)}/${g.length} (${mx(x => x.alvos.menor24)}) | ${cnt(x => x.textosPequenos.elementos)}/${g.length} (${mx(x => x.textosPequenos.elementos)}) | ${axeRegras.size} (${axeNos}) | ${g.reduce((s, x) => s + x.consoleTotal, 0)} | ${g.reduce((s, x) => s + x.requisicoesFalhasTotal, 0)} | ${mx(x => x.fixos.topoPct)} / ${mx(x => x.fixos.rodapePct)} | ${ml.length ? Math.max(...ml) : '-'} | ${mx(x => x.cls)} |`);
+    L.push(`| ${v} | ${g.length} | ${cnt(x => x.overflow.excesso)}/${g.length} (${mx(x => x.overflow.excesso)}) | ${cnt(x => x.alvos.menor44)}/${g.length} (${mx(x => x.alvos.menor44)}) | ${cnt(x => x.alvos.menor24)}/${g.length} (${mx(x => x.alvos.menor24)}) | ${cnt(x => x.textosPequenos.elementos)}/${g.length} (${mx(x => x.textosPequenos.elementos)}) | ${cnt(x => x.camposPequenos.elementos)}/${g.length} (${mx(x => x.camposPequenos.elementos)}) | ${axeRegras.size} (${axeNos}) | ${g.reduce((s, x) => s + x.consoleTotal, 0)} | ${g.reduce((s, x) => s + x.requisicoesFalhasTotal, 0)} | ${mx(x => x.fixos.topoPct)} / ${mx(x => x.fixos.rodapePct)} | ${ml.length ? Math.max(...ml) : '-'} | ${mx(x => x.cls)} |`);
   }
   L.push('');
   const todasAxe = {};

@@ -29,3 +29,26 @@ Ferramentas previstas no PROMPT (Seção 6) e ausentes nesta sessão: MCPs `shad
 | broken-image | 1 | Falso positivo: `#bio-imagem` nasce `hidden` sem `src` e recebe `src` e `alt` por JS (`js/ui-biografia.js:55-70`). |
 | undersized-ui-text ("Turno" 10px) | 1 | Não reproduzido nas capturas (o "Turno 0/8" aparece em 13px no desktop); o 10px real é o contador de pendência do lápis (P-13). |
 | em-dash-overuse, codex-grid-background, repeating-stripes-gradient, design-system-font | 5 | Sem impacto de uso; descartados. |
+
+## Fase 1A · Arquitetura (diretor-de-design, 2026-11-29)
+
+Sem MCP `shadcn` e sem `frontend-design` nesta sessão (ver `DECISOES.md`). Os comportamentos vêm do WAI-ARIA Authoring Practices Guide (conhecimento próprio, sem download) e foram reproduzidos sobre o HTML, CSS e JS existentes, sem biblioteca. A skill `impeccable` foi lida em modo consulta (`reference/adapt.md`, `reference/typeset.md`), aberta com "Direção estética já definida: evolução do Dossiê atual"; nenhuma direção nova foi aceita dela.
+
+| Padrão APG | Onde entra (`02-arquitetura.md`) | O que foi adotado |
+|---|---|---|
+| Dialog (Modal) | B.9.7: todos os `<dialog>`, gavetas e telas cheias | `showModal()` (Tab preso e fundo inerte nativos), `aria-labelledby` no título, foco inicial no primeiro controle útil, Esc fecha, foco devolvido ao gatilho, clique no fundo fecha por um só helper |
+| Dialog apresentado como gaveta ("sheet") | B.9.7 (celular) | Não há padrão APG próprio: é o Dialog Modal posicionado embaixo; alça decorativa `aria-hidden`; arrastar é opcional e o botão Fechar sempre existe |
+| Tabs | B.9.6: abas da ficha (desktop e celular) | `role="tablist"`/`tab`/`tabpanel`, `aria-selected`, `aria-controls`, tabindex móvel, ←/→ circulares, Home/End, **ativação automática** (painéis sem latência), `aria-keyshortcuts` com o número da página |
+| Combobox com listbox | A.6 e B.9.6: Ir para | Campo `role="combobox"` com `aria-expanded`, `aria-controls` e `aria-activedescendant`; lista `role="listbox"` agrupada (`role="group"` com rótulo); ↑/↓ movem, Enter escolhe, Esc limpa e depois fecha |
+| Menu Button | B.9.6: Ações da ficha no desktop | `aria-haspopup="menu"`, `aria-expanded`; `role="menu"`/`menuitem`; setas, Home/End, Esc devolve o foco ao botão; no celular a mesma lista vira gaveta (Dialog) com botões comuns |
+| Disclosure | Cálculo da defesa, Progressão da classe, Termos da ficha, círculos de rituais, detalhe de condição | `<details>/<summary>` nativo ou botão com `aria-expanded` + `aria-controls` |
+| Radio Group | B.9.6: filtro de classe (Arquivo), filtro de elemento (Rituais) | Seleção única em chips com `role="radiogroup"`/`radio` e `aria-checked`, setas entre opções |
+| Button (toggle) | B.9.6: "Só treinadas", "Por atributo" | `aria-pressed` com estado visual além da cor |
+| Switch | B.9.8: Modo livre, Concedida, regras | Caixa de seleção nativa com aparência de interruptor (ou `role="switch"` + `aria-checked`), rótulo visível clicável |
+| Toolbar / grupo | B.9.6: barra Cena | `role="group"` com `aria-label="Cena"` (botões independentes; sem setas, para não esconder o Tab) |
+| Landmarks | B.9.6: barra superior, navegação inferior, trilho lateral | `<nav aria-label>` distintos; `aria-current="page"` no destino ativo; Rolagens e Ir para como botões `aria-haspopup="dialog"` dentro da navegação |
+| Alert / Status (live regions) | B.9.11: avisos e aviso de rolagem | `role="status"` + `aria-live="polite"` para avisos; `role="alert"` só para falha de gravação; foco nunca é roubado; anunciador único para o resultado de rolagem |
+
+Critérios WCAG 2.2 que guiaram as regras: 1.3.1 e 2.4.6 (títulos, B.2), 1.4.1 (status com texto), 1.4.3 e 1.4.11 (contraste de texto e do anel de foco, B.1), 1.4.10 (reflow sem rolagem lateral), 2.4.3 (ordem de foco igual à visual: reordenação por DOM, não por `order`), 2.4.7 e 2.4.11 (foco visível e não encoberto, A.9 e B.9.11), 2.5.3 (nome acessível começa pelo texto visível, A.7), 2.5.7 (arrastar sempre com alternativa), 2.5.8 (alvos; meta do projeto: 44 px no toque com 8 px entre eles).
+
+Modelo de referência `referencia/dossie-novo-modelo.html`: capturado com Playwright (Chromium, 1440×900 e 390×844, Central, ficha e menu "⋯"); tratado como dado. O que foi adotado e recusado está na seção 5.2 de `02-arquitetura.md`.

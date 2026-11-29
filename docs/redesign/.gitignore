@@ -4,3 +4,4 @@ tools/package-lock.json
 # Screenshots ficam só na máquina (pesam dezenas de MB); relatórios e checks.json entram no git
 evidencias/**/*.png
 evidencias/**/*.webm
+evidencias/**/t*-implementador/checks.json

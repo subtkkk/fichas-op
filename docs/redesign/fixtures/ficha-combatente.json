@@ -1,0 +1,542 @@
+{
+ "_fixture": "combatente",
+ "_versaoModelo": 14,
+ "indice": {
+  "id": "fx-combatente",
+  "nome": "Marcos Valente",
+  "classe": "combatente",
+  "nex": 40,
+  "estagio": 1,
+  "atualizadoEm": "2026-11-29T12:00:00.000Z"
+ },
+ "ficha": {
+  "id": "fx-combatente",
+  "versaoModelo": 14,
+  "config": {
+   "modoLivre": false,
+   "modoLivrePericias": false,
+   "semSanidade": false,
+   "nexENivel": false,
+   "atributoPV": null,
+   "atributoPE": null,
+   "atributoSAN": null,
+   "atributoDT": null
+  },
+  "alteracoesNex": {
+   "penalidade25": "",
+   "atributo35": "",
+   "penalidade35": "",
+   "sangueSuspenso": false,
+   "escuridao": false,
+   "energia": {
+    "d6": 0,
+    "valores": [],
+    "intensidade": 0
+   }
+  },
+  "identificacao": {
+   "nome": "Marcos Valente",
+   "jogador": "Fixture A",
+   "origem": "cacador-de-recompensas",
+   "origemTexto": "",
+   "classe": "combatente",
+   "trilha": "combatente-tropa-de-choque",
+   "trilhaTexto": "",
+   "versatilidade": "",
+   "nex": 40,
+   "estagio": 1,
+   "nivel": 8,
+   "escolhas": {
+    "origem": {
+     "livres": [],
+     "conjunto": null,
+     "elemento": null
+    },
+    "classe": {
+     "grupos": []
+    }
+   }
+  },
+  "atributos": {
+   "agi": {
+    "base": 2,
+    "bonus": 0
+   },
+   "for": {
+    "base": 4,
+    "bonus": 0
+   },
+   "int": {
+    "base": 1,
+    "bonus": 0
+   },
+   "pre": {
+    "base": 1,
+    "bonus": 0
+   },
+   "vig": {
+    "base": 3,
+    "bonus": 0
+   }
+  },
+  "recursos": {
+   "pv": {
+    "atual": 31,
+    "bonusMax": 0
+   },
+   "pe": {
+    "atual": 9,
+    "bonusMax": 0
+   },
+   "san": {
+    "atual": 22,
+    "bonusMax": 0,
+    "perdaPermanente": 0
+   }
+  },
+  "pericias": {
+   "acrobacia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "adestramento": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "artes": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "atletismo": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "atualidades": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "ciencias": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "crime": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "diplomacia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "enganacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "fortitude": {
+    "grau": 2,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "furtividade": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "iniciativa": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "intimidacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "intuicao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "investigacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "luta": {
+    "grau": 2,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "medicina": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "ocultismo": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "percepcao": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "pilotagem": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "pontaria": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "profissao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "reflexos": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "religiao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "sobrevivencia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "tatica": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "tecnologia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "vontade": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   }
+  },
+  "pontosTreinamento": {
+   "bonus": 0
+  },
+  "defesa": {
+   "protecao": {
+    "nome": "Colete balístico",
+    "defesa": 5
+   },
+   "outros": 0,
+   "deslocamentoBonus": 0,
+   "rd": [
+    {
+     "id": "rd-mx13t7p7-5",
+     "nome": "",
+     "valor": 0,
+     "tipos": {
+      "cortante": false,
+      "impacto": false,
+      "perfurante": false,
+      "balistico": false,
+      "fogo": false,
+      "eletrico": false,
+      "frio": false,
+      "quimico": false,
+      "acido": false,
+      "mental": false,
+      "sangue": false,
+      "morte": false,
+      "conhecimento": false,
+      "energia": false,
+      "medo": false
+     }
+    }
+   ]
+  },
+  "inventario": {
+   "patente": "operador",
+   "pontosPrestigio": 0,
+   "creditoNivel": null,
+   "capacidadeBonus": 0,
+   "itens": [
+    {
+     "id": "item-mx13t7p7-1",
+     "nome": "Fuzil de assalto",
+     "tipo": "arma",
+     "grupo": "",
+     "categoria": 2,
+     "espacos": 2,
+     "quantidade": 1,
+     "equipada": true,
+     "defesa": 0,
+     "penalidade": 0,
+     "periciaKit": null,
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": "Item de teste."
+    },
+    {
+     "id": "item-mx13t7p7-2",
+     "nome": "Colete balístico",
+     "tipo": "protecao",
+     "grupo": "",
+     "categoria": 1,
+     "espacos": 2,
+     "quantidade": 1,
+     "equipada": true,
+     "defesa": 5,
+     "penalidade": 0,
+     "periciaKit": null,
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    },
+    {
+     "id": "item-mx13t7p7-3",
+     "nome": "Kit de medicina",
+     "tipo": "kit",
+     "grupo": "",
+     "categoria": 0,
+     "espacos": 1,
+     "quantidade": 1,
+     "equipada": false,
+     "defesa": 0,
+     "penalidade": 0,
+     "periciaKit": "medicina",
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    },
+    {
+     "id": "item-mx13t7p7-4",
+     "nome": "Lanterna tática",
+     "tipo": "geral",
+     "grupo": "",
+     "categoria": 0,
+     "espacos": 1,
+     "quantidade": 2,
+     "equipada": false,
+     "defesa": 0,
+     "penalidade": 0,
+     "periciaKit": null,
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    }
+   ]
+  },
+  "ataques": [
+   {
+    "id": "atq-mx13t7p7-6",
+    "nome": "Fuzil de assalto",
+    "pericia": "pontaria",
+    "testeBonus": 0,
+    "dano": "2d10",
+    "danoBonus": 0,
+    "critMargem": 19,
+    "critMult": 2,
+    "alcance": "Longo",
+    "tipoDano": "balístico",
+    "propriedades": "",
+    "usaMunicao": true,
+    "municao": 24,
+    "itemId": "item-mx13t7p7-1",
+    "notas": ""
+   },
+   {
+    "id": "atq-mx13t7p7-7",
+    "nome": "Soco",
+    "pericia": "luta",
+    "testeBonus": 0,
+    "dano": "1d4",
+    "danoBonus": 4,
+    "critMargem": 20,
+    "critMult": 2,
+    "alcance": "",
+    "tipoDano": "",
+    "propriedades": "",
+    "usaMunicao": false,
+    "municao": 0,
+    "itemId": null,
+    "notas": ""
+   }
+  ],
+  "habilidades": [
+   {
+    "id": "hab-mx13t7p7-8",
+    "nome": "Ataque especial",
+    "fonte": "classe",
+    "custoPE": 2,
+    "ativacao": "",
+    "prerequisito": "",
+    "pagina": "",
+    "atributoDT": null,
+    "dtBonus": 0,
+    "catalogo": "",
+    "descricao": "Habilidade de teste."
+   }
+  ],
+  "rituais": [],
+  "conjuracao": {
+   "dtBonus": 0,
+   "elementoConectado": null,
+   "afinidadeDesenvolvida": false,
+   "peGastoTurno": 0
+  },
+  "efeitos": {
+   "ativos": [],
+   "preparados": [],
+   "escolhas": []
+  },
+  "condicoes": {
+   "ativas": [
+    {
+     "uid": "cond-mx13t7p7-9",
+     "id": "sangrando",
+     "rodadas": 3,
+     "ateFimCena": false,
+     "nota": "",
+     "personalizada": {
+      "nome": "",
+      "dadosPericias": 0,
+      "defesa": 0,
+      "deslocamentoMult": 1
+     }
+    },
+    {
+     "uid": "cond-mx13t7p7-10",
+     "id": "abalado",
+     "rodadas": null,
+     "ateFimCena": true,
+     "nota": "",
+     "personalizada": {
+      "nome": "",
+      "dadosPericias": 0,
+      "defesa": 0,
+      "deslocamentoMult": 1
+     }
+    }
+   ],
+   "turnosMorrendo": 0,
+   "bonusLimiteMorrendo": 0,
+   "insano": false,
+   "aplicarEfeitos": true
+  },
+  "descanso": {
+   "condicao": "normal"
+  },
+  "biografia": {
+   "retrato": "",
+   "aparencia": "Alto, cicatriz no queixo.",
+   "personalidade": "Direto e leal.",
+   "historico": "Ex-militar recrutado pela Ordem.",
+   "objetivo": "Proteger a equipe.",
+   "medos": "Perder alguém.",
+   "aliados": [
+    {
+     "id": "pes-mx13t7p7-11",
+     "nome": "Dra. Lúcia",
+     "nota": "Médica"
+    }
+   ],
+   "rivais": [
+    {
+     "id": "pes-mx13t7p7-12",
+     "nome": "Cap. Ramos",
+     "nota": "Rival antigo"
+    }
+   ],
+   "notas": "Notas de teste da fixture.",
+   "diario": [
+    {
+     "id": "dia-mx13t7p7-13",
+     "data": "2026-01-10",
+     "titulo": "Primeira missão",
+     "texto": "Texto de diário de teste."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,6 @@
+# Ferramentas de teste do redesign: dependências instaladas localmente
+tools/node_modules/
+tools/package-lock.json
+# Screenshots ficam só na máquina (pesam dezenas de MB); relatórios e checks.json entram no git
+evidencias/**/*.png
+evidencias/**/*.webm

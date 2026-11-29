@@ -1,0 +1,351 @@
+{
+ "_fixture": "nova",
+ "_versaoModelo": 14,
+ "indice": {
+  "id": "fx-nova",
+  "nome": "",
+  "classe": "",
+  "nex": 5,
+  "estagio": 1,
+  "atualizadoEm": "2026-11-29T12:00:00.000Z"
+ },
+ "ficha": {
+  "id": "fx-nova",
+  "versaoModelo": 14,
+  "config": {
+   "modoLivre": false,
+   "modoLivrePericias": false,
+   "semSanidade": false,
+   "nexENivel": false,
+   "atributoPV": null,
+   "atributoPE": null,
+   "atributoSAN": null,
+   "atributoDT": null
+  },
+  "alteracoesNex": {
+   "penalidade25": "",
+   "atributo35": "",
+   "penalidade35": "",
+   "sangueSuspenso": false,
+   "escuridao": false,
+   "energia": {
+    "d6": 0,
+    "valores": [],
+    "intensidade": 0
+   }
+  },
+  "identificacao": {
+   "nome": "",
+   "jogador": "",
+   "origem": "",
+   "origemTexto": "",
+   "classe": "",
+   "trilha": "",
+   "trilhaTexto": "",
+   "versatilidade": "",
+   "nex": 5,
+   "estagio": 1,
+   "nivel": 1,
+   "escolhas": {
+    "origem": {
+     "livres": [],
+     "conjunto": null,
+     "elemento": null
+    },
+    "classe": {
+     "grupos": []
+    }
+   }
+  },
+  "atributos": {
+   "agi": {
+    "base": 1,
+    "bonus": 0
+   },
+   "for": {
+    "base": 1,
+    "bonus": 0
+   },
+   "int": {
+    "base": 1,
+    "bonus": 0
+   },
+   "pre": {
+    "base": 1,
+    "bonus": 0
+   },
+   "vig": {
+    "base": 1,
+    "bonus": 0
+   }
+  },
+  "recursos": {
+   "pv": {
+    "atual": null,
+    "bonusMax": 0
+   },
+   "pe": {
+    "atual": null,
+    "bonusMax": 0
+   },
+   "san": {
+    "atual": null,
+    "bonusMax": 0,
+    "perdaPermanente": 0
+   }
+  },
+  "pericias": {
+   "acrobacia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "adestramento": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "artes": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "atletismo": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "atualidades": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "ciencias": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "crime": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "diplomacia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "enganacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "fortitude": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "furtividade": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "iniciativa": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "intimidacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "intuicao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "investigacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "luta": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "medicina": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "ocultismo": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "percepcao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "pilotagem": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "pontaria": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "profissao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "reflexos": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "religiao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "sobrevivencia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "tatica": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "tecnologia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "vontade": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   }
+  },
+  "pontosTreinamento": {
+   "bonus": 0
+  },
+  "defesa": {
+   "protecao": {
+    "nome": "",
+    "defesa": 0
+   },
+   "outros": 0,
+   "deslocamentoBonus": 0,
+   "rd": []
+  },
+  "inventario": {
+   "patente": "recruta",
+   "pontosPrestigio": 0,
+   "creditoNivel": null,
+   "capacidadeBonus": 0,
+   "itens": []
+  },
+  "ataques": [],
+  "habilidades": [],
+  "rituais": [],
+  "conjuracao": {
+   "dtBonus": 0,
+   "elementoConectado": null,
+   "afinidadeDesenvolvida": false,
+   "peGastoTurno": 0
+  },
+  "efeitos": {
+   "ativos": [],
+   "preparados": [],
+   "escolhas": []
+  },
+  "condicoes": {
+   "ativas": [],
+   "turnosMorrendo": 0,
+   "bonusLimiteMorrendo": 0,
+   "insano": false,
+   "aplicarEfeitos": true
+  },
+  "descanso": {
+   "condicao": "normal"
+  },
+  "biografia": {
+   "retrato": "",
+   "aparencia": "",
+   "personalidade": "",
+   "historico": "",
+   "objetivo": "",
+   "medos": "",
+   "aliados": [],
+   "rivais": [],
+   "notas": "",
+   "diario": []
+  }
+ }
+}

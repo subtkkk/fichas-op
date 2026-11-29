@@ -1,0 +1,568 @@
+{
+ "_fixture": "ocultista",
+ "_versaoModelo": 14,
+ "indice": {
+  "id": "fx-ocultista",
+  "nome": "Rafael Moura",
+  "classe": "ocultista",
+  "nex": 55,
+  "estagio": 1,
+  "atualizadoEm": "2026-11-29T12:00:00.000Z"
+ },
+ "ficha": {
+  "id": "fx-ocultista",
+  "versaoModelo": 14,
+  "config": {
+   "modoLivre": false,
+   "modoLivrePericias": false,
+   "semSanidade": false,
+   "nexENivel": false,
+   "atributoPV": null,
+   "atributoPE": null,
+   "atributoSAN": null,
+   "atributoDT": null
+  },
+  "alteracoesNex": {
+   "penalidade25": "",
+   "atributo35": "",
+   "penalidade35": "",
+   "sangueSuspenso": false,
+   "escuridao": false,
+   "energia": {
+    "d6": 0,
+    "valores": [],
+    "intensidade": 0
+   }
+  },
+  "identificacao": {
+   "nome": "Rafael Moura",
+   "jogador": "Fixture C",
+   "origem": "amnesico",
+   "origemTexto": "",
+   "classe": "ocultista",
+   "trilha": "ocultista-conduite",
+   "trilhaTexto": "",
+   "versatilidade": "",
+   "nex": 55,
+   "estagio": 1,
+   "nivel": 11,
+   "escolhas": {
+    "origem": {
+     "livres": [],
+     "conjunto": null,
+     "elemento": null
+    },
+    "classe": {
+     "grupos": []
+    }
+   }
+  },
+  "atributos": {
+   "agi": {
+    "base": 1,
+    "bonus": 0
+   },
+   "for": {
+    "base": 1,
+    "bonus": 0
+   },
+   "int": {
+    "base": 3,
+    "bonus": 0
+   },
+   "pre": {
+    "base": 4,
+    "bonus": 0
+   },
+   "vig": {
+    "base": 2,
+    "bonus": 0
+   }
+  },
+  "recursos": {
+   "pv": {
+    "atual": 18,
+    "bonusMax": 0
+   },
+   "pe": {
+    "atual": 25,
+    "bonusMax": 0
+   },
+   "san": {
+    "atual": 14,
+    "bonusMax": 0,
+    "perdaPermanente": 0
+   }
+  },
+  "pericias": {
+   "acrobacia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "adestramento": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "artes": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "atletismo": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "atualidades": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "ciencias": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "crime": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "diplomacia": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "enganacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "fortitude": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "furtividade": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "iniciativa": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "intimidacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "intuicao": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "investigacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "luta": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "medicina": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "ocultismo": {
+    "grau": 2,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "percepcao": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "pilotagem": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "pontaria": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "profissao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "reflexos": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "religiao": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "sobrevivencia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "tatica": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "tecnologia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "vontade": {
+    "grau": 2,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   }
+  },
+  "pontosTreinamento": {
+   "bonus": 0
+  },
+  "defesa": {
+   "protecao": {
+    "nome": "Manto reforçado",
+    "defesa": 1
+   },
+   "outros": 0,
+   "deslocamentoBonus": 0,
+   "rd": []
+  },
+  "inventario": {
+   "patente": "recruta",
+   "pontosPrestigio": 0,
+   "creditoNivel": null,
+   "capacidadeBonus": 0,
+   "itens": [
+    {
+     "id": "item-mx13t7po-20",
+     "nome": "Faca ritual",
+     "tipo": "arma",
+     "grupo": "",
+     "categoria": 0,
+     "espacos": 1,
+     "quantidade": 1,
+     "equipada": true,
+     "defesa": 0,
+     "penalidade": 0,
+     "periciaKit": null,
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    },
+    {
+     "id": "item-mx13t7po-21",
+     "nome": "Manto reforçado",
+     "tipo": "protecao",
+     "grupo": "",
+     "categoria": 0,
+     "espacos": 1,
+     "quantidade": 1,
+     "equipada": true,
+     "defesa": 1,
+     "penalidade": 0,
+     "periciaKit": null,
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    },
+    {
+     "id": "item-mx13t7po-22",
+     "nome": "Kit de ocultismo",
+     "tipo": "kit",
+     "grupo": "",
+     "categoria": 0,
+     "espacos": 1,
+     "quantidade": 1,
+     "equipada": false,
+     "defesa": 0,
+     "penalidade": 0,
+     "periciaKit": "ocultismo",
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    },
+    {
+     "id": "item-mx13t7po-23",
+     "nome": "Grimório",
+     "tipo": "geral",
+     "grupo": "",
+     "categoria": 0,
+     "espacos": 1,
+     "quantidade": 1,
+     "equipada": false,
+     "defesa": 0,
+     "penalidade": 0,
+     "periciaKit": null,
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    }
+   ]
+  },
+  "ataques": [
+   {
+    "id": "atq-mx13t7po-24",
+    "nome": "Faca ritual",
+    "pericia": "luta",
+    "testeBonus": 0,
+    "dano": "1d4",
+    "danoBonus": 0,
+    "critMargem": 19,
+    "critMult": 2,
+    "alcance": "",
+    "tipoDano": "corte",
+    "propriedades": "",
+    "usaMunicao": false,
+    "municao": 0,
+    "itemId": "item-mx13t7po-20",
+    "notas": ""
+   }
+  ],
+  "habilidades": [
+   {
+    "id": "hab-mx13t7po-27",
+    "nome": "Escolhido pelo Outro Lado",
+    "fonte": "classe",
+    "custoPE": 0,
+    "ativacao": "",
+    "prerequisito": "",
+    "pagina": "",
+    "atributoDT": null,
+    "dtBonus": 0,
+    "catalogo": "",
+    "descricao": "Habilidade de teste."
+   }
+  ],
+  "rituais": [
+   {
+    "id": "rit-mx13t7po-25",
+    "nome": "Compreensão paranormal",
+    "circulo": 1,
+    "custoBase": null,
+    "elemento": "conhecimento",
+    "execucao": "Padrão",
+    "alcance": "Toque",
+    "alvo": "1 pessoa",
+    "area": "",
+    "duracao": "Cena",
+    "resistencia": {
+     "teste": "",
+     "efeito": ""
+    },
+    "resistenciaNotas": "",
+    "pagina": "",
+    "notas": "Ritual de teste.",
+    "catalogo": "",
+    "formas": {
+     "padrao": {
+      "efeito": "",
+      "dano": "",
+      "cura": ""
+     },
+     "discente": {
+      "ativa": false,
+      "custoAdicional": 2,
+      "requerCirculo": 2,
+      "requerAfinidade": false,
+      "efeito": "",
+      "dano": "",
+      "cura": ""
+     },
+     "verdadeira": {
+      "ativa": false,
+      "custoAdicional": 5,
+      "requerCirculo": 3,
+      "requerAfinidade": true,
+      "efeito": "",
+      "dano": "",
+      "cura": ""
+     }
+    }
+   },
+   {
+    "id": "rit-mx13t7po-26",
+    "nome": "Rastro de ideias",
+    "circulo": 2,
+    "custoBase": null,
+    "elemento": "conhecimento",
+    "execucao": "Padrão",
+    "alcance": "Curto",
+    "alvo": "1 ser",
+    "area": "",
+    "duracao": "Instantânea",
+    "resistencia": {
+     "teste": "vontade",
+     "efeito": "parcial"
+    },
+    "resistenciaNotas": "",
+    "pagina": "",
+    "notas": "",
+    "catalogo": "",
+    "formas": {
+     "padrao": {
+      "efeito": "",
+      "dano": "",
+      "cura": ""
+     },
+     "discente": {
+      "ativa": false,
+      "custoAdicional": 2,
+      "requerCirculo": 2,
+      "requerAfinidade": false,
+      "efeito": "",
+      "dano": "",
+      "cura": ""
+     },
+     "verdadeira": {
+      "ativa": false,
+      "custoAdicional": 5,
+      "requerCirculo": 3,
+      "requerAfinidade": true,
+      "efeito": "",
+      "dano": "",
+      "cura": ""
+     }
+    }
+   }
+  ],
+  "conjuracao": {
+   "dtBonus": 0,
+   "elementoConectado": "conhecimento",
+   "afinidadeDesenvolvida": false,
+   "peGastoTurno": 0
+  },
+  "efeitos": {
+   "ativos": [],
+   "preparados": [],
+   "escolhas": []
+  },
+  "condicoes": {
+   "ativas": [
+    {
+     "uid": "cond-mx13t7po-28",
+     "id": "perturbado",
+     "rodadas": null,
+     "ateFimCena": true,
+     "nota": "",
+     "personalizada": {
+      "nome": "",
+      "dadosPericias": 0,
+      "defesa": 0,
+      "deslocamentoMult": 1
+     }
+    }
+   ],
+   "turnosMorrendo": 0,
+   "bonusLimiteMorrendo": 0,
+   "insano": false,
+   "aplicarEfeitos": true
+  },
+  "descanso": {
+   "condicao": "normal"
+  },
+  "biografia": {
+   "retrato": "",
+   "aparencia": "Pálido, olhar distante.",
+   "personalidade": "Reservado.",
+   "historico": "Perdeu a memória após um ritual.",
+   "objetivo": "Descobrir o passado.",
+   "medos": "O que lembrou.",
+   "aliados": [],
+   "rivais": [],
+   "notas": "Fixture ocultista.",
+   "diario": [
+    {
+     "id": "dia-mx13t7po-29",
+     "data": "2026-02-02",
+     "titulo": "Sonho",
+     "texto": "Texto de teste."
+    }
+   ]
+  }
+ }
+}

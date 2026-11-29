@@ -1,0 +1,456 @@
+{
+ "_fixture": "especialista",
+ "_versaoModelo": 14,
+ "indice": {
+  "id": "fx-especialista",
+  "nome": "Helena Prado",
+  "classe": "especialista",
+  "nex": 25,
+  "estagio": 1,
+  "atualizadoEm": "2026-11-29T12:00:00.000Z"
+ },
+ "ficha": {
+  "id": "fx-especialista",
+  "versaoModelo": 14,
+  "config": {
+   "modoLivre": false,
+   "modoLivrePericias": false,
+   "semSanidade": false,
+   "nexENivel": false,
+   "atributoPV": null,
+   "atributoPE": null,
+   "atributoSAN": null,
+   "atributoDT": null
+  },
+  "alteracoesNex": {
+   "penalidade25": "",
+   "atributo35": "",
+   "penalidade35": "",
+   "sangueSuspenso": false,
+   "escuridao": false,
+   "energia": {
+    "d6": 0,
+    "valores": [],
+    "intensidade": 0
+   }
+  },
+  "identificacao": {
+   "nome": "Helena Prado",
+   "jogador": "Fixture B",
+   "origem": "academico",
+   "origemTexto": "",
+   "classe": "especialista",
+   "trilha": "especialista-tecnico",
+   "trilhaTexto": "",
+   "versatilidade": "",
+   "nex": 25,
+   "estagio": 1,
+   "nivel": 5,
+   "escolhas": {
+    "origem": {
+     "livres": [],
+     "conjunto": null,
+     "elemento": null
+    },
+    "classe": {
+     "grupos": []
+    }
+   }
+  },
+  "atributos": {
+   "agi": {
+    "base": 2,
+    "bonus": 0
+   },
+   "for": {
+    "base": 1,
+    "bonus": 0
+   },
+   "int": {
+    "base": 4,
+    "bonus": 0
+   },
+   "pre": {
+    "base": 2,
+    "bonus": 0
+   },
+   "vig": {
+    "base": 2,
+    "bonus": 0
+   }
+  },
+  "recursos": {
+   "pv": {
+    "atual": 20,
+    "bonusMax": 0
+   },
+   "pe": {
+    "atual": 12,
+    "bonusMax": 0
+   },
+   "san": {
+    "atual": 30,
+    "bonusMax": 0,
+    "perdaPermanente": 0
+   }
+  },
+  "pericias": {
+   "acrobacia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "adestramento": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "artes": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "atletismo": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "atualidades": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "ciencias": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "crime": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "diplomacia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "enganacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "fortitude": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "furtividade": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "iniciativa": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "intimidacao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "intuicao": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "investigacao": {
+    "grau": 2,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "luta": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "medicina": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "ocultismo": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "percepcao": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "pilotagem": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "pontaria": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "profissao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "reflexos": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "religiao": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "sobrevivencia": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "tatica": {
+    "grau": 0,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "tecnologia": {
+    "grau": 2,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   },
+   "vontade": {
+    "grau": 1,
+    "outros": 0,
+    "atributo": null,
+    "concedida": false,
+    "nomeAberto": ""
+   }
+  },
+  "pontosTreinamento": {
+   "bonus": 0
+  },
+  "defesa": {
+   "protecao": {
+    "nome": "Jaqueta reforçada",
+    "defesa": 2
+   },
+   "outros": 0,
+   "deslocamentoBonus": 0,
+   "rd": []
+  },
+  "inventario": {
+   "patente": "recruta",
+   "pontosPrestigio": 0,
+   "creditoNivel": null,
+   "capacidadeBonus": 0,
+   "itens": [
+    {
+     "id": "item-mx13t7pd-14",
+     "nome": "Pistola",
+     "tipo": "arma",
+     "grupo": "",
+     "categoria": 1,
+     "espacos": 1,
+     "quantidade": 1,
+     "equipada": true,
+     "defesa": 0,
+     "penalidade": 0,
+     "periciaKit": null,
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    },
+    {
+     "id": "item-mx13t7pd-15",
+     "nome": "Jaqueta reforçada",
+     "tipo": "protecao",
+     "grupo": "",
+     "categoria": 1,
+     "espacos": 1,
+     "quantidade": 1,
+     "equipada": true,
+     "defesa": 2,
+     "penalidade": 0,
+     "periciaKit": null,
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    },
+    {
+     "id": "item-mx13t7pd-16",
+     "nome": "Kit de perícia: Tecnologia",
+     "tipo": "kit",
+     "grupo": "",
+     "categoria": 0,
+     "espacos": 1,
+     "quantidade": 1,
+     "equipada": false,
+     "defesa": 0,
+     "penalidade": 0,
+     "periciaKit": "tecnologia",
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    },
+    {
+     "id": "item-mx13t7pd-17",
+     "nome": "Notebook",
+     "tipo": "geral",
+     "grupo": "",
+     "categoria": 0,
+     "espacos": 2,
+     "quantidade": 1,
+     "equipada": false,
+     "defesa": 0,
+     "penalidade": 0,
+     "periciaKit": null,
+     "catalogo": "",
+     "melhorias": [],
+     "modCategoria": [],
+     "bonus": [],
+     "descricao": ""
+    }
+   ]
+  },
+  "ataques": [
+   {
+    "id": "atq-mx13t7pd-18",
+    "nome": "Pistola",
+    "pericia": "pontaria",
+    "testeBonus": 0,
+    "dano": "1d12",
+    "danoBonus": 0,
+    "critMargem": 18,
+    "critMult": 2,
+    "alcance": "Curto",
+    "tipoDano": "balístico",
+    "propriedades": "",
+    "usaMunicao": true,
+    "municao": 15,
+    "itemId": "item-mx13t7pd-14",
+    "notas": ""
+   }
+  ],
+  "habilidades": [],
+  "rituais": [],
+  "conjuracao": {
+   "dtBonus": 0,
+   "elementoConectado": null,
+   "afinidadeDesenvolvida": false,
+   "peGastoTurno": 0
+  },
+  "efeitos": {
+   "ativos": [],
+   "preparados": [],
+   "escolhas": []
+  },
+  "condicoes": {
+   "ativas": [
+    {
+     "uid": "cond-mx13t7pd-19",
+     "id": "fatigado",
+     "rodadas": null,
+     "ateFimCena": true,
+     "nota": "",
+     "personalizada": {
+      "nome": "",
+      "dadosPericias": 0,
+      "defesa": 0,
+      "deslocamentoMult": 1
+     }
+    }
+   ],
+   "turnosMorrendo": 0,
+   "bonusLimiteMorrendo": 0,
+   "insano": false,
+   "aplicarEfeitos": true
+  },
+  "descanso": {
+   "condicao": "normal"
+  },
+  "biografia": {
+   "retrato": "",
+   "aparencia": "Óculos grandes, cabelo preso.",
+   "personalidade": "Curiosa.",
+   "historico": "Pesquisadora universitária.",
+   "objetivo": "Entender o Outro Lado.",
+   "medos": "Perder a razão.",
+   "aliados": [],
+   "rivais": [],
+   "notas": "Fixture especialista.",
+   "diario": []
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "dossie-op-ferramentas-redesign",
+  "private": true,
+  "type": "module",
+  "description": "Ferramentas de captura/verificação do redesign (fora do site). playwright vem do ambiente global.",
+  "devDependencies": {
+    "axe-core": "^4.14.1"
+  }
+}

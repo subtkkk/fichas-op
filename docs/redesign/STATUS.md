@@ -10,7 +10,7 @@
 | 1B Plano (G1B) | APROVADO na t3 (t1 e t2 REFAZER; 3 menores da t3 corrigidos no plano) | 3 | — | orquestrador + revisor |
 | Gate humano | APROVADO | — | — | parada obrigatória |
 | Prep. ferramentas da 01 | concluída | 1 | — | levantador (sonnet); baseline do 0520742; literais fora: espaço 984, fonte 393, raio 65, sombra 71, camada 30, duração 48, cor 2 |
-| 01 Sistema de design global | em andamento (t1) | — | — | |
+| 01 Sistema de design global | t1 REFAZER (2 maiores, 6 menores); t2 em andamento | — | — | |
 | 02 Navegação | pendente | — | — | |
 | 03 Desktop | pendente | — | — | |
 | 04a Celular: casca | pendente | — | — | |

@@ -401,7 +401,7 @@ async function rodarTestes(browser) {
     await page.goto(BASE, { waitUntil: 'load' });
     await page.waitForFunction(() => window.OP && typeof OP.runTests === 'function', null, { timeout: 15000 });
     const r = await page.evaluate(async () => { const x = await OP.runTests(); return x; });
-    const falhas = saidaConsole.filter(l => /falh|✗|FAIL|erro/i.test(l)).slice(0, 15);
+    const falhas = r.falhas ? saidaConsole.filter(l => /^(FALHA|FAIL|ERRO)/.test(l)).slice(0, 15) : [];
     await ctx.close();
     return { total: r.total, aprovados: r.aprovados, falhas: r.falhas, linhasDeFalha: falhas };
   } catch (e) { await ctx.close(); return { erro: String(e.message).slice(0, 200) }; }
@@ -438,7 +438,7 @@ function relatorio(dados) {
   L.push(`Overflow horizontal (${altoOver.length}): ` + (altoOver.slice(0, 12).join(', ') || 'nenhum') + (altoOver.length > 12 ? ' ...' : ''));
   const semAbrir = c.filter(x => !x.aberto || x.erro).map(x => `${x.tela}@${x.viewport}: ${x.erro || x.nota}`);
   L.push(`Não abriram/erro (${semAbrir.length}): ` + (semAbrir.slice(0, 6).join(' ; ') || 'nenhum') + (semAbrir.length > 6 ? ' ...' : ''));
-  const msgs = {}; c.forEach(x => (x.console || []).concat((x.requisicoesFalhas || []).map(r => `${r.status || r.motivo} ${r.url}`)).forEach(m => { msgs[m] = (msgs[m] || 0) + 1; }));
+  const msgs = {}; c.forEach(x => (x.console || []).filter(m => !/status of 404/.test(m)).concat((x.requisicoesFalhas || []).map(r => `${r.status || r.motivo} ${r.url}${/^\/api\//.test(r.url) ? ' (sem Worker, esperado)' : ''}`)).forEach(m => { msgs[m] = (msgs[m] || 0) + 1; }));
   L.push('Mensagens de console/rede mais comuns: ' + (Object.entries(msgs).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([m, n]) => `"${m.slice(0, 80)}" x${n}`).join(' ; ') || 'nenhuma'));
   L.push('');
   const nomes = [...new Set(c.map(x => x.tela))];
@@ -452,6 +452,7 @@ function relatorio(dados) {
 
 /* ------------------------------ principal ------------------------------ */
 async function main() {
+  if (args['so-relatorio']) { const d = JSON.parse(fs.readFileSync(path.join(SAIDA, 'checks.json'), 'utf8')); fs.writeFileSync(path.join(SAIDA, 'relatorio.md'), relatorio(d)); console.log('relatorio regerado'); return; }
   const fixtures = lerFixtures();
   fs.mkdirSync(SAIDA, { recursive: true });
   const browser = await chromium.launch();

@@ -10,12 +10,12 @@ Autor: diretor-de-design · 2026-11-29 · entradas: `01-auditoria.md` (aprovada 
 
 1. A identidade fica (tinta e papel, Ouro de Arquivo, três vozes, d20, carimbo, bússola, etiqueta numerada, faixa do inventário). Nenhuma cor nova: só se trocam dois anéis de foco por cores que já estão na paleta.
 2. As **9 páginas da ficha continuam as mesmas** (ids, ordem e atalhos 1–9). Muda a apresentação: aba, coluna ou gaveta, conforme a faixa de largura.
-3. **Celular:** navegação inferior com rótulo (Central · Arquivo · Ficha · Rolagens · Ir para); na ficha, cabeçalho preso de duas camadas (vitais com −/+ direto e faixa de abas rolável). Pager "n/9" e barra de ícones sem rótulo saem.
+3. **Celular:** navegação inferior com rótulo (Central · Arquivo · Ficha · Rolagens · Ir para) e, logo acima dela, a **faixa de avisos** de 44 px (status de salvamento, Último resultado e avisos, sempre no mesmo lugar e sem cobrir nada); na ficha, cabeçalho preso de duas camadas (vitais com −/+ direto sempre que o cabeçalho cheio cabe em 25% da altura visível, e faixa de abas rolável). Pager "n/9" e barra de ícones sem rótulo saem.
 4. **Ir para** (busca de páginas, seções, ações e perícias) nasce do índice atual e torna toda função rara achável por nome. **Ações da ficha** agrupa as ferramentas que hoje entopem a página Agente e causam o estouro de P-01.
 5. **Combate** abre com a barra **Cena** (Passar rodada, Fim da cena, Novo turno, Descansar); Novo turno aparece também ao lado de todo contador "PE no turno".
 6. **Desktop:** multi-painel desde 1024 px (2 colunas), 3 colunas a partir de 1280, 4 a partir de 1600 (Rolagens vira coluna). Barra superior com Ir para (Ctrl K) e Aparência/Sobre sem peso de navegação.
-7. Sistema: piso de 12 px garantido por `max()`, campos de 16 px, escala tipográfica de 16 papéis, espaço em base 4 com meios passos, z-index em 8 camadas, movimento de 120 a 280 ms, cortes 360/768/1024/1280/1600 e dois cortes de altura.
-8. Um componente por padrão: um diálogo com duas apresentações no celular, um Editar, um Remover, um botão-leitura para valores que abrem cálculo, um aviso com lugar reservado.
+7. Sistema: piso de 12 px garantido por `max()`, campos de 16 px, escala tipográfica de 16 papéis, espaço em base 4 com meios passos, z-index em 8 camadas, movimento de 120 a 280 ms, cortes 360/768/1024/1280/1600 e cortes de altura derivados do cabeçalho ≤25% da altura visível (retrato <592, paisagem ≤500 e <368).
+8. Um componente por padrão: um diálogo com duas apresentações no celular, um Editar, um Remover, um botão-leitura para valores que abrem cálculo, uma faixa de avisos de altura fixa que nunca cobre controle.
 9. Matriz de descoberta: 66 de 66 funções dentro da meta; as 21 raras estão no Ir para (tabela A.10).
 10. "Jogar × montar": avaliado e recusado como modo; adotado como regra de ordem (jogo primeiro) sem função nova (A.4).
 
@@ -42,9 +42,10 @@ Barra superior (presa, 56 px)
 ├─ Marca "Dossiê · Ordem Paranormal" → Central
 ├─ Central · Arquivo (contagem) · Ficha: <nome do agente>        (links, aria-current)
 ├─ [Ir para…  Ctrl K]                                             (abre Ir para)
-├─ Status "Salvo às 12:00"                                        (texto, role=status)
 └─ Conta* · Aparência · Sobre                                     (botões fantasma, sem borda)
 Faixas de estado (abaixo da barra, no fluxo): falha ao salvar · outra aba · ficha compartilhada
+Faixa de avisos (presa no pé da janela, 36 px; 44 com toque): status "Salvo às 12:00" (texto,
+                 role=status) em repouso · um aviso por vez (B.9.11)
 
 Central
 ├─ Herói compacto: sobretítulo, H1 "Central de Operações", texto, [Nova ficha] [Importar .json], bússola
@@ -79,9 +80,14 @@ Navegação inferior (fixa, rótulos sempre; vira trilho lateral em paisagem, al
 ├─ Rolagens (selo com o último total) botão → gaveta Rolagens · some sem ficha
 └─ Ir para                        botão → Ir para (tela cheia), com o menu do Dossiê no estado vazio
 
+Faixa de avisos (fixa, 44 px, logo acima da navegação; em paisagem, no pé do conteúdo, ao lado do trilho)
+├─ Repouso: status "Salvo às 12:00"; na ficha, depois da 1ª rolagem, o Último resultado com [Histórico]
+│           e o status compacto à direita
+└─ Aviso: ocupa a faixa inteira pelo prazo, um por vez (B.9.11); nada aparece fora dela
+
 Barra superior (rola com a página; não presa)
-├─ Central e Arquivo: marca + status "Salvo às 12:00"
-└─ Ficha: linha de identidade = monograma · nome · "Combatente · NEX 40% · Salvo 12:00" ·
+├─ Central e Arquivo: marca
+└─ Ficha: linha de identidade = monograma · nome · "Combatente · NEX 40%" ·
           [Verificações n] [Ações da ficha]
 
 Central: herói compacto → [Nova ficha] [Importar .json] → Continuar → Recentes → Situação + Backup de todas
@@ -89,11 +95,12 @@ Arquivo: título + [Nova ficha][Importar .json][Backup de todas] → busca → f
          ordenar → cartões com Abrir · Duplicar · Exportar · Excluir rotulados
 
 Ficha
-├─ Cabeçalho preso, camada 1: vitais PV · PE · SAN (−/+ direto; tocar no valor abre a gaveta do vital)
+├─ Cabeçalho preso, camada 1: vitais PV · PE · SAN (−/+ direto; tocar no valor abre a gaveta do vital;
+│                             forma compacta, sem −/+, quando o cabeçalho cheio passa de 25% da altura visível, C.4)
 ├─ Cabeçalho preso, camada 2: abas roláveis Resumo · Perícias · Combate(n) · Habilidades · Rituais ·
 │                             Inventário · Biografia · Agente
 ├─ Página escolhida (rola com o documento; nenhuma outra camada presa)
-└─ Rolagens: gaveta (da navegação inferior, do aviso de rolagem e da tecla 9 com teclado)
+└─ Rolagens: gaveta (da navegação inferior, do Histórico da faixa de avisos e da tecla 9 com teclado)
 Página padrão: Resumo (como hoje). Deslizar para os lados continua trocando de página (opcional).
 ```
 
@@ -119,8 +126,8 @@ Regras derivadas: (1) a ordem das abas já é jogo → montagem (Resumo a Rituai
 | Ajuda de teclado | Tecla `?`; entrada no Ir para (com a dica "?"); Sobre › Ajuda de teclado. O botão Ir para mostra a dica "Ctrl K", e cada aba tem `aria-keyshortcuts` e dica com o número. Texto da ajuda corrigido (A.8). | `?`, Ir para, Sobre | Ir para, Sobre |
 | Descansar | Barra **Cena** no topo da página Combate, com Passar rodada, Fim da cena e Novo turno; também no Ir para. | Combate (aba padrão), topo | Combate, topo |
 | Novo turno | Regra: **o botão "Novo turno" acompanha todo contador "PE no turno"**: Cena (Combate), trilho de vitais no desktop, rodapé da gaveta do PE, cabeçalho de Rituais (sai do fim da página, `index.html:971`). | Trilho + Cena + Rituais | Cena + gaveta PE + Rituais |
-| Morrendo | Estado e contador no vital PV ("Morrendo 1/3" no lugar da barra); controles na Cena. | Trilho | Faixa de vitais |
-| Rolagens | Página 9. No celular e tablet é uma **gaveta**; de 1024 a 1599 é aba; a partir de 1600, coluna. O último resultado fica sempre a 0 toque (A.10). | Aba ou coluna D | Navegação inferior |
+| Morrendo | Estado e contador no vital PV ("Morrendo 1/3" no lugar da barra). Os controles (Próximo turno morrendo, Voltar 1, Zerar, Bônus no limite) **ficam no bloco Morrendo de Condições e estados** (`#cond-morrendo`, `index.html:653`, visível só com PV 0) e não sobem para a Cena: DOM e impressão inalterados (`DECISOES.md`). | Estado no trilho; controles em Combate › Condições e estados | Estado na faixa de vitais; controles em Combate › Condições e estados |
+| Rolagens | Página 9. No celular e tablet é uma **gaveta**; de 1024 a 1599 é aba; a partir de 1600, coluna. O último resultado fica sempre a 0 toque: no desktop, no Último resultado; no celular, na faixa de avisos e no selo de Rolagens (A.10). | Aba ou coluna D | Navegação inferior |
 | Compartilhar, Exportar, Baixar .md, Imprimir/PDF | Saem da fileira da página Agente (causa de P-01) para **Ações da ficha** e Ir para. | Faixa › Ações da ficha | Linha de identidade › Ações da ficha |
 | Duplicar, Excluir | Continuam no cartão do Arquivo e entram em Ações da ficha (mesmos `duplicarFicha`/`excluirFicha`; o excluir já trata a ficha aberta, `js/ui-fichas.js:713`). | idem | idem |
 | Tema da ficha, Fontes, Termos da ficha | Ações da ficha e Ir para; Termos continua recolhido no fim de Agente. | idem | idem |
@@ -129,11 +136,12 @@ Regras derivadas: (1) a ordem das abas já é jogo → montagem (Resumo a Rituai
 | Importar .json | Central (herói), Arquivo (barra de ações), Ir para. Arrastar e soltar continua só com mouse. | idem | idem |
 | Conta | Botão na barra (desktop) quando há Worker; no celular, no Ir para (grupo Dossiê). Admin continua dentro de Conta. | Barra | Ir para |
 | Aparência, Sobre | Desktop: botões fantasma na barra, sem borda (H3). Celular: Ir para (grupo Dossiê). | Barra | Ir para |
-| Status de salvamento | Sempre texto ("Salvo às 12:00", "Salvando…", "Falha ao salvar") com o ponto de cor como reforço (P-27). | Barra | Barra / linha de identidade |
-| Faixas de estado | Desktop: abaixo da barra, no fluxo. Celular: falha ao salvar e outra aba vão para a faixa de avisos acima da navegação (fixa, `role="alert"`); ficha compartilhada fica no topo da página e rola. Nenhuma vira terceira camada do cabeçalho. | Abaixo da barra | Avisos / topo |
+| Status de salvamento | Sempre texto ("Salvo às 12:00", "Salvando…", "Não salvo": os textos atuais de `js/ui-fichas.js:929-950`) com o ponto de cor como reforço (P-27); mora na faixa de avisos, em repouso (B.9.11), e sai da barra e da linha de identidade. | Faixa de avisos, no pé da janela | Faixa de avisos, acima da navegação |
+| Faixas de estado | Desktop: abaixo da barra, no fluxo. Celular: falha ao salvar e outra aba vão para a faixa de avisos acima da navegação (altura fixa; `role="alert"` na falha), com o título e a ação (Backup de todas, Recarregar), até resolver; o texto completo da falha, com o detalhe, fica também no topo da página e rola; ficha compartilhada fica no topo da página e rola. Nenhuma vira terceira camada do cabeçalho. | Abaixo da barra | Faixa de avisos / topo |
 | Ordem de Combate | Cena → Ataques → Condições e estados → Cálculo da defesa (recolhido). | idem | idem |
 | Ordem de Agente | Capa (carimbo, registro, monograma, nome, Jogador, origem/classe/trilha, NEX) → [Regras opcionais] → Verificações → Origem, classe e trilha (+ Progressão) → Alterações de NEX → Recursos → Termos da ficha. | idem | idem |
 | Abrir arquivo (herói da Central) | Sai do herói: o destino já está na navegação e em "Ver arquivo completo". | — | — |
+| Aviso legal | "Ferramenta de fã, não oficial. Nenhum texto do livro de regras é reproduzido aqui." continua no rodapé da página (`footer.rodape`, `index.html:1663`), no fim do conteúdo, na Central e no Arquivo; o Sobre mantém o texto próprio ("Projeto de fã, não oficial…", `index.html:1757`); a ficha continua sem rodapé, como hoje (`css/style.css:2514, 12833`). | Rodapé da Central e do Arquivo, acima da faixa de avisos; Sobre | Rodapé da Central e do Arquivo, antes da folga da base; Sobre (tela cheia) |
 
 ### A.6 Ir para (busca de destinos e ações)
 
@@ -148,7 +156,7 @@ Componente único, construído a partir do diálogo de índice atual (`#dialogo-
 | Dados | Nova ficha, Importar .json, Backup de todas | idem |
 | Dossiê | Central, Arquivo, Aparência, Conta (se houver Worker), Sobre, Ajuda de teclado | idem |
 
-Busca: sem acento e sem caixa; casa nome e sinônimos fixos (ex.: "pdf, papel" → Imprimir; "vida, dano, cura" → PV; "sanidade" → SAN; "esforço" → PE; "tema, cor" → Tema da ficha e Aparência; "salvar, cópia, levar" → Backup de todas e Exportar; "atalho, tecla" → Ajuda de teclado; "dormir, descanso" → Descansar). Conteúdo digitado pelo jogador (nomes de ataques, itens, rituais) **não** é indexado nesta fase. Cada entrada mostra à direita a tecla de atalho quando houver (desktop) ou o grupo (com busca). Fora da ficha, os grupos da ficha não aparecem.
+Busca: sem acento e sem caixa; casa nome e sinônimos fixos (ex.: "pdf, papel" → Imprimir; "vida, dano, cura" → PV; "sanidade" → SAN; "esforço" → PE; "tema, cor" → Tema da ficha e Aparência; "salvar, cópia, levar" → Backup de todas e Exportar; "atalho, tecla" → Ajuda de teclado; "dormir, descanso" → Descansar; "modo livre, livre" → Editar atributos e Editar perícias; "admin, administração" → Conta). Conteúdo digitado pelo jogador (nomes de ataques, itens, rituais) **não** é indexado nesta fase. Cada entrada mostra à direita a tecla de atalho quando houver (desktop) ou o grupo (com busca). Fora da ficha, os grupos da ficha não aparecem.
 
 ### A.7 Nomenclatura (um nome por conceito)
 
@@ -193,7 +201,7 @@ Regra de nome acessível (P-12): o nome acessível **começa pelo texto visível
 | `[` / `]` | Aba anterior / próxima entre as abas visíveis | Ficha |
 | `←` `→` `Home` `End` | Entre as abas, com o foco numa aba (ativação automática) | Abas |
 | `↑` `↓` `Enter` | Move e escolhe no Ir para e nas listas de escolha | Listas |
-| `Esc` | Fecha diálogo, gaveta, menu, painel ou balão e devolve o foco a quem abriu | Sempre |
+| `Esc` | Fecha diálogo, gaveta, menu, painel ou balão e devolve o foco a quem abriu; esconde a dica visível sem mover o foco (B.9.14) | Sempre |
 
 A linha `index.html:2058` ("as sete abas: 1 Combate … 7 Rolagens") é trocada pelo texto desta tabela (P-23). A numeração do código não muda.
 
@@ -202,7 +210,7 @@ A linha `index.html:2058` ("as sete abas: 1 Combate … 7 Rolagens") é trocada 
 - Rotas e âncoras preservadas (A.1). A página aberta continua fora da URL (como hoje).
 - Troca de página: o foco vai para o título da página (H2) só quando a troca veio do Ir para, do teclado numérico ou da folha; ao tocar numa aba, o foco fica na aba (APG Tabs).
 - Abrir diálogo ou gaveta: foco no primeiro controle útil; ao fechar, volta ao gatilho (helper `abrirDialogo` para todos, D2).
-- `scroll-padding-top` = altura do cabeçalho preso; `scroll-padding-bottom` = navegação inferior + faixa de avisos (P-25).
+- `scroll-padding-top` = altura do cabeçalho preso; `scroll-padding-bottom` = base (faixa de avisos + navegação inferior + área segura) (P-25); com o teclado aberto, os dois passam a 8 px (C.3).
 
 ### A.10 Matriz de descoberta resolvida (66 funções)
 
@@ -212,7 +220,7 @@ Mesmo critério da auditoria (`DECISOES.md`): toques até o controle ficar na te
 
 | # | Função | Desktop: onde (toques) | Celular: onde (toques) | Hoje D/M | Meta |
 |---|---|---|---|---|---|
-| 1 | Ajustar PV/PE/SAN ±1 | Trilho, −/+ de 32 px (0) | Faixa presa, −/+ de 44 px (0); em retrato com altura ≤700 ou largura <360: gaveta (1) | 0/1 | ok |
+| 1 | Ajustar PV/PE/SAN ±1 | Trilho, −/+ de 32 px (0) | Faixa presa, −/+ de 44 px (0); forma compacta (retrato com altura visível <592 ou largura <360; paisagem com altura visível <368): gaveta (1) | 0/1 | ok |
 | 2 | Dano/Cura por quantia, ±5, Desfazer | Valor do vital → janela (1) | Valor do vital → gaveta (1) | 1/1 | ok |
 | 3 | Rolar atributo | Col A, d20 (0) | Resumo (0) | 0/0 | ok |
 | 4 | Rolar Iniciativa e resistências | Col A, Defesa e testes (0) | Resumo, grade 2×2 na primeira tela (0) | 0/0+r | ok |
@@ -223,18 +231,18 @@ Mesmo critério da auditoria (`DECISOES.md`): toques até o controle ficar na te
 | 9 | Descansar | Combate › Cena, topo (0) | Combate › Cena (1) | 0/2+r | ok |
 | 10 | Passar rodada, Fim da cena | Combate › Cena (0) | Combate › Cena (1) | 0/2+r | ok |
 | 11 | Novo turno | Trilho, ao lado de "PE no turno" (0) | Cena (1); gaveta do PE (1) | 1+r/2+r | ok |
-| 12 | Morrendo (turnos) | Estado no PV do trilho (0); controles na Cena (0) | Estado no PV da faixa (0); controles na Cena (1) | 0+r/2+r | ok |
+| 12 | Morrendo (turnos) | Estado no PV do trilho (0); controles em Combate › Condições e estados (0 +r) | Estado no PV da faixa (0); controles em Combate › Condições e estados (1 +r) | 0+r/2+r | ok |
 | 13 | Conjurar ritual | Aba Rituais (1) | Aba Rituais (1; +r na faixa de abas em ≤390) | 1/2 | ok |
 | 14 | Usar habilidade | Aba Habilidades (1) | Aba Habilidades (1) | 1/2 | ok |
-| 15 | Último resultado | Topo da col C (≥1600: col D) (0) | Aviso de rolagem + selo com o total no item Rolagens (0) | 0/0 | ok |
-| 16 | Histórico e detalhes | Aba Rolagens (1); ≥1600: col D (0) | Rolagens → gaveta (1); "Histórico" no aviso (1) | 1/1 | ok |
+| 15 | Último resultado | Topo da col C (1024–1279: col B; ≥1600: col D) (0) | Faixa de avisos + selo com o total no item Rolagens (0) | 0/0 | ok |
+| 16 | Histórico e detalhes | Aba Rolagens (1); ≥1600: col D (0) | Rolagens → gaveta (1); "Histórico" na faixa de avisos (1) | 1/1 | ok |
 | 17 | Dado livre e fórmula | Aba Rolagens (1); ≥1600 (0) | Gaveta Rolagens (1) | 1/2 | ok |
-| 18 | Modificadores e Poderes para o próximo teste | Aba Rolagens (1); ≥1600 (0); ativo aparece no Último resultado | Gaveta Rolagens (1); ativo aparece no aviso | 1/2 | ok |
+| 18 | Modificadores e Poderes para o próximo teste | Aba Rolagens (1); ≥1600 (0); ativo aparece no Último resultado | Gaveta Rolagens (1); ativo aparece no Último resultado da gaveta | 1/2 | ok |
 | 19 | Ver cálculo de Defesa/Esquiva/Bloqueio | Botões-leitura no trilho (0, com afordância) | Botões-leitura no Resumo (0) | 0/0 escondida | ok |
 | 20 | RD por tipo | Idem (0) | Idem (0) | 0/0 escondida | ok |
 | 21 | Quantidade de consumível (− +) | Aba Inventário, −/+ na linha do item fechado (1) | Inventário (1 +r) | 2/3 | ok |
 | 22 | Abrir a ficha | Central, Arquivo, "Ficha" na barra (0) | Central, navegação "Ficha" (0) | 0/0 | ok |
-| 23 | Status de salvamento | Barra, texto (0) | Barra / linha de identidade, texto (0) | 0/0 só cor | ok |
+| 23 | Status de salvamento | Faixa de avisos, texto (0) | Faixa de avisos, texto (0) | 0/0 só cor | ok |
 | 24 | Troca de página | Abas (0); `1`–`9` | Faixa de abas presa (0); Ir para (2) | 0/1 | ok |
 
 #### Preparação (21) · meta ≤2
@@ -283,13 +291,13 @@ Mesmo critério da auditoria (`DECISOES.md`): toques até o controle ficar na te
 | 14 | Sobre | Barra (1) | Ir para › Sobre (2) | sim | ok |
 | 15 | Ajuda de teclado | `?`; Ir para (2); Sobre (2) | Ir para (2) | sim | ok |
 | 16 | Atalhos 1–9, `[` `]`, `/`, Ctrl K | Dicas de tecla em cada entrada do Ir para e nas abas (0–1); Ajuda (2) | Ajuda (2) | sim ("atalhos") | ok |
-| 17 | Modo livre | Dentro de Editar atributos e Editar perícias (1) | Idem (1–2) | via Editar | ok |
+| 17 | Modo livre | Dentro de Editar atributos e Editar perícias (1) | Idem (1–2) | sim (sinônimo "modo livre" → Editar atributos e Editar perícias) | ok |
 | 18 | Conta | Barra (1, com Worker) | Ir para › Conta (2) | sim (com Worker) | ok |
-| 19 | Admin | Conta › Administração (2) | Ir para › Conta › Administração (3) | via Conta | ok |
+| 19 | Admin | Conta › Administração (2) | Ir para › Conta › Administração (3) | sim (sinônimo "admin" → Conta, com Worker) | ok |
 | 20 | Ficha compartilhada: entrar, salvar cópia, sair | Faixa abaixo da barra (0) | Topo da página (0) | sim (no modo compartilhado) | ok |
 | 21 | Falha ao salvar → Backup de todas; outra aba → Recarregar | Faixa (0) | Faixa de avisos fixa acima da navegação (0) | Backup de todas: sim | ok |
 
-**Contagem:** 66/66 dentro da meta de toques; as 10 "escondidas" da auditoria ganham afordância visível (botão-leitura, texto de status, botões rotulados, contagem de verificações, dicas de tecla); 21/21 raras no Ir para (Modo livre e Admin pela entrada do diálogo que os contém).
+**Contagem:** 66/66 dentro da meta de toques; as 10 "escondidas" da auditoria ganham afordância visível (botão-leitura, texto de status, botões rotulados, contagem de verificações, dicas de tecla); 21/21 raras no Ir para (Modo livre e Admin pelos sinônimos de A.6, que levam ao diálogo que os contém).
 
 ---
 
@@ -407,7 +415,7 @@ A forma orgânica de `:8868` fica como literal decorativo documentado.
 | `--sombra-continua` | Degradê de `--tinta-superficie` (16 px) no topo/pé de zona que rola, indicando continuação (P-32) | novo; sem cor nova |
 | Foco | `outline: var(--foco-largura) solid var(--cor-foco); outline-offset: 2px`; `--foco-largura` 3 px (4 px no alto contraste) | muda: de `box-shadow` para `outline` (respeita `forced-colors`) |
 
-Os 93 `box-shadow` literais viram um destes tokens ou somem. Vidro (`--vidro*`, `blur(18px) saturate(140%)`) fica só na barra superior, no trilho e no fundo de diálogos no desktop; no celular a faixa presa e a navegação inferior são sólidas (`DECISOES.md`).
+Os 93 `box-shadow` literais viram um destes tokens ou somem. Vidro (`--vidro*`, `blur(18px) saturate(140%)`) fica só na barra superior, no trilho e no fundo de diálogos no desktop; no celular a faixa presa, a faixa de avisos e a navegação inferior são sólidas (`DECISOES.md`).
 
 ### B.6 z-index
 
@@ -421,7 +429,7 @@ Diálogos abertos com `showModal()` vão para a camada superior do navegador e n
 | `--z-cabecalho` | 30 | 30, 40 | Faixa de vitais + abas (celular), trilho |
 | `--z-barra` | 40 | 60 | Barra superior, navegação inferior, trilho lateral |
 | `--z-faixa` | 50 | — | Faixas de estado |
-| `--z-aviso` | 70 | 120, 150 | Avisos e aviso de rolagem |
+| `--z-aviso` | 70 | 120, 150 | Faixa de avisos (parte do quadro; nunca sobre o conteúdo, B.9.11) |
 | `--z-painel` | 90 | 200, 390, 400 | Painel de lista (`OP.uiSeletor`), balões, menu Ações da ficha quando não é diálogo |
 
 ### B.7 Movimento
@@ -444,12 +452,15 @@ Regras: só `transform` e `opacity`; os 47 literais em ms vão para os tokens (4
 
 Variáveis CSS não entram em `@media`: os valores abaixo são constantes documentadas, repetidas em um só lugar no JS (`js/ui-paginas.js`, hoje `LARGURA_COMPUTADOR = 1280`, e `js/ui-seletor.js:24`, hoje `719px`).
 
+**Altura nas consultas.** `height` numa consulta de mídia é avaliada contra a viewport pequena, a que o navegador deixa visível com as barras à mostra, e não muda ao rolar: ≈390×664 num iPhone de 390×844 no Safari, ≈375×548 num de 375×667, ≈844×340 em paisagem. Os cortes de altura saem da regra do PROMPT, cabeçalho preso ≤25% dessa altura: cabeçalho cheio de retrato, 148 px → 148 / 0,25 = **592**; cabeçalho cheio de paisagem, 92 px → 92 / 0,25 = **368**. Abaixo do corte, o cabeçalho usa a forma compacta (C.4). Em retrato a altura visível também pode ficar abaixo de 500 (320×460), por isso os cortes de paisagem exigem `orientation: landscape`. O teclado virtual não muda essas consultas: a viewport de layout não encolhe com ele (iOS; Chrome Android com `interactive-widget=resizes-visual`, C.3).
+
 | Nome | Consulta | O que muda | Substitui |
 |---|---|---|---|
 | estreito | `(max-width: 359px)` | Gutter 8; vitais compactos | 380, 400 |
 | celular | `(max-width: 767px)` | Navegação inferior, cabeçalho preso, diálogos como gaveta/tela cheia | 719, 599, 460 |
-| compacto (altura, retrato) | `(max-width: 767px) and (min-height: 501px) and (max-height: 700px)` | Vitais em uma linha sem −/+ (±1 pela gaveta); vale também para estreito | — |
-| baixo (paisagem) | `(max-width: 1023px) and (max-height: 500px)` | Trilho lateral no lugar da navegação inferior; cabeçalho de 92 px com −/+ ao lado de cada valor; diálogos como no celular; tem precedência sobre compacto e estreito | 520 |
+| compacto (altura, retrato) | `(max-width: 767px) and (orientation: portrait) and (max-height: 591px)` | Camada 1 em uma linha de 52 px (células-botão de 44 px com valor e barra de 3 px), sem −/+ (±1 pela gaveta); vale também para estreito | — |
+| baixo (paisagem) | `(max-width: 1023px) and (orientation: landscape) and (max-height: 500px)` | Trilho lateral no lugar da navegação inferior; faixa de avisos no pé do conteúdo; cabeçalho de 92 px (camada 1 de 48 px com −/+ ao lado de cada valor e barra de 3 px sob o valor; abas de 44 px); diálogos como no celular; tem precedência sobre compacto e estreito | 520 |
+| baixo compacto (paisagem com barras) | `(max-width: 1023px) and (orientation: landscape) and (max-height: 367px)` | Cabeçalho de uma camada de 52 px: vitais compactos (valor e barra de 3 px; ±1 pela gaveta) e abas roláveis na mesma linha; tem precedência sobre baixo | — |
 | tablet | `(min-width: 768px) and (max-width: 1023px)` | Estrutura do celular, conteúdo em 2 colunas, janelas centradas | 720–1279 |
 | desktop | `(min-width: 1024px)` | Multi-painel (2 colunas), barra com navegação | 1023 |
 | desktop-largo | `(min-width: 1280px)` | 3 colunas | 1280/1279 (mantido) |
@@ -470,7 +481,7 @@ Cada padrão: **uso · anatomia · estados · a11y**. "Um componente por padrão
 
 #### B.9.2 Botão de ícone (`.botao-icone`)
 - **Uso.** Fechar, Remover, −/+, rolar numa linha de perícia ou teste. Fora disso, botão com texto.
-- **Anatomia.** Quadrado 36 px (mouse) / 44 px (toque), glifo 18–20 px do sprite; dica visível no hover e no foco com o mesmo texto do nome acessível.
+- **Anatomia.** Quadrado 36 px (mouse) / 44 px (toque), glifo 18–20 px do sprite; dica (B.9.14) no hover e no foco com o mesmo texto do nome acessível.
 - **Estados.** Como B.9.1; Remover tem o glifo em `--erro` também em repouso (P-21).
 - **A11y.** `aria-label` contextual ("Remover Sangrando", "Rolar Acrobacia"); o X de fechar vem do sprite (`#ic-fechar`), não de SVG inline (D9).
 
@@ -493,14 +504,19 @@ Cada padrão: **uso · anatomia · estados · a11y**. "Um componente por padrão
 - **A11y.** O cartão não é botão; a ação principal é o link ou botão de dentro; título do cartão como H3.
 
 #### B.9.6 Navegação
-- **Barra superior (desktop).** 56 px, vidro, marca à esquerda; itens Central/Arquivo/Ficha em `--t-controle`, `papel-3` em repouso, ativo com `papel`, fundo `--estado-hover` e sublinhado de 2 px em Ouro de Arquivo; contador em pílula; botão "Ir para…" com dica "Ctrl K" (`<kbd>` mono 12 px); Conta/Aparência/Sobre como fantasma sem borda. `<nav aria-label="Navegação principal">`, `aria-current="page"`.
-- **Navegação inferior (celular, tablet).** Fixa, 56 px + `env(safe-area-inset-bottom)`, superfície sólida `--tinta-2` com fio `linha-2` no topo; 3 a 5 itens de largura igual (≥64 px), ícone 20 px sobre rótulo `--t-rotulo-nav`; ativo: rótulo e ícone em acento institucional e traço de 2 px em ouro no topo do item; Arquivo com contagem; Rolagens com selo do último total (mono 12, pílula; nome "Rolagens, último resultado 18"). Links para telas; Rolagens e Ir para são botões com `aria-haspopup="dialog"`.
-- **Trilho lateral (paisagem, altura ≤500).** Os mesmos itens empilhados (72 px de largura, itens de 56 px), à esquerda, com `safe-area-inset-left`.
-- **Abas da ficha.** APG Tabs com ativação automática; altura 44 px; rótulo `--t-controle`; ativa com texto `papel` e sublinhado de 3 px em `--acento`; inativas `papel-3`; rolagem horizontal com degradê de 16 px na borda indicando continuação, aba ativa trazida para a vista; contagem de condições em Combate; `aria-keyshortcuts` com o número da página.
-- **Ir para.** APG Combobox + listbox (A.6): campo de busca com ícone, lista agrupada, entrada de 48 px (toque) / 36 px (mouse) com nome, grupo e tecla; `aria-activedescendant`.
-- **Ações da ficha.** Desktop: APG Menu Button (`aria-haspopup="menu"`, `role="menu"`, setas, Home/End, Esc). Celular: a mesma lista como gaveta (B.9.7), linhas de 52 px com ícone, nome e estado ("Tema da ficha · Neutro", "Regras opcionais · 1 ligada"), grupos: Compartilhar e exportar · Esta ficha · Arquivo (Duplicar, Excluir em `--erro`).
-- **Filtros.** Seleção única (classe no Arquivo, elemento em Rituais) = APG Radio Group visual de chips; alternâncias (Só treinadas, Por atributo) = botão de alternância com `aria-pressed`. Chips de 32 px (mouse) / 44 px (toque).
-- **Cena.** `role="group" aria-label="Cena"`; quatro botões secundários (Passar rodada, Fim da cena, Novo turno, Descansar) em linha no desktop e em grade 2×2 no celular.
+
+Estados comuns a todos os itens (cada linha diz só o que muda): **repouso** texto `papel-3`; **hover** só com `(hover: hover)`, texto `papel` e fundo `--estado-hover`; **foco visível** anel de B.5 (`outline` de 3 px; na navegação inferior, no trilho e nas abas com `outline-offset: -3px`, para a borda da tela e a rolagem da faixa de abas não cortarem o anel); **pressionado** `--estado-pressionado` no item inteiro; **desabilitado**: a navegação não usa; destino que não se aplica **some** (regra atual de `#nav-ficha`, `js/ui-app.js:173`) e nunca fica cinza sem explicação.
+
+| Componente | Uso | Anatomia | Estados próprios | A11y |
+|---|---|---|---|---|
+| Barra superior (desktop) | Destinos globais e Ir para em ≥1024, em todas as telas | 56 px, vidro; marca à esquerda; Central, Arquivo e "Ficha: <nome>" em `--t-controle`; contador em pílula (B.9.10); botão "Ir para…" com `<kbd>` "Ctrl K" (B.9.10); Conta, Aparência e Sobre fantasma sem borda; o status de salvamento fica na faixa de avisos (B.9.11) | Ativo: texto `papel`, fundo `--estado-hover` e sublinhado de 2 px em Ouro de Arquivo; "Ficha: <nome>" some sem ficha; Conta some sem Worker | `<nav aria-label="Navegação principal">` com `aria-current="page"` no ativo; a marca é link para a Central com nome que começa pelo texto visível (A.7); Ir para, Conta, Aparência e Sobre são `<button aria-haspopup="dialog">` |
+| Navegação inferior (celular, tablet) | Destinos globais, Rolagens e Ir para em ≤1023 (menos em paisagem com altura ≤500), na zona do polegar | Fixa; 56 px + `env(safe-area-inset-bottom)`; superfície sólida `--tinta-2` com fio `linha-2` no topo; 3 a 5 itens de largura igual (≥64 px), ícone de 20 px sobre rótulo `--t-rotulo-nav`; Arquivo com contagem; Rolagens com o selo do último total (B.9.10); a faixa de avisos fica logo acima (B.9.11) | Ativo: ícone e rótulo em acento institucional e traço de 2 px em ouro no topo do item; Rolagens fica ativo enquanto a gaveta está aberta; com o teclado virtual aberto, sai junto com a faixa de avisos (C.3) | `<nav aria-label="Navegação principal">` (uma só navegação principal visível por faixa); telas são links com `aria-current="page"`; Rolagens e Ir para são botões com `aria-haspopup="dialog"` e `aria-expanded`; nomes "Rolagens, último resultado 18" e "Arquivo, 4 fichas" |
+| Trilho lateral (paisagem, altura ≤500) | Mesmo papel da navegação inferior quando a altura não comporta base e cabeçalho | Os mesmos itens empilhados, 72 px de largura + `safe-area-inset-left`, itens de 56 px com rótulo | Como a navegação inferior; o traço do ativo fica à esquerda; com o teclado aberto, fica (não ocupa altura) | Como a navegação inferior |
+| Abas da ficha | Trocar de página na ficha: camada 2 do celular e topo da coluna de abas no desktop | 44 px; rótulo `--t-controle`; rolagem horizontal com `--sombra-continua` de 16 px na borda; contagem de condições em Combate | Ativa: texto `papel` e sublinhado de 3 px em `--acento`; inativa `papel-3`; a ativa é trazida para a vista a cada troca; hover realça só o texto | APG Tabs com ativação automática: `role="tablist"` (`aria-label="Páginas da ficha"`), `aria-selected`, `aria-controls`, tabindex móvel, ←/→ circulares, Home/End; `aria-keyshortcuts` com o número da página; nome com contagem ("Combate, 2 condições") |
+| Ir para | Achar e executar página, seção, ação, perícia ou ajuste pelo nome (A.6) | Campo de busca com ícone; lista agrupada; entrada de 48 px (toque) / 36 px (mouse) com nome, grupo e tecla (`<kbd>`) | Entrada ativa (setas ou hover): `--estado-selecionado` e fio de 2 px em acento à esquerda; sem resultado: estado vazio de B.9.12 com "Limpar busca"; entrada que não vale nesta ficha (ex.: Alterações de NEX sem a regra) não aparece | APG Combobox + listbox: `role="combobox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`; grupos `role="group"` com rótulo; contagem de resultados anunciada (B.9.12); Esc limpa e depois fecha |
+| Ações da ficha | Ferramentas raras da ficha aberta (A.5) | Desktop: menu sob o botão, itens de 36 px; celular e tablet: a mesma lista em gaveta (B.9.7), linhas de 52 px com ícone, nome e estado ("Tema da ficha · Neutro", "Regras opcionais · 1 ligada"); grupos Compartilhar e exportar · Esta ficha · Arquivo; Excluir com texto e ícone em `--erro` | Item ativo do menu (setas ou hover): `--estado-selecionado`; o botão "Ações da ficha" fica pressionado (`aria-expanded="true"`) enquanto o menu está aberto; na ficha compartilhada só aparecem Salvar uma cópia e Sair | Desktop: APG Menu Button (`aria-haspopup="menu"`, `role="menu"`/`menuitem`, setas, Home/End, Esc devolve o foco ao botão); celular e tablet: Dialog (B.9.7) com botões comuns |
+| Filtros | Seleção única (classe no Arquivo, elemento em Rituais) e alternâncias (Só treinadas, Por atributo) | Chips de 32 px (mouse) / 44 px (toque), `--raio-pilula`, borda de 1 px `linha-2`; quando a fileira rola, `--sombra-continua` na borda | Ligado: fundo `--estado-selecionado` e borda de 2 px em acento (a espessura muda junto com a cor) | Seleção única = APG Radio Group (`role="radiogroup"`/`radio`, `aria-checked`, setas); alternância = botão com `aria-pressed`; a contagem resultante é anunciada (B.9.12) |
+| Cena | As quatro ações da rodada no topo de Combate | Passar rodada, Fim da cena, Novo turno e Descansar como botões secundários (B.9.1), em linha no desktop e em grade 2×2 no celular | Os de B.9.1; Descansar abre o diálogo; nenhum fica desabilitado | `role="group" aria-label="Cena"`, sem setas, para não esconder o Tab (`referencias-ui.md`); Descansar com `aria-haspopup="dialog"` |
 
 #### B.9.7 Diálogos e gavetas (base `.dialogo`)
 - **Uso e apresentação.** Um só componente `<dialog>` aberto por `abrirDialogo` (D1, D2), com três apresentações escolhidas por classe modificadora e faixa:
@@ -519,7 +535,7 @@ Cada padrão: **uso · anatomia · estados · a11y**. "Um componente por padrão
 | Escolher (livro) e painel de lista (`OP.uiSeletor`) | tela cheia | janela | G |
 | Regras opcionais, Fontes | tela cheia | janela | G |
 | Aparência, Sobre, Conta, Compartilhar ficha, Ajuda de teclado | tela cheia | janela | M |
-| Balão Legenda | vira texto curto nos filtros de Perícias (O-15); balão só no desktop | balão | — |
+| Balão Legenda | vira texto curto nos filtros de Perícias (O-15); balão só no desktop | balão (B.9.14) | — |
 
 - **Anatomia.** Cabeçalho preso: título H2 (display `--t-titulo-bloco`) e Fechar (botão de ícone 44 px) **sempre no canto superior direito**. Corpo: a única área que rola (`overscroll-behavior: contain`). Rodapé de ações preso (Cancelar à esquerda, ação principal à direita; no celular, ação principal em largura cheia acima de Cancelar). Gaveta: cantos de cima `--raio-4`, alça decorativa de 36×4 px (`aria-hidden`), altura até 85dvh, `padding-bottom: env(safe-area-inset-bottom)`, arrastar para baixo opcional (o Fechar sempre existe). Tela cheia: `100dvh` (fallback `100vh`), cabeçalho e rodapé presos.
 - **Estados.** Abrindo (gaveta sobe com `translateY`, janela com opacidade e escala 0,98→1; `--dur-3`, `--curva-saida`) · aberto · fechando (`--dur-saida`, `--curva-recolher`) · com teclado virtual (rodapé acima do teclado, C.3) · erro (aviso em linha no topo do corpo, D3).
@@ -529,31 +545,42 @@ Cada padrão: **uso · anatomia · estados · a11y**. "Um componente por padrão
 - **Uso.** Texto, número, seleção (seletor próprio), área de texto, caixa de seleção, rádio, interruptor (Modo livre, regras).
 - **Anatomia.** Rótulo **sempre visível** (mono `--t-rotulo` acima, ou sans à esquerda em linhas de tabela); campo 44 px (toque) / 36 px (mouse); texto `--t-campo`; fundo `--campo-fundo`, borda `linha-2`, `--raio-1`; ajuda em `--t-pequeno` `papel-3`; erro em `--erro` com ícone e "Aviso:". Passo numérico: [−] valor [+] com botões de 44 px no toque.
 - **Estados.** Padrão · hover (borda `linha-3`) · foco (anel B.5 e borda de acento) · preenchido · inválido (`aria-invalid="true"`, borda e mensagem por `aria-describedby`) · desabilitado · somente leitura (sem borda, texto `papel-2`).
-- **A11y e teclado virtual.** `inputmode`: inteiros sem sinal (rodadas, munição, quantidade, quantia de dano) `inputmode="numeric"`; inteiros com sinal (Outros, bônus) `type="number"` sem `inputmode` (o iOS mostra o sinal de menos) mais os botões −/+; fórmula de dados `inputmode="text"`, `autocapitalize="off"`, `autocorrect="off"`, `spellcheck="false"`; busca `type="search"` com `enterkeyhint="search"`; nomes `autocomplete="off"`. Placeholder nunca substitui rótulo (P-14).
+- **A11y e teclado virtual.** `inputmode`: inteiros sem sinal (rodadas, munição, quantidade, quantia de dano) `inputmode="numeric"`; inteiros com sinal (Outros, bônus) `type="number"` sem `inputmode` (o iOS mostra o sinal de menos) mais os botões −/+; fórmula de dados `inputmode="text"`, `autocapitalize="off"`, `autocorrect="off"`, `spellcheck="false"`; busca `type="search"` com `enterkeyhint="search"`; campos de uma linha que salvam sozinhos (Jogador, nome, NEX, quantias) com `enterkeyhint="done"`; nomes `autocomplete="off"`. Placeholder nunca substitui rótulo (P-14).
 
 #### B.9.9 Ícones
-- **Família única:** o sprite de `index.html:44-76` (traço de 1,5 px na grade de 20, `currentColor`); os glifos de elemento continuam preenchidos (exceção documentada). As setas inline do dock saem com o dock; o X inline vira `#ic-fechar`. Tamanhos: 16 (dentro de botão), 20 (navegação, botão de ícone), 24 (destaque). Sem emoji.
+- **Uso.** O ícone acompanha texto em botões, itens de navegação, selos de estado e títulos de grupo. Ícone sozinho só nos casos de B.9.2 (Fechar, Remover, −/+, rolar numa linha) e nas marcas de perícia, sempre com texto equivalente. Sem emoji e sem ícone decorativo solto.
+- **Anatomia.** Família única: o sprite de `index.html:44-76` (traço de 1,5 px na grade de 20, `currentColor`); os glifos de elemento continuam preenchidos (exceção documentada). As setas inline do dock saem com o dock; o X inline vira `#ic-fechar`. Tamanhos: 16 (dentro de botão), 20 (navegação, botão de ícone), 24 (destaque). Sem emoji.
+- **Estados.** O ícone não tem estado próprio: herda `currentColor` do controle (repouso `papel-3` ou `papel-2`; hover e foco `papel`; ativo e selecionado em acento; desabilitado pela opacidade do controle; Remover e Excluir em `--erro` também em repouso). Carregando: só o glifo de progresso gira, parado em movimento reduzido (B.9.1). Em alto contraste e `forced-colors`, `currentColor` segue a cor do sistema e os glifos preenchidos de elemento mantêm a forma.
 - **A11y.** Ícone decorativo `aria-hidden="true" focusable="false"`; ícone sozinho como controle só com nome acessível (B.9.2). Ícones de estado das perícias (capelo, cadeado, maleta, fita, "T", "V") ganham texto equivalente oculto na linha e legenda visível nos filtros (P-17).
 
 #### B.9.10 Indicadores
-- **Selo** (chip-seal: `cond.`, `alt.`, `20 natural`, `CRÍTICO`): mono 12 px caixa alta, `--raio-1`, borda na cor do estado; texto, nunca só cor.
-- **Contador / pendência:** pílula mínima 18×18 px, texto 12 px (hoje 10 px, P-13).
-- **Barra de vital:** 3–4 px, sempre com o valor em texto ao lado; zerado troca a barra pela palavra "zerado"; Morrendo mostra "Morrendo n/3" em `--erro` com ícone.
-- **Status de salvamento:** ponto `--raio-circulo` de 8 px + texto (P-27).
-- **Estado de condição:** ícone `ic-estado-0..3` + texto ("Saúde: Machucado").
-- **Carimbo e registro:** só na capa (Agente) e no cartão "Em uso" do Arquivo.
-- **Indicador de continuação:** `--sombra-continua` em zona e faixa de abas que rolam.
 
-#### B.9.11 Avisos (toasts) e faixas
-- **Uso.** Confirmações (exportado, duplicado, excluído com Desfazer), avisos e erros; o resultado de rolagem no celular é uma variante.
-- **Lugar.** Celular e tablet: **faixa reservada acima da navegação inferior** (ou do rodapé da gaveta, se houver), largura cheia menos gutter; a página termina com folga da mesma altura e `scroll-padding-bottom` a inclui, então o fim do conteúdo e o elemento focado nunca ficam cobertos; nunca sobre o cabeçalho preso. Desktop: o resultado de rolagem **não é aviso** (vai para o Último resultado, no fluxo); os demais avisos aparecem no topo da coluna de resultado (C ou D; na Central e no Arquivo, canto superior direito abaixo da barra), nunca sobre as colunas A e B.
-- **Anatomia.** Ícone de tipo + texto (prefixo "Aviso:" ou "Erro:") + ação opcional (Desfazer) + Fechar de 44 px no toque (hoje 32 px, P-09). Aviso de rolagem: nome do teste, total em `--t-vital`, dados e fórmula em mono, selo CRÍTICO/FALHA, botão "Histórico" (abre a gaveta Rolagens na entrada mais recente) e Fechar.
-- **Estados.** Entrando (`translateY(8px)`→0 + opacidade, `--dur-2`) · visível (ok 4,5 s, aviso 6,5 s, erro 8 s, como hoje; o de rolagem fica até a próxima rolagem ou 8 s) · pausado (com foco, hover ou toque) · saindo (`--dur-saida`). Máximo de 2 visíveis no celular e 3 no desktop.
-- **A11y.** Região `role="status" aria-live="polite"` (erros persistentes de gravação em `role="alert"`); o anunciador único (`OP.uiApp.anunciar`) continua lendo o resultado de rolagem; foco nunca é roubado.
+| Indicador | Uso | Anatomia | Estados | A11y |
+|---|---|---|---|---|
+| Selo (chip-seal) | Marcar estado ou condição de um valor ou cartão: `cond.`, `alt.`, `20 natural`, `CRÍTICO`, `EQUIPADA`, custo ("2 PE") | Mono 12 px em caixa alta, `--raio-1`, 20 px de altura, borda na cor do estado; texto sempre, nunca só cor | Neutro (`linha-2`), ok, aviso, erro, crítico (`--cor-carimbo`); não é interativo (sem hover nem foco) | Lido em linha com o valor; abreviação ("cond.", "alt.") com o termo inteiro em texto oculto (`.visualmente-oculto`) |
+| Selo do último total (item Rolagens) | Último total a 0 toque na navegação, também enquanto a faixa de avisos mostra um aviso | Mono 12 px 600, altura mínima 18 px, no canto superior direito do ícone de Rolagens | Sem rolagem na sessão: some; total: pílula `--raio-pilula` com borda `linha-2`; crítico: cantos retos (`--raio-1`) e borda de 2 px em `--cor-carimbo`; falha: cantos retos e borda de 2 px tracejada em `--erro` (a forma muda em cada estado, não só a cor) | `aria-hidden`; o conteúdo entra no nome do botão: "Rolagens, último resultado 20, crítico" |
+| Contador e pendência | Quantidade que pede atenção ou orienta: pendências do Editar, condições em Combate, fichas no Arquivo, Verificações | Pílula mínima 18×18 px, texto 12 px mono 600 (hoje 10 px, P-13), `--raio-pilula`; pendência em acento, contagem em `linha-2` | 0: some (nunca mostra "0"); 1 a 99; 100 ou mais: "99+"; sem estado próprio (o controle que o contém tem os de B.9.1) | `aria-hidden`; a contagem entra no nome depois do texto visível: "Editar atributos, 1 pendência", "Combate, 2 condições", "Arquivo, 4 fichas", "Verificações, 2 pendentes" |
+| Barra de vital | Proporção atual/máximo de PV, PE e SAN onde o valor aparece | 3 px sob o valor, dentro da célula-botão, na faixa do celular (cheia e compacta) e nos dois cabeçalhos de paisagem (P-15); 4 px no trilho do desktop e na gaveta ou janela do vital; trilho `linha-1`, preenchimento na cor do vital; o valor sempre em texto junto | Normal; baixo e crítico com a palavra junto da sigla ("BAIXO", "CRÍTICO", como hoje); zerado: a palavra "zerado" no lugar da barra; Morrendo: "Morrendo n/3" em `--erro` com `ic-estado-3`; variação por `transform: scaleX` (`--dur-3`; sem animação em movimento reduzido) | Barra `aria-hidden`; a informação está no nome do botão do valor ("PV baixo 31/72, ajustar"); "Morrendo n/3" na faixa não é região viva, porque o alerta já existe em Condições (`index.html:654`) |
+| Status de salvamento | Dizer se a ficha está guardada neste navegador | Ponto de 8 px (`--raio-circulo`) + texto mono `--t-rotulo`, na faixa de avisos (B.9.11) | Textos atuais (`js/ui-fichas.js:929-950`): "Salvo às 12:00", "Salvo em <data>" e "Salvo neste navegador" (ponto `--ok`); "Salvando…" (ponto `papel-3`; brilho curto ao terminar, nenhum em movimento reduzido); "Não salvo" (ponto `--erro`); ficha de link: o texto de `OP.nuvem.textoDoStatus()` | `role="status"` como hoje (`index.html:116`); o texto carrega o estado e o ponto só reforça (P-27) |
+| Estado de condição | Saúde e Sanidade em Combate | Ícone `ic-estado-0..3` + texto ("Saúde: Machucado"), borda na cor do nível | Níveis 0 a 3: ícone e palavra mudam juntos | Item da lista `#cond-estados` ("Estados atuais") com texto completo; Morrendo e Enlouquecendo mantêm `role="alert"` (`index.html:654, 673`) |
+| Carimbo e registro | Só na capa (Agente) e no cartão "Em uso" do Arquivo | Desenho atual do carimbo "Confidencial" e do código de registro | Fixo; "Em uso" só no cartão da ficha aberta | Carimbo decorativo (`aria-hidden`); "Em uso" e o código de registro são texto lido no cartão |
+| Indicador de continuação | Zona do desktop e faixa de abas ou de filtros que rolam | `--sombra-continua` de 16 px no lado que tem mais conteúdo | Aparece só no lado com conteúdo escondido; some no começo e no fim | Decorativo (pseudo-elemento); zona que rola por dentro sem controle focável recebe `tabindex="0"` e o nome da zona, para rolar pelo teclado |
+| Dica de tecla (`<kbd>`) | Atalho no botão Ir para, nas entradas do Ir para e na dica das abas | Mono 12 px, borda `linha-2`, `--raio-1`, 20 px de altura | Só com `(hover: hover) and (pointer: fine)`; não aparece no toque | `aria-hidden`; o atalho vai em `aria-keyshortcuts` do controle |
+
+#### B.9.11 Avisos e faixa de avisos
+- **Uso.** Um só lugar para a voz do sistema: status de salvamento (em repouso), confirmações (exportado, duplicado, removido ou excluído com Desfazer), avisos, erros, os persistentes no celular, no tablet e em paisagem (falha ao salvar, outra aba; no desktop eles ficam abaixo da barra, A.2) e, no celular, no tablet e em paisagem, o Último resultado de rolagem.
+- **Lugar.** A **faixa de avisos** é parte do quadro, como a navegação: tem altura constante, existe em todas as telas e **nenhum aviso aparece fora dela**. Celular e tablet: logo acima da navegação inferior, largura cheia; a base (faixa 44 + navegação 56 + `env(safe-area-inset-bottom)`) é fixa e a página termina com folga igual à base (`padding-bottom` e `scroll-padding-bottom`, A.9). Paisagem (altura ≤500): 44 px no pé da área de conteúdo, do trilho até `safe-area-inset-right`. Desktop: no pé da janela, largura cheia, 36 px (44 com `pointer: coarse`); a ficha ocupa `100dvh` menos a barra e a faixa, e Central e Arquivo terminam com a mesma folga; o resultado de rolagem fica no Último resultado da coluna, no fluxo, e não vai para a faixa. Com diálogo modal aberto, a faixa fica sob o fundo inerte, como hoje. Nenhum aviso sobre o conteúdo, sobre o cabeçalho preso ou sobre a navegação, em nenhuma faixa de largura.
+- **Anatomia.** Superfície sólida `--tinta-2`, fio `linha-2` do lado do conteúdo, `--z-aviso`, sem vidro e sem sombra sobre o conteúdo. **Repouso:** status de salvamento (B.9.10). Na ficha, no celular, no tablet e em paisagem, depois da primeira rolagem: Último resultado compacto (total em `--t-vital` mono, nome do teste em `--t-pequeno`, selo CRÍTICO, FALHA ou 20 NATURAL quando houver, botão "Histórico" de 44 px que abre a gaveta Rolagens na entrada mais recente) e, à direita, o status compacto em mono 12 em duas linhas ("Salvo" sobre "12:04"); dados e fórmula ficam na gaveta e no anúncio. **Aviso:** ocupa a faixa inteira; ícone de tipo + texto (prefixo "Aviso:" ou "Erro:") em até 2 linhas de `--t-pequeno` (o nome da ficha é o que corta, com reticência, nunca a ação; o texto inteiro vai ao anunciador) + ação opcional (Desfazer, Abrir) + Fechar de 44 px no toque (hoje 32 px, P-09) e 36 px com mouse. **Persistentes (celular, tablet e paisagem):** falha ao salvar mostra o título e [Backup de todas]; o detalhe fica no texto completo, no topo da página (A.5); outra aba mostra o texto e [Recarregar]; os dois ficam até resolver. No desktop a faixa mostra só o status ("Não salvo") e as faixas de estado ficam abaixo da barra.
+- **Estados.** Repouso (status ou Último resultado) · entrando (`translateY(8px)`→0 + opacidade dentro da faixa, `--dur-2`) · visível (ok 4,5 s, aviso 6,5 s, erro 8 s; com ação 10 s, como hoje) · pausado (com foco, hover ou toque dentro da faixa) · saindo (`--dur-saida`, volta ao repouso) · persistente (falha, outra aba; volta ao fim de cada aviso) · teclado aberto (a faixa sai junto com a navegação, C.3). **Um aviso por vez** (`MAXIMO_AVISOS`, `js/ui-app.js:26`, passa de 3 a 1): o novo substitui o anterior, exceto um aviso com ação, que só é substituído por outro com ação (os demais são só anunciados). No celular, uma rolagem substitui um aviso sem ação; durante um aviso com ação, o resultado sai da faixa com `hidden` (nenhum controle fica por baixo) e o total segue no selo de Rolagens.
+- **A11y.** Região de avisos `role="status" aria-live="polite"`; falha de gravação em `role="alert"`, como hoje (`index.html:130`); o anunciador único (`OP.uiApp.anunciar`) lê o resultado de rolagem; o foco nunca é roubado; na ordem do DOM a faixa vem depois do conteúdo e antes da navegação, então o Tab chega à ação do aviso sem atravessar a página; pausa com foco (WCAG 2.2.1); `scroll-padding-bottom` igual à base garante foco não encoberto (2.4.11).
+- **Aceite (medido em 320×568, 390×844, 844×390, 1024×768 e 1440×900).** (1) O retângulo de cada aviso visível está contido no da faixa de avisos. (2) A faixa tem a mesma altura e a mesma posição com e sem aviso (diferença 0 px). (3) **Nenhum controle interativo sob um aviso visível:** o conjunto de controles cujo centro `document.elementFromPoint` devolve é o mesmo antes e durante o aviso, com a página no topo, no meio e no fim; e nenhum controle da própria faixa fica por baixo do aviso (o resultado sai com `hidden`). (4) Nenhum controle focado fica sob a base (2.4.11).
 
 #### B.9.12 Listas longas (Perícias, Escolher, Ir para, Histórico)
-- **Anatomia.** Busca no topo (campo B.9.8) · filtros (B.9.6) · agrupamento · linhas de 52 px (toque) / 36 px (mouse) · estado vazio com texto e ação ("Nenhuma perícia com esse nome. Limpar busca").
+- **Uso.** Listas que passam de uma tela e se consultam no jogo ou na preparação: Perícias e Editar perícias, Escolher do livro e painel de lista (`OP.uiSeletor`), Ir para, Histórico de rolagens e cartões do Arquivo.
+- **Anatomia.** Busca no topo (campo B.9.8) · filtros (B.9.6) · contagem de resultados (mono 12, `papel-3`, ao lado dos filtros: "8 de 28 perícias") · agrupamento · linhas de 52 px (toque) / 36 px (mouse) · estado vazio com texto e ação ("Nenhuma perícia com esse nome. Limpar busca").
 - **Perícias.** Filtros "Todas · Treinadas" e alternância "Por atributo" (agrupa em AGI, FOR, INT, PRE, VIG com cabeçalho mono; estado de tela, não salvo); legenda dos ícones como texto curto nos filtros. O editor de perícias usa a mesma lista com a mesma busca, e a caixa "Conc." vira interruptor com rótulo visível de 44 px (P-10).
+- **Estados.** Completa · filtrada (contagem visível) · sem resultado (estado vazio; "Limpar busca" limpa o campo) · linha em hover (só `hover: hover`: `--estado-hover` e botão de rolar em acento) · linha com foco (anel no controle focado; a linha não é focável sozinha) · linha escolhida (Escolher e Ir para: `--estado-selecionado` + `--anel-selecao`) · carregando (Escolher do livro com Worker: "Carregando…" no lugar das linhas, `aria-busy="true"` na lista).
+- **A11y.** Semântica: Perícias continua `<table>` com cabeçalhos de coluna (`index.html:572`), e "Por atributo" agrupa em `<tbody>`, cada um com uma linha de cabeçalho `<th scope="rowgroup">`; Histórico, Escolher e cartões do Arquivo são listas (`<ul>`/`<ol>` ou o `role="list"` que já existe); Ir para é listbox (B.9.6). Contagem: uma região `role="status"` por lista com busca, ao lado do campo, com o mesmo texto visível ("8 de 28 perícias", "Nenhuma perícia com esse nome"), atualizada 500 ms depois da última tecla e a cada filtro (WCAG 4.1.3). Foco: ao digitar ou filtrar, o foco fica no campo ou no filtro acionado e nunca pula para a lista; Tab segue para os filtros e depois para a primeira linha; "Limpar busca" devolve o foco ao campo; "Limpar histórico" leva o foco ao título do Histórico; ao remover uma linha, o foco vai para a linha seguinte (a anterior, se era a última; o título da lista, se ela ficou vazia).
 - **Regra.** Nenhuma rolagem aninhada: no celular a lista rola com a página (ou com o corpo do diálogo); no desktop rola a zona, e a página não rola.
 
 #### B.9.13 Animações e transições
@@ -568,6 +595,12 @@ Cada padrão: **uso · anatomia · estados · a11y**. "Um componente por padrão
 | Aviso | `translateY(8px)`→0 + opacidade | `--dur-2` | fade |
 | Realce do Ir para | Anel de acento que some | 600 ms | nenhum |
 | Hover/foco | Cor, borda | `--dur-1` | igual |
+
+#### B.9.14 Dica e balão (pop-ups não modais)
+- **Uso.** **Dica** (tooltip): texto curto que repete o nome de um botão de ícone ou mostra a tecla de atalho, só com ponteiro fino e no foco por teclado; nunca carrega informação que só ela tenha (P-24). **Balão** (toggletip): conteúdo curto, aberto por clique ou toque, que explica algo da tela; hoje só a Legenda das perícias no desktop (no celular ela vira texto nos filtros, B.9.7). A dica substitui o `title` nos botões de ícone; onde ela entra, o `title` sai, para não haver duas.
+- **Anatomia.** Dica: `--superficie-elevada`, borda `linha-2`, `--raio-1`, `--t-micro` sans, uma linha de até 32 caracteres, a 8 px do gatilho, acima por padrão e abaixo quando não cabe; nunca cobre o próprio gatilho; é filho do gatilho (elemento ou pseudo-elemento), para que passar o ponteiro sobre ela mantenha o hover. Balão: `--superficie-elevada`, `linha-2`, `--raio-3`, `--sombra-3`, padding `--e3`, até 40ch, ancorado ao gatilho e a 8 px da borda da tela; sem controles dentro.
+- **Estados.** Dica: oculta → visível 400 ms depois de o ponteiro parar no gatilho, e na hora com foco de teclado (`:focus-visible`) → continua visível enquanto o ponteiro estiver no gatilho ou sobre a própria dica e enquanto o foco estiver no gatilho → some com Esc (sem mover foco nem ponteiro), ao sair o ponteiro (100 ms de tolerância) ou o foco; no toque não existe. Balão: fechado → aberto (gatilho com `aria-expanded="true"` e estado pressionado de B.9.1) → fecha com novo clique no gatilho, Esc (o foco volta ao gatilho) ou clique fora; não fecha por tempo nem ao mover o ponteiro.
+- **A11y (WCAG 1.4.13).** Dispensável (Esc), sobrevoável (o ponteiro passa do gatilho para a dica sem que ela suma) e persistente (nada some por tempo). Dica: quando repete o nome acessível, fica `aria-hidden="true"` (sem leitura dupla); quando acrescenta algo, é `role="tooltip"` ligada por `aria-describedby`; a tecla vai em `aria-keyshortcuts`. Balão: `<details>/<summary>` nativo, como a Legenda hoje (`index.html:563`), ou botão com `aria-expanded` e `aria-controls`; Esc e clique fora pelo contrato D10 (`js/ui-paginas.js:441`).
 
 ### B.10 Duplicatas → um componente
 
@@ -593,7 +626,7 @@ Cada padrão: **uso · anatomia · estados · a11y**. "Um componente por padrão
 
 ### B.11 O que o DESIGN.md e o design.json precisam receber (etapa 01)
 
-Piso de rótulo 11 → 12 px e tracking máximo 0,12em; escala tipográfica de B.2; meios passos de espaço e papéis; `--raio-circulo`; sombras novas e foco por `outline`; z-index; `--dur-3` 280 e `--dur-saida`; cortes de B.8 (o design.json lista 1480/1199/1023/719/380, desatualizado); seção "Navigation" reescrita (navegação inferior, abas, Ir para, Ações da ficha); "Regras opcionais" como botão rotulado (sai a exceção de `DESIGN.md:301`); layout da ficha por faixa (C.2); diálogos (B.9.7); avisos (B.9.11). Os "Named Rules" ficam todos.
+Piso de rótulo 11 → 12 px e tracking máximo 0,12em; escala tipográfica de B.2; meios passos de espaço e papéis; `--raio-circulo`; sombras novas e foco por `outline`; z-index; `--dur-3` 280 e `--dur-saida`; cortes de B.8 (o design.json lista 1480/1199/1023/719/380, desatualizado); seção "Navigation" reescrita (navegação inferior, abas, Ir para, Ações da ficha); "Regras opcionais" como botão rotulado (sai a exceção de `DESIGN.md:301`); layout da ficha por faixa (C.2); diálogos (B.9.7); faixa de avisos (B.9.11); dica e balão (B.9.14). Os "Named Rules" ficam todos.
 
 ---
 
@@ -610,9 +643,11 @@ Piso de rótulo 11 → 12 px e tracking máximo 0,12em; escala tipográfica de B
 | Desktop largo | 1280×800, 1440×900 | 3 colunas |
 | Amplo | 1920×1080, 2560×1440 | 4 colunas, largura máxima 1760 px |
 
+Viewports com as barras do navegador (altura visível, B.8): 390×664, 375×548 e 320×460 em retrato e 844×340 em paisagem. Entram no orçamento C.4 e na verificação das consultas de altura.
+
 ### C.2 Desktop (≥1024)
 
-- **Multi-painel.** A ficha ocupa `100dvh` menos a barra; a página não rola; cada coluna rola por dentro com `--sombra-continua` no topo e no pé quando há mais conteúdo (P-32). Grade:
+- **Multi-painel.** A ficha ocupa `100dvh` menos a barra e a faixa de avisos; a página não rola; cada coluna rola por dentro com `--sombra-continua` no topo e no pé quando há mais conteúdo (P-32). Grade:
   - 1024–1279: `minmax(320px, 0.9fr) minmax(0, 1.6fr)`; faixa do agente cobre as duas colunas.
   - 1280–1599: `minmax(300px, .9fr) minmax(330px, 1fr) minmax(400px, 1.35fr)` (a de hoje); faixa do agente cobre A e B; C começa no topo com o Último resultado.
   - ≥1600: `minmax(320px, .9fr) minmax(340px, 1fr) minmax(440px, 1.4fr) minmax(320px, .8fr)`; D = Rolagens.
@@ -620,11 +655,11 @@ Piso de rótulo 11 → 12 px e tracking máximo 0,12em; escala tipográfica de B
 - **Coluna A (Resumo).** Atributos (fileira de d20; o mostrador do pentagrama segue a regra atual de telas altas), Vitais (trilho com −/+ de 32 px, "PE no turno 0/8" com Novo turno ao lado, sem desalinhar o cartão PE, P-15), derivados como botões-leitura, Defesa e testes. Ficha sem classe: chamada "Escolha a classe para calcular os vitais" no lugar dos vitais (P-29).
 - **Coluna B (Perícias).** Busca, filtros e Editar presos no topo da zona (`--z-preso-local`); linhas de 36 px; total e botão de rolar alinhados sem sobrepor a fórmula (P-14).
 - **Atalhos.** A.8; dicas visíveis no botão Ir para e nas abas.
-- **Hover.** Linhas de perícia e de teste realçam no hover e mostram o botão de rolar em acento; cartões clicáveis ganham `--sombra-2`; dicas de botões de ícone no hover e no foco. Nada novo só por hover.
+- **Hover.** Linhas de perícia e de teste realçam no hover e mostram o botão de rolar em acento; cartões clicáveis ganham `--sombra-2`; dicas de botões de ícone no hover e no foco (B.9.14). Nada novo só por hover.
 - **Densidade.** Controles de 32–36 px, linhas de 36 px, corpo 15 px; com `pointer: coarse` (notebook com toque), 44 px.
 - **Largura máxima.** Central e Arquivo: 1440 px (`--largura-app`, fica). Ficha: 1760 px centralizada; acima disso, margens de `--tinta-1`. Tipografia não cresce além do máximo dos `clamp()`.
-- **Central.** Herói em duas colunas (texto e ações à esquerda, bússola de 280 px à direita); H1 até 72 px; ações logo abaixo do texto; "Situação do arquivo" vira rodapé de uma linha com Backup de todas e Fontes (O-12).
-- **Arquivo.** Barra de ações, busca, filtros e ordenar numa linha; cartões de agente em grade de 3 colunas (≥1280) ou 2 (1024–1279), com anatomia de pasta (aba, registro, carimbo "Em uso"); ações rotuladas no hover e no foco e sempre no toque.
+- **Central.** Herói em duas colunas (texto e ações à esquerda, bússola de 280 px à direita); H1 até 72 px; ações logo abaixo do texto; "Situação do arquivo" vira rodapé de uma linha com Backup de todas e Fontes (O-12), seguido do aviso legal (A.5).
+- **Arquivo.** Barra de ações, busca, filtros e ordenar numa linha; cartões de agente em grade de 3 colunas (≥1280) ou 2 (1024–1279), com anatomia de pasta (aba, registro, carimbo "Em uso"); ações Abrir · Duplicar · Exportar · Excluir **sempre visíveis e rotuladas**, com mouse ou com toque (nada depende de hover; C.6.2); aviso legal no rodapé, depois do último cartão (A.5).
 
 ### C.3 Celular (≤767): reconstrução, diretriz por diretriz (PROMPT §8 C)
 
@@ -632,36 +667,59 @@ Piso de rótulo 11 → 12 px e tracking máximo 0,12em; escala tipográfica de B
 |---|---|---|
 | Navegação inferior 3–5 destinos com rótulo, na zona do polegar | Central · Arquivo · Ficha · Rolagens · Ir para (3 sem ficha) | 56 px + safe area; itens ≥64 px de largura; rótulo 12 px |
 | Ficha: abas ou segmentado fixo, rolável, mais "Ir para"; sem pager | Faixa de abas presa (camada 2) + Ir para na navegação; pager e setas saem | Abas de 44 px; aba ativa sempre na vista |
-| Vitais sempre visíveis, compactos, ±1 sem sair da tela | Camada 1: três células; linha de cima = botão do valor (abre a gaveta), linha de baixo = − e + de 44 px | Célula de 96 px (44 + 8 + 44); em retrato com altura ≤700 ou largura <360, uma linha de 44 px e ±1 pela gaveta; em paisagem, −/+ ao lado do valor numa linha só |
-| Cabeçalho ≤25% e ≤2 camadas | Só vitais e abas ficam presos; Último resultado e faixa do Inventário deixam de ser presos; barra superior rola | C.4 |
-| Rolagem em aviso/gaveta, histórico a 1 toque, nada cobrindo | Aviso de rolagem na faixa reservada (B.9.11) com "Histórico"; Rolagens na navegação com o último total | 1 toque para o histórico em qualquer momento |
+| Vitais sempre visíveis, compactos, ±1 sem sair da tela | Camada 1: três células; linha de cima = botão do valor (abre a gaveta), linha de baixo = − e + de 44 px | Célula de 96 px (44 + 8 + 44). Forma compacta quando o cabeçalho cheio passa de 25% da altura visível (retrato <592, paisagem <368) ou com largura <360: uma linha de 52 px com células-botão de 44 px (valor e barra de 3 px) e ±1 pela gaveta. Em paisagem com altura ≥368, −/+ ao lado do valor numa linha de 48 px, barra de 3 px sob o valor |
+| Cabeçalho ≤25% e ≤2 camadas | Só vitais e abas ficam presos no topo; o Último resultado sai do cabeçalho para a faixa de avisos, na base; a faixa do Inventário deixa de ser presa; barra superior rola | C.4, contra a altura visível |
+| Rolagem em aviso/gaveta, histórico a 1 toque, nada cobrindo | Último resultado na faixa de avisos (B.9.11), de altura fixa, com "Histórico"; Rolagens na navegação com o último total; nenhum aviso fora da faixa | 1 toque para o histórico; aceite "nenhum controle interativo sob um aviso visível" (B.9.11) |
 | Modais → gaveta ou tela cheia | Tabela B.9.7 (aplicada a ≤767 de largura e ≤500 de altura) | Fechar sempre no canto superior direito, 44 px |
 | Listas longas com busca, filtro, agrupamento, sem rolagem aninhada | B.9.12; Perícias e Editar perícias com a mesma busca | — |
-| Formulários: inputmode, confirmar acima do teclado, dvh/svh, visualViewport, safe area | B.9.8 para teclados; rodapé preso nos diálogos; `--vv-altura` atualizado por `visualViewport.resize` (iOS); `interactive-widget=resizes-content` na meta viewport (Chrome Android); `100dvh` com fallback `100vh`; `viewport-fit=cover` já existe (`index.html:5`) | Nenhum campo coberto pelo teclado (aceite da 04b) |
+| Formulários: inputmode, confirmar acima do teclado, dvh/svh, visualViewport, safe area | B.9.8 para teclados; rodapé preso nos diálogos; `--vv-altura` e `--vv-topo` atualizados por `visualViewport` (iOS e Android); `interactive-widget=resizes-visual` na meta viewport (o padrão do Chrome Android, declarado: o teclado encolhe só a área visível, como no iOS, e as consultas de altura não mudam ao digitar); `100dvh` com fallback `100vh`; `viewport-fit=cover` já existe (`index.html:5`) | Nenhum campo coberto pelo teclado; com campo da página, regra "Teclado aberto" abaixo (aceite da 04b) |
 | Alvos ≥44×44 com ≥8 px | Tokens de altura de toque e `--gap-alvos` em todo grupo; corrigidos os casos da auditoria: Fechar do aviso, Escolher do seletor, Patente/Carga, "Conc.", botões da barra em 320 | Check `alvos <44` = 0 reais |
 | Nada depende de hover; gestos opcionais | Deslizar páginas e arrastar gaveta continuam opcionais; sempre há botão | — |
 | Paisagem e tablet explícitos | C.5 | — |
 
-**Primeira tela de cada página em 390×844** (cabeçalho preso 148 px + linha de identidade 56 px, rola; conteúdo útil a partir de y≈204 até y≈754): Resumo mostra atributos, derivados e os 4 testes; Perícias mostra busca e as 8 primeiras; Combate mostra a Cena e o primeiro ataque; Rituais mostra DT, PE no turno com Novo turno e o 1º círculo; Inventário mostra patente/carga e os primeiros itens com −/+ e Equipar.
+**Primeira tela de cada página em 390×844** (cabeçalho preso 148 px + linha de identidade 56 px, que rola; base de 134 px com a área segura; conteúdo útil de y≈204 a y≈710): Resumo mostra atributos, derivados e os 4 testes; Perícias mostra busca e as 6 primeiras; Combate mostra a Cena e o primeiro ataque; Rituais mostra DT, PE no turno com Novo turno e o 1º círculo; Inventário mostra patente/carga e os primeiros itens com −/+ e Equipar. **Em 390×664** (Safari com barras; base de 100 px; conteúdo de y≈204 a y≈564) cada página mostra o primeiro controle de jogo sem rolar: Resumo, os d20, os derivados e a primeira linha de testes; Perícias, a busca e 4 linhas; Combate, a Cena; Rituais, DT e PE no turno com Novo turno; Inventário, patente/carga e o primeiro item.
 
-### C.4 Orçamento do que fica preso (método único da auditoria)
+**Teclado aberto num campo da página** (Biografia, Jogador e NEX em Agente, formulário de ataque ou item aberto no lugar, busca de Perícias e as demais buscas):
+- **Quando.** `html[data-teclado="aberto"]` enquanto um campo de texto (input de texto, número ou busca; textarea) tem foco **e** a altura visível (`visualViewport.height`) está ≥150 px abaixo da referência, que é a altura visível guardada sem campo focado (no carregamento e a cada mudança de orientação). Sai ao perder o foco ou quando a diferença cai abaixo de 150 px. Teclado físico não muda a altura visível e não liga o estado.
+- **O que sai.** A base inteira (faixa de avisos e navegação inferior; em paisagem o trilho fica, porque não ocupa altura) e as **duas** camadas presas do cabeçalho, que passam a rolar com a página. Avisos seguem no anunciador e voltam à faixa ao fechar o teclado, se ainda estiverem no prazo. Motivo: com o teclado, a viewport de layout não encolhe (iOS; Chrome Android com `interactive-widget=resizes-visual`), então o que fica preso nela cai atrás do teclado ou fora da área visível quando o navegador desloca a vista; soltar tudo dá a altura visível inteira ao campo.
+- **Rolagem.** `scroll-padding-top` e `scroll-padding-bottom` passam a 8 px; depois de cada `visualViewport.resize`, o campo focado é trazido para a vista com `scrollIntoView({ block: 'nearest' })`.
+- **Confirmar.** Os campos da página salvam sozinhos e não ganham botão: a confirmação é a tecla do teclado (`enterkeyhint="done"` nos de uma linha, `"search"` nas buscas; a textarea mantém Enter para nova linha e o teclado fecha pelo controle do sistema). Cartão em edição no lugar (ataque, ritual, item, aliado, rival, condição personalizada): a linha de título do cartão (nome e Concluir, B.9.3) fica presa dentro do próprio cartão com `position: sticky; top: var(--vv-topo)` enquanto ele está na vista, e os campos do cartão têm `scroll-margin-top` igual à altura dessa linha (52 px), então o foco nunca fica sob ela.
+- **Quem usa `--vv-altura` e `--vv-topo`** (atualizados em `visualViewport` `resize` e `scroll`, uma vez por quadro): a gaveta, presa à base da área visível (`top: calc(var(--vv-topo) + var(--vv-altura))` com `translate: 0 -100%`, altura até `min(85dvh, var(--vv-altura) - 8px)`); a tela cheia (`top: var(--vv-topo)`, `height: var(--vv-altura)`, fallback `100dvh`); por isso o rodapé preso dos diálogos fica acima do teclado; e a linha de título do cartão em edição. Nada mais da página usa essas variáveis.
+- **Aceite (medido em 320×568 e 390×844, com o teclado simulado pela redução da altura visível: teclados de referência de 253 e 336 px, áreas visíveis de 315 e 508 px, e `data-teclado="aberto"`).** (1) Nenhum elemento `fixed` ou `sticky` com altura visível fora de diálogo e da linha de título do cartão em edição. (2) O campo focado inteiro dentro da área visível. (3) A ação de confirmar inteira na área visível: Dano e Cura ao lado da Quantia na gaveta do vital, Concluir no rodapé de Editar perícias, Concluir na linha de título do ataque e do item em edição, a primeira entrada do Ir para, e `enterkeyhint` conferido em Jogador, NEX e na busca de Perícias. (4) Casos: Jogador e NEX (Agente), Histórico (Biografia), busca de Perícias, nome e dano do ataque em edição, quantidade do item em edição, Quantia do vital, busca do Ir para. Conta em 320×568: 315 px inteiros para o campo e o contexto (sem esta regra, 568 − 253 − 96 − 56 = 163 px).
 
-| Viewport | Cabeçalho preso | % da altura | Navegação | Total preso | Hoje (pior caso) |
-|---|---|---|---|---|---|
-| 320×568 (compacto) | 52 + 44 = 96 | 16,9% | 56 | 152 = 26,8% | 304 = 53,5% |
-| 360×740 | 104 + 44 = 148 | 20,0% | 56 | 204 = 27,6% | — |
-| 390×844 | 148 | 17,5% | 56 + 34 (safe area) | 238 = 28,2% | 239 no topo = 28% |
-| 430×932 | 148 | 15,9% | 56 + 34 | 238 = 25,5% | — |
-| 844×390 (baixo) | 48 + 44 = 92 | 23,6% | trilho lateral (0 de altura) | 92 = 23,6% | 208 = 53% |
-| 768×1024 | 56 + 44 = 100 | 9,8% | 64 | 164 = 16,0% | — |
-| 1024×768 | barra 56 | 7,3% | — | 7,3% | 376 = 49% |
+### C.4 Orçamento do que fica preso (método único da auditoria, contra a altura visível)
 
-Regras: cabeçalho ≤25% e ≤2 camadas em qualquer viewport; total preso ≤30% em retrato; faixas de estado e avisos nunca entram no cabeçalho.
+Método único (`DECISOES.md`): soma das alturas dos elementos presos, sem os intervalos, dividida pela altura **visível** da viewport (B.8). Base = faixa de avisos 44 + navegação inferior 56 + `env(safe-area-inset-bottom)`. Área segura inferior: 34 px em iPhone com indicador de início, só com as barras recolhidas ou na tela inicial; com a barra do Safari à mostra ela é 0, porque a barra cobre o indicador; aparelhos com botão de início (375×667, 320×568, iPad de 768×1024) têm 0. Cabeçalho cheio de retrato = 104 + 44 = 148; compacto = 52 + 44 = 96; paisagem cheio = 48 + 44 = 92; paisagem compacto = uma camada de 52.
+
+| Viewport | Forma | Cabeçalho preso | % da altura | Base | Total preso | Conteúdo livre | Hoje (pior caso, mesmo método) |
+|---|---|---|---|---|---|---|---|
+| 320×568 (captura) | compacta (estreito; 568 < 592) | 52 + 44 = 96 | 16,9% | 44 + 56 = 100 | 196 = 34,5% | 372 = 65,5% | 304 = 53,5% |
+| 320×460 (320×568 no Safari com barras) | compacta | 96 | 20,9% | 100 | 196 = 42,6% | 264 = 57,4% | 304 = 66,1% |
+| 375×548 (375×667 no Safari com barras) | compacta (548 < 592) | 96 | 17,5% | 100 | 196 = 35,8% | 352 = 64,2% | 304 = 55,5% |
+| 360×740 | cheia | 104 + 44 = 148 | 20,0% | 100 | 248 = 33,5% | 492 = 66,5% | — |
+| 390×664 (390×844 no Safari com barras) | cheia (664 ≥ 592) | 148 | 22,3% | 100 (área segura 0) | 248 = 37,3% | 416 = 62,7% | 304 = 45,8% |
+| 390×844 (barras recolhidas ou tela inicial) | cheia | 148 | 17,5% | 100 + 34 = 134 | 282 = 33,4% | 562 = 66,6% | 304 = 36,0% (239 no topo = 28%) |
+| 430×932 | cheia | 148 | 15,9% | 134 | 282 = 30,3% | 650 = 69,7% | — |
+| 844×390 (captura, paisagem) | paisagem cheia (390 ≥ 368) | 48 + 44 = 92 | 23,6% | faixa 44 (trilho lateral, 0 de altura) | 136 = 34,9% | 254 = 65,1% | 208 = 53,3% |
+| 844×340 (paisagem no Safari com barras) | paisagem compacta (340 < 368) | 52 | 15,3% | faixa 44 | 96 = 28,2% | 244 = 71,8% | 208 = 61,2% |
+| 768×1024 | tablet | 56 + 44 = 100 | 9,8% | 44 + 56 = 100 | 200 = 19,5% | 824 = 80,5% | — |
+| 1024×768, coluna B (a mais apertada) | desktop | barra 56 + faixa do agente (2 linhas) 104 + Último resultado 64 + abas 44 = 268 | não se aplica (regra 3) | faixa de avisos 36 | 304 = 39,6% | 464 = 60,4% | 376 = 49% (livre 392 = 51%) |
+| 1024×768 com toque (`pointer: coarse`) | desktop | 56 + 120 + 72 + 44 = 292 | não se aplica | faixa de avisos 44 | 336 = 43,8% | 432 = 56,3% | — |
+
+"Hoje" usa os px medidos na Fase 0 (vitais 114, Último resultado 52, faixa do Inventário 73, dock 65; em paisagem, 208; em 1024×768, 376) sobre a altura de cada linha.
+
+Regras:
+1. **Cabeçalho preso ≤25% da altura visível e ≤2 camadas em ≤1023 px** (celular, paisagem e tablet), onde a página rola sob um cabeçalho preso, que é o caso das diretrizes de Mobile do PROMPT. A forma cheia vale quando cabe nos 25% (retrato ≥592, paisagem ≥368; B.8); abaixo disso, a compacta.
+2. **O teto de 30% para o total preso sai.** Ele não vem do PROMPT e, medido contra a altura visível, só se cumpriria tirando os −/+ do aparelho principal (390×664: 148 + 100 = 37,3%). No lugar fica um piso verificável: **conteúdo livre ≥55% da altura visível** em todo viewport desta tabela (no desktop, na coluna mais apertada). A proposta cumpre em todos (mínimo de 56,3% em 1024×768 com toque; no celular, 57,4% em 320×460); o desenho de hoje não cumpre no pior caso (320×568: 46,5%; 844×340: 38,8%).
+3. **Desktop (≥1024):** a página não rola e cada coluna rola por dentro; o quadro (barra, faixa do agente, Último resultado, abas e faixa de avisos) é o layout de aplicativo, não um cabeçalho sobre a página. Ele é medido pelo método único na coluna mais apertada e responde ao piso da regra 2; a regra dos 25% fica restrita a ≤1023.
+4. A faixa de avisos tem altura constante e entra no total; nenhum aviso aparece fora dela (B.9.11).
+5. Faixas de estado (ficha compartilhada; texto completo da falha ao salvar) ficam no fluxo e nunca entram no cabeçalho.
+6. Com o teclado virtual aberto num campo da página, nada fica preso (C.3).
 
 ### C.5 Paisagem e tablet
 
-- **Celular em paisagem (altura ≤500).** Trilho lateral à esquerda (5 itens empilhados com rótulo, 72 px + `safe-area-inset-left`); cabeçalho preso com vitais numa linha só (−/+ de 44 px ao lado de cada valor; cabe em 772 px úteis) e abas; diálogos seguem a tabela do celular (gaveta até 90% da altura, tela cheia para editores); Central com herói de uma linha (H1 40 px, ações ao lado), CTA acima da dobra (P-20).
-- **Tablet retrato (768–1023).** Estrutura do celular com: vitais numa linha (240 px por vital), abas quase todas visíveis, conteúdo em duas colunas onde há duas listas (Resumo: atributos + derivados à esquerda, testes à direita; Perícias em 2 colunas; Inventário e Habilidades em grade de 2), largura útil até 720 px; janelas centradas (M/G) em vez de gavetas, exceto Rolagens e Ações da ficha (gaveta).
+- **Celular em paisagem (altura ≤500).** Trilho lateral à esquerda (5 itens empilhados com rótulo, 72 px + `safe-area-inset-left`; 5 × 56 = 280 px cabem nos 340 px visíveis); faixa de avisos de 44 px no pé do conteúdo, do trilho até `safe-area-inset-right`. Largura útil: 844 − 72 do trilho − 47 − 47 das áreas seguras laterais = **678 px** (iPhone com entalhe; sem entalhe, 772). Cabeçalho preso pela altura visível (B.8): **≥368** (844×390), duas camadas de 92 px: vitais numa linha de 48 px com −/+ de 44 px ao lado de cada valor e barra de 3 px sob o valor (3 × 180 + 2 × 8 = 556 px, cabe em 678) e abas de 44 px; **<368** (844×340, Safari com barras), uma camada de 52 px com os vitais compactos à esquerda (3 × 104 + 2 × 8 = 328 px; valor e barra de 3 px; ±1 pela gaveta) e as abas roláveis no resto da linha (≈342 px, quatro abas visíveis). Diálogos seguem a tabela do celular (gaveta até 90% da altura, tela cheia para editores); Central com herói de uma linha (H1 40 px, ações ao lado), CTA acima da dobra (P-20).
+- **Tablet retrato (768–1023).** Estrutura do celular (base = faixa de avisos de 44 px + navegação de 56 px + área segura) com: vitais numa linha (240 px por vital), abas quase todas visíveis, conteúdo em duas colunas onde há duas listas (Resumo: atributos + derivados à esquerda, testes à direita; Perícias em 2 colunas; Inventário e Habilidades em grade de 2), largura útil até 720 px; janelas centradas (M/G) em vez de gavetas, exceto Rolagens e Ações da ficha (gaveta).
 - **Tablet paisagem e notebook pequeno (1024–1279).** Desktop de 2 colunas (C.2), com alvos de 44 px por `pointer: coarse`.
 
 ### C.6 Wireframes
@@ -673,8 +731,8 @@ Convenções: `[ ]` botão, `( )` selo ou contador, `====` barra, `>` abre cálc
 ```
 CELULAR 390×844                          DESKTOP 1440×900
 +--------------------------------------+ +----------------------------------------------------------------------------------+
-| (selo) Dossiê          * Salvo 12:00 | | (selo) Dossiê  Central  Arquivo (4)  Ficha: Marcos Valente  [Ir para... Ctrl K]   |
-| ORDEM PARANORMAL                     | |                                         * Salvo às 12:00   Conta Aparência Sobre |
+| (selo) Dossiê                        | | (selo) Dossiê  Central  Arquivo (4)  Ficha: Marcos Valente  [Ir para... Ctrl K]   |
+| ORDEM PARANORMAL                     | |                                                            Conta Aparência Sobre |
 +--------------------------------------+ +----------------------------------------------------------------------------------+
 | * ORDEM PARANORMAL RPG     (bússola) | | * ORDEM PARANORMAL RPG · 1ª EDIÇÃO                                 .-------.     |
 | Central de                  (88 px)  | | Central de Operações  (até 72 px, "Operações" em itálico ouro)    ( bússola )   |
@@ -693,7 +751,9 @@ CELULAR 390×844                          DESKTOP 1440×900
 | (RM) Rafael Moura ...             >  | |           [Backup de todas]  [Fontes]                                             |
 | SITUAÇÃO: 4 agentes · 48 KB · 10/10  | | Ferramenta de fã, não oficial. Nenhum texto do livro de regras é reproduzido aqui.|
 | [Backup de todas]  [Fontes]          | +----------------------------------------------------------------------------------+
-| Ferramenta de fã, não oficial. ...   |
+| Ferramenta de fã, não oficial. ...   | | Salvo às 12:00                    faixa de avisos, presa no pé da janela (36 px) |
++--------------------------------------+ +----------------------------------------------------------------------------------+
+| Salvo às 12:00                       |  faixa de avisos (44)
 +--------------------------------------+
 | [Central][Arquivo 4][Ficha][Rolagens 18][Ir para] |
 +--------------------------------------+
@@ -704,7 +764,7 @@ CELULAR 390×844                          DESKTOP 1440×900
 ```
 CELULAR 390×844                          DESKTOP 1440×900
 +--------------------------------------+ +----------------------------------------------------------------------------------+
-| (selo) Dossiê          * Salvo 12:00 | | barra superior (como C.6.1, "Arquivo" ativo)                                     |
+| (selo) Dossiê                        | | barra superior (como C.6.1, "Arquivo" ativo)                                     |
 +--------------------------------------+ +----------------------------------------------------------------------------------+
 | * REGISTROS DESTE NAVEGADOR          | | * REGISTROS DESTE NAVEGADOR                                                      |
 | Arquivo de agentes                   | | Arquivo de agentes                   [+ Nova ficha] [Importar .json] [Backup de todas] |
@@ -723,9 +783,20 @@ CELULAR 390×844                          DESKTOP 1440×900
 | | [Abrir ficha]   [Dupl][Expor][Excl] (ícone sobre rótulo, 64×48; Excluir em erro)
 | +----------------------------------+ |
 | ~ demais cartões                     |
+| Ferramenta de fã, não oficial. ...   |  rodapé, no fim da lista (aviso legal)
++--------------------------------------+
+| (ok) Ficha "Rafael Moura" excluída.  |  faixa de avisos (44): o aviso com
+|                 [Desfazer]     [X]   |  ação ocupa a faixa pelo prazo
 +--------------------------------------+
 | [Central][Arquivo 4][Ficha][Rolagens][Ir para] |
 +--------------------------------------+
+
+DESKTOP 1440×900: fim da página e pé da janela
+| ~ demais cartões                                                                      |
+| Ferramenta de fã, não oficial. Nenhum texto do livro de regras é reproduzido aqui.   |  rodapé, no fluxo
++--------------------------------------------------------------------------------------+
+| Salvo às 12:00         (ok) Ficha "Rafael Moura" excluída.  [Desfazer]  [X]          |  faixa de avisos (36): o aviso ocupa a faixa pelo prazo
++--------------------------------------------------------------------------------------+
 ```
 
 #### C.6.3 Ficha no celular: casca e cada destino (390×844)
@@ -734,7 +805,7 @@ CELULAR 390×844                          DESKTOP 1440×900
 CASCA + RESUMO (página padrão)
 +--------------------------------------+  rola
 | (MV) Marcos Valente     [! 2] [Ações]|  linha de identidade, 56 px
-| COMBATENTE · NEX 40% · * Salvo 12:00 |
+| COMBATENTE · NEX 40%                 |
 +======================================+  PRESO camada 1 (104 px)
 | [PV 31/72  ] [PE 9/24   ] [SAN 22/33]|  botão do valor: abre a gaveta
 | [=====-----] [===-------] [=======--]|
@@ -752,9 +823,19 @@ CASCA + RESUMO (página padrão)
 | |Iniciativa  +5 [d20]| |Fortitude +10 [d20]|
 | |1d20 maior  (COND.) | |2d20 maior (COND.)|
 | |Reflexos    +0 [d20]| |Vontade   +0 [d20]|
++--------------------------------------+  PRESO na base (100 px + área segura)
+| 18  Atletismo  (CRÍTICO)      Salvo  |  faixa de avisos, 44 px: Último resultado
+|     [Histórico]               12:04  |  e status compacto (antes da 1ª rolagem: "Salvo às 12:00")
 +--------------------------------------+
-| (faixa de avisos reservada)          |
-| [Central][Arquivo 4][Ficha*][Rolagens 18][Ir para] |
+| [Central][Arquivo 4][Ficha*][Rolagens 18][Ir para] |  navegação, 56 px
++--------------------------------------+
+
+CAMADA 1 COMPACTA (altura visível <592 ou largura <360; ex.: 375×548, 320×568): 52 px
++======================================+
+| [PV 31/72  ] [PE 9/24   ] [SAN 22/33]|  células-botão de 44 px: tocar abre a gaveta (±1)
+| [=====-----] [===-------] [=======--]|  barra de 3 px sob o valor, dentro da célula
++======================================+
+| Resumo  Perícias  Combate(2)  Habilid~|  camada 2 igual (44 px): cabeçalho de 96 px
 +--------------------------------------+
 
 PERÍCIAS                                 COMBATE
@@ -841,26 +922,38 @@ IR PARA (tela cheia)                     | Termos da ficha                 | +--
 #### C.6.5 Rolagem de dado
 
 ```
-CELULAR: aviso de rolagem e gaveta Rolagens          DESKTOP 1280–1599: Último resultado no topo da coluna C
-+--------------------------------------+             +---------------------------------------------------------+
-| ~ conteúdo da página                 |             | ÚLTIMO RESULTADO                                        |
-|                                      |             | 20  Teste de Agilidade  2d20 maior [15, 20]  (20 NATURAL)|
-+--------------------------------------+             |     Modificador do próximo teste: +2 (usado)  [Histórico]|
-| [d20] Atletismo  18   (CRÍTICO)      |  faixa      +---------------------------------------------------------+
-| 2d20 maior [13,18] +5  [Histórico][X]|  reservada  | Combate(2) | Habilidades | Rituais | ... | Rolagens       |
-+--------------------------------------+             +---------------------------------------------------------+
+CELULAR: Último resultado na faixa de avisos             DESKTOP 1280–1599: Último resultado no topo da coluna C
++--------------------------------------+                 +---------------------------------------------------------+
+| ~ conteúdo da página; termina acima  |                 | ÚLTIMO RESULTADO                                        |
+|   da base (padding e scroll-padding  |                 | 20  Teste de Agilidade  2d20 maior [15, 20]  (20 NATURAL)|
+|   = 100 px + área segura)            |                 |     Modificador do próximo teste: +2 (usado)  [Histórico]|
++--------------------------------------+                 +---------------------------------------------------------+
+| 18  Atletismo  (CRÍTICO)      Salvo  |                 | Combate(2) | Habilidades | Rituais | ... | Rolagens       |
+|     [Histórico]               12:04  |                 +---------------------------------------------------------+
++--------------------------------------+                   avisos: na faixa do pé da janela, nunca na coluna
 | [Central][Arquivo][Ficha][Rolagens 18][Ir para] |
-+--------------------------------------+             DESKTOP ≥1600: coluna D = Rolagens
-                                                     +-----------------------------+
-GAVETA ROLAGENS (até 85dvh)                          | ÚLTIMO RESULTADO   20 ...   |
-+--------------------------------------+             | DADO LIVRE [d4][d6][d8][d10]|
-|              ----                    |             |   [d12][d20][d100]          |
-| Rolagens                        [X]  |             | [Fórmula 2d6+3    ] [Rolar] |
-| ÚLTIMO  18  Atletismo  2d20 [13,18]+5|             | MODIFICADORES DO PRÓXIMO TESTE |
-| DADO LIVRE [d4][d6][d8][d10][d12]... |             | PODERES PARA O PRÓXIMO TESTE|
-| [Fórmula, ex.: 2d6+3      ] [Rolar]  |             | HISTÓRICO     [Limpar histórico]
-| MODIFICADORES  [Nenhum v] [0] [DT ]  |             | ~ entradas com Detalhes     |
-| PODERES PARA O PRÓXIMO TESTE         |             +-----------------------------+
++--------------------------------------+                 DESKTOP ≥1600: coluna D = Rolagens
+  faixa de avisos (44 px) + navegação (56 px)            +-----------------------------+
+                                                         | ÚLTIMO RESULTADO   20 ...   |
+COM UM AVISO (ocupa a faixa pelo prazo;                  | DADO LIVRE [d4][d6][d8][d10]|
+o resultado sai com hidden e o total                     |   [d12][d20][d100]          |
+fica no selo de Rolagens)                                | [Fórmula 2d6+3    ] [Rolar] |
++--------------------------------------+                 | MODIFICADORES DO PRÓXIMO TESTE |
+| (ok) Removido: Kit de medicina.      |                 | PODERES PARA O PRÓXIMO TESTE|
+|                  [Desfazer]   [X]    |                 | HISTÓRICO     [Limpar histórico]
++--------------------------------------+                 | ~ entradas com Detalhes     |
+| [Central][Arquivo][Ficha][Rolagens 18][Ir para] |      +-----------------------------+
++--------------------------------------+
+
+GAVETA ROLAGENS (até 85dvh)
++--------------------------------------+
+|              ----                    |
+| Rolagens                        [X]  |
+| ÚLTIMO  18  Atletismo  2d20 [13,18]+5|
+| DADO LIVRE [d4][d6][d8][d10][d12]... |
+| [Fórmula, ex.: 2d6+3      ] [Rolar]  |
+| MODIFICADORES  [Nenhum v] [0] [DT ]  |
+| PODERES PARA O PRÓXIMO TESTE         |
 | HISTÓRICO           [Limpar histórico]|
 | ~ entradas (rola só o corpo)         |
 +--------------------------------------+
@@ -871,7 +964,7 @@ GAVETA ROLAGENS (até 85dvh)                          | ÚLTIMO RESULTADO   20 .
 ```
 DESKTOP LARGO 1440×900 (3 colunas; aba padrão Combate)
 +--------------------------------------------------------------------------------------------------------------------+
-| (selo) Dossiê   Central   Arquivo (4)   [FICHA Marcos Valente]   [Ir para...  Ctrl K]   * Salvo às 12:00  Aparência Sobre |
+| (selo) Dossiê   Central   Arquivo (4)   [FICHA Marcos Valente]   [Ir para...  Ctrl K]                     Aparência Sobre |
 +-------------------------------------------------------------------------------+------------------------------------+
 | (MV) Marcos Valente   ORIGEM Caçador de Recompensas  CLASSE Combatente         | ÚLTIMO RESULTADO                   |
 |      TRILHA Tropa de Choque   NEX [-] 40% [+]   JOGADOR [Fixture A        ]   | Role uma perícia, um ataque ou dado|
@@ -888,6 +981,8 @@ DESKTOP LARGO 1440×900 (3 colunas; aba padrão Combate)
 | DEFESA E TESTES  9 m (6 q)|                                                   | CONDIÇÕES E ESTADOS ~              |
 | Iniciativa +5 [d20] ...   |                                                   |                                    |
 +---------------------------+---------------------------------------------------+------------------------------------+
+| Salvo às 12:00                                    faixa de avisos (36 px; 44 com toque): os avisos aparecem aqui   |
++--------------------------------------------------------------------------------------------------------------------+
 
 DESKTOP 1024×768 (2 colunas)                         AMPLO 1920×1080 (4 colunas, máx. 1760 px)
 +----------------------------------------------+     +------+--------+-------------------------+-----------+
@@ -899,6 +994,8 @@ DESKTOP 1024×768 (2 colunas)                         AMPLO 1920×1080 (4 coluna
 | atributos, vitais| Perícias|Combate(2)|Habil.~|     |      |        |                         |           |
 | derivados, testes| ~ página escolhida        |     +------+--------+-------------------------+-----------+
 +------------------+---------------------------+
+| Salvo às 12:00          faixa de avisos (36) |
++----------------------------------------------+
 
 DIÁLOGO NO DESKTOP: Editar perícias (janela G, 880 px)          AÇÕES DA FICHA (menu sob o botão)
 +-----------------------------------------------------------+   +--------------------------------+
@@ -918,20 +1015,127 @@ DIÁLOGO NO DESKTOP: Editar perícias (janela G, 880 px)          AÇÕES DA FIC
 #### C.6.7 Paisagem e tablet
 
 ```
-CELULAR PAISAGEM 844×390                                      TABLET RETRATO 768×1024
-+------+-----------------------------------------------------+ +----------------------------------------------+
-|Central| [PV - 31/72 +] [PE - 9/24 +] [SAN - 22/33 +]  (48)  | | (MV) Marcos Valente · Combatente · NEX 40% [Ações]|
-|Arquivo+-----------------------------------------------------+ +==============================================+
-|Ficha* | Resumo  Perícias  Combate(2)  Habilidades  Rituais ~ | | [PV - 31/72 ==== +][PE - 9/24 == +][SAN - 22/33 === +] |
-|Rolag. +-----------------------------------------------------+ +==============================================+
-|Ir para| ~ página (rola)                                     | | Resumo Perícias Combate(2) Habilidades Rituais Inventário ~ |
-|(72 px)|                                                     | +----------------------+-----------------------+
-+------+-----------------------------------------------------+ | ATRIBUTOS  [Editar]  | DEFESA E TESTES       |
- preso: 92 px = 23,6%                                          | d20 x5               | Iniciativa  +5 [d20]  |
-                                                               | [DEF>][ESQ>][BLQ>][RD>]| Fortitude +10 [d20] ...|
-                                                               +----------------------+-----------------------+
-                                                               | [Central][Arquivo][Ficha][Rolagens][Ir para] |
-                                                               +----------------------------------------------+
+CELULAR PAISAGEM 844×390 (altura visível ≥368: cabeçalho cheio, duas camadas, 92 px)
++-------+----------------------------------------------------------------+
+|Central| [-] PV 31/72 [+]    [-] PE 9/24 [+]    [-] SAN 22/33 [+]       |  camada 1, 48 px: −/+ de 44 px
+|Arquivo|     =======---          ===-------         ========--          |  barra de 3 px sob cada valor
+|Ficha* +----------------------------------------------------------------+
+|Rolag. | Resumo  Perícias  Combate(2)  Habilidades  Rituais  Invent~    |  camada 2, abas de 44 px
+|Ir para+----------------------------------------------------------------+
+|(72 px)| ~ página (rola)                                                |
+|       +----------------------------------------------------------------+
+|       | Salvo às 12:00                                                 |  faixa de avisos, 44 px
++-------+----------------------------------------------------------------+
+ preso: 92 + 44 = 136 px = 34,9% (cabeçalho 23,6%); largura útil 678 px
+
+CELULAR PAISAGEM 844×340 (Safari com barras; altura visível <368: uma camada, 52 px)
++-------+----------------------------------------------------------------+
+|Central| [PV 31/72][PE 9/24][SAN 22/33] | Resumo  Perícias  Combat~     |  uma camada: vitais compactos
+|Arquivo| [=====---][===-----][=======-] |                               |  (barra de 3 px; ±1 pela gaveta)
+|Ficha* +----------------------------------------------------------------+  e abas roláveis na mesma linha
+|Rolag. | ~ página (rola)                                                |
+|Ir para+----------------------------------------------------------------+
+|       | 18  Atletismo  (CRÍTICO)  [Histórico]        Salvo 12:04       |  faixa de avisos, 44 px
++-------+----------------------------------------------------------------+
+ preso: 52 + 44 = 96 px = 28,2% (cabeçalho 15,3%)
+
+TABLET RETRATO 768×1024
++------------------------------------------------------------+
+| (MV) Marcos Valente · Combatente · NEX 40%      [Ações]    |  identidade (rola)
++============================================================+
+| [-] PV 31/72 [+]    [-] PE 9/24 [+]    [-] SAN 22/33 [+]   |  camada 1, 56 px (240 px por vital)
+|     =======---          ===-------         ========--      |
++============================================================+
+| Resumo Perícias Combate(2) Habilidades Rituais Inventário~ |  camada 2, 44 px
++------------------------------------------------------------+
+| ATRIBUTOS  [Editar]          | DEFESA E TESTES             |
+| d20 x5                       | Iniciativa  +5 [d20]        |
+| [DEF>][ESQ>][BLQ>][RD>]      | Fortitude +10 [d20] ...     |
++------------------------------------------------------------+
+| Salvo às 12:00                                             |  faixa de avisos, 44 px
++------------------------------------------------------------+
+| [Central]  [Arquivo]  [Ficha]  [Rolagens]  [Ir para]       |  navegação, 56 px + área segura
++------------------------------------------------------------+
+```
+
+#### C.6.8 Complementos: Ir para e janela do vital no desktop, Central vazia, ficha compartilhada
+
+```
+IR PARA NO DESKTOP (janela M de 560 px, a 12vh do topo, fundo inerte; Ctrl K, / ou o botão da barra)
++----------------------------------------------------------+
+| Ir para                                             [X]  |
+| [Buscar página, seção, ação ou perícia...            ]   |  foco no campo (teclado físico)
+| PÁGINAS DA FICHA                                         |
+| > 03 Combate (2) · Condições, ataques              [3]   |  ativa: seleção + fio de acento
+|   01 Resumo · Atributos, vitais...                 [1]   |  tecla à direita (kbd)
+| SEÇÕES DA FICHA                                          |
+|   Cena · Combate                                         |
+|   Cálculo da defesa · Combate                            |
+| AÇÕES DA FICHA                                           |
+|   Descansar · Combate › Cena                             |
+| ~ a lista rola só aqui                                   |
++----------------------------------------------------------+
+  ↑ ↓ movem · Enter escolhe · Esc limpa e depois fecha · foco volta ao gatilho
+
+JANELA DO VITAL NO DESKTOP (janela P de 420 px, centrada; abre pelo valor do PV no trilho da coluna A)
++----------------------------------------------+
+| PV  PONTOS DE VIDA                       [X] |
+| 31 / 72                                      |
+| =========================-----------         |  barra de 4 px
+| [ -5 ]  [ -1 ]  [ +1 ]  [ +5 ]               |  36 px (44 com toque), 8 px entre alvos
+| QUANTIA [    0   ]  [Dano]  [Cura]           |
+| Último: -2 às 12:04               [Desfazer] |
+| Defesa 22 · Desloc. 9 m · PE/turno 0/8       |
+| Ver recursos >                               |
++----------------------------------------------+
+  Esc ou clique fora fecham; o foco volta ao valor no trilho
+
+CENTRAL VAZIA · CELULAR 390×844              CENTRAL VAZIA · DESKTOP 1440×900
++--------------------------------------+     +--------------------------------------------------------------------------+
+| (selo) Dossiê                        |     | (selo) Dossiê  Central  Arquivo  [Ir para... Ctrl K]  Aparência Sobre    |
++--------------------------------------+     +--------------------------------------------------------------------------+
+| * ORDEM PARANORMAL RPG     (bússola) |     | * ORDEM PARANORMAL RPG · 1ª EDIÇÃO                       .-------.       |
+| Central de                  (88 px)  |     | Central de Operações  (até 72 px)                       ( bússola )      |
+| Operações  (40 px, itálico ouro)     |     | Registre seus agentes, acompanhe cada missão...         ( 280 px )       |
+| Registre seus agentes, acompanhe...  |     | [+ Nova ficha]  [Importar .json]                         '-------'       |
+| [+ Nova ficha            (largura)]  |     | NENHUM AGENTE NO ARQUIVO AINDA                                           |
+| [Importar .json          (largura)]  |     | Registre o primeiro agente para começar, ou importe um .json...          |
+| Nenhum agente no arquivo ainda.      |     | SITUAÇÃO: 0 agentes · 1 KB de ~5 MB · fontes 10 de 10                    |
+| Registre o primeiro agente para      |     |           [Backup de todas]  [Fontes]                                    |
+| começar, ou importe um .json...      |     | Ferramenta de fã, não oficial. Nenhum texto do livro de regras...        |
+| SITUAÇÃO: 0 agentes · 1 KB · 10/10   |     +--------------------------------------------------------------------------+
+| [Backup de todas]  [Fontes]          |     | Salvo neste navegador                          faixa de avisos (36)      |
+| Ferramenta de fã, não oficial. ...   |     +--------------------------------------------------------------------------+
++--------------------------------------+
+| Salvo neste navegador                |
++--------------------------------------+
+| [Central*]    [Arquivo]    [Ir para] |
++--------------------------------------+
+  celular: estado vazio só em texto (as ações já estão no herói); faixa de avisos (44)
+  e navegação com 3 destinos (Ficha e Rolagens somem sem ficha); aviso legal no rodapé
+
+FICHA COMPARTILHADA · CELULAR 390×844                                     · DESKTOP 1440×900
++--------------------------------------+                                 +--------------------------------------------------------------+
+| Ficha de <dono>. Somente             |  faixa da ficha compartilhada:  | barra superior (Ficha ativa)                                 |
+| visualização: o dono não liberou     |  topo da página, rola;          +--------------------------------------------------------------+
+| a edição.                            |  [Entrar para editar] quando    | Ficha de <dono>. Somente visualização: o dono não liberou    |
+| [Salvar uma cópia]  [Sair]           |  o dono liberou                 | a edição.             [Salvar uma cópia]  [Sair]             |
++--------------------------------------+                                 +--------------------------------------------------------------+
+| (MV) Marcos Valente         [Ações]  |  linha de identidade            | faixa do agente · colunas A | B | C como em C.6.6            |
+| COMBATENTE · NEX 40%                 |                                 | (no "só visualizar", campos desabilitados, como hoje)        |
++======================================+                                 +--------------------------------------------------------------+
+| vitais e abas como na ficha; no      |                                 | (status da ficha de link)             faixa de avisos (36)   |
+| "só visualizar", campos e −/+        |                                 +--------------------------------------------------------------+
+| desabilitados (B.9.1), como hoje     |
++======================================+
+| ~ página                             |
++--------------------------------------+
+| (status da ficha de link)            |  faixa de avisos (44)
++--------------------------------------+
+| [Central][Arquivo][Ficha*][Rolagens][Ir para] |
++--------------------------------------+
+  desktop: a faixa da ficha compartilhada fica abaixo da barra, no fluxo (A.2); Ações da ficha
+  mostra só Salvar uma cópia e Sair (A.6)
 ```
 
 ---
@@ -943,20 +1147,20 @@ Etapa = sugestão para o plano 1B (`03-plano.md`).
 | P | Sev. | Resolvido por | Etapa provável |
 |---|---|---|---|
 | P-01 | bloqueante | B.9.1 (grupos com `flex-wrap`) já na etapa 01; A.5 tira a fileira de ferramentas da página Agente; B.9.7 (diálogos ≤767 como gaveta/tela cheia) | 01 (rede de segurança), 02, 04b |
-| P-02 | maior | C.3/C.4: só vitais e abas presos; Último resultado e faixa do Inventário saem do cabeçalho; desktop desde 1024 | 04a, 03 |
+| P-02 | maior | C.3/C.4: só vitais e abas presos no topo, com forma compacta derivada de 25% da altura visível; Último resultado sai do cabeçalho para a faixa de avisos; faixa do Inventário deixa de ser presa; desktop desde 1024 | 04a, 03 |
 | P-03 | maior | A.5 (Cena, Novo turno junto do PE no turno, Morrendo na faixa), A.3 (Rolagens na navegação), A.10 | 02, 04b |
 | P-04 | maior | A.5: pager sai; abas presas + Ir para | 02, 04a |
 | P-05 | maior | A.3 e B.9.6: navegação inferior com rótulo, fixa em todas as telas | 04a |
 | P-06 | maior | C.2 (2 colunas em 1024–1279), C.5 (tablet com layout próprio) | 03, 04b |
 | P-07 | maior | A.5 (botão rotulado, Ações, Ir para), B.1 (sem opacidade em texto) | 02, 05 |
 | P-08 | maior | A.6 (Ir para), A.5 (Ações da ficha; Agente como montagem) | 02 |
-| P-09 | maior | B.9.11 (faixa reservada no celular; resultado no fluxo no desktop; Fechar 44 px) | 04b, 05 |
+| P-09 | maior | B.9.11 (faixa de avisos de altura fixa, parte do quadro em todas as faixas, com o aceite "nenhum controle interativo sob um aviso visível"; resultado no fluxo no desktop; Fechar 44 px) | 04b, 05 |
 | P-10 | maior | B.9.7 (uma apresentação por tipo), B.9.12 (busca no editor, "Conc." com rótulo), alvos do seletor | 04b, 05 |
 | P-11 | maior | B.2 regra 2 (H1 = título da tela, tamanhos monotônicos) | 01 (tamanhos), 07 (semântica) |
 | P-12 | maior | A.7 (nome acessível começa pelo texto visível) | 07 |
 | P-13 | maior | B.2 (piso por `max(12px, …)`, pendência 12 px) | 01 |
 | P-14 | maior | C.2 (faixa do agente que quebra linha, Jogador com rótulo, Perícias sem sobreposição), B.9.8 | 03 |
-| P-15 | maior | C.3 (vitais compactos em 320 e em altura baixa; uma linha em paisagem), C.2 (PE no turno sem desalinhar) | 04a, 03 |
+| P-15 | maior | C.3 e B.9.10 (vitais compactos em 320 e em altura visível baixa; barra de 3 px sob o valor no compacto e em paisagem), C.2 (PE no turno sem desalinhar) | 04a, 03 |
 | P-16 | menor | B.9.4 botão-leitura | 05 |
 | P-17 | menor | B.9.9 e B.9.12 (texto equivalente e legenda nos filtros) | 04b, 05 |
 | P-18 | menor | A.7 nomenclatura | 02 |
@@ -965,7 +1169,7 @@ Etapa = sugestão para o plano 1B (`03-plano.md`).
 | P-21 | menor | B.9.2 (Remover/Excluir em erro em repouso), C.6.2 (ações rotuladas) | 04b, 05 |
 | P-22 | menor | B.1 (`--cor-foco`) e B.5 | 01 |
 | P-23 | menor | A.8 | 02 |
-| P-24 | menor | Regra: `title` nunca é o único meio; explicação em texto visível, Termos da ficha (no Ir para) ou disclosure | 05, 07 |
+| P-24 | menor | Regra: `title` nunca é o único meio; explicação em texto visível, Termos da ficha (no Ir para), disclosure ou balão; dica própria no lugar do `title` (B.9.14) | 05, 07 |
 | P-25 | menor | A.9 (`scroll-padding-bottom`) | 04a |
 | P-26 | menor | B.7 (fade em vez de corte para 1 ms) | 06 |
 | P-27 | menor | B.9.10 (status sempre com texto) | 04a |
@@ -1035,7 +1239,8 @@ Capturado em 1440×900 e 390×844 (Central, ficha e menu "⋯").
 | Rolagens como gaveta em ≤1023 | Mesmo nó `#pagina-rolagens` / `aside#rolagens`, apresentado como gaveta por classe e estado; não duplicar o DOM |
 | Ir para a partir de `#dialogo-paginas` | Reaproveitar o diálogo e o preenchimento atuais; a busca é camada nova sobre a mesma lista |
 | Ações da ficha | Chamam os handlers existentes (`duplicarFicha`, `excluirFicha`, `exportarFicha`, compartilhar, imprimir, `.md`); nenhum handler novo |
-| Impressão (`print-base.css`, `print.css`) | Navegação inferior, cabeçalho preso, gavetas e Ir para com `display: none` no papel; ordem das seções no papel inalterada: em Combate só os botões da Cena sobem no DOM (Ataques, Condições e Cálculo da defesa mantêm a ordem atual) e em Agente só sai a fileira de ferramentas, que já não vai ao papel; a etapa 08 confere a impressão |
+| Impressão (`print-base.css`, `print.css`) | Navegação inferior, faixa de avisos, cabeçalho preso, gavetas e Ir para com `display: none` no papel; ordem das seções no papel inalterada: em Combate só os botões da Cena sobem no DOM (Ataques, Condições e Cálculo da defesa mantêm a ordem atual) e em Agente só sai a fileira de ferramentas, que já não vai ao papel; a etapa 08 confere a impressão |
 | Vidro e desempenho | Sem `backdrop-filter` nas camadas presas do celular |
+| Altura visível e teclado | Medir as consultas de altura também em 390×664, 375×548, 320×460 e 844×340, e o estado `data-teclado` com teclado real no iOS e no Android (etapa 08); a emulação do Playwright não tem barras nem teclado |
 | Dados | Nenhuma chave nova em `op_prefs` (Por atributo é estado de tela); `VERSAO_MODELO` não muda |
 | Texto do livro | Nenhum texto novo de regra; a reordenação de Combate não toca o conteúdo das condições (R-09) |

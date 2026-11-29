@@ -7,5 +7,5 @@
 | 0.3 Auditoria | concluída | 1 | — | diretor-de-design (opus); 1 bloqueante, 14 maiores, 17 menores |
 | 0.4 Revisão da auditoria (G0) | APROVADO na t2 | 2 | — | revisor |
 | 1A Arquitetura (G1A) | em andamento | — | — | diretor-de-design + revisor |
-| 1B Plano (G1B) | pendente | — | — | orquestrador + revisor |
+| 1B Plano (G1B) | rascunho (aguarda G1A) | — | — | orquestrador + revisor |
 | Gate humano | pendente | — | — | parada obrigatória |

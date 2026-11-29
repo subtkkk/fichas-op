@@ -5,7 +5,7 @@
 | 0.1 Mapa do código | concluída | 1 | — | levantador (haiku); 703 linhas |
 | 0.2 Capturas e baseline | concluída | 1 | — | levantador (sonnet); 299 capturas, só Chromium; Conta/Livro/Compartilhar não verificáveis sem Worker |
 | 0.3 Auditoria | concluída | 1 | — | diretor-de-design (opus); 1 bloqueante, 14 maiores, 17 menores |
-| 0.4 Revisão da auditoria (G0) | t1 REFAZER (1 maior, 5 menores); t2 em andamento | 2 | — | revisor |
-| 1A Arquitetura (G1A) | pendente | — | — | diretor-de-design + revisor |
+| 0.4 Revisão da auditoria (G0) | APROVADO na t2 | 2 | — | revisor |
+| 1A Arquitetura (G1A) | em andamento | — | — | diretor-de-design + revisor |
 | 1B Plano (G1B) | pendente | — | — | orquestrador + revisor |
 | Gate humano | pendente | — | — | parada obrigatória |

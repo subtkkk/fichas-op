@@ -1,0 +1,75 @@
+{
+ "comando": "node docs/redesign/tools/apoio/varrer-linhas.mjs style-base.css (CSS de 0f6e901 contra o atual; 4 fixtures x 7 paginas + Central + Arquivo; 1280x800 e 1440x900; todo conteiner flex/grid visivel com 2+ filhos)",
+ "mudancas": [
+  {
+   "largura": 1440,
+   "tela": "nova-combate",
+   "conteiner": "section#secao-condicoes>div.secao__cabecalho:0",
+   "linhas_base": 2,
+   "linhas_atual": 1
+  },
+  {
+   "largura": 1440,
+   "tela": "combatente-combate",
+   "conteiner": "section#secao-condicoes>div.secao__cabecalho:0",
+   "linhas_base": 2,
+   "linhas_atual": 1
+  },
+  {
+   "largura": 1440,
+   "tela": "especialista-combate",
+   "conteiner": "section#secao-condicoes>div.secao__cabecalho:0",
+   "linhas_base": 2,
+   "linhas_atual": 1
+  },
+  {
+   "largura": 1440,
+   "tela": "especialista-agente",
+   "conteiner": "div#conteudo-origem>div.identidade__habilidade:3",
+   "linhas_base": 2,
+   "linhas_atual": 1
+  },
+  {
+   "largura": 1440,
+   "tela": "ocultista-combate",
+   "conteiner": "section#secao-condicoes>div.secao__cabecalho:0",
+   "linhas_base": 2,
+   "linhas_atual": 1
+  },
+  {
+   "largura": 1440,
+   "tela": "ocultista-habilidades",
+   "conteiner": "div#lista-habilidades>div.habilidade:1>div.habilidade__resumo:0>button.habilidade__alternar:0>span.habilidade__textos:1",
+   "linhas_base": 1,
+   "linhas_atual": 2
+  },
+  {
+   "largura": 1440,
+   "tela": "#/arquivo",
+   "conteiner": "ul#lista-fichas>li.cartao-agente:0>div.cartao-agente__rodape:4",
+   "linhas_base": 1,
+   "linhas_atual": 2
+  },
+  {
+   "largura": 1440,
+   "tela": "#/arquivo",
+   "conteiner": "ul#lista-fichas>li.cartao-agente:1>div.cartao-agente__rodape:4",
+   "linhas_base": 1,
+   "linhas_atual": 2
+  },
+  {
+   "largura": 1440,
+   "tela": "#/arquivo",
+   "conteiner": "ul#lista-fichas>li.cartao-agente:2>div.cartao-agente__rodape:4",
+   "linhas_base": 1,
+   "linhas_atual": 2
+  },
+  {
+   "largura": 1440,
+   "tela": "#/arquivo",
+   "conteiner": "ul#lista-fichas>li.cartao-agente.cartao-agente--aberta:3>div.cartao-agente__rodape:4",
+   "linhas_base": 1,
+   "linhas_atual": 2
+  }
+ ]
+}

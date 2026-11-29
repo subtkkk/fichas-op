@@ -36,3 +36,8 @@ Comparar uma etapa (site em 8765; `E=/home/user/fichas-op/docs/redesign/evidenci
 4. Dados: `node $T/ida-e-volta.mjs --base http://127.0.0.1:8765/ --saida <saida>/ida-e-volta.json --comparar $E/baseline/ida-e-volta.json` (hash dos JSON exportados das 4 fixtures e do op-backup, chaves de `op_prefs` e de `localStorage` depois do roteiro de Aparência; só `exportadoEm` é ignorado). Código 1 se algo difere.
 5. Impressão: `node $T/impressao.mjs --base http://127.0.0.1:8765/ --saida <saida> --comparar $E/baseline` (ordem e visibilidade das seções da fixture combatente em `print`, títulos por página do PDF via `pdftotext`; PDF em `<saida>/pdf/`, fora do git se > 2 MB). Código 1 se algo difere.
 Teste das próprias ferramentas: base contra base (captura parcial 390x844 e 1440x900 contra a baseline completa, ida-e-volta, impressão) dá 0 diferenças.
+
+## Roteiro A.10 (toques até as 66 funções) e teclado
+`node $T/roteiro-a10.mjs --saida $E/<etapa>/<tentativa> [--etapa 02] [--so jogo-9,rara-1] [--com-futuras]` grava `a10.json` e `a10.md` (<=60 linhas); `--teclado` grava `a10-teclado.json/.md` (Tab x40, Enter/Esc, 1-9, `[` `]`, `?`, `/`, Ctrl K). Com `--etapa NN` as funções da etapa vão contra a meta lida de `03-plano.md` §3; as outras contra "Hoje D/M". Código 1 se algo ficar fora da meta ou pior que hoje.
+As rotas ficam em `rotas-a10.json` (passos `clicar`, `tecla`, `buscarIrPara`, `rolar`, `js`; `alvo`; `futura: true` = UI nova sem seletor ainda, o levantador completa no começo da verificação). Sem Worker, Conta (rara-18), Admin (19) e ficha compartilhada (20) ficam "não alcançada", e Escolher do livro e Efeitos automáticos (prep-8, 9) também. Baseline em `evidencias/baseline/a10.json` e `a10-teclado.json`.
+

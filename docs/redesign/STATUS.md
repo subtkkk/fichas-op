@@ -11,7 +11,7 @@
 | Gate humano | APROVADO | — | — | parada obrigatória |
 | Prep. ferramentas da 01 | concluída | 1 | — | levantador (sonnet); baseline do 0520742; literais fora: espaço 984, fonte 393, raio 65, sombra 71, camada 30, duração 48, cor 2 |
 | 01 Sistema de design global | APROVADO na t3 (dívida do cartão do Arquivo → 03) | 3 | redesign-etapa-01 (site em a546fd0) | literais 0; textos <12 e campos <16 zerados; 652/652 |
-| 02 Navegação | preparando (roteiro A.10) | — | — | |
+| 02 Navegação | em andamento (t1) | — | — | |
 | 03 Desktop | pendente | — | — | |
 | 04a Celular: casca | pendente | — | — | |
 | 04b Celular: conteúdo e gavetas | pendente | — | — | |

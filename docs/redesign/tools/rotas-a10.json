@@ -1,0 +1,5114 @@
+{
+ "criterio": "Toques = cliques (desktop) ou toques (celular) até o alvo ficar visível, habilitado, dentro da janela e sem nada por cima, a partir da ficha da fixture combatente na página padrão (desktop: Combate; celular: Resumo no topo) ou da Central quando a rota diz origem=central. tecla = tecla pressionada (0 toques, contada à parte). buscarIrPara = 2 toques (abrir + escolher). +r = rolagem (explícita ou automática: o alvo está no documento mas fora da janela).",
+ "passos": {
+  "clicar": "seletor CSS/Playwright; primeiro visível, habilitado, livre",
+  "tecla": "tecla do Playwright (ex.: Control+k, ?)",
+  "buscarIrPara": "termo; Ctrl K, digita, Enter (UI futura)",
+  "rolar": "seletor; scrollIntoView (+r)",
+  "js": "código executado na página, grátis (prepara estado; não conta)"
+ },
+ "rota": "{nome, passos[], alvo, futura?, origem?, rotaInicial?, patch?{caminho.na.ficha: valor}, nota?}",
+ "funcoes": [
+  {
+   "id": "jogo-1",
+   "nome": "Ajustar PV/PE/SAN ±1",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-passo=\"1\"][data-alvo=\"rec-pv-atual\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-abrir-vital=\"pv\"]"
+       }
+      ],
+      "alvo": "[data-vital-delta=\"1\"]"
+     }
+    ]
+   },
+   "nota": "Celular: alvo é o +1 da gaveta do vital (hoje); futuro: −/+ na faixa presa."
+  },
+  {
+   "id": "jogo-2",
+   "nome": "Dano/Cura por quantia, ±5, Desfazer",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-abrir-vital=\"pv\"]"
+       }
+      ],
+      "alvo": "#vital-menos"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-abrir-vital=\"pv\"]"
+       }
+      ],
+      "alvo": "#vital-menos"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-3",
+   "nome": "Rolar atributo",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-rolar-atributo=\"for\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-rolar-atributo=\"for\"]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-4",
+   "nome": "Rolar Iniciativa e resistências",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": true,
+     "txt": "0+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-rolar-pericia=\"vontade\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-rolar-pericia=\"vontade\"]"
+     }
+    ]
+   },
+   "nota": "Alvo = Vontade (a resistência mais distante no Resumo do celular); Iniciativa e Fortitude ficam antes."
+  },
+  {
+   "id": "jogo-5",
+   "nome": "Rolar perícia",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-rolar-pericia=\"acrobacia\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"pericias\"]"
+       }
+      ],
+      "alvo": "[data-rolar-pericia=\"acrobacia\"]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "[data-rolar-pericia=\"acrobacia\"]"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   },
+   "nota": "Alvo = primeira perícia da lista; as seguintes exigem rolagem."
+  },
+  {
+   "id": "jogo-6",
+   "nome": "Buscar perícia, Só treinadas, Legenda, agrupar",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#busca-pericias"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "perícias"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"pericias\"]"
+       }
+      ],
+      "alvo": "#busca-pericias"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#busca-pericias"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "perícias"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-7",
+   "nome": "Rolar ataque, dano, Crítico",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-rolar-ataque]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"combate\"]"
+       }
+      ],
+      "alvo": "[data-rolar-ataque]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "[data-rolar-ataque]"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-8",
+   "nome": "Condições e estados",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": true,
+     "txt": "0+r"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#cond-adicionar"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"combate\"]"
+       }
+      ],
+      "alvo": "#cond-adicionar"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#cond-adicionar"
+     }
+    ]
+   },
+   "nota": "Alvo = Adicionar condição (fim da página Combate)."
+  },
+  {
+   "id": "jogo-9",
+   "nome": "Descansar",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#botao-descansar"
+     },
+     {
+      "nome": "Cena",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Combate › Cena (A.10: 0 no desktop)"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "descansar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"combate\"]"
+       }
+      ],
+      "alvo": "#botao-descansar"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#botao-descansar"
+     },
+     {
+      "nome": "Cena (Combate)",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "aba Combate presa + Cena (04a)"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "descansar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-10",
+   "nome": "Passar rodada, Fim da cena",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#cond-fim-cena"
+     },
+     {
+      "nome": "Cena",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Combate › Cena"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "passar rodada"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"combate\"]"
+       }
+      ],
+      "alvo": "#cond-fim-cena"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#cond-fim-cena"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "passar rodada"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-11",
+   "nome": "Novo turno",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-rituais"
+       }
+      ],
+      "alvo": "[data-acao=\"novo-turno\"]"
+     },
+     {
+      "nome": "Cena",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Cena (02)"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "novo turno"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"rituais\"]"
+       }
+      ],
+      "alvo": "[data-acao=\"novo-turno\"]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "[data-acao=\"novo-turno\"]"
+     },
+     {
+      "nome": "Gaveta do PE",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "gaveta do PE (existe hoje; seletor do botão a conferir)"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "novo turno"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "nota": "Botão no fim da página Rituais."
+  },
+  {
+   "id": "jogo-12",
+   "nome": "Morrendo (turnos)",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": true,
+     "txt": "0+r"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#cond-turno-mais",
+      "patch": {
+       "recursos.pv.atual": 0
+      }
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"combate\"]"
+       }
+      ],
+      "alvo": "#cond-turno-mais",
+      "patch": {
+       "recursos.pv.atual": 0
+      }
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#cond-turno-mais",
+      "patch": {
+       "recursos.pv.atual": 0
+      }
+     }
+    ]
+   },
+   "nota": "Controles só aparecem com PV 0: fixture combatente com recursos.pv.atual = 0 (estado pré-ajustado, não conta toque)."
+  },
+  {
+   "id": "jogo-13",
+   "nome": "Conjurar ritual",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-rituais"
+       }
+      ],
+      "alvo": "#busca-rituais"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"rituais\"]"
+       }
+      ],
+      "alvo": "#busca-rituais"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#busca-rituais"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   },
+   "nota": "A fixture combatente não tem ritual liberado: alvo = filtro da página Rituais."
+  },
+  {
+   "id": "jogo-14",
+   "nome": "Usar habilidade",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-habilidades"
+       }
+      ],
+      "alvo": "[data-usar-habilidade]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"habilidades\"]"
+       }
+      ],
+      "alvo": "[data-usar-habilidade]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "[data-usar-habilidade]"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-15",
+   "nome": "Último resultado",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#resultado-rapido"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#resultado-rapido"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-16",
+   "nome": "Histórico e detalhes",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-rolagens"
+       }
+      ],
+      "alvo": "#rolagem-limpar-historico"
+     },
+     {
+      "nome": "rolar + Detalhes",
+      "passos": [
+       {
+        "clicar": "[data-rolar-atributo=\"for\"]"
+       }
+      ],
+      "alvo": "#rr-detalhes"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"rolagens\"]"
+       }
+      ],
+      "alvo": "#rolagem-limpar-historico"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#rolagem-limpar-historico"
+     },
+     {
+      "nome": "rolar + Detalhes",
+      "passos": [
+       {
+        "clicar": "[data-rolar-atributo=\"for\"]"
+       }
+      ],
+      "alvo": "#rr-detalhes"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-17",
+   "nome": "Dado livre e fórmula",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-rolagens"
+       }
+      ],
+      "alvo": "#rolagem-formula"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"rolagens\"]"
+       }
+      ],
+      "alvo": "#rolagem-formula"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#rolagem-formula"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-18",
+   "nome": "Modificadores e Poderes para o próximo teste",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-rolagens"
+       }
+      ],
+      "alvo": "button[aria-label^=\"Modificador de dados\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"rolagens\"]"
+       }
+      ],
+      "alvo": "button[aria-label^=\"Modificador de dados\"]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "button[aria-label^=\"Modificador de dados\"]"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-19",
+   "nome": "Ver cálculo de Defesa/Esquiva/Bloqueio",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0 escondida"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-abrir-defesa=\"defesa\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-abrir-defesa=\"defesa\"]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-20",
+   "nome": "RD por tipo",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0 escondida"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-abrir-rd]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-abrir-rd]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jogo-21",
+   "nome": "Quantidade de consumível (− +)",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    },
+    "m": {
+     "t": 3,
+     "r": false,
+     "txt": "3"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-inventario"
+       },
+       {
+        "clicar": "[data-alternar-item]"
+       }
+      ],
+      "alvo": "[data-item-qtd=\"1\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"inventario\"]"
+       },
+       {
+        "clicar": "[data-alternar-item]"
+       }
+      ],
+      "alvo": "[data-item-qtd=\"1\"]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-alternar-item]"
+       }
+      ],
+      "alvo": "[data-item-qtd=\"1\"]"
+     }
+    ]
+   },
+   "nota": "Alvo = + da quantidade no cartão aberto do primeiro item."
+  },
+  {
+   "id": "jogo-22",
+   "nome": "Abrir a ficha",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "Central › item Ficha da barra",
+      "passos": [],
+      "alvo": "#nav-ficha",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "Central › Continuar",
+      "passos": [],
+      "alvo": "a.botao--primario[href^=\"#/ficha/\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "Central › item Ficha da barra",
+      "passos": [],
+      "alvo": "#nav-ficha",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "Central › Continuar",
+      "passos": [],
+      "alvo": "a.botao--primario[href^=\"#/ficha/\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     }
+    ]
+   },
+   "nota": "Começa na Central (A.10: 'ou da Central')."
+  },
+  {
+   "id": "jogo-23",
+   "nome": "Status de salvamento",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0 só cor"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#status-salvamento"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [],
+    "naoAlcancada": "elemento oculto por css/style.css:13198-13200 (max-width: 900px) fora de falha/pendente"
+   },
+   "nota": "Celular: css/style.css:13198-13200 esconde #status-salvamento (display:none, max-width 900px) quando o estado não é falha nem pendente; a A.10 e a auditoria dão 0 ('só cor')."
+  },
+  {
+   "id": "jogo-24",
+   "nome": "Troca de página",
+   "freq": "jogo",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "abas",
+      "passos": [],
+      "alvo": "#aba-habilidades"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "seta Próxima (visível no dock)",
+      "passos": [],
+      "alvo": "[data-pagina-delta=\"1\"]"
+     },
+     {
+      "nome": "índice (entrada da folha)",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       }
+      ],
+      "alvo": "[data-ir-pagina=\"rituais\"]"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   },
+   "nota": "Celular: a seta do dock já está na tela (0); a A.10 conta o índice (1)."
+  },
+  {
+   "id": "prep-1",
+   "nome": "Nova ficha",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "Central",
+      "passos": [],
+      "alvo": "[data-acao-app=\"nova-ficha\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "da ficha: Central",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"central\"]"
+       }
+      ],
+      "alvo": "[data-acao-app=\"nova-ficha\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "Central",
+      "passos": [],
+      "alvo": "[data-acao-app=\"nova-ficha\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "da ficha: Central",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"central\"]"
+       }
+      ],
+      "alvo": "[data-acao-app=\"nova-ficha\"]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-2",
+   "nome": "Identificação (nome, Jogador)",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#campo-nome"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#campo-nome"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#campo-nome"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#campo-nome"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-3",
+   "nome": "Origem, classe e trilha",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "button[aria-label^=\"Classe:\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "button[aria-label^=\"Classe:\"]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "button[aria-label^=\"Classe:\"]"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "button[aria-label^=\"Classe:\"]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-4",
+   "nome": "Editar atributos, modo livre",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#botao-editar-atributos"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "editar atributos"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#botao-editar-atributos"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "editar atributos"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-5",
+   "nome": "Editar perícias",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#botao-editar-pericias"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "editar perícias"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"pericias\"]"
+       }
+      ],
+      "alvo": "#botao-editar-pericias"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#botao-editar-pericias"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "editar perícias"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-6",
+   "nome": "Adicionar e editar ataque",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": true,
+     "txt": "0+r"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-acao=\"adicionar-ataque\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"combate\"]"
+       }
+      ],
+      "alvo": "[data-acao=\"adicionar-ataque\"]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "[data-acao=\"adicionar-ataque\"]"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-7",
+   "nome": "Adicionar, filtrar e buscar habilidade",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-habilidades"
+       }
+      ],
+      "alvo": "[data-acao=\"adicionar-habilidade\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"habilidades\"]"
+       }
+      ],
+      "alvo": "[data-acao=\"adicionar-habilidade\"]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "[data-acao=\"adicionar-habilidade\"]"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-8",
+   "nome": "Escolher do livro",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-habilidades"
+       }
+      ],
+      "alvo": "#livro-add-poder"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"habilidades\"]"
+       }
+      ],
+      "alvo": "#livro-add-poder"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#livro-add-poder"
+     }
+    ]
+   },
+   "nota": "O botão 'Escolher do livro…' só aparece com o conteúdo protegido (Worker)."
+  },
+  {
+   "id": "prep-9",
+   "nome": "Efeitos automáticos",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-habilidades"
+       }
+      ],
+      "alvo": "#secao-livro"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"habilidades\"]"
+       }
+      ],
+      "alvo": "#secao-livro"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#secao-livro"
+     }
+    ]
+   },
+   "nota": "#secao-livro fica oculta sem conteúdo protegido (Worker)."
+  },
+  {
+   "id": "prep-10",
+   "nome": "Rituais: adicionar, filtrar, DT, afinidade",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-rituais"
+       }
+      ],
+      "alvo": "[data-acao=\"adicionar-ritual\"]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"rituais\"]"
+       }
+      ],
+      "alvo": "[data-acao=\"adicionar-ritual\"]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "[data-acao=\"adicionar-ritual\"]"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-11",
+   "nome": "Item: adicionar, editar, melhorias, categoria, Quando equipado",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    },
+    "m": {
+     "t": 3,
+     "r": false,
+     "txt": "3"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-inventario"
+       },
+       {
+        "clicar": "[data-editar-item]"
+       }
+      ],
+      "alvo": "[data-melhoria-propria]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"inventario\"]"
+       },
+       {
+        "clicar": "[data-editar-item]"
+       }
+      ],
+      "alvo": "[data-melhoria-propria]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-editar-item]"
+       }
+      ],
+      "alvo": "[data-melhoria-propria]"
+     }
+    ]
+   },
+   "nota": "Alvo = '+ Melhoria própria' dentro do cartão em edição."
+  },
+  {
+   "id": "prep-12",
+   "nome": "Equipar e desequipar",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    },
+    "m": {
+     "t": 3,
+     "r": false,
+     "txt": "3"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-inventario"
+       },
+       {
+        "clicar": "[data-alternar-item][aria-label*=\"Colete\"]"
+       }
+      ],
+      "alvo": "[data-item-equipar]"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"inventario\"]"
+       },
+       {
+        "clicar": "[data-alternar-item][aria-label*=\"Colete\"]"
+       }
+      ],
+      "alvo": "[data-item-equipar]"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-alternar-item][aria-label*=\"Colete\"]"
+       }
+      ],
+      "alvo": "[data-item-equipar]"
+     }
+    ]
+   },
+   "nota": "Alvo = Equipar no cartão aberto do Colete balístico (o Fuzil não é equipável pelo cartão)."
+  },
+  {
+   "id": "prep-13",
+   "nome": "Patente e crédito",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2 escondida"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-inventario"
+       }
+      ],
+      "alvo": "#inv-patente-abrir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"inventario\"]"
+       }
+      ],
+      "alvo": "#inv-patente-abrir"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#inv-patente-abrir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-14",
+   "nome": "Capacidade de carga",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2 escondida"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-inventario"
+       }
+      ],
+      "alvo": "#inv-carga-abrir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"inventario\"]"
+       }
+      ],
+      "alvo": "#inv-carga-abrir"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#inv-carga-abrir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-15",
+   "nome": "Biografia",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-biografia"
+       }
+      ],
+      "alvo": "#bio-diario-novo"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"biografia\"]"
+       }
+      ],
+      "alvo": "#bio-diario-novo"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#bio-diario-novo"
+     },
+     {
+      "nome": "faixa de abas presa",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-16",
+   "nome": "Recursos",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#titulo-recursos"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "recursos"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#titulo-recursos"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#titulo-recursos"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#titulo-recursos"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "recursos"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-17",
+   "nome": "Progressão da classe e trilha",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#progressao > summary"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#progressao > summary"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#progressao > summary"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#progressao > summary"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep-18",
+   "nome": "Alterações de NEX",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#alteracoes-bloco > summary",
+      "patch": {
+       "config.nexENivel": true
+      }
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#alteracoes-bloco > summary",
+      "patch": {
+       "config.nexENivel": true
+      }
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#alteracoes-bloco > summary",
+      "patch": {
+       "config.nexENivel": true
+      }
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#alteracoes-bloco > summary",
+      "patch": {
+       "config.nexENivel": true
+      }
+     }
+    ]
+   },
+   "nota": "A seção só existe com a regra 'NEX e Experiência' ligada: fixture combatente com config.nexENivel = true (estado pré-ajustado, não conta toque). Alvo = o resumo do bloco recolhido (como em Progressão); os campos dentro custam +1."
+  },
+  {
+   "id": "prep-19",
+   "nome": "NEX −/+",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "[data-passo=\"1\"][data-alvo=\"nex-exposicao\"]",
+      "patch": {
+       "config.nexENivel": true
+      }
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "[data-passo=\"1\"][data-alvo=\"nex-exposicao\"]",
+      "patch": {
+       "config.nexENivel": true
+      }
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "[data-passo=\"1\"][data-alvo=\"nex-exposicao\"]",
+      "patch": {
+       "config.nexENivel": true
+      }
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "[data-passo=\"1\"][data-alvo=\"nex-exposicao\"]",
+      "patch": {
+       "config.nexENivel": true
+      }
+     }
+    ]
+   },
+   "nota": "Controle da regra 'NEX e Experiência': fixture combatente com config.nexENivel = true (estado pré-ajustado, não conta toque)."
+  },
+  {
+   "id": "prep-20",
+   "nome": "Verificações",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1 escondida"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#verificacoes > summary"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "verificações"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#verificacoes > summary"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#verificacoes > summary"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#verificacoes > summary"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "verificações"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "nota": "Só aparece quando há avisos."
+  },
+  {
+   "id": "prep-21",
+   "nome": "Buscar, filtrar e ordenar fichas",
+   "freq": "prep",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "#arquivo-busca"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "#arquivo-busca"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-1",
+   "nome": "Regras opcionais",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [],
+      "alvo": "#botao-regras-opcionais"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Regras opcionais (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "regras opcionais"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#botao-regras-opcionais"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#botao-regras-opcionais"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#botao-regras-opcionais"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Regras opcionais (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "regras opcionais"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-2",
+   "nome": "Tema da ficha",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#dossie-tema"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Tema da ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "tema da ficha"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#dossie-tema"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#dossie-tema"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#dossie-tema"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Tema da ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "tema da ficha"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-3",
+   "nome": "Fontes",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#botao-fontes"
+     },
+     {
+      "nome": "Central (rodapé)",
+      "passos": [],
+      "alvo": "[data-acao-app=\"fontes\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Fontes (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "fontes"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#botao-fontes"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#botao-fontes"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#botao-fontes"
+     },
+     {
+      "nome": "Central (rodapé)",
+      "passos": [],
+      "alvo": "[data-acao-app=\"fontes\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Fontes (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "fontes"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-4",
+   "nome": "Termos da ficha",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": ".glossario__titulo"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Termos da ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "termos da ficha"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": ".glossario__titulo"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": ".glossario__titulo"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": ".glossario__titulo"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Termos da ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "termos da ficha"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-5",
+   "nome": "Exportar ficha (.json)",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#botao-exportar-ficha"
+     },
+     {
+      "nome": "Arquivo › cartão",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-ficha-acao=\"exportar\"]"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Exportar ficha (.json) (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "exportar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#botao-exportar-ficha"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#botao-exportar-ficha"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#botao-exportar-ficha"
+     },
+     {
+      "nome": "Arquivo › cartão",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-ficha-acao=\"exportar\"]"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Exportar ficha (.json) (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "exportar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-6",
+   "nome": "Baixar .md",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#botao-exportar-md"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Baixar .md (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "baixar md"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#botao-exportar-md"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#botao-exportar-md"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#botao-exportar-md"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Baixar .md (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "baixar md"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-7",
+   "nome": "Imprimir / PDF",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#botao-imprimir"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Imprimir / PDF (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "pdf"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#botao-imprimir"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#botao-imprimir"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#botao-imprimir"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Imprimir / PDF (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "pdf"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-8",
+   "nome": "Compartilhar ficha",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "aba",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#botao-compartilhar"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Compartilhar ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "compartilhar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "indice",
+      "passos": [
+       {
+        "clicar": "#dock-indice"
+       },
+       {
+        "clicar": "[data-ir-pagina=\"agente\"]"
+       }
+      ],
+      "alvo": "#botao-compartilhar"
+     },
+     {
+      "nome": "setas",
+      "passos": [
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       },
+       {
+        "clicar": "[data-pagina-delta=\"1\"]"
+       }
+      ],
+      "alvo": "#botao-compartilhar"
+     },
+     {
+      "nome": "trilho",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#botao-compartilhar"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Compartilhar ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "compartilhar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-9",
+   "nome": "Duplicar ficha",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1 (na ficha, voltar ao topo)"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-ficha-acao=\"duplicar\"]"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Duplicar ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "duplicar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-ficha-acao=\"duplicar\"]"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Duplicar ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "duplicar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-10",
+   "nome": "Excluir ficha e Desfazer",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-ficha-acao=\"excluir\"]"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Excluir ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "excluir"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-ficha-acao=\"excluir\"]"
+     },
+     {
+      "nome": "Ações da ficha",
+      "futura": true,
+      "passos": [
+       {
+        "clicar": null
+       },
+       {
+        "clicar": null
+       }
+      ],
+      "alvo": null,
+      "nota": "Ações da ficha › Excluir ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "excluir"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-11",
+   "nome": "Importar .json (botão e arrastar)",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-acao-app=\"importar\"]"
+     },
+     {
+      "nome": "Central",
+      "passos": [],
+      "alvo": "[data-acao-app=\"importar\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "importar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-acao-app=\"importar\"]"
+     },
+     {
+      "nome": "Central",
+      "passos": [],
+      "alvo": "[data-acao-app=\"importar\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "importar"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-12",
+   "nome": "Backup de todas",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": true,
+     "txt": "0 +r (y≈1650)"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-acao-app=\"backup\"]"
+     },
+     {
+      "nome": "Central",
+      "passos": [],
+      "alvo": "[data-acao-app=\"backup\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "Sobre › Backup",
+      "passos": [
+       {
+        "clicar": "#botao-sobre"
+       }
+      ],
+      "alvo": "#sobre-backup"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "backup"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "[data-rota=\"arquivo\"]"
+       }
+      ],
+      "alvo": "[data-acao-app=\"backup\"]"
+     },
+     {
+      "nome": "Central",
+      "passos": [],
+      "alvo": "[data-acao-app=\"backup\"]",
+      "rotaInicial": "#/central",
+      "origem": "central"
+     },
+     {
+      "nome": "Sobre › Backup",
+      "passos": [
+       {
+        "clicar": "#botao-sobre"
+       }
+      ],
+      "alvo": "#sobre-backup"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "backup"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-13",
+   "nome": "Aparência",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1 (só ícone; some na ficha)"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-aparencia"
+       }
+      ],
+      "alvo": "#aparencia-tema-opcoes input"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "aparência"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-aparencia"
+       }
+      ],
+      "alvo": "#aparencia-tema-opcoes input"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "aparência"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "nota": "Alvo = opção de tema dentro do diálogo Aparência."
+  },
+  {
+   "id": "rara-14",
+   "nome": "Sobre",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-sobre"
+       }
+      ],
+      "alvo": "#sobre-versao"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "sobre"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-sobre"
+       }
+      ],
+      "alvo": "#sobre-versao"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "sobre"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "nota": "Alvo = a versão exibida no diálogo Sobre."
+  },
+  {
+   "id": "rara-15",
+   "nome": "Ajuda de teclado",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "atalho `?` ou 2 (Sobre)"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-sobre"
+       },
+       {
+        "clicar": "#sobre-teclado"
+       }
+      ],
+      "alvo": "#ajuda-titulo"
+     },
+     {
+      "nome": "tecla ?",
+      "passos": [
+       {
+        "tecla": "?"
+       }
+      ],
+      "alvo": "#ajuda-titulo"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "ajuda de teclado"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-sobre"
+       },
+       {
+        "clicar": "#sobre-teclado"
+       }
+      ],
+      "alvo": "#ajuda-titulo"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "ajuda de teclado"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "nota": "Desktop: a tecla ? abre (0 toques, 1 tecla); sem teclado, Sobre › Ajuda (2)."
+  },
+  {
+   "id": "rara-16",
+   "nome": "Atalhos 1–9, [ ] , /, Ctrl K",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "atalho"
+    },
+    "m": {
+     "t": null,
+     "r": false,
+     "txt": "— (sem teclado físico; a Ajuda abre por Sobre, 2)"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-sobre"
+       },
+       {
+        "clicar": "#sobre-teclado"
+       }
+      ],
+      "alvo": "#ajuda-titulo"
+     },
+     {
+      "nome": "tecla ?",
+      "passos": [
+       {
+        "tecla": "?"
+       }
+      ],
+      "alvo": "#ajuda-titulo"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "atalhos"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-sobre"
+       },
+       {
+        "clicar": "#sobre-teclado"
+       }
+      ],
+      "alvo": "#ajuda-titulo"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "atalhos"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "nota": "Os atalhos só são listados no diálogo de Ajuda; alvo = título dele."
+  },
+  {
+   "id": "rara-17",
+   "nome": "Modo livre",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-editar-atributos"
+       }
+      ],
+      "alvo": "#botao-modo-livre"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "modo livre"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "direta",
+      "passos": [
+       {
+        "clicar": "#botao-editar-atributos"
+       }
+      ],
+      "alvo": "#botao-modo-livre"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "modo livre"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara-18",
+   "nome": "Conta",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "conta"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "naoAlcancada": "o botão #botao-conta fica oculto sem Worker (js/conta.js); servidor local estático não tem /api"
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "conta"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "naoAlcancada": "idem desktop"
+   },
+   "nota": "Botão oculto sem o Worker."
+  },
+  {
+   "id": "rara-19",
+   "nome": "Admin",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "admin"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "naoAlcancada": "depende da Conta (oculta sem Worker)"
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "admin"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "naoAlcancada": "idem desktop"
+   },
+   "nota": "Link dentro do diálogo Conta, oculto sem Worker."
+  },
+  {
+   "id": "rara-20",
+   "nome": "Ficha compartilhada: entrar, salvar cópia, sair",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "salvar cópia"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "naoAlcancada": "rota de compartilhamento exige Worker (/api); não há como semear no servidor estático"
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "salvar cópia"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "naoAlcancada": "idem desktop"
+   },
+   "nota": "Só no modo compartilhado (#/compartilhada/<token>), que exige Worker."
+  },
+  {
+   "id": "rara-21",
+   "nome": "Falha ao salvar → Backup de todas; outra aba → Recarregar",
+   "freq": "rara",
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "d": {
+    "rotas": [
+     {
+      "nome": "falha simulada",
+      "passos": [
+       {
+        "js": "Storage.prototype.setItem=function(){throw new DOMException('cheio','QuotaExceededError')};var e=document.querySelector('#campo-nome');e.value=e.value+'x';e.dispatchEvent(new Event('input',{bubbles:true}));",
+        "esperar": 2500
+       }
+      ],
+      "alvo": "#botao-backup-agora"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "backup"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "m": {
+    "rotas": [
+     {
+      "nome": "falha simulada",
+      "passos": [
+       {
+        "js": "Storage.prototype.setItem=function(){throw new DOMException('cheio','QuotaExceededError')};var e=document.querySelector('#campo-nome');e.value=e.value+'x';e.dispatchEvent(new Event('input',{bubbles:true}));",
+        "esperar": 2500
+       }
+      ],
+      "alvo": "#botao-backup-agora"
+     },
+     {
+      "nome": "Ir para",
+      "futura": true,
+      "passos": [
+       {
+        "buscarIrPara": "backup"
+       }
+      ],
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ]
+   },
+   "nota": "Falha de gravação simulada por js (Storage.setItem lança) e uma edição do nome que dispara o salvamento; o passo js não conta toque."
+  }
+ ]
+}

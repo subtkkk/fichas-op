@@ -57,25 +57,25 @@ typography:
     letterSpacing: "0.005em"
   body:
     fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "14.5px"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.5
     fontFeature: "\"kern\", \"liga\""
   control:
     fontFamily: "IBM Plex Sans, system-ui, sans-serif"
-    fontSize: "13.5px"
+    fontSize: "14px"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "0.01em"
   label:
     fontFamily: "IBM Plex Mono, ui-monospace, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "11px"
+    fontSize: "12px"
     fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: "0.2em"
+    letterSpacing: "0.08em"
   numeral:
     fontFamily: "IBM Plex Mono, ui-monospace, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "14px"
+    fontSize: "16px"
     fontWeight: 600
     lineHeight: 1
 rounded:
@@ -84,10 +84,15 @@ rounded:
   raio-3: "10px"
   raio-4: "16px"
   pilula: "999px"
+  circulo: "50%"
 spacing:
+  e0-5: "2px"
   e1: "4px"
+  e1-5: "6px"
   e2: "8px"
+  e2-5: "10px"
   e3: "12px"
+  e3-5: "14px"
   e4: "16px"
   e5: "20px"
   e6: "24px"
@@ -252,15 +257,36 @@ Os tokens acima descrevem o tema **Escuro**, que continua sendo o padrão de ide
 - **Display** (500, `clamp(52px, 6.6vw, 98px)`, 0.9): o título da Central. Uma ocorrência por tela; o itálico da mesma família destaca uma palavra.
 - **Headline** (500, `clamp(40px, 4.8vw, 66px)`, 0.95): o título do Arquivo. O nome do agente na capa do dossiê usa a mesma voz em 600, `clamp(38px, 4.4vw, 62px)`.
 - **Title** (600, 31px, 1.05): títulos de seção da ficha, sempre precedidos pela etiqueta numerada da seção. Siglas de atributo e de recurso usam a mesma família em 26 a 27px.
-- **Body** (400, 14.5px, 1.55): textos, descrições e campos (14px nos controles).
-- **Control** (600, 13.5px): rótulos de botões e da navegação.
-- **Label** (600, 11px, tracking 0.2em, caixa alta): rótulos de bloco, sobretítulos, códigos de registro, carimbos e selos. 11px é o piso de todo texto funcional; o tracking vai de 0.06em a 0.26em conforme o espaço.
-- **Numeral** (mono 600, 14px): valores numéricos editáveis e leituras de instrumento.
+- **Body** (400, 15px, 1.5): textos, descrições e listas. Campos (`input`, `select`, `textarea`) ficam em 16px em todas as larguras, para o iOS não aplicar zoom.
+- **Control** (600, 14px): rótulos de botões, abas e navegação.
+- **Label** (600, 12px, tracking 0.08em, caixa alta): rótulos de bloco, sobretítulos, códigos de registro, carimbos e selos. 12px é o piso de todo texto funcional (vale também no tamanho "Pequeno", raiz de 14px); o tracking vai de 0.02em a no máximo 0.12em conforme o espaço.
+- **Numeral** (mono 600, 16px, `tabular-nums`): totais de perícia e de teste, valores numéricos editáveis e leituras de instrumento.
+
+### Escala tipográfica (tokens `--t-*`)
+Piso: todo token de texto usa `max(12px, …rem)`. Os 45 tamanhos soltos que o CSS tinha viraram 16 tokens; nenhum `font-size` literal fica fora do bloco de tokens.
+
+| Token | Valor | Papel |
+|---|---|---|
+| `--t-rotulo`, `--t-micro`, `--t-rotulo-nav` | `max(12px, 0.75rem)` | rótulo mono em caixa alta; metadado em sans; rótulo da navegação inferior |
+| `--t-pequeno` | `max(12px, 0.8125rem)` (13) | apoio, descrições curtas, fórmulas |
+| `--t-corpo` | 0.9375rem (15) | corpo e listas |
+| `--t-controle` | 0.875rem (14) | botões, abas, navegação |
+| `--t-campo` | `max(16px, 1rem)` | todo input, select e textarea |
+| `--t-medio`, `--t-numeral` | 1rem (16) | valor em linha; totais e valores editáveis (mono, `tabular-nums`) |
+| `--t-vital` | 1.25rem (20) | PV/PE/SAN na faixa do celular (1.75rem no trilho e na gaveta, na etapa 04) |
+| `--t-grande` | 1.25rem (20) | título de cartão |
+| `--t-titulo-bloco` | 1.5rem (24) | H2 de zona (desktop) e de página (celular) |
+| `--t-titulo` | 1.875rem (30) | H2 de seção em página larga |
+| `--t-nome` | `clamp(1.75rem, 3vw, 2.5rem)` | nome do agente (H1 da ficha) |
+| `--t-tela` | `clamp(2.25rem, 4vw, 3.5rem)` | H1 do Arquivo |
+| `--t-display` | `clamp(2.5rem, 5vw, 4.5rem)` | H1 da Central |
+
+`--tr-rotulo` (0.08em) é o tracking de rótulo; `--lh-corpo` 1,5 e `--lh-justo` 1,1 são as alturas de linha. A semântica dos títulos (H1, H2, H3) é da etapa 07.
 
 ### Named Rules
 **A Regra das Três Vozes.** Serifa para o que tem nome, sans para ler e agir, mono para rotular e contar. Não trocar de voz dentro de um mesmo papel.
 
-**A Regra do Rótulo de Arquivo.** Rótulo é sempre mono, caixa alta e espaçado, em `papel-3`, e nunca menor que 11px. Se precisa de destaque, ganha cor de acento, não tamanho.
+**A Regra do Rótulo de Arquivo.** Rótulo é sempre mono, caixa alta e espaçado (no máximo 0.12em), em `papel-3`, e nunca menor que 12px. Se precisa de destaque, ganha cor de acento, não tamanho.
 
 **A Regra da Divisória.** Cada seção da ficha abre com a etiqueta de pasta numerada (o mesmo número do índice) e o título na voz da capa, de 30 a 42px conforme a largura da ficha. Há mais ar acima do título do que abaixo.
 
@@ -298,7 +324,7 @@ Presa no topo da página Inventário (no computador gruda no topo do cartão; no
 Cada item é um cartão recolhível (`data-modo="resumo"`, `data-aberto="sim|nao"`): seta que gira, nome, natureza em mono e as etiquetas (categoria atual, espaços, quantidade, "equipada", "aviso"); a categoria que mudou por melhoria ou modificador ganha a cor do acento. Aberto é só leitura: uma linha de dados (categoria com a conta "base I + 1 das melhorias − 1 de modificadores", espaços, Defesa, penalidade, kit), o texto do livro, a descrição, as melhorias (classe, nome, "categoria +1", efeito) e os modificadores de categoria (valor em mono com sinal e a fonte), com a quantidade (− e +) e, nas proteções, "Equipar". "Editar" (o mesmo botão de contorno dos ataques) vira "Concluir" e troca a leitura pelo formulário (`data-modo="edicao"`, contorno de acento): campos, natureza, melhorias e "Modificar categoria" (valor com − e +, fonte em texto livre e remover). Item sem nome nasce em edição. No papel a leitura some e o formulário sai completo; os modificadores saem como uma linha de texto.
 
 ### Regras opcionais
-Um texto mono de 11px, apagado (`papel-3`, 70% de opacidade), no canto superior direito da faixa do agente: "regras opcionais" (com "· 1 ligada" em acento quando há regra ligada). Abre um diálogo `dialogo--regras` com uma linha por regra (caixa de seleção, nome e fonte), a tabela dos números e duas listas curtas: o que a ficha faz e o que fica por conta da mesa. A regra "Jogando sem Sanidade" esconde a SAN (`body[data-sem-sanidade="sim"]`) e troca PE por PD nos textos.
+Um texto mono de 12px, apagado (`papel-3`, 70% de opacidade), no canto superior direito da faixa do agente: "regras opcionais" (com "· 1 ligada" em acento quando há regra ligada). Abre um diálogo `dialogo--regras` com uma linha por regra (caixa de seleção, nome e fonte), a tabela dos números e duas listas curtas: o que a ficha faz e o que fica por conta da mesa. A regra "Jogando sem Sanidade" esconde a SAN (`body[data-sem-sanidade="sim"]`) e troca PE por PD nos textos.
 
 ### Alterações de NEX
 Seção da página Agente (antes dos recursos), só com a regra "NEX e Experiência" ligada, desenhada como o bloco "Progressão da classe": um `<details>` fechado, de consulta ("remissivo"), cujo resumo diz quantas alterações estão em vigor, a próxima (NEX e elemento) e as escolhas pendentes (em `aviso`). Aberto, de cima para baixo: o resumo de nível e NEX; as escolhas (elemento, perícias com −5, atributo do PE), cada uma só quando a alteração foi alcançada; o bloco da Energia (sorteio do 1d6, efeito e ações); e os cartões das alterações, cada um um `<details>` com o texto do livro por inteiro (narrativa em itálico, regra em texto normal) e uma caixa "O que a ficha aplica". Cartão ativo: borda de acento e "ativa"; cartão ainda não alcançado: esmaecido e fechado. Perícias e testes afetados ganham o selo "alt." (mesmo desenho do selo "cond."). O NEX (exposição) não mora no bloco: com a regra ligada, a faixa do agente mostra o nível e, ao lado dele, o NEX com os botões − e + (célula `campo--nex`; no cartão estreito do celular os dois dividem uma linha própria).
@@ -308,6 +334,36 @@ Glossário recolhido logo depois da capa: o título em rótulo mono com uma seta
 
 ### Capa do dossiê (signature)
 A identificação do agente: faixa com carimbo, código de registro, indicador do tema da ficha (botão que abre a Aparência, onde o tema é escolhido), exportar e imprimir. Depois, o monograma no selo e o nome em serifa grande. É a única tela onde o carimbo aparece.
+
+### Cortes (breakpoints)
+Variáveis CSS não entram em `@media`: os cortes são constantes documentadas, repetidas em um só lugar no JS (`LARGURA_COMPUTADOR` em `js/ui-paginas.js`; `js/ui-seletor.js:24`). Alvo do redesign (as consultas atuais do CSS mudam nas etapas 02 a 05):
+
+| Nome | Consulta |
+|---|---|
+| estreito | `(max-width: 359px)` |
+| celular | `(max-width: 767px)` |
+| compacto (retrato baixo) | `(max-width: 767px) and (orientation: portrait) and (max-height: 591px)` |
+| baixo (paisagem) | `(max-width: 1023px) and (orientation: landscape) and (max-height: 500px)` |
+| baixo compacto | `(max-width: 1023px) and (orientation: landscape) and (max-height: 367px)` |
+| tablet | `(min-width: 768px) and (max-width: 1023px)` |
+| desktop | `(min-width: 1024px)` |
+| desktop largo | `(min-width: 1280px)` |
+| amplo | `(min-width: 1600px)` |
+| toque / hover | `(pointer: coarse)` / `(hover: hover)` |
+
+## Espaçamento, raio, elevação, camadas e movimento
+
+**Espaçamento.** Base 4: `--e0-5` (2), `--e1` (4), `--e1-5` (6), `--e2` (8, espaço mínimo entre alvos de toque), `--e2-5` (10), `--e3` (12), `--e3-5` (14), `--e4` (16), `--e5` (20), `--e6` (24), `--e8` (32), `--e10` (40), `--e12` (48), `--e16` (64). Papéis: `--gutter`, `--pad-controle` (`0 --e3-5`; pequeno `0 --e2-5`), `--pad-cartao` (`--e4`), `--gap-alvos` (`--e2`), `--gap-grupo` (`--e3`), `--gap-secao` (`--e8`). Valor literal em `px` só para bordas e fios de 1 a 2px e tamanhos de ícone; o resto arredonda para o token mais próximo (empate vai para o menor).
+
+**Raio.** `--raio-1` 3px (campos, selos, chips, barras), `--raio-2` 6px (botões, abas, navegação), `--raio-3` 10px (cartões, painéis, janelas; teto), `--raio-4` 16px (só os cantos de cima da gaveta inferior), `--raio-pilula` 999px (contadores, interruptores, medidores), `--raio-circulo` 50% (monograma, selo redondo, ponto de status), `--raio-reto` 0. A forma orgânica decorativa do tema Sangue fica como literal.
+
+**Sombras e foco.** `--sombra-1` (assentada: painéis e recursos), `--sombra-2` (destacada: cartão de agente, cartão sob o cursor), `--sombra-3` (flutuante: janelas, menus, avisos), `--sombra-gaveta` (`0 -18px 44px -18px`), `--filete` (`inset 2px 0 0` em `--acento`: filete lateral de testes e ataques, assinatura), `--anel-selecao` (`0 0 0 1px` em `--acento-linha`: item escolhido, nunca foco), `--sombra-continua` (degradê de `--tinta-superficie` no topo e no pé de zona que rola). Brilho em volta de marcador e de barra não existe mais: o estado vem do texto e da cor. **Foco** é sempre `outline: var(--foco-largura) solid var(--cor-foco)` com `outline-offset: 2px` (3px, 4px no alto contraste), nunca `box-shadow`, para valer em `forced-colors`. `--cor-foco`: `#e3c58a` no escuro, `#7a5a14` no claro, `#ffd84d` no alto contraste.
+
+**Camadas.** `--z-abaixo` −1 · `--z-elevado` 1 · `--z-preso-local` 10 (sticky dentro de zona) · `--z-cabecalho` 30 (faixa de vitais, trilho) · `--z-barra` 40 · `--z-faixa` 50 · `--z-aviso` 70 · `--z-painel` 90 (painel de lista, balões). Diálogos de `showModal()` ficam na camada superior do navegador e não usam z-index.
+
+**Movimento.** `--dur-1` 120ms (cor, borda, fundo, foco) · `--dur-2` 200ms (entradas pequenas, troca de aba) · `--dur-3` 280ms (gaveta e janela entrando, barras de medida, resultado de rolagem; teto de 300ms) · `--dur-saida` 160ms (saídas) · `--dur-4` 600ms (só troca de tema e da luz da atmosfera) · `--dur-atmosfera` (1,1 a 2,6s: fundos animados e destaques longos). Curvas: `--curva` (estados), `--curva-saida` (entradas), `--curva-recolher` (saídas). Só `transform` e `opacity` se movem. `--dur-corte` (1ms) e `--dur-zero` servem ao corte de movimento reduzido.
+
+**Estados.** `--superficie-elevada` (gaveta, janela, menu, cartão interno), `--estado-selecionado` (acento 14%), `--estado-hover` (texto 6%), `--estado-pressionado` (texto 10%), `--opacidade-desabilitado` 0.45 (só controles).
 
 ## Do's and Don'ts
 
@@ -326,4 +382,4 @@ A identificação do agente: faixa com carimbo, código de registro, indicador d
 - **Don't** usar raio maior que 10px em cartões nem a pílula fora de medidores, contadores e interruptores.
 - **Don't** usar branco puro para texto; o tom mais claro é `papel`.
 - **Don't** fazer um controle brilhar em repouso; o brilho parado é só de leitura de instrumento e identidade.
-- **Don't** usar um rótulo menor que 11px.
+- **Don't** usar texto menor que 12px nem tracking acima de 0.12em; campo menor que 16px.

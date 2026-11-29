@@ -225,6 +225,12 @@ window.OP = window.OP || {};
     window.addEventListener('storage', function (evento) {
       if (evento.key === OP.prefs.CHAVE) aplicarAparencia(OP.prefs.aparencia());
     });
+    // Tema automático: a meta theme-color segue o sistema quando ele muda de claro para escuro
+    if (window.matchMedia) {
+      const luz = window.matchMedia('(prefers-color-scheme: light)');
+      const seguir = function () { if (!document.documentElement.hasAttribute('data-tema')) aplicarAparencia(OP.prefs.aparencia()); };
+      if (luz.addEventListener) luz.addEventListener('change', seguir);
+    }
     aplicarAparencia(p);
   }
 

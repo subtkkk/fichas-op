@@ -4347,6 +4347,8 @@ body.arrastando-arquivo::after {
 
 .dossie__acoes {
   display: flex;
+  flex-wrap: wrap; /* no celular a fileira (Compartilhar, Exportar, Baixar .md, Imprimir) quebra linha em vez de alargar a página */
+  max-width: 100%;
   gap: 6px;
 }
 

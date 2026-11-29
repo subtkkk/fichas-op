@@ -149,7 +149,7 @@ function montarJobs(fixtures) {
 }
 
 /* ------------------------------ medições no navegador ------------------------------ */
-const MEDIR = () => {
+const MEDIR = (larguraPedida) => {
   const seletorDe = (el) => {
     if (!el || el.nodeType !== 1) return '';
     let s = el.tagName.toLowerCase();
@@ -174,8 +174,10 @@ const MEDIR = () => {
   if (dialogoAberto) { const r = dialogoAberto.getBoundingClientRect(); out.dialogoRect = { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), forasDaTela: r.right > IW + 1 || r.bottom > IH + 1 || r.left < -1 }; }
   out.vista = document.body.dataset.vista || null;
 
-  // overflow horizontal
-  const estoura = document.documentElement.scrollWidth > IW;
+  // overflow horizontal: compara com a largura PEDIDA (no celular, um conteúdo largo faz a viewport de
+  // layout crescer e innerWidth acompanha; comparar só com innerWidth esconde o estouro)
+  const LARG = larguraPedida || IW;
+  const estoura = document.documentElement.scrollWidth > LARG || IW > LARG;
   const culpados = [];
   if (estoura) {
     const clipa = (el) => {
@@ -190,10 +192,10 @@ const MEDIR = () => {
       const cs = getComputedStyle(el);
       if (cs.position === 'fixed' || !visivel(el)) return;
       const r = el.getBoundingClientRect();
-      if ((r.right > IW + 1 || r.left < -1) && !clipa(el)) culpados.push({ el: seletorDe(el), esquerda: Math.round(r.left), direita: Math.round(r.right), largura: Math.round(r.width) });
+      if ((r.right > LARG + 1 || r.left < -1) && !clipa(el)) culpados.push({ el: seletorDe(el), esquerda: Math.round(r.left), direita: Math.round(r.right), largura: Math.round(r.width) });
     });
   }
-  out.overflow = { estoura, scrollWidth: document.documentElement.scrollWidth, innerWidth: IW, excesso: document.documentElement.scrollWidth - IW, culpados };
+  out.overflow = { estoura, scrollWidth: document.documentElement.scrollWidth, innerWidth: IW, larguraPedida: LARG, excesso: Math.max(document.documentElement.scrollWidth, IW) - LARG, culpados };
 
   // alvos de toque
   const alvosSel = 'button, a[href], input:not([type=hidden]), select, textarea, [role=button], [role=tab], [role=menuitem], summary, [tabindex]:not([tabindex="-1"])';
@@ -363,7 +365,7 @@ async function executar(browser, job, fixtures) {
     }
 
     // medições
-    Object.assign(reg, await page.evaluate(MEDIR));
+    Object.assign(reg, await page.evaluate(MEDIR, vp.w));
     if (!SEM_AXE) {
       try {
         await page.evaluate(axeSrc());

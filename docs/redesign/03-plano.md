@@ -29,7 +29,7 @@ Todas em `docs/redesign/tools/`, escritas pelo **levantador com modelo sonnet** 
 | Baseline regenerada (`evidencias/baseline/`) | `capturar.mjs` corrigido (overflow contra a largura pedida) na matriz completa | 01 | 01 |
 | `ida-e-volta.mjs` + baseline | export/reimport das 4 fixtures e de um `op-backup`; chaves de `op_prefs` | 01 | 01 |
 | Baseline de PDF (`evidencias/baseline/pdf/`) | `page.pdf()` da ficha completa, lista de seções por página | 01 | 01 |
-| `contar-literais.mjs` | literais fora dos **blocos de tokens**, por categoria, com a lista fechada de exceções. Bloco de tokens se define por seletor, não por linhas: `@property`; regras de `:root`, `:root[data-*]` e `:root:not(...)` (inclusive dentro de `@media`); e regras que só declaram propriedades personalizadas (`--*`), como os temas por elemento `[data-elemento="…"]`. A ferramenta lê o CSS com um parser de blocos (declarações em várias linhas contam) | 01 | 01 |
+| `contar-literais.mjs` | literais fora dos **blocos de tokens**, por categoria, com a lista fechada de exceções. Bloco de tokens se define por seletor, não por linhas: `@property`; regras de `:root`, `:root[data-*]` e `:root:not(...)` (inclusive dentro de `@media`); e as regras de tema que só declaram propriedades personalizadas (`--*`) em seletores `[data-elemento]` ou `[data-tema]`. Regra de componente com hex (ex.: `.painel--defesa { --cor-painel: #… }`, `:5679`) conta como **fora**. A ferramenta lê o CSS com um parser de blocos (declarações em várias linhas contam) | 01 | 01 |
 | `capturar.mjs` + campos < 16 px | `font-size` computado de `input`, `select`, `textarea` visíveis | 01 | 01 |
 | `capturar.mjs` + diff de seções | retângulos de `.secao`, `.zona`, `.pagina-painel` e diálogos contra a baseline | 01 | 01 |
 | `roteiro-a10.mjs` | toques até cada uma das 66 funções (desktop 1440×900, celular 390×844) e roteiro de teclado (Tab, Enter, Esc, 1–9, `[`/`]`, `?`, Ctrl K) com foco visível a cada passo | 02 | 02 |
@@ -37,7 +37,7 @@ Todas em `docs/redesign/tools/`, escritas pelo **levantador com modelo sonnet** 
 | `capturar.mjs`: cortes | `desktop: w >= 1024` (hoje 1280, `capturar.mjs:44`); colunas visíveis por faixa | 03 | 03 |
 | `capturar.mjs`: sobreposição | pares de retângulos de texto visível que se cruzam | 03 | 03 |
 | `capturar.mjs`: casca do celular | vitais visíveis em cada página; alvos dos −/+ e das abas; aba ativa dentro da faixa; foco não encoberto pela base (2.4.11); sem `#dock-indice` (`capturar.mjs:117`) | 04a | 04a |
-| `capturar.mjs`: avisos | B.9.11 aceite (1)–(4) com `elementFromPoint` no topo, meio e fim | 04b | 04b |
+| `capturar.mjs`: avisos | B.9.11 aceite (1)–(4) com `elementFromPoint` no topo, meio e fim; (1) e (2) no desktop já na 03 | 03 | 03 |
 | `capturar.mjs`: diálogos | `dialogoRect` × apresentação esperada da tabela B.9.7 | 04b | 04b |
 | `capturar.mjs`: teclado simulado | `visualViewport` reduzido: base fora, campo focado e confirmar visíveis | 04b | 04b |
 | `capturar.mjs`: uma mão | controles de jogo e ações principais de gavetas e telas cheias na metade inferior da altura visível | 04b | 04b |
@@ -58,7 +58,7 @@ Cada etapa cumpre a meta nas funções cujo destino ela cria; as demais não pio
 | 02 | Jogo 9 e 10 **só no desktop** (1440×900; no celular a Cena fica a 2 toques até as abas presas da 04a); Jogo 11 nos dois (Cena no desktop; gaveta do PE no celular, que já existe); Preparação 20 (Verificações com contagem); Raras 1–21 (Ações da ficha, Regras opcionais rotulado, Ir para com sinônimos, Ajuda) |
 | 03 (desktop) | Jogo 1, 5, 6, 11, 12, 15–20, 23 (status de salvamento na faixa de avisos do desktop), 24; Preparação 2, 3, 13, 14, 19 |
 | 04a (celular) | Jogo 1, 7, 8, 9, 10, 12, 13, 14, 22, 24 (as páginas Combate, Rituais e Habilidades passam a 1 toque com a faixa de abas presa); Preparação 3, 21 |
-| 04b (celular) | Jogo 2, 4, 15–18, 21; Preparação 5, 8, 11, 12, 16; Raras 8, 21 |
+| 04b (celular) | Jogo 2, 4, 15–18, 21, 23 (status de salvamento na faixa de avisos do celular); Preparação 5, 8, 11, 12, 16; Raras 8, 21 |
 | 05 | Jogo 19, 20 (botão-leitura); Preparação 13, 14 (botão-leitura) |
 | 07 | as 66, em desktop e celular |
 

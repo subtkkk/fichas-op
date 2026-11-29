@@ -6,6 +6,6 @@
 | 0.2 Capturas e baseline | concluída | 1 | — | levantador (sonnet); 299 capturas, só Chromium; Conta/Livro/Compartilhar não verificáveis sem Worker |
 | 0.3 Auditoria | concluída | 1 | — | diretor-de-design (opus); 1 bloqueante, 14 maiores, 17 menores |
 | 0.4 Revisão da auditoria (G0) | APROVADO na t2 | 2 | — | revisor |
-| 1A Arquitetura (G1A) | t1 REFAZER (4 maiores, 9 menores); t2 em andamento | 2 | — | diretor-de-design + revisor |
-| 1B Plano (G1B) | rascunho (aguarda G1A) | — | — | orquestrador + revisor |
+| 1A Arquitetura (G1A) | APROVADO na t2 (3 menores → DIVIDAS/DECISOES) | 2 | — | diretor-de-design + revisor |
+| 1B Plano (G1B) | em revisão | — | — | orquestrador + revisor |
 | Gate humano | pendente | — | — | parada obrigatória |

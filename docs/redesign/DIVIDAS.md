@@ -7,3 +7,4 @@
 | Ambiente | Só Chromium; Firefox e WebKit indisponíveis nesta sessão | menor | etapa 08 | Rodar a matriz em Firefox/WebKit numa máquina com os navegadores. |
 | Ambiente | Conta, Compartilhar e conteúdo do livro sem Worker local | menor | todas | Conferir em tela com o Worker (`wrangler dev`) antes do deploy. |
 | P-30 | Mostrador do pentagrama só em telas altas | menor | 02-arquitetura.md §4 | Dívida aceita pelo diretor e pelo revisor do G1A. |
+| Etapa 01 t3 | Cartão do Arquivo: o rodapé quebra em 2 linhas a partir de 1352 px (botões abaixo da data) e o rótulo "ORIGEM · TRILHA" quebra em toda largura (coluna do `dt` fixa em 112 px; texto a 12 px mede 118,8 px) | menor | `css/style.css:3577`, `:3597-3606` | Etapa 03 (redesenha os cartões, C.2/C.6.2): rodapé e rótulo voltam a caber numa linha; ex.: `dt` ≥ 120 px e rever a largura do cartão ou dos botões. |

@@ -1,0 +1,15 @@
+VEREDITO: APROVADO
+TENTATIVA: 3 de 3
+DEFEITOS:
+1. [menor] docs/redesign/evidencias/etapa-01/t3/efeitos-previstos.md, item 14, linha do `.cartao-agente__rodape`, coluna Largura ("de 1351 px (grade de 4 colunas; 1350 ainda cabe em 3 colunas)") | evidência: medi o Arquivo com o CSS atual, viewport de altura 900 e tema escuro. A 1351 a grade ainda tem 3 colunas: cartão de 418,3 px, rodapé de 384,3 px, 45 px de altura, 1 linha. A 4 colunas começa em 1352: cartão de 310 px, rodapé de 276 px, 68,6 px de altura, 2 linhas. O limite está 1 px fora. | correção esperada: trocar "1351" por "1352" e "1350 ainda cabe" por "1351 ainda cabe". Não bloqueia.
+
+Defeito 1 da t2: resolvido.
+- O item 14 agora lista o rodapé do cartão-agente e o rótulo "ORIGEM · TRILHA", cada um com onde, a largura e a causa. Conferi as medidas com a minha própria medição:
+  - Rodapé. Data: 170,5 px na baseline, 186 px agora. Botões: 108 px. Rodapé a 1440: 292,5 px na baseline, 298 px agora. Soma: 302 px contra 298, faltam 4 px. Na baseline: 286,5 px contra 292,5. Altura do rodapé: 45 → 68,6 px. A 1440 e a 1920 o cartão fica em 332 px. A 1280 o rodapé não muda (45 px, 1 linha nos dois CSS). A causa está certa: o `flex-wrap` é novo (css/style.css:3597-3606, e a baseline em 0f6e901 não o tinha), e o piso de 12 px faz o resto.
+  - Rótulo "ORIGEM · TRILHA". A coluna do `dt` é fixa em 112 px (css/style.css:3577). Medi o texto com `nowrap`: 108,9 px na baseline e 118,8 px agora. A altura do `dt` passa de 14,3 para 31,2 px. As 2 linhas aparecem a 1280, 1350, 1440 e 1920, então não dependem da largura da janela, como o item diz.
+- A frase do método foi corrigida. Ela agora diz que a varredura comparou todo contêiner flex ou grid visível, inclusive os que ganharam `flex-wrap` nesta etapa. Diz também que o `dt` não é flex nem grid e por isso foi medido à parte.
+- t3/varredura-linhas.json traz 10 mudanças, todas dentro dos grupos da tabela: Condições em 4 telas, `.identidade__habilidade`, `.habilidade__textos` e os 4 rodapés do Arquivo. Nenhuma é a 1280. É o mesmo resultado da minha varredura da t2. A afirmação "fora esses, nenhum" está correta.
+
+REGRESSÕES: dados ok, funções ok, identidade ok. `git diff --name-only a546fd0 097eb0e -- . ':!docs/redesign'` veio vazio: o site é byte a byte o mesmo da t2. O diff só traz documentação e evidências em docs/redesign. As medições da t2 continuam valendo: 652/652 testes, ida e volta com 0 diferenças, overflow 0, color-contrast 0 e foco nos 3 temas.
+DÍVIDAS (só na tentativa 3): o limite "1351" no item 14 precisa virar 1352 (só documentação). As duas mudanças do cartão do Arquivo a 1440 ficam aceitas e passam para a etapa 03, que redesenha os cartões: o rodapé quebra em 2 linhas a partir de 1352 px e o rótulo "ORIGEM · TRILHA" quebra em toda largura. Nessa etapa o rodapé e o rótulo devem voltar a caber numa linha. Para isso dá para alargar a coluna do `dt` para cerca de 120 px ou mais e rever a largura do cartão ou dos botões do rodapé.
+ALERTA DE PARADA: nenhum.

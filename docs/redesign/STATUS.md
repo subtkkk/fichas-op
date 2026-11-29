@@ -8,4 +8,14 @@
 | 0.4 Revisão da auditoria (G0) | APROVADO na t2 | 2 | — | revisor |
 | 1A Arquitetura (G1A) | APROVADO na t2 (3 menores → DIVIDAS/DECISOES) | 2 | — | diretor-de-design + revisor |
 | 1B Plano (G1B) | APROVADO na t3 (t1 e t2 REFAZER; 3 menores da t3 corrigidos no plano) | 3 | — | orquestrador + revisor |
-| Gate humano | aguardando aprovação | — | — | parada obrigatória |
+| Gate humano | APROVADO | — | — | parada obrigatória |
+| Prep. ferramentas da 01 | em andamento | — | — | levantador (sonnet): baselines e contar-literais |
+| 01 Sistema de design global | pendente | — | — | |
+| 02 Navegação | pendente | — | — | |
+| 03 Desktop | pendente | — | — | |
+| 04a Celular: casca | pendente | — | — | |
+| 04b Celular: conteúdo e gavetas | pendente | — | — | |
+| 05 Componentes | pendente | — | — | |
+| 06 Animações | pendente | — | — | |
+| 07 Acessibilidade | pendente | — | — | |
+| 08 Testes finais | pendente | — | — | |

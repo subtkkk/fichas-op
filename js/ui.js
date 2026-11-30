@@ -1050,10 +1050,10 @@ window.OP = window.OP || {};
   function desenharModoCartao(cartao, botao, modo, nome, tipo) {
     if (cartao.dataset.modo !== modo) cartao.dataset.modo = modo;
     const editando = modo === 'edicao';
-    const texto = editando ? (tipo === 'ritual' ? 'Concluir edição' : 'Recolher') : 'Editar';
+    const texto = editando ? 'Concluir' : 'Editar';
     if (botao.textContent !== texto) botao.textContent = texto;
     if (botao.getAttribute('aria-expanded') !== String(editando)) botao.setAttribute('aria-expanded', String(editando));
-    const rotulo = (editando ? 'Recolher ' : 'Editar ') + tipo + (String(nome || '').trim() ? ' ' + String(nome).trim() : '');
+    const rotulo = (editando ? 'Concluir ' : 'Editar ') + tipo + (String(nome || '').trim() ? ' ' + String(nome).trim() : '');
     if (botao.getAttribute('aria-label') !== rotulo) botao.setAttribute('aria-label', rotulo);
   }
 
@@ -3052,7 +3052,7 @@ window.OP = window.OP || {};
       const editando = refs.habilidadesEditando[habilidade.id] === true;
       const modo = editando ? 'edicao' : 'leitura';
       if (el.artigo.dataset.modo !== modo) el.artigo.dataset.modo = modo;
-      const textoEditar = editando ? 'Concluir edição' : 'Editar';
+      const textoEditar = editando ? 'Concluir' : 'Editar';
       if (el.editar.textContent !== textoEditar) el.editar.textContent = textoEditar;
       if (el.editar.getAttribute('aria-expanded') !== String(editando)) el.editar.setAttribute('aria-expanded', String(editando));
       // Habilidade que veio sozinha da origem, da classe ou da trilha: some o "Remover" (ela segue a ficha)

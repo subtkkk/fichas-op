@@ -113,6 +113,9 @@
       </nav>
 
       <div class="app-barra__acoes">
+        <button type="button" class="botao-barra botao-barra--pequeno app-barra__botao app-barra__ir-para" id="botao-ir-para" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+          <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-busca"/></svg><span class="app-barra__botao-texto">Ir para</span><kbd class="app-barra__tecla" aria-hidden="true">Ctrl K</kbd>
+        </button>
         <p class="status-salvamento" id="status-salvamento" role="status"></p>
         <button type="button" class="botao-barra botao-barra--pequeno app-barra__botao" id="botao-conta" aria-haspopup="dialog" aria-label="Conta" hidden>
           <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-conta"/></svg><span class="app-barra__botao-texto">Conta</span>
@@ -130,7 +133,7 @@
     <div class="faixa faixa--erro" id="faixa-falha-salvamento" role="alert" hidden>
       <p class="faixa__texto"><strong id="faixa-falha-titulo">Não foi possível salvar neste navegador.</strong>
         <span id="faixa-falha-detalhe">A ficha continua funcionando, mas as mudanças se perdem ao fechar a página.</span></p>
-      <button type="button" class="botao botao--pequeno" id="botao-backup-agora">Exportar backup agora</button>
+      <button type="button" class="botao botao--pequeno" id="botao-backup-agora">Backup de todas</button>
     </div>
     <div class="faixa faixa--aviso" id="faixa-outra-aba" role="status" hidden>
       <p class="faixa__texto">Esta ficha foi alterada em outra aba.</p>
@@ -163,11 +166,8 @@
               Tudo fica guardado neste navegador — exporte um backup quando quiser levar para outro lugar.</p>
             <div class="central__acoes">
               <button type="button" class="botao botao--primario botao--grande" data-acao-app="nova-ficha">
-                <svg class="icone-ui" aria-hidden="true"><use href="#ic-mais"/></svg>Registrar novo agente
+                <svg class="icone-ui" aria-hidden="true"><use href="#ic-mais"/></svg>Nova ficha
               </button>
-              <a class="botao botao--grande" href="#/arquivo">
-                <svg class="icone-ui" aria-hidden="true"><use href="#ic-arquivo"/></svg>Abrir arquivo
-              </a>
               <button type="button" class="botao botao--fantasma botao--grande" data-acao-app="importar">
                 <svg class="icone-ui" aria-hidden="true"><use href="#ic-importar"/></svg>Importar .json
               </button>
@@ -252,7 +252,7 @@
               <svg class="icone-ui" aria-hidden="true"><use href="#ic-mais"/></svg>Nova ficha
             </button>
             <button type="button" class="botao" data-acao-app="importar">
-              <svg class="icone-ui" aria-hidden="true"><use href="#ic-importar"/></svg>Importar
+              <svg class="icone-ui" aria-hidden="true"><use href="#ic-importar"/></svg>Importar .json
             </button>
             <button type="button" class="botao botao--fantasma" data-acao-app="backup">
               <svg class="icone-ui" aria-hidden="true"><use href="#ic-backup"/></svg>Backup de todas
@@ -326,8 +326,18 @@
         <div class="zona zona--info ficha__conteudo" data-pagina="agente" data-fixa>
           <!-- ===================== IDENTIFICAÇÃO (capa do dossiê) ===================== -->
           <section class="secao secao--dossie" id="secao-identificacao"  aria-labelledby="titulo-identificacao">
-            <!-- Discreto de propósito: regras opcionais (por ficha). Abre o diálogo #dialogo-regras (js/ui-regras.js) -->
-            <button type="button" class="regras-opcionais" id="botao-regras-opcionais" aria-haspopup="dialog">regras opcionais<span class="regras-opcionais__marca" id="regras-opcionais-marca" hidden></span></button>
+            <!-- Ferramentas da ficha (etapa 02): Regras opcionais (js/ui-regras.js), Verificações com contagem e o menu Ações da ficha (js/ui-dossie.js).
+                 A 03 leva o grupo para a faixa do agente; a 04a, para a linha de identidade. -->
+            <div class="identificacao__ferramentas" role="group" aria-label="Ferramentas da ficha">
+              <button type="button" class="botao botao--pequeno regras-opcionais" id="botao-regras-opcionais" aria-haspopup="dialog">Regras opcionais<span class="regras-opcionais__marca" id="regras-opcionais-marca" hidden></span></button>
+              <button type="button" class="botao botao--pequeno" id="botao-verificacoes" aria-controls="verificacoes">Verificações (<span id="botao-verificacoes-n">0</span>)</button>
+              <span class="acoes-ficha__ancora">
+                <button type="button" class="botao botao--pequeno" id="botao-acoes-ficha" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-acoes-ficha">
+                  <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-ficha"/></svg>Ações da ficha
+                </button>
+                <div class="menu-acoes" id="menu-acoes-ficha" role="menu" aria-label="Ações da ficha" hidden></div>
+              </span>
+            </div>
 
             <h2 class="secao__titulo" id="titulo-identificacao">Identificação</h2>
 
@@ -610,6 +620,21 @@
           <div class="pagina-painel ficha__conteudo" role="tabpanel" id="pagina-combate" aria-label="Combate" data-pagina="combate" tabindex="-1" data-oculta>
           <!-- =================== CONDIÇÕES E ESTADOS =================== -->
           <!-- Etapa 10 · js/ui-condicoes.js. Os efeitos numéricos são SUGESTÕES a conferir no livro. -->
+          <!-- =================== CENA (etapa 02) ===================
+               As ações da rodada no topo de Combate. Os botões subiram do cabeçalho de Condições e estados (mesmos ids e handlers).
+               Morrendo continua em Condições e estados (#cond-morrendo). Não vai ao papel. -->
+          <section class="secao secao--cena" id="secao-cena" aria-labelledby="titulo-cena">
+            <h2 class="secao__titulo" id="titulo-cena">Cena</h2>
+            <div class="cena__botoes" role="group" aria-label="Cena">
+              <button type="button" class="botao botao--pequeno" id="botao-descansar" aria-haspopup="dialog">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-descanso"/></svg>Descansar
+              </button>
+              <button type="button" class="botao botao--pequeno" id="cond-passar-rodada">Passar rodada</button>
+              <button type="button" class="botao botao--pequeno" id="cond-fim-cena">Fim da cena</button>
+              <button type="button" class="botao botao--pequeno" id="cena-novo-turno" data-acao="novo-turno">Novo turno</button>
+            </div>
+          </section>
+
           <section class="secao secao--ataques" id="secao-ataques" aria-labelledby="titulo-ataques">
             <div class="secao__cabecalho">
               <h2 class="secao__titulo" id="titulo-ataques">Ataques</h2>
@@ -626,13 +651,6 @@
           <section class="secao secao--condicoes" id="secao-condicoes" aria-labelledby="titulo-condicoes">
             <div class="secao__cabecalho">
               <h2 class="secao__titulo" id="titulo-condicoes">Condições e estados</h2>
-              <div class="secao__controles">
-                <button type="button" class="botao botao--pequeno" id="botao-descansar" aria-haspopup="dialog">
-                  <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-descanso"/></svg>Descansar
-                </button>
-                <button type="button" class="botao botao--pequeno" id="cond-passar-rodada">Passar rodada</button>
-                <button type="button" class="botao botao--pequeno" id="cond-fim-cena">Fim da cena</button>
-              </div>
             </div>
 
             <!-- Saúde e Sanidade: sempre texto + ícone, nunca só cor -->
@@ -739,7 +757,7 @@
 
           <!-- ======================== ATAQUES ======================== -->
           <section class="secao secao--defesa" id="secao-defesa" aria-labelledby="titulo-defesa">
-            <h2 class="secao__titulo" id="titulo-defesa">Defesa e derivados</h2>
+            <h2 class="secao__titulo" id="titulo-defesa">Cálculo da defesa</h2>
 
             <details class="defesa-detalhes" id="defesa-detalhes">
               <summary class="defesa-detalhes__resumo">
@@ -887,6 +905,8 @@
             <div class="secao__cabecalho">
               <h2 class="secao__titulo" id="titulo-rituais">Rituais</h2>
               <p class="secao__info">Círculos liberados: <strong id="texto-circulos">até o 1º</strong></p>
+              <!-- O botão acompanha todo contador "PE no turno" (A.5): subiu do fim da página -->
+              <button type="button" class="botao botao--pequeno" data-acao="novo-turno">Novo turno</button>
             </div>
 
 
@@ -968,7 +988,6 @@
                   <output data-saida="conjuracao.peGastoTurno">0</output> / limite <output data-saida="conjuracao.limitePE">1</output>
                 </p>
                 <p class="aviso-sobrecarga" id="aviso-limite-pe" role="status" aria-live="polite" hidden>Aviso: limite de PE por turno ultrapassado.</p>
-                <button type="button" class="botao botao--compacto" data-acao="novo-turno">Novo turno</button>
               </article>
             </div>
           </section>
@@ -1189,6 +1208,24 @@
           </div>
 
           <div class="pagina-painel ficha__conteudo" role="tabpanel" id="pagina-agente" aria-label="Agente" data-pagina="agente" tabindex="-1" data-oculta>
+          <div class="agente__ferramentas">
+            <div class="dossie__faixa">
+              <p class="dossie__codigo">
+                <span class="dossie__carimbo" aria-hidden="true">Confidencial</span>
+                <span class="dossie__registro">Registro <span id="dossie-codigo">—</span></span>
+              </p>
+              <div class="dossie__ferramentas">
+                <!-- Indica o tema da ficha (só aparência); a escolha fica no diálogo Aparência. js/ui-dossie.js preenche.
+                     Compartilhar, Exportar, Baixar .md e Imprimir / PDF moraram aqui: agora são itens de Ações da ficha. -->
+                <button type="button" class="dossie__tema" id="dossie-tema" aria-haspopup="dialog">
+                  <svg class="dossie__tema-icone" aria-hidden="true" focusable="false"><use id="dossie-tema-icone" href="#ic-neutro"/></svg>
+                  <span class="dossie__tema-rotulo">Tema</span>
+                  <span class="dossie__tema-nome" id="dossie-tema-nome">Neutro</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
           <!-- Etapa 10 · js/ui-verificacoes.js: avisos que não bloqueiam nada. Some em "modo livre" ou sem avisos. -->
           <details class="verificacoes" id="verificacoes" hidden>
             <summary class="verificacoes__resumo">
@@ -1198,46 +1235,9 @@
             <p class="verificacoes__nota">Avisos não bloqueiam nada: servem para você conferir a ficha. O modo livre os esconde.</p>
           </details>
 
-          <div class="agente__ferramentas">
-            <div class="dossie__faixa">
-              <p class="dossie__codigo">
-                <span class="dossie__carimbo" aria-hidden="true">Confidencial</span>
-                <span class="dossie__registro">Registro <span id="dossie-codigo">—</span></span>
-              </p>
-              <div class="dossie__ferramentas">
-                <!-- Indica o tema da ficha (só aparência); a escolha fica no diálogo Aparência. js/ui-dossie.js preenche -->
-                <button type="button" class="dossie__tema" id="dossie-tema" aria-haspopup="dialog">
-                  <svg class="dossie__tema-icone" aria-hidden="true" focusable="false"><use id="dossie-tema-icone" href="#ic-neutro"/></svg>
-                  <span class="dossie__tema-rotulo">Tema</span>
-                  <span class="dossie__tema-nome" id="dossie-tema-nome">Neutro</span>
-                </button>
-                <div class="dossie__acoes">
-                  <button type="button" class="botao botao--pequeno" id="botao-compartilhar" aria-haspopup="dialog"
-                          title="Compartilha esta ficha por um link, só para ver ou também para editar">
-                    <svg class="icone-ui" aria-hidden="true"><use href="#ic-link"/></svg>Compartilhar
-                  </button>
-                  <button type="button" class="botao botao--pequeno botao--fantasma" id="botao-exportar-ficha">
-                    <svg class="icone-ui" aria-hidden="true"><use href="#ic-exportar"/></svg>Exportar
-                  </button>
-                  <button type="button" class="botao botao--pequeno botao--fantasma" id="botao-exportar-md"
-                          title="Baixa um resumo legível da ficha em Markdown (.md), sem o texto do livro">
-                    <svg class="icone-ui" aria-hidden="true"><use href="#ic-exportar"/></svg>Baixar .md
-                  </button>
-                  <button type="button" class="botao botao--pequeno" id="botao-imprimir">
-                    <svg class="icone-ui" aria-hidden="true"><use href="#ic-imprimir"/></svg>Imprimir / PDF
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <section class="secao secao--identidade" id="secao-identidade" aria-labelledby="titulo-identidade">
             <div class="secao__cabecalho">
               <h2 class="secao__titulo" id="titulo-identidade">Origem, classe e trilha</h2>
-              <button type="button" class="botao botao--pequeno botao--fantasma" id="botao-fontes" aria-haspopup="dialog"
-                      title="Escolha quais livros e aventuras aparecem nas listas de origens e trilhas">
-                <svg class="icone-ui" aria-hidden="true"><use href="#ic-fontes"/></svg>Fontes
-              </button>
             </div>
 
 
@@ -1387,7 +1387,7 @@
             </section>
 
           <!-- Termos que aparecem na ficha (as dicas de passar o mouse não existem no toque) -->
-          <details class="glossario">
+          <details class="glossario" id="secao-termos">
             <summary class="glossario__titulo">Termos da ficha</summary>
             <dl class="glossario__lista">
               <div><dt>NEX</dt><dd>Nível de exposição paranormal do agente. Os avanços de NEX liberam habilidades, rituais e aumentos.</dd></div>
@@ -1441,7 +1441,7 @@
 
       <!-- Gastos opcionais de poderes para o próximo teste (js/ui-livro.js) -->
       <div class="livro-preparados" id="livro-preparados" hidden>
-        <h2 class="rolagens__subtitulo">Poderes para o próximo teste</h2>
+        <h2 class="rolagens__subtitulo" id="rolagens-poderes-titulo">Poderes para o próximo teste</h2>
         <div class="livro-preparados__lista" id="livro-preparados-lista"></div>
       </div>
 
@@ -1467,7 +1467,7 @@
       <!-- Histórico (só nesta aba) -->
       <div class="rolagens__historico">
         <div class="rolagens__historico-topo">
-          <h2 class="rolagens__subtitulo">Histórico</h2>
+          <h2 class="rolagens__subtitulo" id="rolagens-historico-titulo">Histórico</h2>
           <button type="button" class="botao-texto" id="rolagem-limpar-historico">limpar histórico</button>
         </div>
         <ol class="rolagens__lista" id="rolagens-historico"></ol>
@@ -1622,6 +1622,7 @@
               <button type="button" class="botao-texto vital-folha__desfazer" id="vital-desfazer">Desfazer</button>
             </p>
             <p class="vital-folha__massivo" id="vital-massivo" role="status"></p>
+            <button type="button" class="botao botao--pequeno vital-folha__novo-turno" id="vital-novo-turno" data-acao="novo-turno" hidden>Novo turno</button>
             <dl class="vital-folha__derivados">
               <div><dt>Defesa</dt><dd><output data-saida="defesa.total">10</output></dd></div>
               <div><dt>Deslocamento</dt><dd><output data-saida="deslocamento" data-formato="deslocamento">9 m (6 q)</output></dd></div>
@@ -1638,6 +1639,7 @@
         </button>
         <button type="button" class="dock__indice" id="dock-indice" aria-haspopup="dialog" aria-controls="dialogo-paginas">
           <svg class="dock__icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
+          <span class="dock__rotulo">Ir para</span>
           <span class="dock__nome" id="dock-nome">Resumo</span>
           <span class="dock__contador" id="dock-contador" aria-hidden="true">1/9</span>
         </button>
@@ -1646,15 +1648,108 @@
         </button>
       </nav>
 
-      <dialog class="dialogo dialogo--paginas" id="dialogo-paginas" aria-labelledby="paginas-titulo">
-        <div class="dialogo__corpo">
+      <!-- Ir para (etapa 02): busca de destinos e ações, APG Combobox com listbox (js/ui-paginas.js). Fora da ficha só mostra Dados e Dossiê. -->
+      <dialog class="dialogo dialogo--paginas dialogo--ir-para" id="dialogo-paginas" aria-labelledby="paginas-titulo">
+        <div class="dialogo__corpo ir-para">
           <div class="dialogo__topo">
-            <h2 class="dialogo__titulo" id="paginas-titulo">Índice da ficha</h2>
+            <h2 class="dialogo__titulo" id="paginas-titulo">Ir para</h2>
             <button type="button" class="botao-icone" data-fechar-dialogo aria-label="Fechar">
               <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
             </button>
           </div>
-          <ol class="paginas-indice" id="paginas-indice"></ol>
+          <div class="ir-para__busca">
+            <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-busca"/></svg>
+            <label class="visualmente-oculto" for="ir-para-campo">Buscar página, seção, perícia ou ação</label>
+            <input type="search" id="ir-para-campo" class="ir-para__campo" role="combobox" aria-expanded="true" aria-controls="ir-para-lista"
+                   aria-autocomplete="list" aria-haspopup="listbox" autocomplete="off" spellcheck="false" enterkeyhint="go"
+                   placeholder="Página, seção, perícia ou ação…">
+          </div>
+          <p class="ir-para__contagem" id="ir-para-contagem" role="status"></p>
+          <div class="ir-para__lista" id="ir-para-lista" role="listbox" aria-label="Destinos"></div>
+          <div class="ir-para__vazio" id="ir-para-vazio" hidden>
+            <p>Nada com esse nome.</p>
+            <button type="button" class="botao botao--pequeno" id="ir-para-limpar">Limpar busca</button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Ações da ficha (etapa 02): abaixo de 1024 px a lista abre neste diálogo; no computador é o menu sob o botão
+           (#menu-acoes-ficha). A mesma lista (#acoes-ficha-lista) muda de lugar ao abrir (js/ui-dossie.js).
+           Os itens com id antigo (Compartilhar, Exportar, Baixar .md, Imprimir, Fontes) são os mesmos botões de antes. -->
+      <dialog class="dialogo dialogo--acoes" id="dialogo-acoes-ficha" aria-labelledby="acoes-ficha-titulo">
+        <div class="dialogo__corpo">
+          <div class="dialogo__topo">
+            <h2 class="dialogo__titulo" id="acoes-ficha-titulo">Ações da ficha</h2>
+            <button type="button" class="botao-icone" data-fechar-dialogo aria-label="Fechar">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+            </button>
+          </div>
+          <div class="acoes-ficha__lista" id="acoes-ficha-lista">
+            <div class="acoes-ficha__grupo" data-grupo="ficha" role="group" aria-labelledby="acoes-grupo-ficha">
+              <p class="acoes-ficha__grupo-titulo" id="acoes-grupo-ficha" role="presentation">Esta ficha</p>
+              <button type="button" class="acoes-ficha__item" data-acao-ficha="regras">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-ficha"/></svg>
+                <span class="acoes-ficha__nome">Regras opcionais</span><span class="acoes-ficha__estado" id="acoes-estado-regras"></span>
+              </button>
+              <button type="button" class="acoes-ficha__item" data-acao-ficha="tema">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-aparencia"/></svg>
+                <span class="acoes-ficha__nome">Tema da ficha</span><span class="acoes-ficha__estado" id="acoes-estado-tema"></span>
+              </button>
+              <button type="button" class="acoes-ficha__item" id="botao-fontes" aria-haspopup="dialog"
+                      title="Escolha quais livros e aventuras aparecem nas listas de origens e trilhas">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-fontes"/></svg>
+                <span class="acoes-ficha__nome">Fontes</span>
+              </button>
+              <button type="button" class="acoes-ficha__item" data-acao-ficha="termos">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-info"/></svg>
+                <span class="acoes-ficha__nome">Termos da ficha</span>
+              </button>
+              <button type="button" class="acoes-ficha__item" data-acao-ficha="verificacoes">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-estado-2"/></svg>
+                <span class="acoes-ficha__nome">Verificações</span><span class="acoes-ficha__estado" id="acoes-estado-verificacoes"></span>
+              </button>
+            </div>
+            <div class="acoes-ficha__grupo" data-grupo="exportar" role="group" aria-labelledby="acoes-grupo-exportar">
+              <p class="acoes-ficha__grupo-titulo" id="acoes-grupo-exportar" role="presentation">Compartilhar e exportar</p>
+              <button type="button" class="acoes-ficha__item" id="botao-compartilhar" aria-haspopup="dialog"
+                      title="Compartilha esta ficha por um link, só para ver ou também para editar">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-link"/></svg>
+                <span class="acoes-ficha__nome">Compartilhar ficha</span>
+              </button>
+              <button type="button" class="acoes-ficha__item" id="botao-exportar-ficha">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-exportar"/></svg>
+                <span class="acoes-ficha__nome">Exportar ficha (.json)</span>
+              </button>
+              <button type="button" class="acoes-ficha__item" id="botao-exportar-md"
+                      title="Baixa um resumo legível da ficha em Markdown (.md), sem o texto do livro">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-exportar"/></svg>
+                <span class="acoes-ficha__nome">Baixar .md</span>
+              </button>
+              <button type="button" class="acoes-ficha__item" id="botao-imprimir">
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-imprimir"/></svg>
+                <span class="acoes-ficha__nome">Imprimir / PDF</span>
+              </button>
+            </div>
+            <div class="acoes-ficha__grupo" data-grupo="arquivo" role="group" aria-labelledby="acoes-grupo-arquivo">
+              <p class="acoes-ficha__grupo-titulo" id="acoes-grupo-arquivo" role="presentation">Arquivo</p>
+              <button type="button" class="acoes-ficha__item" data-acao-ficha="duplicar" data-so-propria>
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-duplicar"/></svg>
+                <span class="acoes-ficha__nome">Duplicar ficha</span>
+              </button>
+              <button type="button" class="acoes-ficha__item acoes-ficha__item--perigo" data-acao-ficha="excluir" data-so-propria>
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-lixeira"/></svg>
+                <span class="acoes-ficha__nome">Excluir ficha</span>
+              </button>
+              <button type="button" class="acoes-ficha__item" data-acao-ficha="copia" data-so-externa hidden>
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-duplicar"/></svg>
+                <span class="acoes-ficha__nome">Salvar uma cópia</span>
+              </button>
+              <button type="button" class="acoes-ficha__item" data-acao-ficha="sair" data-so-externa hidden>
+                <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-seta"/></svg>
+                <span class="acoes-ficha__nome">Sair</span>
+              </button>
+            </div>
+          </div>
         </div>
       </dialog>
     </div>
@@ -1764,7 +1859,7 @@
       <p class="aviso-neutro" id="sobre-uso-aviso" role="status" hidden></p>
       <div class="dialogo__botoes">
         <button type="button" class="botao" id="sobre-backup">
-          <svg class="icone-ui" aria-hidden="true"><use href="#ic-backup"/></svg>Exportar backup
+          <svg class="icone-ui" aria-hidden="true"><use href="#ic-backup"/></svg>Backup de todas
         </button>
         <button type="button" class="botao" id="sobre-teclado">
           <svg class="icone-ui" aria-hidden="true"><use href="#ic-teclado"/></svg>Ajuda de teclado
@@ -2051,15 +2146,14 @@
         </button>
       </div>
       <dl class="ajuda__teclas">
-        <div><dt><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Vai ao próximo campo ou volta ao anterior.</dd></div>
-        <div><dt><kbd>Enter</kbd> / <kbd>Espaço</kbd></dt><dd>Aciona o botão ou abre a lista em foco.</dd></div>
-        <div><dt><kbd>Esc</kbd></dt><dd>Fecha o diálogo, a lista ou o painel de Rolagens e devolve o foco ao botão que abriu.</dd></div>
-        <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Escolhe uma opção numa lista aberta.</dd></div>
-        <div><dt><kbd>1</kbd> … <kbd>9</kbd></dt><dd>Na ficha, troca de página (no computador, as sete abas: 1 Combate … 7 Rolagens).</dd></div>
-        <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Na ficha, página anterior ou próxima.</dd></div>
-        <div><dt><kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd></dt><dd>Entre as abas das páginas.</dd></div>
-        <div><dt><kbd>/</kbd></dt><dd>No Arquivo, vai para a busca.</dd></div>
-        <div><dt><kbd>?</kbd></dt><dd>Abre esta ajuda (fora de campos de texto).</dd></div>
+        <div><dt><kbd>Ctrl</kbd> <kbd>K</kbd> / <kbd>⌘</kbd> <kbd>K</kbd></dt><dd>Abre Ir para. Vale em qualquer tela, inclusive dentro de campos.</dd></div>
+        <div><dt><kbd>/</kbd></dt><dd>Busca da tela, fora de campos: no Arquivo, vai para a busca de fichas; na ficha, abre Ir para.</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Abre a Ajuda de teclado (fora de campos).</dd></div>
+        <div><dt><kbd>1</kbd> … <kbd>9</kbd></dt><dd>Na ficha, fora de campos, vai à página pelo número: 1 Resumo, 2 Perícias, 3 Combate, 4 Habilidades, 5 Rituais, 6 Inventário, 7 Biografia, 8 Agente, 9 Rolagens.</dd></div>
+        <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Na ficha, vai à aba anterior ou à próxima.</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd></dt><dd>Entre as abas, com o foco numa aba.</dd></div>
+        <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Move e escolhe no Ir para e nas listas de escolha.</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Fecha o diálogo, a gaveta, o menu, o painel ou o balão e devolve o foco a quem abriu.</dd></div>
       </dl>
       <p class="dialogo__dica">O primeiro Tab de cada página leva a “Ir para o conteúdo”; na ficha, os próximos levam aos vitais, às perícias e às páginas.</p>
       <div class="dialogo__botoes">

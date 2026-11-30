@@ -336,7 +336,7 @@ window.OP = window.OP || {};
     nova.type = 'button';
     nova.setAttribute('data-acao-app', 'nova-ficha');
     nova.appendChild(icone('mais'));
-    nova.appendChild(document.createTextNode('Criar a primeira ficha'));
+    nova.appendChild(document.createTextNode('Nova ficha'));
     acoes.appendChild(nova);
     const importar = criar('button', 'botao');
     importar.type = 'button';
@@ -1132,6 +1132,8 @@ window.OP = window.OP || {};
     novaFicha: novaFicha,
     exportarFicha: exportarFicha,
     exportarMarkdown: exportarMarkdown,
+    duplicarFicha: duplicarFicha,
+    excluirFicha: excluirFicha,
     escolherArquivo: escolherArquivo,
     baixarBackup: baixarBackup,
     atualizarListas: atualizarListas,

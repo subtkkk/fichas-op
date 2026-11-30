@@ -1,6 +1,6 @@
 # Brief · Etapa 02 · Navegação, ordem e nomes
 
-**Implementador:** sonnet, esforço do frontmatter (médio; o PROMPT pedia alto, decisão do gate em `DECISOES.md`: o brief compensa com detalhe). **Tentativa:** 1 de 3.
+**Implementador:** sonnet, esforço do frontmatter (médio; o PROMPT pedia alto, decisão do gate em `DECISOES.md`: o brief compensa com detalhe). **Tentativa:** única (decisão de 2026-11-30 em `DECISOES.md`).
 **Branch:** `claude/admiring-dijkstra-8k41r1`. Commit ao final: `etapa 02 tentativa 1`. Sem push e sem deploy.
 
 ## OBJETIVO

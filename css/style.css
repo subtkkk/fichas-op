@@ -10422,6 +10422,92 @@ html[data-transicao="tema"]::view-transition-new(root) {
   animation: none !important;
 }
 
+/* Movimento reduzido (B.7): nada se desloca nem escala; entrada de tela, de aba, de gaveta, de aviso e de resultado fazem só
+   fade de --dur-1, os efeitos de enfeite (carimbo, pulso, giro) não rodam; a atmosfera fica parada (js/atmosfera.js) */
+@keyframes reducao-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes reducao-fade-saida {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root.app-pronto:not([data-movimento="sim"]) .vista,
+  :root:not([data-movimento="sim"]) .aviso-app,
+  :root:not([data-movimento="sim"]) .faixa-avisos .aviso-app,
+  :root:not([data-movimento="sim"]) .rolagens__corpo,
+  :root:not([data-movimento="sim"]) .resultado,
+  :root:not([data-movimento="sim"]) .dado,
+  :root:not([data-movimento="sim"]) .dialogo[open],
+  :root:not([data-movimento="sim"]) .dialogo::backdrop,
+  :root:not([data-movimento="sim"]) .dialogo--vital[open],
+  :root:not([data-movimento="sim"]) .dialogo--acoes[open],
+  :root:not([data-movimento="sim"]) .dialogo--rolagens[open],
+  :root:not([data-movimento="sim"]) .seletor-painel--animar,
+  :root:not([data-movimento="sim"]) .seletor-painel--gaveta.seletor-painel--animar,
+  :root:not([data-movimento="sim"]) .mensagem-acao,
+  :root:not([data-movimento="sim"]) .habilidade__detalhes,
+  :root:not([data-movimento="sim"]) .historico__item:first-child,
+  :root:not([data-movimento="sim"]) .ficha-layout [data-pagina]:not([data-oculta]) {
+    animation: reducao-fade var(--dur-1) var(--curva) both !important;
+  }
+
+  :root:not([data-movimento="sim"]) .aviso-app[data-saindo="sim"],
+  :root:not([data-movimento="sim"]) .faixa-avisos .aviso-app[data-saindo="sim"],
+  :root:not([data-movimento="sim"]) .status-salvamento--pulso::after,
+  :root:not([data-movimento="sim"]) .vital__variacao {
+    animation: reducao-fade-saida var(--dur-1) var(--curva) forwards !important;
+  }
+
+  :root.app-pronto:not([data-movimento="sim"]) .selo-no,
+  :root.app-pronto:not([data-movimento="sim"]) .selo-elementos__giro,
+  :root:not([data-movimento="sim"]) .cartao-agente--novo,
+  :root:not([data-movimento="sim"]) [data-elemento="sangue"] .botao-icone--rolar:hover,
+  :root:not([data-movimento="sim"]) .selo--critico,
+  :root:not([data-movimento="sim"]) .resultado-rapido--novo .resultado-rapido__total {
+    animation: none !important;
+  }
+}
+
+:root.app-pronto[data-movimento="nao"] .vista,
+:root[data-movimento="nao"] .aviso-app,
+:root[data-movimento="nao"] .faixa-avisos .aviso-app,
+:root[data-movimento="nao"] .rolagens__corpo,
+:root[data-movimento="nao"] .resultado,
+:root[data-movimento="nao"] .dado,
+:root[data-movimento="nao"] .dialogo[open],
+:root[data-movimento="nao"] .dialogo::backdrop,
+:root[data-movimento="nao"] .dialogo--vital[open],
+:root[data-movimento="nao"] .dialogo--acoes[open],
+:root[data-movimento="nao"] .dialogo--rolagens[open],
+:root[data-movimento="nao"] .seletor-painel--animar,
+:root[data-movimento="nao"] .seletor-painel--gaveta.seletor-painel--animar,
+:root[data-movimento="nao"] .mensagem-acao,
+:root[data-movimento="nao"] .habilidade__detalhes,
+:root[data-movimento="nao"] .historico__item:first-child,
+:root[data-movimento="nao"] .ficha-layout [data-pagina]:not([data-oculta]) {
+  animation: reducao-fade var(--dur-1) var(--curva) both !important;
+}
+
+:root[data-movimento="nao"] .aviso-app[data-saindo="sim"],
+:root[data-movimento="nao"] .faixa-avisos .aviso-app[data-saindo="sim"],
+:root[data-movimento="nao"] .status-salvamento--pulso::after,
+:root[data-movimento="nao"] .vital__variacao {
+  animation: reducao-fade-saida var(--dur-1) var(--curva) forwards !important;
+}
+
+:root.app-pronto[data-movimento="nao"] .selo-no,
+:root.app-pronto[data-movimento="nao"] .selo-elementos__giro,
+:root[data-movimento="nao"] .cartao-agente--novo,
+:root[data-movimento="nao"] [data-elemento="sangue"] .botao-icone--rolar:hover,
+:root[data-movimento="nao"] .selo--critico,
+:root[data-movimento="nao"] .resultado-rapido--novo .resultado-rapido__total {
+  animation: none !important;
+}
+
 /* Menos transparência: superfícies sólidas */
 @media (prefers-reduced-transparency: reduce) {
   .app-barra,

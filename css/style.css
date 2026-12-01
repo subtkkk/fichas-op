@@ -2606,25 +2606,26 @@ body[data-vista="ficha"] .rodape {
   border-radius: var(--raio-circulo);
 }
 
-.monograma--grande {
-  --tam: 92px;
-}
-
 .monograma--pequeno {
   --tam: 38px;
 }
 
+/* Vitais do cartão de ficha: uma linha por vital (sigla, atual/máx) e a barra de 3 px no pé da célula */
 .mini-vitais {
   display: grid;
-  flex: 1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--e3-5);
+  gap: var(--e3);
   min-width: 0;
 }
 
 .mini-vital {
   --cor-vital: var(--papel-2);
+  position: relative;
   min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--e1);
+  padding-bottom: var(--e2);
 }
 
 .mini-vital--pv { --cor-vital: var(--pv); }
@@ -2632,6 +2633,7 @@ body[data-vista="ficha"] .rodape {
 .mini-vital--san { --cor-vital: var(--san); }
 
 .mini-vital__sigla {
+  flex: none;
   font: 600 var(--t-rotulo)/1 var(--fonte-mono);
   letter-spacing: 0.12em;
   color: var(--cor-vital);
@@ -2641,8 +2643,7 @@ body[data-vista="ficha"] .rodape {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 var(--e0-5);
-  margin-top: var(--e1-5);
+  min-width: 0;
 }
 
 .mini-vital__atual {
@@ -2653,14 +2654,15 @@ body[data-vista="ficha"] .rodape {
 
 .mini-vital__max {
   font: 500 var(--t-rotulo)/1 var(--fonte-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--papel-3);
 }
 
 .mini-vital__barra {
+  position: absolute;
+  inset: auto 0 0;
   display: block;
-  flex-basis: 100%;
   height: 3px;
-  margin-top: var(--e2);
   overflow: hidden;
   background: color-mix(in srgb, var(--cor-texto) 7%, transparent);
   border-radius: var(--raio-pilula);
@@ -2674,23 +2676,9 @@ body[data-vista="ficha"] .rodape {
   border-radius: inherit;
 }
 
-.mini-vitais--grande .mini-vital__atual {
-  font-size: var(--t-titulo-bloco);
-}
-
-.mini-vitais--grande .mini-vital__max {
-  font-size: var(--t-controle);
-}
-
 .mini-vitais--vazio {
   display: block;
   font-size: var(--t-pequeno);
-  color: var(--papel-3);
-}
-
-.carimbo-tempo {
-  font: 500 var(--t-rotulo)/1.3 var(--fonte-mono);
-  letter-spacing: 0.02em;
   color: var(--papel-3);
 }
 
@@ -2922,12 +2910,9 @@ body[data-vista="ficha"] .rodape {
 /* ---- Blocos abaixo do herói ---- */
 .central__grade {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  grid-template-areas:
-    "continuar recentes"
-    "continuar status";
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: var(--e8) var(--e8);
+  gap: var(--e6);
   margin-top: var(--e6);
 }
 
@@ -2935,16 +2920,6 @@ body[data-vista="ficha"] .rodape {
 .vista--central[data-vazia="sim"] .central__acoes {
   display: none;
 }
-
-/* Sem a lista de recentes (nenhuma ou só uma ficha): a situação sobe */
-.vista--central[data-vazia="sim"] .central__grade,
-.central__grade:has(.central__bloco--recentes[hidden]) {
-  grid-template-areas: "continuar status";
-}
-
-.central__bloco--continuar { grid-area: continuar; }
-.central__bloco--recentes { grid-area: recentes; }
-.central__bloco--status { grid-area: status; }
 
 .central__bloco > .rotulo-bloco,
 .central__bloco-topo {
@@ -2956,221 +2931,6 @@ body[data-vista="ficha"] .rodape {
   align-items: center;
   justify-content: space-between;
   gap: var(--e3);
-}
-
-/* Cartão "continuar de onde parou" (vidro com a luz do tema da ficha) */
-.destaque {
-  --cor-tema: var(--latao);
-  position: relative;
-  overflow: hidden;
-  padding: var(--e6) var(--e6) var(--e5);
-  background:
-    radial-gradient(110% 90% at 0% 0%, color-mix(in oklab, var(--cor-tema) 15%, transparent), transparent 62%),
-    var(--vidro-reflexo),
-    color-mix(in srgb, var(--tinta-2) 72%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid var(--vidro-borda);
-  border-radius: var(--raio-3);
-  box-shadow: var(--sombra-3);
-}
-
-.destaque::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: var(--e6);
-  left: var(--e6);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--cor-tema), transparent);
-  opacity: 0.85;
-}
-
-.destaque__topo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e2) var(--e4);
-  font: 500 var(--t-rotulo)/1.2 var(--fonte-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--papel-3);
-}
-
-.destaque__tema {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e1-5);
-  color: var(--cor-tema);
-}
-
-.destaque__tema .icone-ui {
-  width: 15px;
-  height: 15px;
-}
-
-.destaque__identidade {
-  display: flex;
-  align-items: center;
-  gap: var(--e5);
-  margin-top: var(--e5);
-}
-
-.destaque__textos {
-  min-width: 0;
-}
-
-.destaque__nome {
-  overflow-wrap: anywhere;
-  font: 600 var(--t-nome) / 1 var(--fonte-display);
-  color: var(--papel);
-}
-
-.destaque__nome--vazio {
-  font-style: italic;
-  color: var(--papel-3);
-}
-
-.destaque__classe {
-  margin-top: var(--e2-5);
-  font: 500 var(--t-rotulo)/1.3 var(--fonte-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--papel-2);
-}
-
-.destaque__origem,
-.destaque__jogador {
-  margin-top: var(--e1);
-  font-size: var(--t-controle);
-  color: var(--papel-3);
-}
-
-.destaque__painel {
-  display: flex;
-  align-items: stretch;
-  gap: var(--e4);
-  margin-top: var(--e6);
-  padding-top: var(--e5);
-  border-top: 1px solid var(--linha-1);
-}
-
-.destaque__defesa {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 84px;
-  padding-left: var(--e4);
-  border-left: 1px solid var(--linha-1);
-}
-
-.destaque__defesa-rotulo {
-  font: 600 var(--t-rotulo)/1 var(--fonte-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--papel-3);
-}
-
-.destaque__defesa-valor {
-  margin-top: var(--e1-5);
-  font: 600 var(--t-titulo)/1 var(--fonte-mono);
-  color: var(--papel);
-}
-
-.destaque__rodape {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e3);
-  margin-top: var(--e5);
-}
-
-.destaque__rodape .botao--primario {
-  --acento: var(--latao);
-  --acento-claro: var(--latao-claro);
-}
-
-.destaque__rodape .botao .icone-ui {
-  margin: 0 calc(-1 * var(--e0-5)) 0 0;
-  transition: transform var(--dur-2) var(--curva);
-}
-
-.destaque__rodape .botao:hover .icone-ui {
-  transform: translateX(3px);
-}
-
-/* Lista "atualizadas recentemente" */
-.recentes {
-  display: flex;
-  flex-direction: column;
-  list-style: none;
-  border-top: 1px solid var(--linha-1);
-}
-
-.recente {
-  --cor-tema: var(--latao);
-}
-
-.recente__link {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: var(--e3-5);
-  padding: var(--e2-5) var(--e2-5);
-  text-decoration: none;
-  border-bottom: 1px solid var(--linha-1);
-  transition: background-color var(--dur-1) var(--curva);
-}
-
-.recente__link:hover {
-  background: color-mix(in srgb, var(--cor-texto) 3%, transparent);
-}
-
-.recente__textos {
-  min-width: 0;
-}
-
-.recente__nome {
-  display: block;
-  overflow: hidden;
-  font: 600 var(--t-grande)/1.15 var(--fonte-display);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--papel);
-}
-
-.recente__nome--vazio {
-  font-style: italic;
-  color: var(--papel-3);
-}
-
-.recente__classe {
-  display: block;
-  margin-top: var(--e0-5);
-  font: 500 var(--t-rotulo)/1.3 var(--fonte-mono);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--papel-3);
-}
-
-.recente__tempo {
-  white-space: nowrap;
-}
-
-.recente__seta {
-  width: 16px;
-  height: 16px;
-  color: var(--papel-4);
-  transition: transform var(--dur-2) var(--curva), color var(--dur-1) var(--curva);
-}
-
-.recente__link:hover .recente__seta {
-  color: var(--latao);
-  transform: translateX(3px);
 }
 
 /* Situação do arquivo */
@@ -3405,221 +3165,11 @@ body[data-vista="ficha"] .rodape {
 }
 
 .arquivo__grade {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
-  gap: var(--e4);
   margin-top: var(--e5);
-  list-style: none;
 }
 
 .vista--arquivo .estado-vazio {
   margin-top: var(--e6);
-}
-
-/* ---- Cartão de agente: uma ficha catalogada ---- */
-.cartao-agente {
-  --cor-tema: var(--latao);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--e4);
-  min-width: 0;
-  padding: var(--e4) var(--e4) var(--e3-5);
-  background:
-    radial-gradient(120% 70% at 100% 0%, color-mix(in oklab, var(--cor-tema) 7%, transparent), transparent 60%),
-    linear-gradient(180deg, color-mix(in srgb, var(--cor-texto) 3.5%, transparent), color-mix(in srgb, var(--cor-texto) 0.8%, transparent) 40%),
-    var(--tinta-2);
-  border: 1px solid var(--linha-1);
-  border-radius: var(--raio-3);
-  box-shadow: var(--sombra-2);
-  transition:
-    transform var(--dur-2) var(--curva),
-    border-color var(--dur-2) var(--curva),
-    box-shadow var(--dur-3) var(--curva),
-    opacity var(--dur-2) var(--curva);
-}
-
-/* Traço do tema no alto e a orelha dobrada no canto (papel de arquivo) */
-.cartao-agente::before {
-  content: "";
-  position: absolute;
-  top: calc(var(--e0-5) * -0.5);
-  left: var(--e4);
-  width: 54px;
-  height: 2px;
-  border-radius: var(--raio-1);
-  background: var(--cor-tema);
-}
-
-.cartao-agente::after {
-  content: "";
-  position: absolute;
-  top: calc(var(--e0-5) * -0.5);
-  right: calc(var(--e0-5) * -0.5);
-  width: 20px;
-  height: 20px;
-  border-top-right-radius: var(--raio-3);
-  border-bottom-left-radius: var(--raio-1);
-  background: linear-gradient(225deg, var(--tinta-1) 50%, color-mix(in srgb, var(--cor-texto) 7%, transparent) 50%);
-  pointer-events: none;
-}
-
-.cartao-agente:hover {
-  transform: translateY(-3px);
-  border-color: var(--linha-2);
-  box-shadow: var(--sombra-3), var(--anel-selecao);
-}
-
-.cartao-agente:has(.cartao-agente__link:focus-visible) {
-  outline: 2px solid var(--latao);
-  outline-offset: 3px;
-}
-
-.cartao-agente[aria-busy="true"] {
-  opacity: 0.6;
-}
-
-.cartao-agente--aberta {
-  border-color: color-mix(in srgb, var(--latao) 32%, transparent);
-}
-
-.cartao-agente--novo {
-  --dur-atmosfera: 1.5s;
-  animation: cartao-novo var(--dur-atmosfera) var(--curva-saida);
-}
-
-@keyframes cartao-novo {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--latao) 60%, transparent), var(--sombra-2); transform: translateY(6px); }
-  30% { box-shadow: var(--anel-selecao), var(--sombra-2); transform: none; }
-  100% { box-shadow: 0 0 0 0 transparent, var(--sombra-2); }
-}
-
-.cartao-agente__topo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e2);
-  padding-right: var(--e3-5);
-  font: 500 var(--t-rotulo)/1.2 var(--fonte-mono);
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--papel-4);
-}
-
-.cartao-agente__selo {
-  padding: var(--e0-5) var(--e1-5);
-  font-weight: 600;
-  color: var(--latao);
-  border: 1px solid currentColor;
-  border-radius: var(--raio-1);
-}
-
-.cartao-agente__selo--erro {
-  color: var(--erro);
-}
-
-.cartao-agente__identidade {
-  display: flex;
-  align-items: center;
-  gap: var(--e3-5);
-  min-width: 0;
-}
-
-.cartao-agente__textos {
-  min-width: 0;
-}
-
-.cartao-agente__nome {
-  font: 600 var(--t-titulo-bloco)/1.08 var(--fonte-display);
-}
-
-.cartao-agente__link {
-  display: block;
-  overflow: hidden;
-  color: var(--papel);
-  text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* O cartão inteiro abre a ficha (o link se estende sobre ele) */
-.cartao-agente__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: var(--z-elevado);
-  border-radius: inherit;
-}
-
-.cartao-agente__link:focus-visible {
-  outline: none;
-}
-
-.cartao-agente__link--vazio {
-  font-style: italic;
-  color: var(--papel-3);
-}
-
-.cartao-agente__classe {
-  margin-top: var(--e1-5);
-  font: 500 var(--t-rotulo)/1.3 var(--fonte-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--papel-2);
-}
-
-.cartao-agente__detalhes {
-  display: grid;
-  gap: var(--e1-5);
-  padding-top: var(--e3);
-  border-top: 1px dashed var(--linha-2);
-}
-
-.cartao-agente__detalhe {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  align-items: baseline;
-  gap: var(--e2);
-}
-
-.cartao-agente__detalhe dt {
-  font: 500 var(--t-rotulo)/1.3 var(--fonte-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--papel-3);
-}
-
-.cartao-agente__detalhe dd {
-  overflow: hidden;
-  font-size: var(--t-pequeno);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--papel-2);
-}
-
-.cartao-agente__rodape {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e2);
-  margin-top: auto;
-  padding-top: var(--e3);
-  border-top: 1px solid var(--linha-1);
-}
-
-.cartao-agente__acoes {
-  position: relative;
-  z-index: var(--z-elevado); /* acima do link estendido */
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e1-5);
-}
-
-.cartao-agente__acoes .botao-icone {
-  width: 32px;
-  height: 32px;
-  background: var(--tinta-2);
 }
 
 /* ---- Avisos rápidos (toasts) ---- */
@@ -10260,21 +9810,6 @@ html[data-transicao="tema"]::view-transition-new(root) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
     min-height: 0;
   }
-
-  .central__grade {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "continuar"
-      "recentes"
-      "status";
-  }
-
-  .vista--central[data-vazia="sim"] .central__grade,
-  .central__grade:has(.central__bloco--recentes[hidden]) {
-    grid-template-areas:
-      "continuar"
-      "status";
-  }
 }
 
 /* Celular */
@@ -10376,44 +9911,6 @@ html[data-transicao="tema"]::view-transition-new(root) {
 
   .central__acoes .botao {
     flex: 1 1 auto;
-  }
-
-  .destaque {
-    padding: var(--e4);
-  }
-
-  .destaque__identidade {
-    gap: var(--e3-5);
-  }
-
-  .destaque .monograma--grande {
-    --tam: 64px;
-  }
-
-  .destaque__painel {
-    flex-direction: column;
-  }
-
-  .destaque__defesa {
-    flex-direction: row;
-    gap: var(--e2-5);
-    justify-content: flex-start;
-    padding: var(--e3) 0 0;
-    border-top: 1px solid var(--linha-1);
-    border-left: 0;
-  }
-
-  .destaque__defesa-valor {
-    margin-top: 0;
-    font-size: var(--t-grande);
-  }
-
-  .destaque__rodape .botao {
-    flex: 1 1 auto;
-  }
-
-  .recente__tempo {
-    display: none;
   }
 
   .arquivo__cabecalho {
@@ -10546,7 +10043,6 @@ html[data-transicao="tema"]::view-transition-new(root) {
   .dialogo,
   .seletor-painel,
   .aviso-app,
-  .destaque,
   .ficha__conteudo .secao--dossie {
     -webkit-backdrop-filter: var(--vidro-desfoque);
     backdrop-filter: var(--vidro-desfoque);
@@ -10688,7 +10184,6 @@ html[data-transicao="tema"]::view-transition-new(root) {
   .app-barra,
   .trilho__corpo,
   .arquivo__ferramentas,
-  .destaque,
   .rolagens,
   .dialogo,
   .seletor-painel,
@@ -10702,7 +10197,6 @@ html[data-transicao="tema"]::view-transition-new(root) {
   .app-barra { background: var(--tinta-1); }
   .trilho__corpo,
   .arquivo__ferramentas,
-  .destaque,
   .aviso-app { background: var(--tinta-3); }
   .rolagens,
   .dialogo,
@@ -10715,7 +10209,6 @@ html[data-transicao="tema"]::view-transition-new(root) {
   .app-barra { background: color-mix(in srgb, var(--tinta-1) 97%, transparent); }
   .trilho__corpo,
   .arquivo__ferramentas,
-  .destaque,
   .aviso-app { background: color-mix(in srgb, var(--tinta-2) 97%, transparent); }
   .rolagens,
   .dialogo,
@@ -11412,7 +10905,7 @@ html[data-transicao="tema"]::view-transition-new(root) {
 :root[data-tema="contraste"] .app-barra,
 :root[data-tema="contraste"] .trilho__corpo,
 :root[data-tema="contraste"] .arquivo__ferramentas,
-:root[data-tema="contraste"] .destaque,
+:root[data-tema="contraste"] .cartao-agente,
 :root[data-tema="contraste"] .rolagens,
 :root[data-tema="contraste"] .dialogo,
 :root[data-tema="contraste"] .seletor-painel,
@@ -11940,10 +11433,7 @@ kbd {
 @media (max-width: 1023px), (pointer: coarse) {
   .link-seta,
   .campo-busca input,
-  .segmentado__opcao,
-  .cartao-agente__link,
-  .cartao-agente__acao,
-  .recente__link {
+  .segmentado__opcao {
     min-height: 44px;
   }
 
@@ -13555,10 +13045,6 @@ button.trilho__agente::after {
 
 .vista--central[data-vazia="sim"] .central__selo {
   width: min(100%, 300px);
-}
-
-.vista--central[data-vazia="sim"] .central__grade {
-  margin-top: var(--e6);
 }
 
 .vista--central[data-vazia="sim"] #central-continuar > .estado-vazio__conteudo {
@@ -17144,21 +16630,6 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
     width: min(100%, 280px);
   }
 
-  .central__grade {
-    grid-template-areas:
-      "continuar recentes"
-      "status    status";
-    gap: var(--e6) var(--e8);
-  }
-
-  .vista--central[data-vazia="sim"] .central__grade,
-  .central__grade:has(.central__bloco--recentes[hidden]) {
-    grid-template-areas:
-      "continuar"
-      "status";
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .central__bloco--status {
     display: flex;
     flex-wrap: wrap;
@@ -17194,11 +16665,6 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
     font-size: var(--t-controle);
   }
 
-  /* A linha cabe numa só: "Última atualização" já está em cada cartão (Atualizada ...) */
-  .status-arquivo__linha:nth-child(4) {
-    display: none;
-  }
-
   .central__bloco--status > .aviso-neutro {
     flex: 1 1 100%;
     margin: 0;
@@ -17209,86 +16675,6 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
     margin: 0 0 0 auto;
     padding: 0;
     border-top: 0;
-  }
-}
-
-/* ---- Arquivo (C.2, C.6.2): cartões em 2 colunas (1024–1279) ou 3 (≥1280); ações sempre visíveis e rotuladas ---- */
-@media (min-width: 1024px) {
-  .arquivo__grade {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Dívida da etapa 01: "ORIGEM · TRILHA" cabe numa linha (o texto a 12 px mede 118,8 px) */
-  .cartao-agente__detalhe {
-    grid-template-columns: 128px minmax(0, 1fr);
-  }
-
-  .cartao-agente__detalhe dd {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  /* O rodapé deixa de ser uma caixa: a data fica com os detalhes e as ações ocupam uma linha só, na largura do cartão */
-  .cartao-agente__rodape {
-    display: contents;
-  }
-
-  .cartao-agente > .cartao-agente__rodape > .carimbo-tempo {
-    order: 5;
-    margin-top: calc(-1 * var(--e1));
-  }
-
-  .cartao-agente > .cartao-agente__rodape > .cartao-agente__acoes {
-    order: 6;
-  }
-
-  .cartao-agente__acoes {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--e1-5);
-    margin-top: auto;
-    padding-top: var(--e3);
-    border-top: 1px solid var(--linha-1);
-    pointer-events: none;
-  }
-
-  /* "Abrir": o cartão inteiro já abre a ficha pelo link do nome; o rótulo só o torna visível e o clique passa para o link */
-  .cartao-agente__acoes::before {
-    content: "Abrir";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 32px;
-    font: 600 var(--t-controle) / 1 var(--fonte-ui);
-    color: var(--acento-texto, var(--papel));
-    background: var(--acento);
-    border-radius: var(--raio-2);
-  }
-
-  .cartao-agente__acoes .botao-icone {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--e1-5);
-    width: auto;
-    height: 32px;
-    padding: 0 var(--e2);
-    font: 500 var(--t-controle) / 1 var(--fonte-ui);
-    pointer-events: auto;
-  }
-
-  .cartao-agente__acoes .botao-icone::after {
-    content: attr(title);
-  }
-
-  .cartao-agente__acoes .botao-icone--perigo {
-    color: var(--erro);
-  }
-}
-
-@media (min-width: 1280px) {
-  .arquivo__grade {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -17395,11 +16781,6 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
 
   .zona--per .secao--pericias[data-modo] .pericia {
     min-height: 44px;
-  }
-
-  .cartao-agente__acoes::before,
-  .cartao-agente__acoes .botao-icone {
-    height: 44px;
   }
 }
 
@@ -18633,8 +18014,7 @@ body[data-vista="campanha"] .vista--campanha {
 }
 
 /* ---- Lista de campanhas: blocos com a anatomia de pasta do cartão de agente (§7.1) ---- */
-.campanhas__grade,
-.campanha__grade {
+.campanhas__grade {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--e4);
@@ -18644,15 +18024,13 @@ body[data-vista="campanha"] .vista--campanha {
 }
 
 @media (min-width: 768px) {
-  .campanhas__grade,
-  .campanha__grade {
+  .campanhas__grade {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1280px) {
-  .campanhas__grade,
-  .campanha__grade {
+  .campanhas__grade {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -19048,54 +18426,6 @@ body[data-vista="campanha"] .vista--campanha {
   color: var(--papel-2);
 }
 
-.cartao-campanha__dono {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cartao-campanha__monograma {
-  --tam: 64px;
-}
-
-.retrato-mini {
-  flex: none;
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-  background: var(--tinta-3);
-  border: 1px solid color-mix(in srgb, var(--latao) 55%, transparent);
-  border-radius: var(--raio-circulo);
-  box-shadow: var(--anel-selecao);
-}
-
-.cartao-agente--campanha .cartao-agente__classe:empty {
-  display: none;
-}
-
-.cartao-campanha__vitais-msg {
-  font-size: var(--t-pequeno);
-  color: var(--papel-3);
-}
-
-.cartao-campanha__pe {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e2);
-  margin-top: auto;
-  padding-top: var(--e3);
-  border-top: 1px solid var(--linha-1);
-}
-
-.cartao-campanha__pe .botao {
-  position: relative;
-  z-index: var(--z-elevado); /* acima do link estendido */
-  margin-left: auto;
-}
-
 .dialogo--campanha-ficha {
   width: min(560px, calc(100vw - 24px));
 }
@@ -19164,7 +18494,6 @@ body[data-vista="campanha"] .vista--campanha {
 }
 
 @media (pointer: coarse) {
-  .cartao-campanha__pe .botao,
   .campanha__convite .botao {
     min-height: var(--cel-alvo);
   }
@@ -19175,4 +18504,451 @@ body[data-vista="campanha"] .vista--campanha {
   .nav-base__item {
     flex: 1 1 auto;
   }
+}
+
+/* ==========================================================================
+   35. CARTÕES DE FICHA ENXUTOS — Arquivo, Central e Fichas da campanha (docs/cartoes-enxutos/PLANO.md)
+   Foto, nome, classe · NEX e vitais; as ações são ícones sem caixa. Até 767: linhas separadas por um fio;
+   a partir de 768: cartões leves. Um componente só (criarCartaoFicha em js/ui-fichas.js).
+   ========================================================================== */
+
+/* ---- Grade: 1 coluna até 767, 2 até 1279, 3 até 1599 e 4 a partir de 1600 ---- */
+.grade-fichas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linha-1);
+}
+
+.campanha__grade {
+  margin-top: var(--e5);
+}
+
+@media (min-width: 768px) {
+  .grade-fichas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e3);
+    border-top: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .grade-fichas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1600px) {
+  .grade-fichas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .arquivo {
+    max-width: var(--largura-ficha);
+  }
+}
+
+/* ---- Cartão: linha (≤ 767) ---- */
+.cartao-agente {
+  --cor-tema: var(--latao);
+  --cartao-foto: 48px;
+  --cartao-alvo: var(--cel-alvo);
+  --cartao-recuo: calc(-1 * var(--e3));
+  --cartao-entre: var(--gap-alvos);
+  position: relative;
+  container: cartao / inline-size;
+  min-width: 0;
+  padding: var(--e3) var(--e2);
+  background: transparent;
+  border-bottom: 1px solid var(--linha-1);
+  transition:
+    background-color var(--dur-1) var(--curva),
+    border-color var(--dur-2) var(--curva),
+    box-shadow var(--dur-3) var(--curva),
+    opacity var(--dur-2) var(--curva);
+}
+
+/* Mouse no computador: alvos de 32 com 4 entre eles */
+@media (min-width: 1024px) and (pointer: fine) {
+  .cartao-agente {
+    --cartao-alvo: 32px;
+    --cartao-recuo: calc(-1 * var(--e1-5));
+    --cartao-entre: var(--e1);
+  }
+}
+
+/* ---- Cartão leve (≥ 768) e o "Continuar" da Central em todas as larguras ---- */
+.cartao-agente--continuar {
+  padding: var(--e3) var(--e3-5);
+  background: var(--tinta-2);
+  border: 1px solid var(--linha-1);
+  border-radius: var(--raio-3);
+}
+
+.cartao-agente--continuar::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--e0-5) * -0.5);
+  left: var(--e3-5);
+  width: 32px;
+  height: 2px;
+  border-radius: var(--raio-1);
+  background: var(--cor-tema);
+}
+
+@media (min-width: 768px) {
+  .cartao-agente {
+    --cartao-foto: 56px;
+    padding: var(--e3) var(--e3-5);
+    background: var(--tinta-2);
+    border: 1px solid var(--linha-1);
+    border-radius: var(--raio-3);
+  }
+
+  /* Traço do tema no alto */
+  .cartao-agente::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--e0-5) * -0.5);
+    left: var(--e3-5);
+    width: 32px;
+    height: 2px;
+    border-radius: var(--raio-1);
+    background: var(--cor-tema);
+  }
+}
+
+/* ---- Estados ---- */
+@media (hover: hover) {
+  .cartao-agente:hover {
+    background: var(--estado-hover);
+  }
+
+  .cartao-agente--continuar:hover {
+    background: var(--tinta-2);
+    border-color: var(--linha-3);
+    box-shadow: var(--sombra-2);
+  }
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .cartao-agente:hover {
+    background: var(--tinta-2);
+    border-color: var(--linha-3);
+    box-shadow: var(--sombra-2);
+  }
+}
+
+.cartao-agente[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+/* Em uso: filete de ouro na linha; borda de ouro no cartão */
+.cartao-agente--aberta {
+  box-shadow: var(--filete);
+}
+
+.cartao-agente--continuar.cartao-agente--aberta {
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--latao) 42%, transparent);
+}
+
+@media (min-width: 768px) {
+  .cartao-agente--aberta {
+    box-shadow: none;
+    border-color: color-mix(in srgb, var(--latao) 42%, transparent);
+  }
+}
+
+.cartao-agente--novo {
+  --dur-atmosfera: 1.5s;
+  animation: cartao-novo var(--dur-atmosfera) var(--curva-saida);
+}
+
+@keyframes cartao-novo {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--latao) 60%, transparent); transform: translateY(6px); }
+  30% { box-shadow: var(--anel-selecao); transform: none; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ---- Grade interna: foto | textos | ações, e os vitais embaixo dos textos ---- */
+.cartao-agente__corpo {
+  display: grid;
+  grid-template-columns: var(--cartao-foto) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "foto textos acoes"
+    "foto vitais vitais";
+  align-items: center;
+  gap: var(--e2) var(--e3);
+}
+
+/* Arquivo: por padrão as três ações descem para um pé, à direita */
+.cartao-agente--arquivo > .cartao-agente__corpo {
+  grid-template-columns: var(--cartao-foto) minmax(0, 1fr);
+  grid-template-areas:
+    "foto textos"
+    "foto vitais"
+    "acoes acoes";
+}
+
+.cartao-agente--arquivo .cartao-agente__acoes {
+  justify-self: end;
+  margin-bottom: calc(-1 * var(--e2));
+}
+
+/* … e sobem para a linha do nome quando cabem (largura do conteúdo do cartão:
+   foto 56 + vãos 24 + 3 alvos de 44 com 8 entre (148) + nome de 9rem = 23.25rem; com mouse, 3 × 32 + 2 × 4 = 104: 20.5rem) */
+@container cartao (min-width: 23.25rem) {
+  .cartao-agente--arquivo > .cartao-agente__corpo {
+    grid-template-columns: var(--cartao-foto) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "foto textos acoes"
+      "foto vitais vitais";
+  }
+
+  .cartao-agente--arquivo .cartao-agente__acoes {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  @container cartao (min-width: 20.5rem) {
+    .cartao-agente--arquivo > .cartao-agente__corpo {
+      grid-template-columns: var(--cartao-foto) minmax(0, 1fr) auto;
+      grid-template-areas:
+        "foto textos acoes"
+        "foto vitais vitais";
+    }
+
+    .cartao-agente--arquivo .cartao-agente__acoes {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* Faixa de uma linha (o "Continuar" da Central; recentes e campanha numa coluna larga) */
+@container cartao (min-width: 40rem) {
+  .cartao-agente:not(.cartao-agente--arquivo) > .cartao-agente__corpo {
+    grid-template-columns: var(--cartao-foto) minmax(12rem, 1fr) minmax(0, 28rem) auto;
+    grid-template-areas: "foto textos vitais acoes";
+  }
+}
+
+/* Estreito (≤ 359): os vitais passam por baixo da foto */
+@media (max-width: 359px) {
+  .cartao-agente > .cartao-agente__corpo {
+    grid-template-areas:
+      "foto textos acoes"
+      "vitais vitais vitais";
+  }
+
+  .cartao-agente--arquivo > .cartao-agente__corpo {
+    grid-template-areas:
+      "foto textos"
+      "vitais vitais"
+      "acoes acoes";
+  }
+}
+
+/* ---- Peças ---- */
+.cartao-agente__foto {
+  grid-area: foto;
+  align-self: center;
+}
+
+.monograma.cartao-agente__foto {
+  --tam: var(--cartao-foto);
+}
+
+.retrato-mini {
+  flex: none;
+  width: var(--cartao-foto, 56px);
+  height: var(--cartao-foto, 56px);
+  object-fit: cover;
+  background: var(--tinta-3);
+  border: 1px solid color-mix(in oklab, var(--cor-tema, var(--latao)) 55%, transparent);
+  border-radius: var(--raio-circulo);
+  box-shadow: var(--anel-selecao);
+}
+
+.cartao-agente__textos {
+  grid-area: textos;
+  align-self: center;
+  min-width: 0;
+}
+
+.cartao-agente__nome {
+  font: 600 var(--t-grande)/1.15 var(--fonte-display);
+}
+
+.cartao-agente__link {
+  color: var(--papel);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* O cartão inteiro abre a ficha (o link se estende sobre ele) */
+.cartao-agente__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-elevado);
+  border-radius: inherit;
+}
+
+.cartao-agente__link:focus-visible {
+  outline: none;
+}
+
+.cartao-agente__link--vazio {
+  font-style: italic;
+  color: var(--papel-3);
+}
+
+.cartao-agente__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e0-5) var(--e2);
+  margin-top: var(--e0-5);
+  font: 500 var(--t-rotulo)/1.3 var(--fonte-mono);
+  letter-spacing: var(--tr-rotulo);
+  text-transform: uppercase;
+  color: var(--papel-2);
+}
+
+.cartao-agente__classe {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Selo (Em uso, Ilegível, Sua ficha; também o MESTRE da lista de campanhas) */
+.cartao-agente__selo {
+  padding: var(--e0-5) var(--e1-5);
+  font-weight: 600;
+  color: var(--latao);
+  border: 1px solid currentColor;
+  border-radius: var(--raio-1);
+}
+
+.cartao-agente__meta .cartao-agente__selo {
+  padding: 0 var(--e1-5);
+  line-height: 1.3;
+}
+
+.cartao-agente__selo--erro {
+  color: var(--erro);
+}
+
+/* Dono da ficha na campanha: ícone e nome ("Jogador:" só para leitores de tela) */
+.cartao-agente__dono {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  min-width: 0;
+  font: 500 var(--t-micro)/1.3 var(--fonte-ui);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--papel-3);
+  overflow-wrap: anywhere;
+}
+
+.cartao-agente__dono .icone-ui {
+  width: 14px;
+  height: 14px;
+}
+
+.cartao-agente__corpo > .mini-vitais {
+  grid-area: vitais;
+  min-width: 0;
+}
+
+/* ---- Ações: ícones de 20 sem caixa; alvo de 32 (mouse) ou 44 (toque e ≤ 1023) ---- */
+.cartao-agente__acoes {
+  grid-area: acoes;
+  align-self: start;
+  position: relative;
+  z-index: var(--z-elevado); /* acima do link estendido */
+  display: flex;
+  gap: var(--cartao-entre);
+  margin-inline-end: var(--cartao-recuo);
+}
+
+.botao-icone.cartao-agente__acao {
+  position: relative;
+  width: var(--cartao-alvo);
+  height: var(--cartao-alvo);
+  color: var(--papel-3);
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--raio-2);
+}
+
+.botao-icone.cartao-agente__acao svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.6;
+}
+
+.botao-icone.cartao-agente__acao.botao-icone--perigo {
+  color: var(--erro);
+}
+
+@media (hover: hover) {
+  .botao-icone.cartao-agente__acao:hover:not(:disabled) {
+    color: var(--papel);
+    background: var(--estado-hover);
+    border-color: transparent;
+  }
+
+  .botao-icone.cartao-agente__acao.botao-icone--perigo:hover:not(:disabled) {
+    color: var(--erro);
+    background: var(--erro-fundo);
+  }
+}
+
+.botao-icone.cartao-agente__acao:active:not(:disabled) {
+  background: var(--estado-pressionado);
+}
+
+.botao-icone.cartao-agente__acao:disabled {
+  opacity: var(--opacidade-desabilitado);
+}
+
+/* Seta do "Continuar": decorativa e sem posição (o clique passa para o link) */
+.cartao-agente__seta {
+  grid-area: acoes;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  color: var(--latao);
+  transition: transform var(--dur-2) var(--curva);
+}
+
+@media (hover: hover) {
+  .cartao-agente:hover .cartao-agente__seta {
+    transform: translateX(3px);
+  }
+}
+
+/* ---- Alto contraste: contorno firme, superfície opaca; os ícones mostram o contorno do controle ---- */
+:root[data-tema="contraste"] .cartao-agente {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--cor-borda);
+}
+
+:root[data-tema="contraste"] .cartao-agente--continuar {
+  border: 2px solid var(--cor-borda);
+}
+
+@media (min-width: 768px) {
+  :root[data-tema="contraste"] .cartao-agente {
+    border: 2px solid var(--cor-borda);
+  }
+}
+
+:root[data-tema="contraste"] .botao-icone.cartao-agente__acao {
+  border-color: var(--cor-borda);
 }

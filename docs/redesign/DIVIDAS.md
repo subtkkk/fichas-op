@@ -31,3 +31,7 @@
 | Etapa 04 (5) | Aviso com toque dentro da faixa não pausa o prazo (só foco e mouse); a gaveta do vital não leva "PE no turno" nem Novo turno como no desenho | menor | `js/ui-app.js`, B.9.11, C.6.4 | Etapa 08. |
 | Etapa 04 (6) | Teclado virtual só testado simulando `visualViewport` (mock), não num aparelho; "uma mão" (controles na metade de baixo) não medido; teclado real fica para a pausa do G1A/08 | menor | C.3 | Etapa 08 / dívida de ambiente. |
 | Etapa 04 (7) | Itens da navegação inferior com 54 px de largura em 320 px (desenho: 64 px); rara-13 e rara-14 (Aparência, Sobre) a 2 toques no celular, "pior que hoje" 1 | menor | B.9.6, A.10 | Decisão da spec (A.5); revisar se o revisor pedir 1 toque. |
+| Etapa 04 (1) | Fila de Desfazer: o segundo Desfazer não faz nada (`js/ui.js:1369`, só `ultimaRemocao`) | maior | `js/ui.js`, `js/ui-app.js` | Etapa 05. |
+| Etapa 04 (2, 4, 5) | Descansar/Regras sem fechar pelo fundo; status sempre em 2 linhas; Fechar das gavetas Ações e Rolagens desalinhado | menor | `js/ui-condicoes.js:719`, `css/style.css:17885`, gavetas | Etapa 05. |
+| Etapa 04 (3) | Linha de identidade em 320 px corta nome e classe | menor | linha de identidade | Etapa 08. |
+| Etapa 04 (6) | Nome de item quebrando no meio da palavra em 320 px ("medici/na") | menor | inventário | Etapa 08. |

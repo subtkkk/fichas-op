@@ -13,6 +13,6 @@
 | 01 Sistema de design global | APROVADO na t3 (dívida do cartão do Arquivo → 03) | 3 | redesign-etapa-01 (site em a546fd0) | literais 0; textos <12 e campos <16 zerados; 652/652 |
 | 02 Navegação | APROVADA com dívidas (alerta de parada corrigido em 400872c: Ir para invisível fora da ficha) | 1 | redesign-etapa-02 | 653/653; A.10 sem piora; 9 dívidas |
 | 03 Desktop | APROVADA com dívidas (defeito 1 corrigido em 495f4b2) | 1 | redesign-etapa-03 | 653/653; 2/3/4 colunas; overflow e sobreposição 0 |
-| 04 Celular (04a + 04b, plano encurtado) | em andamento | — | — | |
-| 05 Acabamento (essencial de 05, 06 e 07) | pendente | — | — | |
+| 04 Celular (04a + 04b, plano encurtado) | APROVADA com dívidas | 1 | redesign-etapa-04 (a24c759) | 653/653; cabeçalho ≤24,7%; 0 controles sob aviso; pager e dock fora |
+| 05 Acabamento (essencial de 05, 06 e 07) | em andamento | — | — | |
 | 08 Final | pendente | — | — | |

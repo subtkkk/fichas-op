@@ -4698,6 +4698,88 @@ body.arrastando-arquivo::after {
   gap: var(--e3-5);
 }
 
+/* Cartões que abrem e fecham (como os itens do inventário): fechado, só o rótulo, o nome e uma linha */
+.identidade__cartao {
+  gap: 0;
+  padding-block: var(--e1) var(--e1);
+  align-self: start;
+}
+
+.identidade__cartao[data-aberto="sim"] {
+  gap: var(--e3);
+  padding-bottom: var(--e4);
+  border-color: var(--linha-2);
+  box-shadow: var(--sombra-2);
+}
+
+.identidade__alternar {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--e2) 0;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.identidade__seta {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 var(--e0-5);
+  border-right: 1.5px solid var(--papel-3);
+  border-bottom: 1.5px solid var(--papel-3);
+  transform: rotate(-45deg);
+  transition: transform var(--dur-2) var(--curva), border-color var(--dur-1) var(--curva);
+}
+
+.identidade__cartao[data-aberto="sim"] .identidade__seta {
+  transform: rotate(45deg);
+}
+
+.identidade__alternar:hover .identidade__seta {
+  border-color: var(--acento);
+}
+
+.identidade__textos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e0-5) var(--e2-5);
+  min-width: 0;
+}
+
+.identidade__resumo-nome {
+  font: 600 var(--t-titulo-bloco)/1.1 var(--fonte-display);
+  color: var(--papel);
+  overflow-wrap: anywhere;
+}
+
+.identidade__resumo-linha {
+  flex-basis: 100%;
+  font-size: var(--t-pequeno);
+  color: var(--papel-3);
+  overflow-wrap: anywhere;
+}
+
+.identidade__textos > .painel__rotulo {
+  flex-basis: 100%;
+}
+
+.identidade__cartao[data-aberto="sim"] .identidade__resumo-nome,
+.identidade__cartao[data-aberto="sim"] .identidade__resumo-linha {
+  display: none;
+}
+
+.identidade__conteudo[hidden] {
+  display: none;
+}
+
 @container ficha (min-width: 880px) {
   .identidade__grade {
     grid-template-columns: repeat(3, minmax(0, 1fr));

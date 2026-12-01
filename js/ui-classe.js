@@ -17,7 +17,7 @@ window.OP = window.OP || {};
 (function (OP) {
   'use strict';
 
-  const refs = { trilhaAbertos: Object.create(null) };
+  const refs = { trilhaAbertos: Object.create(null), cartoesAbertos: Object.create(null) };
   const assinaturas = {};
 
   /* ------------------------------------------------------------------------
@@ -451,6 +451,42 @@ window.OP = window.OP || {};
     if (mudou) OP.ui.coletarLigacoes(); // os campos novos passam a ser escritos pelo ui.js
   }
 
+  /** Cabeçalho de cada cartão (fechado mostra só ele): nome e uma linha que já existe no conteúdo. */
+  function desenharResumosCartoes(identidade, porNivel) {
+    const origem = identidade.origem;
+    const classe = identidade.classe;
+    const trilha = identidade.trilha;
+    const resumos = {
+      origem: origem
+        ? [origem.nome, origem.pericias.length ? nomesPericias(origem.pericias) : 'perícias conforme a escolha']
+        : ['Não escolhida', identidade.origemOutra ? 'Origem fora da lista' : 'Escolha na Identificação'],
+      classe: classe
+        ? [classe.nome, textoNivel(identidade.nivel, identidade.unidade, porNivel)]
+        : ['Não escolhida', 'Escolha na Identificação'],
+      trilha: trilha
+        ? [trilha.nome, nomeFonte(trilha.fonte)]
+        : ['Não escolhida', !classe ? 'Escolha a classe antes' : (identidade.trilhaOutra ? 'Trilha fora da lista' : 'Escolha na Identificação')]
+    };
+    Object.keys(resumos).forEach(function (id) {
+      const cartao = refs.cartoes[id];
+      if (!cartao) return;
+      if (cartao.nome.textContent !== resumos[id][0]) cartao.nome.textContent = resumos[id][0];
+      if (cartao.linha.textContent !== resumos[id][1]) cartao.linha.textContent = resumos[id][1];
+    });
+    aplicarAbertos();
+  }
+
+  /** Abre ou fecha cada cartão (estado só da tela; o papel mostra tudo, ver print.css). */
+  function aplicarAbertos() {
+    Object.keys(refs.cartoes).forEach(function (id) {
+      const cartao = refs.cartoes[id];
+      const aberto = refs.cartoesAbertos[id] === true;
+      if (cartao.conteudo.hidden === aberto) cartao.conteudo.hidden = !aberto;
+      cartao.alternar.setAttribute('aria-expanded', String(aberto));
+      if (cartao.raiz.dataset.aberto !== (aberto ? 'sim' : 'nao')) cartao.raiz.dataset.aberto = aberto ? 'sim' : 'nao';
+    });
+  }
+
   function desenhar(ficha, derivados) {
     const ident = ficha.identificacao;
     // Texto livre só com "Outra"
@@ -468,6 +504,7 @@ window.OP = window.OP || {};
     refs.rotuloNivel.textContent = porEstagio ? 'Estágio' : (porNivel ? 'Nível' : 'NEX');
     refs.rotuloNivel.htmlFor = porEstagio ? 'campo-estagio' : (porNivel ? 'campo-nivel' : 'campo-nex');
 
+    desenharResumosCartoes(derivados.identidade, porNivel);
     desenharContadores(derivados.progressao);
     desenharTabela(derivados.progressao, porNivel);
     desenharProximo(derivados.progressao, porNivel);
@@ -509,6 +546,23 @@ window.OP = window.OP || {};
 
   function montar() {
     refs.secao = document.querySelector('.secao--identidade');
+    refs.cartoes = {};
+    document.querySelectorAll('[data-cartao-identidade]').forEach(function (raiz) {
+      refs.cartoes[raiz.dataset.cartaoIdentidade] = {
+        raiz: raiz,
+        alternar: raiz.querySelector('[data-alternar-identidade]'),
+        nome: raiz.querySelector('[data-identidade-nome]'),
+        linha: raiz.querySelector('[data-identidade-linha]'),
+        conteudo: raiz.querySelector('.identidade__conteudo')
+      };
+    });
+    refs.secao.addEventListener('click', function (evento) {
+      const botao = evento.target.closest('[data-alternar-identidade]');
+      if (!botao || !refs.secao.contains(botao)) return;
+      const id = botao.dataset.alternarIdentidade;
+      refs.cartoesAbertos[id] = !refs.cartoesAbertos[id];
+      aplicarAbertos();
+    });
     refs.conteudoOrigem = document.getElementById('conteudo-origem');
     refs.conteudoClasse = document.getElementById('conteudo-classe');
     refs.conteudoTrilha = document.getElementById('conteudo-trilha');

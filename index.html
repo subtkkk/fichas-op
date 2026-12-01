@@ -1254,17 +1254,38 @@
 
 
             <div class="identidade__grade">
-              <article class="painel painel--origem" aria-labelledby="painel-origem-titulo">
-                <span class="painel__rotulo" id="painel-origem-titulo">Origem</span>
-                <div class="identidade__conteudo" id="conteudo-origem"></div>
+              <article class="painel painel--origem identidade__cartao" aria-labelledby="painel-origem-titulo" data-cartao-identidade="origem" data-aberto="nao">
+                <button type="button" class="identidade__alternar" data-alternar-identidade="origem" aria-expanded="false" aria-controls="conteudo-origem">
+                  <span class="identidade__seta" aria-hidden="true"></span>
+                  <span class="identidade__textos">
+                    <span class="painel__rotulo" id="painel-origem-titulo">Origem</span>
+                    <span class="identidade__resumo-nome" data-identidade-nome></span>
+                    <span class="identidade__resumo-linha" data-identidade-linha></span>
+                  </span>
+                </button>
+                <div class="identidade__conteudo" id="conteudo-origem" hidden></div>
               </article>
-              <article class="painel painel--classe" aria-labelledby="painel-classe-titulo">
-                <span class="painel__rotulo" id="painel-classe-titulo">Classe</span>
-                <div class="identidade__conteudo" id="conteudo-classe"></div>
+              <article class="painel painel--classe identidade__cartao" aria-labelledby="painel-classe-titulo" data-cartao-identidade="classe" data-aberto="nao">
+                <button type="button" class="identidade__alternar" data-alternar-identidade="classe" aria-expanded="false" aria-controls="conteudo-classe">
+                  <span class="identidade__seta" aria-hidden="true"></span>
+                  <span class="identidade__textos">
+                    <span class="painel__rotulo" id="painel-classe-titulo">Classe</span>
+                    <span class="identidade__resumo-nome" data-identidade-nome></span>
+                    <span class="identidade__resumo-linha" data-identidade-linha></span>
+                  </span>
+                </button>
+                <div class="identidade__conteudo" id="conteudo-classe" hidden></div>
               </article>
-              <article class="painel painel--trilha" aria-labelledby="painel-trilha-titulo">
-                <span class="painel__rotulo" id="painel-trilha-titulo">Trilha</span>
-                <div class="identidade__conteudo" id="conteudo-trilha"></div>
+              <article class="painel painel--trilha identidade__cartao" aria-labelledby="painel-trilha-titulo" data-cartao-identidade="trilha" data-aberto="nao">
+                <button type="button" class="identidade__alternar" data-alternar-identidade="trilha" aria-expanded="false" aria-controls="conteudo-trilha">
+                  <span class="identidade__seta" aria-hidden="true"></span>
+                  <span class="identidade__textos">
+                    <span class="painel__rotulo" id="painel-trilha-titulo">Trilha</span>
+                    <span class="identidade__resumo-nome" data-identidade-nome></span>
+                    <span class="identidade__resumo-linha" data-identidade-linha></span>
+                  </span>
+                </button>
+                <div class="identidade__conteudo" id="conteudo-trilha" hidden></div>
               </article>
             </div>
 

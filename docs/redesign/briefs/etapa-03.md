@@ -24,7 +24,7 @@ Implementar o desktop de `docs/redesign/02-arquitetura.md` C.2 e C.6.6 (≥1024)
 10. **Dívida da etapa 02:** a chave de `@media (max-width: 719px)` de `.livro-abas` (`css/style.css:16195`) nunca fecha, e as regras que vêm depois (limite de PE por turno, `.secao__cabecalho--testes`, `.testes__desloc`) ficam presas ao celular. Feche a chave no lugar certo e ajuste essas regras para valerem onde a spec manda (C.2 para o desktop; o celular continua como está até a 04a).
 
 ## ARQUIVOS PERMITIDOS
-`css/style.css`, `index.html` (classes e a faixa de avisos; mover o botão Ações da ficha para a faixa do agente), `js/ui-paginas.js` (`LARGURA_COMPUTADOR`), `js/ui-app.js` (só o lugar dos avisos no desktop e o status em repouso), `js/ui-dossie.js` (só a posição do botão Ações da ficha e o Novo turno no trilho), `css/print.css` (esconder a faixa de avisos no papel), `DESIGN.md` (seção de layout do desktop). `js/state.js`, `js/fichas.js`, `js/storage.js`, `js/prefs.js` sem diff.
+`css/style.css`, `index.html` (classes e a faixa de avisos; mover o botão Ações da ficha para a faixa do agente), `js/ui-paginas.js` (`LARGURA_COMPUTADOR`), `js/ui-app.js` (só o lugar dos avisos no desktop e o status em repouso), `js/ui-dossie.js` (posição do botão Ações da ficha, Novo turno no trilho e o Tab do menu), `css/print.css` (esconder a faixa de avisos no papel), `DESIGN.md` (seção de layout do desktop). `js/state.js`, `js/fichas.js`, `js/storage.js`, `js/prefs.js` sem diff.
 
 ## CRITÉRIOS DE ACEITE
 Os do plano §1 e a linha 03:
@@ -34,6 +34,7 @@ Os do plano §1 e a linha 03:
 - (d) largura máxima respeitada em 2560;
 - (e) nada depende de hover;
 - (f) Arquivo com o status à esquerda durante o aviso; rodapé e rótulo do cartão numa linha a 1440;
+- (g) dívidas da etapa 02 que caem aqui: Tab no menu Ações da ficha devolve o foco ao botão e segue dali (`fecharMenu(true)` sem `preventDefault`); a faixa do agente volta à altura da etapa 01 (≈ y 205 a 1440); a Ajuda de teclado diz, em 1–9, que a tecla leva o foco à coluna quando a página é coluna;
 - roteiro A.10 (`roteiro-a10.mjs --etapa 03`): funções da linha 03 dentro da meta no desktop; o resto sem piora contra a etapa 02 (`docs/redesign/evidencias/etapa-02/t1/a10.json`);
 - celular e tablet (360×740, 390×844, 768×1024): sem mudança contra a etapa 02, salvo o efeito previsto do item 10, listado.
 

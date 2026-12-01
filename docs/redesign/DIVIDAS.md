@@ -9,3 +9,12 @@
 | P-30 | Mostrador do pentagrama só em telas altas | menor | 02-arquitetura.md §4 | Dívida aceita pelo diretor e pelo revisor do G1A. |
 | Etapa 01 t3 | Cartão do Arquivo: o rodapé quebra em 2 linhas a partir de 1352 px (botões abaixo da data) e o rótulo "ORIGEM · TRILHA" quebra em toda largura (coluna do `dt` fixa em 112 px; texto a 12 px mede 118,8 px) | menor | `css/style.css:3577`, `:3597-3606` | Etapa 03 (redesenha os cartões, C.2/C.6.2): rodapé e rótulo voltam a caber numa linha; ex.: `dt` ≥ 120 px e rever a largura do cartão ou dos botões. |
 | Etapa 02 | `@media (max-width: 719px)` de `.livro-abas` (perto de `.livro-acao`, `css/style.css`) está sem a chave de fechamento: tudo que vem depois (limite de PE por turno, `.secao__cabecalho--testes`, `.testes__desloc`) fica aninhado no media e o arquivo termina com uma chave aberta (já no 0520742) | menor | `css/style.css`, fim do arquivo | Fechar a chave e conferir o desktop (as regras de `.vital__turno` passariam a valer em todas as larguras). Etapa 03 (mexe nos vitais). O bloco novo da 02 foi posto antes dele. |
+| Etapa 02 (2) | Tab dentro do menu Ações da ficha leva o foco ao topo ("Ir para o conteúdo") | maior | `js/ui-dossie.js` `aoTeclarMenu` | Etapa 03: no Tab, `fecharMenu(true)` sem `preventDefault`. |
+| Etapa 02 (5) | Faixa do agente no desktop ~42 px mais alta (padding e Jogador visível) | menor | `css/style.css` `.ficha-layout .zona--info .secao--dossie.secao` | Etapa 03 devolve a altura ao levar o grupo para a faixa do agente. |
+| Etapa 02 (3) | `#botao-acoes-ficha` com `aria-haspopup="menu"` abaixo de 1024 (abre diálogo) | menor | `index.html`, `js/ui-dossie.js` | Etapa 04b (vira gaveta). |
+| Etapa 02 (4) | Folhas do Ir para e de Ações desalinhadas no celular (~24 px vazios à direita) | menor | `css/style.css` seção 30 | Etapa 04b. |
+| Etapa 02 (6) | Ajuda de teclado sem "leva o foco à coluna" (1–9) e sem o Esc da dica | menor | `index.html:2149-2156` | 1–9 na 03; o resto na 04b e na 05. |
+| Etapa 02 (7) | "Recolher" em `js/ui-itens.js:212` (A.7 pede "Concluir") | menor | `js/ui-itens.js` | Etapa 05 ou 07. |
+| Etapa 02 (8) | Busca do Ir para casa no meio da palavra ("vida" → Furtividade) | menor | `js/ui-paginas.js` `pontuar` | Etapa 08. |
+| Etapa 02 (9) | Alvos < 44 px +2/+3 em 30 telas do desktop; itens do menu com 36 px | menor | menu Ações, desktop | Etapas 05 e 07. |
+| Etapa 02 (10) | Raras 18–20 (Conta, Admin, Salvar uma cópia) não verificáveis sem Worker | menor | ambiente | Etapa 08 (dívida de ambiente). |

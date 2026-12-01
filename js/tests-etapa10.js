@@ -893,6 +893,15 @@ window.OP = window.OP || {};
         const esperadoGrupos = document.body.dataset.vista === 'ficha' ? 6 : 2;
         return setas + '/' + rotulo + '/' + pelaDock + '/' + peloAtalho + '/' + combobox + '/' + (grupos === esperadoGrupos);
       }, esperado: '2/true/true/true/true/true' },
+      { nome: 'E11 · Ir para abre visível na tela atual (Central, Arquivo ou ficha): o diálogo tem tamanho e o campo recebe o foco', obtido: function () {
+        const dialogo = document.getElementById('dialogo-paginas');
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true }));
+        const r = dialogo.getBoundingClientRect();
+        const visivel = dialogo.open && r.width > 0 && r.height > 0;
+        const foco = document.activeElement === document.getElementById('ir-para-campo');
+        if (dialogo.open) dialogo.close();
+        return visivel + '/' + foco;
+      }, esperado: 'true/true' },
 
       { nome: 'E10 · Existe um único <h1>', obtido: function () { return document.querySelectorAll('h1').length; }, esperado: 1 },
       { nome: 'E10 · Títulos h2 e h3 sem pular nível', obtido: function () { return OP.ui.auditarTitulos().map(function (t) { return t.de + '→' + t.para; }).join(','); }, esperado: '' },

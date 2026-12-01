@@ -1649,29 +1649,6 @@
       </nav>
 
       <!-- Ir para (etapa 02): busca de destinos e ações, APG Combobox com listbox (js/ui-paginas.js). Fora da ficha só mostra Dados e Dossiê. -->
-      <dialog class="dialogo dialogo--paginas dialogo--ir-para" id="dialogo-paginas" aria-labelledby="paginas-titulo">
-        <div class="dialogo__corpo ir-para">
-          <div class="dialogo__topo">
-            <h2 class="dialogo__titulo" id="paginas-titulo">Ir para</h2>
-            <button type="button" class="botao-icone" data-fechar-dialogo aria-label="Fechar">
-              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
-            </button>
-          </div>
-          <div class="ir-para__busca">
-            <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-busca"/></svg>
-            <label class="visualmente-oculto" for="ir-para-campo">Buscar página, seção, perícia ou ação</label>
-            <input type="search" id="ir-para-campo" class="ir-para__campo" role="combobox" aria-expanded="true" aria-controls="ir-para-lista"
-                   aria-autocomplete="list" aria-haspopup="listbox" autocomplete="off" spellcheck="false" enterkeyhint="go"
-                   placeholder="Página, seção, perícia ou ação…">
-          </div>
-          <p class="ir-para__contagem" id="ir-para-contagem" role="status"></p>
-          <div class="ir-para__lista" id="ir-para-lista" role="listbox" aria-label="Destinos"></div>
-          <div class="ir-para__vazio" id="ir-para-vazio" hidden>
-            <p>Nada com esse nome.</p>
-            <button type="button" class="botao botao--pequeno" id="ir-para-limpar">Limpar busca</button>
-          </div>
-        </div>
-      </dialog>
 
       <!-- Ações da ficha (etapa 02): abaixo de 1024 px a lista abre neste diálogo; no computador é o menu sob o botão
            (#menu-acoes-ficha). A mesma lista (#acoes-ficha-lista) muda de lugar ao abrir (js/ui-dossie.js).
@@ -1753,6 +1730,30 @@
         </div>
       </dialog>
     </div>
+    <!-- Ir para (etapa 02): fora de #vista-ficha porque também abre na Central e no Arquivo (Ctrl K e o botão da barra) -->
+    <dialog class="dialogo dialogo--paginas dialogo--ir-para" id="dialogo-paginas" aria-labelledby="paginas-titulo">
+      <div class="dialogo__corpo ir-para">
+        <div class="dialogo__topo">
+          <h2 class="dialogo__titulo" id="paginas-titulo">Ir para</h2>
+          <button type="button" class="botao-icone" data-fechar-dialogo aria-label="Fechar">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+          </button>
+        </div>
+        <div class="ir-para__busca">
+          <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-busca"/></svg>
+          <label class="visualmente-oculto" for="ir-para-campo">Buscar página, seção, perícia ou ação</label>
+          <input type="search" id="ir-para-campo" class="ir-para__campo" role="combobox" aria-expanded="true" aria-controls="ir-para-lista"
+                 aria-autocomplete="list" aria-haspopup="listbox" autocomplete="off" spellcheck="false" enterkeyhint="go"
+                 placeholder="Página, seção, perícia ou ação…">
+        </div>
+        <p class="ir-para__contagem" id="ir-para-contagem" role="status"></p>
+        <div class="ir-para__lista" id="ir-para-lista" role="listbox" aria-label="Destinos"></div>
+        <div class="ir-para__vazio" id="ir-para-vazio" hidden>
+          <p>Nada com esse nome.</p>
+          <button type="button" class="botao botao--pequeno" id="ir-para-limpar">Limpar busca</button>
+        </div>
+      </div>
+    </dialog>
   </main>
 
   <footer class="rodape">

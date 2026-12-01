@@ -26,7 +26,10 @@ Nenhuma maior. Menores: Arquivo a 1024 em 2 linhas, "Abrir" do cartão como `::b
 Dica do lápis de Perícias encurtada para "Editar"; aviso de falha na faixa com `role="status"` (o `alert` fica na faixa do topo); Aparência e Sobre a 2 toques no celular (só no Ir para); tablet sem duas colunas; Lighthouse de desempenho 0,61 é simulado (3G lento) e não foi otimizado.
 
 ## Como reverter
-Tags locais: `redesign-etapa-01` (7caef70), `-02` (c5f4e60), `-03` (495f4b2), `-04` (a24c759), `-05` (5266148); site original em `0520742`. Reverter = `git checkout <tag> -- .` ou `git revert` dos commits da etapa. Nada foi publicado.
+Tags locais (não enviadas; os hashes estão no GitHub): `redesign-etapa-01` (7caef70), `-02` (c5f4e60), `-03` (495f4b2), `-04` (a24c759), `-05` (5266148), `-08` (c8e75a6) e a correção da revisão final (d9bd8a4: Defesa/Esquiva/Bloqueio visíveis no Resumo de 720 a 1023 px). Site antes do redesign em `0520742`. Reverter = `git checkout <tag> -- .` ou `git revert` dos commits da etapa. Nada foi publicado.
 
 ## Deploy (só quando o humano decidir; não feito)
 Revisar o diff, mesclar a branch na principal por PR, conferir em `wrangler dev` (Conta, Compartilhar, livro) e só então o deploy habitual do Worker e dos arquivos estáticos (`README.md`, seção do Worker; `worker/LEIA-ME.md`).
+
+## O que o PR leva além do redesign
+O PR #29 traz também dois commits que não são do redesign e ainda não estão na `main`: `fde13f8` (itens equipados com bônus, RD automática, efeito `bloqueio`, correção do `livro.js`; é o único que mexe em `js/state.js`, com o campo opcional `inventario.itens[].bonus`, sem mudar `VERSAO_MODELO`) e `0520742` (fileira de ações da página Agente quebrando linha no celular). O redesign em si (de `0520742` a `d9bd8a4`) não toca `js/state.js`, `js/fichas.js`, `js/storage.js`, `js/prefs.js` nem `data/`.

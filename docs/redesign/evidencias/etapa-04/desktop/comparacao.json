@@ -1,0 +1,1041 @@
+{
+ "baseline": "/home/user/fichas-op/docs/redesign/evidencias/etapa-03/t1",
+ "etapa": "/home/user/fichas-op/docs/redesign/evidencias/etapa-04/desktop",
+ "tolerancias": {
+  "posicaoPx": 4,
+  "tamanhoPx": 8
+ },
+ "capturasComuns": 86,
+ "soNaBaseline": [
+  "central-vazia@1024x768/escuro",
+  "central-fichas@1024x768/escuro",
+  "arquivo@1024x768/escuro",
+  "ficha-combatente-combate@1024x768/escuro",
+  "ficha-combatente-habilidades@1024x768/escuro",
+  "ficha-combatente-rituais@1024x768/escuro",
+  "ficha-combatente-inventario@1024x768/escuro",
+  "ficha-combatente-biografia@1024x768/escuro",
+  "ficha-combatente-agente@1024x768/escuro",
+  "ficha-combatente-rolagens@1024x768/escuro",
+  "ficha-ocultista-rituais@1024x768/escuro",
+  "ficha-especialista-inventario@1024x768/escuro",
+  "ficha-nova-combate@1024x768/escuro",
+  "ficha-nova-agente@1024x768/escuro",
+  "modal-editar-atributos@1024x768/escuro",
+  "modal-editar-pericias@1024x768/escuro",
+  "modal-vital-pv@1024x768/escuro",
+  "modal-vital-san@1024x768/escuro",
+  "modal-defesa@1024x768/escuro",
+  "modal-esquiva@1024x768/escuro",
+  "modal-bloqueio@1024x768/escuro",
+  "modal-rd@1024x768/escuro",
+  "modal-regras-opcionais@1024x768/escuro",
+  "modal-menu-acoes-ficha@1024x768/escuro",
+  "modal-ir-para@1024x768/escuro",
+  "modal-ir-para-busca-pdf@1024x768/escuro",
+  "ficha-combatente-combate-cena@1024x768/escuro",
+  "modal-descansar@1024x768/escuro",
+  "modal-patente@1024x768/escuro",
+  "modal-carga@1024x768/escuro",
+  "modal-tema-ficha@1024x768/escuro",
+  "modal-compartilhar@1024x768/escuro",
+  "modal-fontes-ficha@1024x768/escuro",
+  "modal-seletor@1024x768/escuro",
+  "modal-sobre@1024x768/escuro",
+  "modal-aparencia@1024x768/escuro",
+  "modal-conta@1024x768/escuro",
+  "modal-ajuda-teclado@1024x768/escuro",
+  "modal-fontes@1024x768/escuro",
+  "modal-confirmar@1024x768/escuro",
+  "toast-ok@1024x768/escuro",
+  "toast-erro@1024x768/escuro",
+  "rolagem-dado@1024x768/escuro",
+  "central-vazia@1600x900/escuro",
+  "central-fichas@1600x900/escuro",
+  "arquivo@1600x900/escuro",
+  "ficha-combatente-combate@1600x900/escuro",
+  "ficha-combatente-habilidades@1600x900/escuro",
+  "ficha-combatente-rituais@1600x900/escuro",
+  "ficha-combatente-inventario@1600x900/escuro",
+  "ficha-combatente-biografia@1600x900/escuro",
+  "ficha-combatente-agente@1600x900/escuro",
+  "ficha-combatente-rolagens@1600x900/escuro",
+  "ficha-ocultista-rituais@1600x900/escuro",
+  "ficha-especialista-inventario@1600x900/escuro",
+  "ficha-nova-combate@1600x900/escuro",
+  "ficha-nova-agente@1600x900/escuro",
+  "modal-editar-atributos@1600x900/escuro",
+  "modal-editar-pericias@1600x900/escuro",
+  "modal-vital-pv@1600x900/escuro",
+  "modal-vital-san@1600x900/escuro",
+  "modal-defesa@1600x900/escuro",
+  "modal-esquiva@1600x900/escuro",
+  "modal-bloqueio@1600x900/escuro",
+  "modal-rd@1600x900/escuro",
+  "modal-regras-opcionais@1600x900/escuro",
+  "modal-menu-acoes-ficha@1600x900/escuro",
+  "modal-ir-para@1600x900/escuro",
+  "modal-ir-para-busca-pdf@1600x900/escuro",
+  "ficha-combatente-combate-cena@1600x900/escuro",
+  "modal-descansar@1600x900/escuro",
+  "modal-patente@1600x900/escuro",
+  "modal-carga@1600x900/escuro",
+  "modal-tema-ficha@1600x900/escuro",
+  "modal-compartilhar@1600x900/escuro",
+  "modal-fontes-ficha@1600x900/escuro",
+  "modal-seletor@1600x900/escuro",
+  "modal-sobre@1600x900/escuro",
+  "modal-aparencia@1600x900/escuro",
+  "modal-conta@1600x900/escuro",
+  "modal-ajuda-teclado@1600x900/escuro",
+  "modal-fontes@1600x900/escuro",
+  "modal-confirmar@1600x900/escuro",
+  "toast-ok@1600x900/escuro",
+  "toast-erro@1600x900/escuro",
+  "rolagem-dado@1600x900/escuro",
+  "central-vazia@1920x1080/escuro",
+  "central-fichas@1920x1080/escuro",
+  "arquivo@1920x1080/escuro",
+  "ficha-combatente-combate@1920x1080/escuro",
+  "ficha-combatente-habilidades@1920x1080/escuro",
+  "ficha-combatente-rituais@1920x1080/escuro",
+  "ficha-combatente-inventario@1920x1080/escuro",
+  "ficha-combatente-biografia@1920x1080/escuro",
+  "ficha-combatente-agente@1920x1080/escuro",
+  "ficha-combatente-rolagens@1920x1080/escuro",
+  "ficha-ocultista-rituais@1920x1080/escuro",
+  "ficha-especialista-inventario@1920x1080/escuro",
+  "ficha-nova-combate@1920x1080/escuro",
+  "ficha-nova-agente@1920x1080/escuro",
+  "modal-editar-atributos@1920x1080/escuro",
+  "modal-editar-pericias@1920x1080/escuro",
+  "modal-vital-pv@1920x1080/escuro",
+  "modal-vital-san@1920x1080/escuro",
+  "modal-defesa@1920x1080/escuro",
+  "modal-esquiva@1920x1080/escuro",
+  "modal-bloqueio@1920x1080/escuro",
+  "modal-rd@1920x1080/escuro",
+  "modal-regras-opcionais@1920x1080/escuro",
+  "modal-menu-acoes-ficha@1920x1080/escuro",
+  "modal-ir-para@1920x1080/escuro",
+  "modal-ir-para-busca-pdf@1920x1080/escuro",
+  "ficha-combatente-combate-cena@1920x1080/escuro",
+  "modal-descansar@1920x1080/escuro",
+  "modal-patente@1920x1080/escuro",
+  "modal-carga@1920x1080/escuro",
+  "modal-tema-ficha@1920x1080/escuro",
+  "modal-compartilhar@1920x1080/escuro",
+  "modal-fontes-ficha@1920x1080/escuro",
+  "modal-seletor@1920x1080/escuro",
+  "modal-sobre@1920x1080/escuro",
+  "modal-aparencia@1920x1080/escuro",
+  "modal-conta@1920x1080/escuro",
+  "modal-ajuda-teclado@1920x1080/escuro",
+  "modal-fontes@1920x1080/escuro",
+  "modal-confirmar@1920x1080/escuro",
+  "toast-ok@1920x1080/escuro",
+  "toast-erro@1920x1080/escuro",
+  "rolagem-dado@1920x1080/escuro",
+  "central-vazia@2560x1440/escuro",
+  "central-fichas@2560x1440/escuro",
+  "arquivo@2560x1440/escuro",
+  "ficha-combatente-combate@2560x1440/escuro",
+  "ficha-combatente-habilidades@2560x1440/escuro",
+  "ficha-combatente-rituais@2560x1440/escuro",
+  "ficha-combatente-inventario@2560x1440/escuro",
+  "ficha-combatente-biografia@2560x1440/escuro",
+  "ficha-combatente-agente@2560x1440/escuro",
+  "ficha-combatente-rolagens@2560x1440/escuro",
+  "ficha-ocultista-rituais@2560x1440/escuro",
+  "ficha-especialista-inventario@2560x1440/escuro",
+  "ficha-nova-combate@2560x1440/escuro",
+  "ficha-nova-agente@2560x1440/escuro",
+  "modal-editar-atributos@2560x1440/escuro",
+  "modal-editar-pericias@2560x1440/escuro",
+  "modal-vital-pv@2560x1440/escuro",
+  "modal-vital-san@2560x1440/escuro",
+  "modal-defesa@2560x1440/escuro",
+  "modal-esquiva@2560x1440/escuro",
+  "modal-bloqueio@2560x1440/escuro",
+  "modal-rd@2560x1440/escuro",
+  "modal-regras-opcionais@2560x1440/escuro",
+  "modal-menu-acoes-ficha@2560x1440/escuro",
+  "modal-ir-para@2560x1440/escuro",
+  "modal-ir-para-busca-pdf@2560x1440/escuro",
+  "ficha-combatente-combate-cena@2560x1440/escuro",
+  "modal-descansar@2560x1440/escuro",
+  "modal-patente@2560x1440/escuro",
+  "modal-carga@2560x1440/escuro",
+  "modal-tema-ficha@2560x1440/escuro",
+  "modal-compartilhar@2560x1440/escuro",
+  "modal-fontes-ficha@2560x1440/escuro",
+  "modal-seletor@2560x1440/escuro",
+  "modal-sobre@2560x1440/escuro",
+  "modal-aparencia@2560x1440/escuro",
+  "modal-conta@2560x1440/escuro",
+  "modal-ajuda-teclado@2560x1440/escuro",
+  "modal-fontes@2560x1440/escuro",
+  "modal-confirmar@2560x1440/escuro",
+  "toast-ok@2560x1440/escuro",
+  "toast-erro@2560x1440/escuro",
+  "rolagem-dado@2560x1440/escuro"
+ ],
+ "soNaEtapa": [],
+ "campoAusenteEmUmLado": {},
+ "totalDiferencas": 139,
+ "resumo": {
+  "secao removida": {
+   "diferencas": 68,
+   "telas": 68
+  },
+  "secao nova": {
+   "diferencas": 68,
+   "telas": 68
+  },
+  "total": {
+   "diferencas": 1,
+   "telas": 1
+  },
+  "aprovados": {
+   "diferencas": 1,
+   "telas": 1
+  },
+  "falhas": {
+   "diferencas": 1,
+   "telas": 1
+  }
+ },
+ "diferencas": [
+  {
+   "chave": "ficha-combatente-combate@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-combate@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-agente@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-agente@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-nova-combate@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-nova-combate@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-nova-agente@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-nova-agente@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-editar-atributos@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-editar-atributos@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-editar-pericias@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-editar-pericias@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-vital-pv@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-vital-pv@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-vital-san@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-vital-san@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-defesa@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-defesa@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-esquiva@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-esquiva@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-bloqueio@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-bloqueio@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-rd@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-rd@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-regras-opcionais@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-regras-opcionais@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-menu-acoes-ficha@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-menu-acoes-ficha@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-ir-para@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-ir-para@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-ir-para-busca-pdf@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-ir-para-busca-pdf@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-combate-cena@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-combate-cena@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-descansar@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-descansar@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-patente@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-patente@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-carga@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-carga@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-tema-ficha@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-tema-ficha@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-compartilhar@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-compartilhar@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-fontes-ficha@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-fontes-ficha@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-seletor@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-seletor@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "toast-ok@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "toast-ok@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "toast-erro@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "toast-erro@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "rolagem-dado@1280x800/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "rolagem-dado@1280x800/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-editar-atributos@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-editar-atributos@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-editar-pericias@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-editar-pericias@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-vital-pv@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-vital-pv@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-vital-san@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-vital-san@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-defesa@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-defesa@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-esquiva@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-esquiva@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-bloqueio@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-bloqueio@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-rd@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-rd@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-regras-opcionais@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-regras-opcionais@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-menu-acoes-ficha@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-menu-acoes-ficha@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-ir-para@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-ir-para@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-ir-para-busca-pdf@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-ir-para-busca-pdf@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "ficha-combatente-combate-cena@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-combate-cena@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-descansar@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-descansar@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-patente@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-patente@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-carga@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-carga@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-tema-ficha@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-tema-ficha@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-compartilhar@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-compartilhar@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-fontes-ficha@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-fontes-ficha@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "modal-seletor@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "modal-seletor@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "toast-ok@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "toast-ok@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "toast-erro@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "toast-erro@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "rolagem-dado@1440x900/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Atributos]",
+   "depois": "-"
+  },
+  {
+   "chave": "rolagem-dado@1440x900/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-resumo"
+  },
+  {
+   "chave": "testes",
+   "campo": "total",
+   "antes": 653
+  },
+  {
+   "chave": "testes",
+   "campo": "aprovados",
+   "antes": 653
+  },
+  {
+   "chave": "testes",
+   "campo": "falhas",
+   "antes": 0
+  }
+ ]
+}

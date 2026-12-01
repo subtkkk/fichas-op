@@ -17219,9 +17219,10 @@ html[data-teclado="aberto"] {
     scroll-padding-bottom: var(--base-altura);
   }
 
+  /* Com o teclado, a viewport de layout não encolhe: o "pé" da rolagem é a borda de baixo da área visível */
   html[data-teclado="aberto"] {
     scroll-padding-top: var(--e2);
-    scroll-padding-bottom: var(--e2);
+    scroll-padding-bottom: calc(100dvh - var(--vv-topo) - var(--vv-altura) + var(--e2));
   }
 
   body {
@@ -18026,6 +18027,8 @@ html[data-teclado="aberto"] {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     overscroll-behavior: contain;
+    scroll-padding-top: calc(var(--cel-alvo) + var(--e5));    /* o cabeçalho preso não cobre o campo focado */
+    scroll-padding-bottom: calc(var(--cel-alvo) + var(--e8)); /* nem o rodapé de ações preso */
   }
 
   .dialogo .dialogo__topo {

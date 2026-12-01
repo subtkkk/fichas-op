@@ -191,36 +191,13 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"pericias\"]"
        }
       ],
       "alvo": "[data-rolar-pericia=\"acrobacia\"]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       }
-      ],
-      "alvo": "[data-rolar-pericia=\"acrobacia\"]"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    },
@@ -265,22 +242,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"pericias\"]"
-       }
-      ],
-      "alvo": "#busca-pericias"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#busca-pericias"
@@ -327,39 +292,13 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"combate\"]"
        }
       ],
       "alvo": "[data-rolar-ataque]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       }
-      ],
-      "alvo": "[data-rolar-ataque]"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    }
@@ -392,25 +331,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"combate\"]"
-       }
-      ],
-      "alvo": "#cond-adicionar"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#cond-adicionar"
@@ -463,25 +387,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"combate\"]"
-       }
-      ],
-      "alvo": "#botao-descansar"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#botao-descansar"
@@ -557,25 +466,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"combate\"]"
-       }
-      ],
-      "alvo": "#cond-fim-cena"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#cond-fim-cena"
@@ -641,31 +535,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"rituais\"]"
-       }
-      ],
-      "alvo": "[data-acao=\"novo-turno\"]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "[data-acao=\"novo-turno\"]"
@@ -725,28 +598,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"combate\"]"
-       }
-      ],
-      "alvo": "#cond-turno-mais",
-      "patch": {
-       "recursos.pv.atual": 0
-      }
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#cond-turno-mais",
@@ -790,45 +645,13 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"rituais\"]"
        }
       ],
       "alvo": "#busca-rituais"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       }
-      ],
-      "alvo": "#busca-rituais"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    },
@@ -866,42 +689,13 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"habilidades\"]"
        }
       ],
       "alvo": "[data-usar-habilidade]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       }
-      ],
-      "alvo": "[data-usar-habilidade]"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    }
@@ -934,8 +728,12 @@
    "m": {
     "rotas": [
      {
-      "nome": "direta",
-      "passos": [],
+      "nome": "direta (depois da 1ª rolagem, na faixa de avisos)",
+      "passos": [
+       {
+        "js": "document.querySelector('[data-rolar-atributo=\"agi\"]').click()"
+       }
+      ],
       "alvo": "#resultado-rapido"
      }
     ]
@@ -982,43 +780,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "Rolagens da navegação",
       "passos": [
        {
-        "clicar": "#dock-indice"
-       },
-       {
-        "clicar": "[data-ir-pagina=\"rolagens\"]"
-       }
-      ],
-      "alvo": "#rolagem-limpar-historico"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
+        "clicar": "#nav-base-rolagens"
        }
       ],
       "alvo": "#rolagem-limpar-historico"
@@ -1031,17 +796,6 @@
        }
       ],
       "alvo": "#rr-detalhes"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    }
@@ -1078,57 +832,13 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "Rolagens da navegação",
       "passos": [
        {
-        "clicar": "#dock-indice"
-       },
-       {
-        "clicar": "[data-ir-pagina=\"rolagens\"]"
+        "clicar": "#nav-base-rolagens"
        }
       ],
       "alvo": "#rolagem-formula"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       }
-      ],
-      "alvo": "#rolagem-formula"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    }
@@ -1165,57 +875,13 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "Rolagens da navegação",
       "passos": [
        {
-        "clicar": "#dock-indice"
-       },
-       {
-        "clicar": "[data-ir-pagina=\"rolagens\"]"
+        "clicar": "#nav-base-rolagens"
        }
       ],
       "alvo": "button[aria-label^=\"Modificador de dados\"]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       }
-      ],
-      "alvo": "button[aria-label^=\"Modificador de dados\"]"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    }
@@ -1325,37 +991,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"inventario\"]"
-       },
-       {
-        "clicar": "[data-alternar-item]"
-       }
-      ],
-      "alvo": "[data-item-qtd=\"1\"]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        },
        {
         "clicar": "[data-alternar-item]"
@@ -1404,9 +1043,9 @@
    "m": {
     "rotas": [
      {
-      "nome": "Central › item Ficha da barra",
+      "nome": "Central › item Ficha da navegação inferior",
       "passos": [],
-      "alvo": "#nav-ficha",
+      "alvo": "#nav-base-ficha",
       "rotaInicial": "#/central",
       "origem": "central"
      },
@@ -1447,8 +1086,13 @@
     ]
    },
    "m": {
-    "rotas": [],
-    "naoAlcancada": "elemento oculto por css/style.css:13198-13200 (max-width: 900px) fora de falha/pendente"
+    "rotas": [
+     {
+      "nome": "faixa de avisos (status com texto)",
+      "passos": [],
+      "alvo": "#status-salvamento"
+     }
+    ]
    },
    "nota": "Celular: css/style.css:13198-13200 esconde #status-salvamento (display:none, max-width 900px) quando o estado não é falha nem pendente; a A.10 e a auditoria dão 0 ('só cor')."
   },
@@ -1480,29 +1124,18 @@
    "m": {
     "rotas": [
      {
-      "nome": "seta Próxima (visível no dock)",
+      "nome": "faixa de abas presa",
       "passos": [],
-      "alvo": "[data-pagina-delta=\"1\"]"
-     },
-     {
-      "nome": "índice (entrada da folha)",
-      "passos": [
-       {
-        "clicar": "#dock-indice"
-       }
-      ],
       "alvo": "[data-ir-pagina=\"rituais\"]"
      },
      {
-      "nome": "faixa de abas presa",
-      "futura": true,
+      "nome": "navegação inferior (Ir para)",
       "passos": [
        {
-        "clicar": null
+        "clicar": "#nav-base-ir-para"
        }
       ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+      "alvo": "[data-ir-pagina=\"rituais\"]"
      }
     ]
    },
@@ -1593,40 +1226,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#campo-nome"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#campo-nome"
@@ -1671,40 +1274,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "button[aria-label^=\"Classe:\"]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "button[aria-label^=\"Classe:\"]"
@@ -1817,22 +1390,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"pericias\"]"
-       }
-      ],
-      "alvo": "#botao-editar-pericias"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#botao-editar-pericias"
@@ -1879,25 +1440,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"combate\"]"
-       }
-      ],
-      "alvo": "[data-acao=\"adicionar-ataque\"]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "[data-acao=\"adicionar-ataque\"]"
@@ -1937,42 +1483,13 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"habilidades\"]"
        }
       ],
       "alvo": "[data-acao=\"adicionar-habilidade\"]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       }
-      ],
-      "alvo": "[data-acao=\"adicionar-habilidade\"]"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    }
@@ -2009,28 +1526,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"habilidades\"]"
-       }
-      ],
-      "alvo": "#livro-add-poder"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#livro-add-poder"
@@ -2071,28 +1570,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"habilidades\"]"
-       }
-      ],
-      "alvo": "#secao-livro"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#secao-livro"
@@ -2133,45 +1614,13 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"rituais\"]"
        }
       ],
       "alvo": "[data-acao=\"adicionar-ritual\"]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       }
-      ],
-      "alvo": "[data-acao=\"adicionar-ritual\"]"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    }
@@ -2211,37 +1660,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"inventario\"]"
-       },
-       {
-        "clicar": "[data-editar-item]"
-       }
-      ],
-      "alvo": "[data-melhoria-propria]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        },
        {
         "clicar": "[data-editar-item]"
@@ -2288,37 +1710,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"inventario\"]"
-       },
-       {
-        "clicar": "[data-alternar-item][aria-label*=\"Colete\"]"
-       }
-      ],
-      "alvo": "[data-item-equipar]"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        },
        {
         "clicar": "[data-alternar-item][aria-label*=\"Colete\"]"
@@ -2362,34 +1757,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"inventario\"]"
-       }
-      ],
-      "alvo": "#inv-patente-abrir"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#inv-patente-abrir"
@@ -2429,34 +1800,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"inventario\"]"
-       }
-      ],
-      "alvo": "#inv-carga-abrir"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#inv-carga-abrir"
@@ -2496,51 +1843,13 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"biografia\"]"
        }
       ],
       "alvo": "#bio-diario-novo"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       }
-      ],
-      "alvo": "#bio-diario-novo"
-     },
-     {
-      "nome": "faixa de abas presa",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
      }
     ]
    }
@@ -2588,40 +1897,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#titulo-recursos"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#titulo-recursos"
@@ -2681,40 +1960,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#progressao > summary"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#progressao > summary"
@@ -2766,43 +2015,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#alteracoes-bloco > summary",
-      "patch": {
-       "config.nexENivel": true
-      }
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#alteracoes-bloco > summary",
@@ -2857,43 +2073,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "[data-passo=\"1\"][data-alvo=\"nex-exposicao\"]",
-      "patch": {
-       "config.nexENivel": true
-      }
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "[data-passo=\"1\"][data-alvo=\"nex-exposicao\"]",
@@ -2969,40 +2152,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#verificacoes > summary"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#verificacoes > summary"
@@ -3134,40 +2287,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#botao-regras-opcionais"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#botao-regras-opcionais"
@@ -3265,40 +2388,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#dossie-tema"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#dossie-tema"
@@ -3403,40 +2496,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#botao-fontes"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#botao-fontes"
@@ -3541,40 +2604,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": ".glossario__titulo"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": ".glossario__titulo"
@@ -3681,40 +2714,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#botao-exportar-ficha"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#botao-exportar-ficha"
@@ -3821,40 +2824,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#botao-exportar-md"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#botao-exportar-md"
@@ -3952,40 +2925,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#botao-imprimir"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#botao-imprimir"
@@ -4083,40 +3026,10 @@
    "m": {
     "rotas": [
      {
-      "nome": "indice",
+      "nome": "faixa de abas presa",
       "passos": [
-       {
-        "clicar": "#dock-indice"
-       },
        {
         "clicar": "[data-ir-pagina=\"agente\"]"
-       }
-      ],
-      "alvo": "#botao-compartilhar"
-     },
-     {
-      "nome": "setas",
-      "passos": [
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
-       },
-       {
-        "clicar": "[data-pagina-delta=\"1\"]"
        }
       ],
       "alvo": "#botao-compartilhar"

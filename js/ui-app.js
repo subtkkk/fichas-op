@@ -540,9 +540,16 @@ window.OP = window.OP || {};
         if (aberto) raiz.setAttribute('data-teclado', 'aberto');
         else raiz.removeAttribute('data-teclado');
       }
-      if (aberto && document.activeElement && document.activeElement.scrollIntoView) {
-        document.activeElement.scrollIntoView({ block: 'nearest' });
-      }
+      if (aberto) trazerCampo();
+    }
+    // O campo focado vem para a vista (a gaveta, a tela cheia ou a página rolam o necessário); de novo logo depois, quando o layout assentou
+    function trazerCampo() {
+      const trazer = function () {
+        const campo = document.activeElement;
+        if (raiz.getAttribute('data-teclado') === 'aberto' && campo && campo.scrollIntoView) campo.scrollIntoView({ block: 'nearest' });
+      };
+      trazer();
+      window.setTimeout(trazer, 120);
     }
     function agendar() {
       if (!quadro) quadro = window.requestAnimationFrame(atualizar);
@@ -552,6 +559,29 @@ window.OP = window.OP || {};
     document.addEventListener('focusin', agendar);
     document.addEventListener('focusout', function () { window.setTimeout(agendar, 0); });
     atualizar();
+  }
+
+  /**
+   * Foco não encoberto (WCAG 2.4.11): o navegador pode deixar o controle focado por teclado parcialmente sob o cabeçalho
+   * preso ou sob a base (faixa de avisos + navegação). Se isso acontecer, a rolagem "nearest" (que usa o scroll-padding
+   * igual a essas camadas) o traz para a vista. Só em ≤ 1023 px e fora do teclado virtual (que tem regra própria).
+   */
+  function liberarFoco(evento) {
+    const campo = evento.target;
+    if (!campo || campo.nodeType !== 1 || (refs.consultaComputador && refs.consultaComputador.matches)) return;
+    if (document.documentElement.getAttribute('data-teclado') === 'aberto' || campo.closest('dialog, .trilho, .indice, .nav-base, .faixa-avisos')) return;
+    window.requestAnimationFrame(function () {
+      if (document.activeElement !== campo) return;
+      const r = campo.getBoundingClientRect();
+      if (!r.height) return;
+      const faixa = refs.faixa.getBoundingClientRect();
+      const base = document.getElementById('nav-base').getBoundingClientRect();
+      const baseTopo = base.top > window.innerHeight / 2 ? Math.min(faixa.top, base.top) : faixa.top;
+      const abas = document.querySelector('.indice');
+      const caixa = abas ? abas.getBoundingClientRect() : null;
+      const topo = caixa && caixa.top <= 1 && getComputedStyle(abas).position === 'sticky' ? caixa.bottom : 0;
+      if (r.bottom > baseTopo + 1 || r.top < topo - 1) campo.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   function montar() {
@@ -568,6 +598,7 @@ window.OP = window.OP || {};
     }
     montarBase();
     montarTeclado();
+    document.addEventListener('focusin', liberarFoco);
     refs.anunciador = document.getElementById('anunciador');
     refs.itensNav = Array.prototype.slice.call(document.querySelectorAll('.nav-global__item[data-rota], .nav-base__item[data-rota]'));
     refs.navFicha = document.getElementById('nav-ficha');

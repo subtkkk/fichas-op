@@ -268,7 +268,7 @@
           <label class="campo-busca">
             <svg class="icone-ui" aria-hidden="true"><use href="#ic-busca"/></svg>
             <span class="visualmente-oculto">Buscar no arquivo</span>
-            <input type="search" id="arquivo-busca" placeholder="Buscar por nome, jogador, origem, trilha…" autocomplete="off" spellcheck="false">
+            <input type="search" id="arquivo-busca" placeholder="Buscar por nome, jogador, origem, trilha…" autocomplete="off" spellcheck="false" enterkeyhint="search">
           </label>
           <div class="segmentado" id="arquivo-filtro-classe" role="group" aria-label="Filtrar por classe"></div>
           <label class="arquivo__ordem">
@@ -358,13 +358,13 @@
               <div class="campo campo--largo campo--nome">
                 <label for="campo-nome">Agente</label>
                 <input id="campo-nome" class="campo__destaque" type="text" autocomplete="off" spellcheck="false"
-                       placeholder="Nome do agente" data-campo="identificacao.nome" data-tipo="texto">
+                       placeholder="Nome do agente" data-campo="identificacao.nome" data-tipo="texto" enterkeyhint="done">
               </div>
 
               <div class="campo campo--largo campo--jogador">
                 <label for="campo-jogador">Jogador</label>
                 <input id="campo-jogador" type="text" autocomplete="off" spellcheck="false"
-                       placeholder="Quem joga" data-campo="identificacao.jogador" data-tipo="texto">
+                       placeholder="Quem joga" data-campo="identificacao.jogador" data-tipo="texto" enterkeyhint="done">
               </div>
 
               <div class="campo campo--origem">
@@ -403,7 +403,7 @@
                   <div class="passo">
                     <button type="button" class="passo__botao" tabindex="-1" data-passo="-1" data-alvo="nex-exposicao" aria-label="Diminuir 1% de NEX">−</button>
                     <input id="nex-exposicao" class="passo__valor" type="number" min="0" max="99" step="1" inputmode="numeric"
-                           aria-label="NEX (exposição) em %" data-campo="identificacao.nex" data-tipo="inteiro">
+                           aria-label="NEX (exposição) em %" data-campo="identificacao.nex" data-tipo="inteiro" enterkeyhint="done">
                     <button type="button" class="passo__botao" tabindex="-1" data-passo="1" data-alvo="nex-exposicao" aria-label="Aumentar 1% de NEX">+</button>
                   </div>
                 </div>
@@ -577,7 +577,7 @@
             <div class="pericias__ferramentas">
               <label class="busca">
                 <span class="visualmente-oculto">Buscar perícia</span>
-                <input type="search" id="busca-pericias" placeholder="Buscar…" autocomplete="off" data-filtro="busca">
+                <input type="search" id="busca-pericias" placeholder="Buscar…" autocomplete="off" data-filtro="busca" enterkeyhint="search">
               </label>
               <label class="caixa">
                 <input type="checkbox" id="filtro-treinadas" data-filtro="treinadas">
@@ -889,7 +889,7 @@
               <div class="abas" id="abas-habilidades" role="group" aria-label="Filtrar por fonte"></div>
               <label class="busca">
                 <span class="visualmente-oculto">Buscar habilidade</span>
-                <input type="search" id="busca-habilidades" placeholder="Buscar habilidade…" autocomplete="off" data-filtro-lista="habilidades-busca">
+                <input type="search" id="busca-habilidades" placeholder="Buscar habilidade…" autocomplete="off" data-filtro-lista="habilidades-busca" enterkeyhint="search">
               </label>
             </div>
 
@@ -937,7 +937,7 @@
               </label>
               <label class="busca">
                 <span class="visualmente-oculto">Buscar ritual</span>
-                <input type="search" id="busca-rituais" placeholder="Buscar ritual…" autocomplete="off" data-filtro-lista="rituais-busca">
+                <input type="search" id="busca-rituais" placeholder="Buscar ritual…" autocomplete="off" data-filtro-lista="rituais-busca" enterkeyhint="search">
               </label>
             </div>
 
@@ -1473,7 +1473,7 @@
       <!-- Fórmula livre -->
       <form class="rolagens__formula" id="rolagem-formula-form" autocomplete="off">
         <label class="visualmente-oculto" for="rolagem-formula">Fórmula de dados</label>
-        <input class="controle" id="rolagem-formula" type="text" placeholder="Fórmula, ex.: 2d6+3" spellcheck="false">
+        <input class="controle" id="rolagem-formula" type="text" placeholder="Fórmula, ex.: 2d6+3" spellcheck="false" inputmode="text" autocapitalize="off" autocorrect="off" autocomplete="off" enterkeyhint="done">
         <button type="submit" class="botao-rolagem">Rolar</button>
       </form>
       <p class="rolagens__erro" id="rolagem-formula-erro" role="status" hidden></p>
@@ -1639,7 +1639,7 @@
             </div>
             <div class="vital-folha__quantia">
               <label class="vital-folha__rotulo" for="vital-quantia">Quantia</label>
-              <input class="controle controle--numero vital-folha__campo" id="vital-quantia" type="number" min="1" step="1" inputmode="numeric" placeholder="0">
+              <input class="controle controle--numero vital-folha__campo" id="vital-quantia" type="number" min="1" step="1" inputmode="numeric" placeholder="0" enterkeyhint="done">
               <button type="button" class="botao-barra vital-folha__aplicar" data-vital-aplicar="-1" id="vital-menos">Dano</button>
               <button type="button" class="botao-barra vital-folha__aplicar" data-vital-aplicar="1" id="vital-mais">Cura</button>
             </div>
@@ -1981,7 +1981,7 @@
       <div class="livro-ferramentas">
         <label class="busca">
           <span class="visualmente-oculto">Buscar</span>
-          <input type="search" id="livro-busca" placeholder="Buscar…" autocomplete="off">
+          <input type="search" id="livro-busca" placeholder="Buscar…" autocomplete="off" enterkeyhint="search">
         </label>
         <div class="livro-abas" id="livro-abas" role="group" aria-label="Mostrar"></div>
         <div class="livro-filtros" id="livro-abas2" hidden></div>
@@ -2065,7 +2065,7 @@
           <label for="defesa-dlg-outros">Outros <small>(bônus de habilidades)</small></label>
           <div class="passo">
             <button type="button" class="passo__botao" tabindex="-1" data-defesa-passo="-1" aria-label="Diminuir outros bônus de Defesa">−</button>
-            <input id="defesa-dlg-outros" class="passo__valor" type="number" step="1" inputmode="numeric" placeholder="0" autocomplete="off">
+            <input id="defesa-dlg-outros" class="passo__valor" type="number" step="1" placeholder="0" autocomplete="off">
             <button type="button" class="passo__botao" tabindex="-1" data-defesa-passo="1" aria-label="Aumentar outros bônus de Defesa">+</button>
           </div>
         </div>

@@ -142,7 +142,7 @@ window.OP = window.OP || {};
       const fixa = ehFixa(elemento);
       const dono = elemento.getAttribute('data-pagina');
       // No celular Rolagens é gaveta: só aparece enquanto ela está aberta (o nó mora no diálogo)
-      const visivel = (computador && fixa) || (dono === 'rolagens' ? (!computador && Boolean(refs.gaveta && refs.gaveta.open)) : dono === id);
+      const visivel = (computador && fixa) || (dono === 'rolagens' && !computador ? Boolean(refs.gaveta && refs.gaveta.open) : dono === id);
       // data-oculta (e não hidden): o CSS de impressão mostra tudo, sem depender de JavaScript
       elemento.toggleAttribute('data-oculta', !visivel);
     });

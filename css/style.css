@@ -17432,6 +17432,10 @@ html[data-teclado="aberto"] {
     border-radius: var(--raio-circulo);
   }
 
+  .trilho__agente-mono::before {
+    content: attr(data-mono);
+  }
+
   body .linha-identidade .trilho__agente-texto {
     display: flex;
     flex-direction: column;

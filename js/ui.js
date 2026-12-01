@@ -1334,14 +1334,16 @@ window.OP = window.OP || {};
     'biografia.diario': { removido: 'Entrada do diário removida', semNome: 'entrada sem título', campoNome: 'titulo' }
   };
 
-  // Só a ÚLTIMA remoção pode ser desfeita (guardada em memória, não vai para a ficha).
-  let ultimaRemocao = null;
+  // Remoções ainda desfazíveis (guardadas em memória, não vão para a ficha): cada aviso
+  // com "Desfazer" reverte a sua própria remoção até o fim do prazo do aviso.
+  const remocoesDesfaziveis = new Set();
 
   /**
    * Tira um elemento de uma lista da ficha e mostra um aviso com "Desfazer"
    * por 10 s (o texto digitado pelo jogador não se perde num toque errado).
-   * Desfazer devolve o elemento à mesma posição, se a mesma ficha ainda
-   * estiver aberta e se nenhuma remoção mais nova aconteceu.
+   * Desfazer devolve o elemento à mesma posição (antes do primeiro dos que o seguiam
+   * que ainda estiver na lista), se a mesma ficha ainda estiver aberta. Cada aviso
+   * desfaz a sua remoção, mesmo com outras remoções feitas depois.
    * nomeAviso (opcional): nome a mostrar no aviso, quando o elemento não tem "nome".
    */
   function removerComDesfazer(caminho, id, nomeAviso) {
@@ -1355,7 +1357,8 @@ window.OP = window.OP || {};
     const removido = lista[posicao];
     const idFicha = OP.fichas.idAtual();
     const marca = {};
-    ultimaRemocao = marca;
+    const seguintes = lista.slice(posicao + 1).map(function (elemento) { return elemento[chave]; });
+    remocoesDesfaziveis.add(marca);
     OP.state.atualizar(caminho, lista.filter(function (elemento) { return elemento[chave] !== id; }));
 
     const nome = String(nomeAviso || removido[textos.campoNome || 'nome'] || '').trim() || textos.semNome;
@@ -1365,12 +1368,17 @@ window.OP = window.OP || {};
       acao: {
         rotulo: 'Desfazer',
         fazer: function () {
-          if (ultimaRemocao !== marca || OP.fichas.idAtual() !== idFicha) return;
-          ultimaRemocao = null;
+          if (!remocoesDesfaziveis.has(marca) || OP.fichas.idAtual() !== idFicha) return;
+          remocoesDesfaziveis.delete(marca);
           const atual = OP.state.obter(caminho);
           if (!Array.isArray(atual) || atual.some(function (elemento) { return elemento[chave] === id; })) return;
           const nova = atual.slice();
-          nova.splice(Math.min(posicao, nova.length), 0, removido);
+          let indice = nova.length;
+          for (let i = 0; i < seguintes.length; i++) {
+            const achado = nova.findIndex(function (elemento) { return elemento[chave] === seguintes[i]; });
+            if (achado !== -1) { indice = achado; break; }
+          }
+          nova.splice(indice, 0, removido);
           OP.state.atualizar(caminho, nova);
           OP.uiApp.anunciar('Desfeito: ' + nome + ' voltou.');
         }
@@ -1929,7 +1937,7 @@ window.OP = window.OP || {};
       // Sigla do atributo (botão discreto): destaca quando difere do padrão
       const sigla = siglaAtributo(estado.atributo);
       definirTexto(elementos.atributo, sigla);
-      const dica = 'Atributo de ' + definicao.nome + ': ' + nomeAtributo(estado.atributo) +
+      const dica = sigla + ', atributo de ' + definicao.nome + ': ' + nomeAtributo(estado.atributo) +
         (estado.atributoAlterado ? ' (padrão: ' + siglaAtributo(estado.atributoPadrao) + ')' : '') + '. Trocar atributo';
       if (elementos.atributo.getAttribute('aria-label') !== dica) {
         elementos.atributo.setAttribute('aria-label', dica);

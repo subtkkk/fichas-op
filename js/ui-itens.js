@@ -209,7 +209,9 @@ window.OP = window.OP || {};
     const alternar = linha.querySelector('[data-alternar-item]');
     definirAtributo(alternar, 'aria-expanded', String(aberto));
     const nome = nomeDoItem(item);
-    definirAtributo(alternar, 'aria-label', (aberto ? 'Recolher ' : 'Abrir ') + (nome || 'item sem nome'));
+    // O nome acessível começa pelo texto visível do cabeçalho (A.7, P-12); o verbo vem depois
+    const visivel = alternar.textContent.replace(/\s+/g, ' ').trim() || nome || 'item sem nome';
+    definirAtributo(alternar, 'aria-label', visivel + ', ' + (aberto ? 'concluir' : 'abrir'));
     const editar = linha.querySelector('[data-editar-item]');
     const emEdicao = modo === 'edicao';
     definirTexto(editar, emEdicao ? 'Concluir' : 'Editar');

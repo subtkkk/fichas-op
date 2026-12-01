@@ -679,7 +679,7 @@ window.OP = window.OP || {};
       { nome: 'E10 · Toda perícia tem a sigla do atributo como botão com rótulo', obtido: function () {
         return OP.data.pericias.filter(function (p) {
           const b = document.querySelector('[data-pericia="' + p.id + '"] .atributo-sigla');
-          return !b || !b.textContent || !/^Atributo de /.test(b.getAttribute('aria-label') || '');
+          return !b || !b.textContent || (b.getAttribute('aria-label') || '').indexOf(b.textContent + ', atributo de ') !== 0;
         }).length;
       }, esperado: 0 },
       { nome: 'E10 · Sigla → painel → outro atributo → "Voltar ao padrão" (e o painel fecha)', obtido: function () {
@@ -1331,6 +1331,24 @@ window.OP = window.OP || {};
         if (window.innerWidth > 480) return 'pulado: abra com a janela estreita';
         return OP.ui.auditarLayout().map(function (e) { return OP.ui.descrever(e); }).join(',');
       }, esperado: window.innerWidth > 480 ? 'pulado: abra com a janela estreita' : '' },
+
+      { nome: 'E10 · Duas remoções seguidas: cada Desfazer devolve o seu item, na ordem original', obtido: function () {
+        const antes = OP.state.obter('biografia.aliados');
+        try {
+          OP.state.atualizar('biografia.aliados', [OP.state.novaPessoa({ nome: 'Ana' }), OP.state.novaPessoa({ nome: 'Bia' }), OP.state.novaPessoa({ nome: 'Caio' })]);
+          const lista = OP.state.obter('biografia.aliados');
+          OP.ui.removerDeLista('biografia.aliados', lista[0].id);
+          OP.ui.removerDeLista('biografia.aliados', lista[1].id);
+          const botoes = Array.prototype.filter.call(document.querySelectorAll('.aviso-app:not([data-saindo="sim"]) .aviso-app__acao'), function (b) { return b.textContent.indexOf('Desfazer') === 0; });
+          const depoisDeRemover = OP.state.obter('biografia.aliados').map(function (p) { return p.nome; }).join(',');
+          // o Desfazer da primeira remoção (Ana) primeiro, depois o da segunda (Bia)
+          if (botoes.length >= 2) { botoes[0].click(); botoes[1].click(); }
+          const final = OP.state.obter('biografia.aliados').map(function (p) { return p.nome; }).join(',');
+          return [botoes.length >= 2, depoisDeRemover, final].join('|');
+        } finally {
+          OP.state.atualizar('biografia.aliados', antes);
+        }
+      }, esperado: 'true|Caio|Ana,Bia,Caio' },
 
       { nome: 'E10 · Ficha de teste exportada e importada mantém condições e biografia', obtido: function () {
         const f = OP.state.completarPadroes(fichaValida());

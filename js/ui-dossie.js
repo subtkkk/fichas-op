@@ -132,7 +132,7 @@ window.OP = window.OP || {};
     refs.seloIcone.setAttribute('href', '#ic-' + tema.id);
     refs.temaIcone.setAttribute('href', '#ic-' + tema.id);
     definirTexto(refs.temaNome, tema.nome);
-    refs.botaoTema.setAttribute('aria-label', 'Tema da ficha: ' + tema.nome + '. Abrir a aparência para trocar');
+    refs.botaoTema.setAttribute('aria-label', 'Tema ' + tema.nome + '. Abrir a aparência da ficha para trocar');
     refs.opcoesTema.querySelectorAll('input[name="tema-ficha"]').forEach(function (radio) {
       radio.checked = radio.value === tema.id;
     });
@@ -198,7 +198,7 @@ window.OP = window.OP || {};
         if (abrir.disabled === definido) abrir.disabled = !definido;
         const textoNivel = { zero: ' (zerado)', critico: ' (crítico)', baixo: ' (baixo)' }[nivel] || '';
         const rotulo = definido
-          ? 'Ajustar ' + recurso.sigla + ': ' + textoNumero(estado.atual) + ' de ' + textoNumero(estado.max) + textoNivel
+          ? recurso.sigla + ' ' + textoNumero(estado.atual) + ' /' + textoNumero(estado.max) + ', ajustar' + textoNivel
           : recurso.sigla + ': escolha uma classe para calcular';
         if (abrir.getAttribute('aria-label') !== rotulo) abrir.setAttribute('aria-label', rotulo);
       }
@@ -256,9 +256,11 @@ window.OP = window.OP || {};
         : 'NEX ' + OP.calc.numero(ficha.identificacao.nex) + '%');
     if (refs.avisoClasse) refs.avisoClasse.hidden = Boolean(classe);
     // Linha de identidade: monograma · nome · "Classe · NEX n%"
-    definirTexto(refs.trilhoMono, OP.uiFichas.monograma(nome));
+    refs.trilhoMono.setAttribute('data-mono', OP.uiFichas.monograma(nome)); // desenhado por CSS: fora do texto visível que o nome acessível precisa conter (P-12)
     definirTexto(refs.trilhoNome, nome || 'Sem nome');
     definirTexto(refs.trilhoSub, [classe ? classe.nome : 'escolha a classe', nivel].join(' · '));
+    // O nome acessível começa pelo texto visível (A.7, P-12)
+    refs.trilhoAgente.setAttribute('aria-label', (nome || 'Sem nome') + ' · ' + refs.trilhoSub.textContent + ', abrir Agente');
     // Outra ficha: o primeiro valor dela não é uma variação
     if (ficha.id !== idDesenhado) Object.keys(ultimoValor).forEach(function (id) { delete ultimoValor[id]; });
     desenharVitais(derivados);
@@ -762,6 +764,7 @@ window.OP = window.OP || {};
     refs.seloIcone = document.getElementById('dossie-selo-icone');
     refs.tituloTela = document.getElementById('ficha-titulo');
     refs.campoNome = document.getElementById('campo-nome');
+    refs.trilhoAgente = document.getElementById('trilho-agente');
     refs.trilhoMono = document.getElementById('trilho-agente-mono');
     refs.trilhoNome = document.getElementById('trilho-agente-nome');
     refs.trilhoSub = document.getElementById('trilho-agente-sub');

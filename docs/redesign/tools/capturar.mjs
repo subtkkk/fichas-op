@@ -498,8 +498,8 @@ async function executar(browser, job, fixtures) {
       try {
         await page.evaluate(axeSrc());
         const r = await page.evaluate(async () => {
-          const res = await axe.run(document, { resultTypes: ['violations'] });
-          return res.violations.map(v => ({ id: v.id, impacto: v.impact, ajuda: v.help.slice(0, 80), contagem: v.nodes.length, exemplo: (v.nodes[0].target || []).join(' ').slice(0, 100) }));
+          const res = await axe.run(document, { resultTypes: ['violations'], rules: { 'label-content-name-mismatch': { enabled: true } } });
+          return res.violations.map(v => ({ id: v.id, impacto: v.impact, ajuda: v.help.slice(0, 80), contagem: v.nodes.length, exemplo: (v.nodes[0].target || []).join(' ').slice(0, 100), todos: v.nodes.slice(0, 6).map(n => (n.target || []).join(' ').slice(0, 80)) }));
         });
         reg.axe = { graves: r.filter(v => v.impacto === 'serious' || v.impacto === 'critical'), outras: r.filter(v => v.impacto !== 'serious' && v.impacto !== 'critical').map(v => v.id + ':' + v.contagem) };
       } catch (e) { reg.axe = { erro: String(e.message).slice(0, 120), graves: [], outras: [] }; }

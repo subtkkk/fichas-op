@@ -6,8 +6,10 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    // Só /api/* passa pelo Worker; o resto são arquivos estáticos (o que NÃO deve ser publicado está em .assetsignore)
-    "run_worker_first": ["/api/*"]
+    // O Worker roda antes dos arquivos em /api/* (API), /f/* e /c/* (links curtos com card de prévia)
+    // e em "/" (só para pôr o endereço completo da imagem do card). O resto são arquivos estáticos
+    // (o que NÃO deve ser publicado está em .assetsignore). Não crie pastas f/ nem c/ no site.
+    "run_worker_first": ["/api/*", "/f/*", "/c/*", "/"]
   },
   "d1_databases": [
     {

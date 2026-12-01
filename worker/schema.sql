@@ -106,3 +106,10 @@ CREATE TABLE IF NOT EXISTS campanha_fichas (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_campanha_fichas_unica ON campanha_fichas (campanha_id, discord_id, ficha_id);
 CREATE INDEX IF NOT EXISTS idx_campanha_fichas_dono ON campanha_fichas (discord_id, ficha_id);
+
+CREATE TABLE IF NOT EXISTS links_curtos (
+  codigo    TEXT PRIMARY KEY,
+  tipo      TEXT NOT NULL,
+  token     TEXT NOT NULL UNIQUE,
+  criado_em INTEGER NOT NULL
+);

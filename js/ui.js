@@ -1059,6 +1059,7 @@ window.OP = window.OP || {};
 
   function alternarEdicaoCartao(id) {
     refs.cartoesAbertos[id] = !refs.cartoesAbertos[id];
+    if (refs.cartoesAbertos[id]) refs.rituaisAbertos[id] = true; // editar um ritual abre o cartão
     if (refs.derivados) {
       desenharAtaques(OP.state.ficha, refs.derivados);
       desenharRituais(OP.state.ficha, refs.derivados);
@@ -1072,6 +1073,7 @@ window.OP = window.OP || {};
     refs.elementosAtaques = Object.create(null);  // id → elementos do cartão
     refs.armasRenderizadas = null;                // opções do select "Arma do inventário"
     refs.danoCritico = Object.create(null);       // id → o próximo dano é crítico (estado só da tela)
+    refs.rituaisAbertos = Object.create(null);    // id de ritual → cartão aberto (estado só da tela)
     refs.cartoesAbertos = Object.create(null);    // id de ataque/ritual → true se está em edição (só da tela)
   }
 
@@ -2829,6 +2831,7 @@ window.OP = window.OP || {};
     const acoes = [
       ['[data-aba-fonte]', function (b) { escolherAbaFonte(b.dataset.abaFonte); }],
       ['[data-alternar-habilidade]', function (b) { alternarHabilidade(b.dataset.alternarHabilidade); }],
+      ['[data-alternar-ritual]', function (b) { alternarRitual(b.dataset.alternarRitual); }],
       ['[data-editar-habilidade]', function (b) { alternarEdicaoHabilidade(b.dataset.editarHabilidade); }],
       ['[data-usar-habilidade]', function (b) { usarHabilidadeNaTela(b.dataset.usarHabilidade); }],
       ['[data-remover-habilidade]', function (b) { removerDaLista('habilidades', b.dataset.removerHabilidade); }],
@@ -3089,6 +3092,11 @@ window.OP = window.OP || {};
     desenharHabilidades(OP.state.ficha);
   }
 
+  function alternarRitual(id) {
+    refs.rituaisAbertos[id] = !refs.rituaisAbertos[id];
+    if (refs.derivados) desenharRituais(OP.state.ficha, refs.derivados);
+  }
+
   function alternarHabilidade(id) {
     refs.habilidadesAbertas[id] = !refs.habilidadesAbertas[id];
     desenharHabilidades(OP.state.ficha);
@@ -3133,7 +3141,7 @@ window.OP = window.OP || {};
     ['duracao', 'Duração', 'duracao'], ['pagina', 'Página']
   ];
   // Atributos que recebem o id do ritual (por setAttribute, em criarComIds).
-  const IDS_RITUAL = ['data-ritual', 'data-rolar-dano-ritual', 'data-rolar-cura-ritual', 'data-remover-ritual', 'data-alternar-edicao'];
+  const IDS_RITUAL = ['data-ritual', 'data-rolar-dano-ritual', 'data-rolar-cura-ritual', 'data-remover-ritual', 'data-alternar-edicao', 'data-alternar-ritual'];
 
   function ordinal(numero) {
     return numero + 'º';
@@ -3217,8 +3225,22 @@ window.OP = window.OP || {};
   /** HTML FIXO de um ritual (o id entra depois, por criarComIds). */
   function htmlRitual(indice) {
     const c = 'rituais.' + indice;
+    const idCorpo = 'rit-corpo-' + indice;
     return '' +
-      '<div class="ritual" role="listitem" data-ritual>' +
+      '<div class="ritual" role="listitem" data-ritual data-aberto="nao">' +
+        // Cartão que abre e fecha: fechado, só o nome, "Elemento · círculo · custo" e o teste de Ocultismo (conjurar a 1 toque)
+        '<div class="ritual__topo">' +
+          '<button type="button" class="ritual__alternar" data-alternar-ritual aria-expanded="false" aria-controls="' + idCorpo + '">' +
+            '<span class="ritual__seta" aria-hidden="true"></span>' +
+            '<span class="ritual__textos">' +
+              '<span class="ritual__titulo" data-rit-titulo></span>' +
+              '<span class="ritual__meta" data-rit-meta></span>' +
+            '</span>' +
+          '</button>' +
+          '<button type="button" class="botao-rolagem botao-rolagem--secundario" data-rolar-pericia="ocultismo" title="Rola Ocultismo no painel de rolagens">' +
+            ICONE_DADO + '<span>Ocultismo</span></button>' +
+        '</div>' +
+        '<div class="ritual__corpo" id="' + idCorpo + '" hidden>' +
         '<div class="ritual__cabecalho">' +
           htmlCampoAtaque('nome', 'Nome',
             '<input type="text" class="controle ritual__nome" placeholder="Nome do ritual" autocomplete="off" data-campo="' + c + '.nome" data-tipo="texto">') +
@@ -3230,10 +3252,6 @@ window.OP = window.OP || {};
               ' data-tipo="inteiroOpcional" data-custo-base title="Deixe vazio para usar o custo do círculo">') +
           htmlCampoAtaque('elemento', 'Elemento',
             '<select class="controle" data-campo="' + c + '.elemento" data-tipo="texto">' + htmlOpcoesLista(OP.calc.elementosRitual(), '—') + '</select>') +
-          '<div class="ataque__acoes">' +
-            '<button type="button" class="botao-rolagem botao-rolagem--secundario" data-rolar-pericia="ocultismo" title="Rola Ocultismo no painel de rolagens">' +
-              ICONE_DADO + '<span>Ocultismo</span></button>' +
-          '</div>' +
         '</div>' +
         '<p class="cartao-resumo" data-resumo-mesa></p>' +
         // "Resistência: Vontade (Parcial), DT 14" (preenchido ao desenhar)
@@ -3267,6 +3285,7 @@ window.OP = window.OP || {};
         '<div class="ritual__rodape">' +
           '<button type="button" class="botao-texto ritual__editar" data-alternar-edicao aria-expanded="false" data-tipo-cartao="ritual">Editar</button>' +
           '<button type="button" class="botao-texto" data-remover-ritual>Remover ritual</button>' +
+        '</div>' +
         '</div>' +
       '</div>';
   }
@@ -3343,6 +3362,21 @@ window.OP = window.OP || {};
     if (assinatura === refs.rituaisRenderizados) return;
     refs.rituaisRenderizados = assinatura;
 
+    // Ritual que aparece depois de a ficha estar aberta (novo, do livro, desfazer) abre o cartão; ao trocar de ficha, recomeça
+    if (refs.rituaisFicha !== ficha.id) {
+      refs.rituaisFicha = ficha.id;
+      refs.rituaisAbertos = Object.create(null);
+      refs.rituaisConhecidos = Object.create(null);
+      ficha.rituais.forEach(function (r) { refs.rituaisConhecidos[r.id] = true; });
+    } else {
+      ficha.rituais.forEach(function (r) {
+        if (!refs.rituaisConhecidos[r.id]) {
+          refs.rituaisConhecidos[r.id] = true;
+          refs.rituaisAbertos[r.id] = true;
+        }
+      });
+    }
+
     const ativo = document.activeElement;
     const campoFocado = ativo && refs.gruposRituaisRaiz.contains(ativo) && ativo.dataset ? ativo.dataset.campo : null;
 
@@ -3376,6 +3410,10 @@ window.OP = window.OP || {};
       refs.elementosRituais[cartao.dataset.ritual] = {
         cartao: cartao,
         nome: cartao.querySelector('.ritual__nome'),
+        alternar: cartao.querySelector('[data-alternar-ritual]'),
+        corpo: cartao.querySelector('.ritual__corpo'),
+        titulo: cartao.querySelector('[data-rit-titulo]'),
+        meta: cartao.querySelector('[data-rit-meta]'),
         custoBase: cartao.querySelector('[data-custo-base]'),
         aviso: cartao.querySelector('[data-aviso-circulo]'),
         avisoMedo: cartao.querySelector('[data-aviso-medo]'),
@@ -3572,8 +3610,22 @@ window.OP = window.OP || {};
 
       const elemento = ritual.elemento || 'nenhum';
       if (el.cartao.dataset.elemento !== elemento) el.cartao.dataset.elemento = elemento;
-      desenharModoCartao(el.cartao, el.editar, modoCartao(ritual.id, ritual.nome), ritual.nome, 'ritual');
+      const modoRitual = modoCartao(ritual.id, ritual.nome);
+      desenharModoCartao(el.cartao, el.editar, modoRitual, ritual.nome, 'ritual');
       definirTexto(el.resumo, resumoRitual(ritual));
+
+      // Abrir e fechar (estado só da tela): fechado por padrão; em edição abre
+      if (refs.rituaisAbertos[ritual.id] === undefined) refs.rituaisAbertos[ritual.id] = modoRitual === 'edicao';
+      const aberto = refs.rituaisAbertos[ritual.id] === true;
+      if (el.corpo.hidden === aberto) el.corpo.hidden = !aberto;
+      if (el.alternar.getAttribute('aria-expanded') !== String(aberto)) el.alternar.setAttribute('aria-expanded', String(aberto));
+      if (el.cartao.dataset.aberto !== (aberto ? 'sim' : 'nao')) el.cartao.dataset.aberto = aberto ? 'sim' : 'nao';
+      const nomeRitual = String(ritual.nome || '').trim();
+      definirTexto(el.titulo, nomeRitual || '(sem nome)');
+      el.titulo.classList.toggle('ritual__titulo--vazio', !nomeRitual);
+      const custoPadrao = estado.formas.padrao ? estado.formas.padrao.custoComCondicoes : 0;
+      definirTexto(el.meta, [nomeNaLista(OP.data.elementos, ritual.elemento), ordinal(ritual.circulo) + ' círculo', custoPadrao + ' PE']
+        .filter(Boolean).join(' · '));
 
       // Aviso (não bloqueia) quando o círculo passa do que o NEX libera
       el.cartao.classList.toggle('ritual--alem', estado.alemDoCirculo);
@@ -3692,8 +3744,12 @@ window.OP = window.OP || {};
     const grupo = refs.gruposRituais[circulo];
     if (grupo) grupo.grupo.open = true;
     OP.state.atualizar('rituais', OP.state.obter('rituais').concat([novo]));
+    refs.rituaisAbertos[novo.id] = true; // ritual recém-adicionado abre
     const el = refs.elementosRituais[novo.id];
-    if (el) el.nome.focus();
+    if (el) {
+      if (refs.derivados) desenharRituais(OP.state.ficha, refs.derivados);
+      el.nome.focus();
+    }
   }
 
   function acharRitual(id) {

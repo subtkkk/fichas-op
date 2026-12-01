@@ -7026,6 +7026,7 @@ body.arrastando-arquivo::after {
 
 .habilidade__detalhes > .ataque__campo,
 .ritual > .ataque__campo,
+.ritual__corpo > .ataque__campo,
 .forma__corpo > .ataque__campo {
   flex: none;
 }
@@ -8672,10 +8673,10 @@ body.arrastando-arquivo::after {
   align-items: center;
 }
 
-.ritual[data-modo="resumo"] .ritual__cabecalho > .ataque__campo:not(.ataque__campo--nome),
+.ritual[data-modo="resumo"] .ritual__cabecalho,
 .ritual[data-modo="resumo"] .ritual__detalhes,
 .ritual[data-modo="resumo"] .ritual__resistencia-campos,
-.ritual[data-modo="resumo"] > .ataque__campo--notas,
+.ritual[data-modo="resumo"] .ritual__corpo > .ataque__campo--notas,
 .ritual[data-modo="resumo"] .ritual__formas,
 .ritual[data-modo="resumo"] .cartao-resumo,
 .ritual[data-modo="edicao"] .ritual__leitura {
@@ -8694,6 +8695,94 @@ body.arrastando-arquivo::after {
   display: flex;
   flex-direction: column;
   gap: var(--e3);
+}
+
+/* Cartão que abre e fecha (mesmo padrão dos itens e das habilidades): fechado, nome, meta e Ocultismo */
+.ritual__topo {
+  display: flex;
+  align-items: center;
+  gap: var(--e2-5);
+}
+
+.ritual__alternar {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--e3);
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--e1) 0;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ritual__topo > .botao-rolagem {
+  flex: none;
+  min-height: 44px;
+}
+
+.ritual__seta {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 var(--e0-5);
+  border-right: 1.5px solid var(--papel-3);
+  border-bottom: 1.5px solid var(--papel-3);
+  transform: rotate(-45deg);
+  transition: transform var(--dur-2) var(--curva), border-color var(--dur-1) var(--curva);
+}
+
+.ritual[data-aberto="sim"] .ritual__seta {
+  transform: rotate(45deg);
+}
+
+.ritual__alternar:hover .ritual__seta {
+  border-color: var(--acento);
+}
+
+.ritual__textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e0-5);
+  min-width: 0;
+}
+
+.ritual__titulo {
+  font: 600 var(--t-grande)/1.2 var(--fonte-display);
+  overflow-wrap: anywhere;
+  transition: color var(--dur-1) var(--curva);
+}
+
+.ritual__titulo--vazio {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--papel-4);
+}
+
+.ritual__alternar:hover .ritual__titulo {
+  color: var(--acento);
+}
+
+.ritual__meta {
+  font: 500 var(--t-rotulo)/1.3 var(--fonte-mono);
+  color: var(--papel-3);
+  overflow-wrap: anywhere;
+}
+
+.ritual__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  min-width: 0;
+  padding-top: var(--e3);
+  border-top: 1px dashed var(--linha-1);
+}
+
+.ritual__corpo[hidden] {
+  display: none;
 }
 
 .ritual__leitura-meta {

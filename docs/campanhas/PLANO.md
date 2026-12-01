@@ -460,6 +460,8 @@ DESKTOP (janela M, 560 px)                          CELULAR (tela cheia)
 
 ### 7.3 Tela da campanha (`#vista-campanha`)
 
+> Revisto em `docs/cartoes-enxutos/PLANO.md`: o cartão de ficha da campanha passa a ser o cartão enxuto (sem "Atualizada há…"; Tirar da campanha como ícone).
+
 **Capa:**
 - **Banner:** em largura cheia (até 1440), `aspect-ratio: 4 / 1` com `max-height: 300px` no computador e `2 / 1` em ≤767; `object-fit: cover`, `alt=""`; um degradê decorativo para `--tinta-1` no pé. **O título fica abaixo do banner, não sobre ele**: assim o contraste não depende da imagem. Sem banner, a faixa some e a capa começa no sobretítulo.
 - **Sobretítulo:** "Campanha", com o ponto em ouro.

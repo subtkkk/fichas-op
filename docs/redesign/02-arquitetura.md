@@ -480,6 +480,8 @@ Cada padrão: **uso · anatomia · estados · a11y**. "Um componente por padrão
 - **A11y.** `<button type="button">` (link só para navegação); nome acessível começa pelo texto visível; custo de recurso como selo dentro do botão ("Usar · 2 PE", com a cor do recurso no selo, não no botão).
 
 #### B.9.2 Botão de ícone (`.botao-icone`)
+
+> Revisto em `docs/cartoes-enxutos/PLANO.md` (cartões de ficha enxutos: Arquivo, Central e campanha).
 - **Uso.** Fechar, Remover, −/+, rolar numa linha de perícia ou teste. Fora disso, botão com texto.
 - **Anatomia.** Quadrado 36 px (mouse) / 44 px (toque), glifo 18–20 px do sprite; dica (B.9.14) no hover e no foco com o mesmo texto do nome acessível.
 - **Estados.** Como B.9.1; Remover tem o glifo em `--erro` também em repouso (P-21).
@@ -498,6 +500,8 @@ Cada padrão: **uso · anatomia · estados · a11y**. "Um componente por padrão
 - **A11y.** `<button>` com nome "Defesa 22, ver cálculo"; o falso positivo de `::after` some porque o próprio botão tem a área.
 
 #### B.9.5 Cartões e painéis
+
+> Revisto em `docs/cartoes-enxutos/PLANO.md` (cartões de ficha enxutos: Arquivo, Central e campanha).
 - **Uso.** Painel de zona (desktop: col A/B/C/D) · seção (celular: plana sobre o fundo, sem moldura) · cartão de conteúdo (ataque, ritual, item, condição, teste, habilidade) · cartão de agente (Arquivo, com carimbo "Em uso" e código de registro) · cartão de resumo (Central).
 - **Anatomia.** Painel: vidro + `linha-2` + `--raio-3` + `--pad-cartao` (desktop). Cartão de conteúdo: `--superficie-elevada` + `linha-1` + `--raio-3`; filete lateral `--filete` em testes e ataques; título em display, resumo em mono. **Nada de cartão com borda dentro de cartão com borda** (nested cards): dentro de painel, o cartão tem fundo sem borda ou borda sem fundo.
 - **Estados.** Repouso · hover (só se o cartão inteiro for clicável: `--sombra-2`) · selecionado/aberto (`--anel-selecao`) · edição (contorno de acento) · desabilitado/bloqueado (texto `papel-4`, sem opacidade no texto).
@@ -647,6 +651,8 @@ Viewports com as barras do navegador (altura visível, B.8): 390×664, 375×548 
 
 ### C.2 Desktop (≥1024)
 
+> Revisto em `docs/cartoes-enxutos/PLANO.md` (cartões de ficha enxutos: Arquivo, Central e campanha).
+
 - **Multi-painel.** A ficha ocupa `100dvh` menos a barra e a faixa de avisos; a página não rola; cada coluna rola por dentro com `--sombra-continua` no topo e no pé quando há mais conteúdo (P-32). Grade:
   - 1024–1279: `minmax(320px, 0.9fr) minmax(0, 1.6fr)`; faixa do agente cobre as duas colunas.
   - 1280–1599: `minmax(300px, .9fr) minmax(330px, 1fr) minmax(400px, 1.35fr)` (a de hoje); faixa do agente cobre A e B; C começa no topo com o Último resultado.
@@ -728,6 +734,8 @@ Convenções: `[ ]` botão, `( )` selo ou contador, `====` barra, `>` abre cálc
 
 #### C.6.1 Central
 
+> Revisto em `docs/cartoes-enxutos/PLANO.md` (cartões de ficha enxutos: Arquivo, Central e campanha).
+
 ```
 CELULAR 390×844                          DESKTOP 1440×900
 +--------------------------------------+ +----------------------------------------------------------------------------------+
@@ -760,6 +768,8 @@ CELULAR 390×844                          DESKTOP 1440×900
 ```
 
 #### C.6.2 Arquivo
+
+> Revisto em `docs/cartoes-enxutos/PLANO.md` (cartões de ficha enxutos: Arquivo, Central e campanha).
 
 ```
 CELULAR 390×844                          DESKTOP 1440×900

@@ -1,0 +1,3896 @@
+[
+ {
+  "scrollW": 320,
+  "innerW": 320,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 161.2,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 149,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 149,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 145.1,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "320x568",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 320,
+  "innerW": 320,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 105,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 105,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 101.1,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "320x568",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 360,
+  "innerW": 360,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 143.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 141.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 141.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 137.7,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "360x740",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 360,
+  "innerW": 360,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 97.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 97.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 93.7,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "360x740",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 390,
+  "innerW": 390,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 143.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 141.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 141.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 137.7,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "390x844",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 390,
+  "innerW": 390,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 100.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 97.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 97.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 93.7,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "390x844",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 430,
+  "innerW": 430,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 117.2,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 101,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 113.2,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 97.1,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "430x932",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 430,
+  "innerW": 430,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 100.6,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 97.6,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 97.6,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 93.7,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "430x932",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 844,
+  "innerW": 844,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 144.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 144.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 142.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 142.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "844x390",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 844,
+  "innerW": 844,
+  "grades": {
+   "#central-recentes": 2
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 86.2,
+    "largura": 724,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "844x390",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 768,
+  "innerW": 768,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 144.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 144.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 142.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 142.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "768x1024",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 768,
+  "innerW": 768,
+  "grades": {
+   "#central-recentes": 2
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 86.2,
+    "largura": 720,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "768x1024",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1024,
+  "innerW": 1024,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 100.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 100.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1024x768",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1024,
+  "innerW": 1024,
+  "grades": {
+   "#central-recentes": 2
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 960,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1024x768",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 118.2,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 118.2,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1280x800",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "grades": {
+   "#central-recentes": 3
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 1216,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1280x800",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1440,
+  "innerW": 1440,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 100.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 100.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 100.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1440x900",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1440,
+  "innerW": 1440,
+  "grades": {
+   "#central-recentes": 3
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 1376,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1440x900",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1920,
+  "innerW": 1920,
+  "grades": {
+   "#lista-fichas": 4
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1920x1080",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1920,
+  "innerW": 1920,
+  "grades": {
+   "#central-recentes": 4
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 1376,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1920x1080",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 2560,
+  "innerW": 2560,
+  "grades": {
+   "#lista-fichas": 4
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "2560x1440",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 2560,
+  "innerW": 2560,
+  "grades": {
+   "#central-recentes": 4
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 1376,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "2560x1440",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 320,
+  "innerW": 320,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 161.2,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 149,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 149,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 145.1,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "320x568",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 320,
+  "innerW": 320,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 105,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 105,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 101.1,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "320x568",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 360,
+  "innerW": 360,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 143.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 141.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 141.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 137.7,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "360x740",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 360,
+  "innerW": 360,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 97.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 97.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 93.7,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "360x740",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 390,
+  "innerW": 390,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 143.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 141.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 141.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 137.7,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "390x844",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 390,
+  "innerW": 390,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 100.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 97.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 97.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 93.7,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "390x844",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 430,
+  "innerW": 430,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 117.2,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 101,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 113.2,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 97.1,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "430x932",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 430,
+  "innerW": 430,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 100.6,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 97.6,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 97.6,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 93.7,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "430x932",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 844,
+  "innerW": 844,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 144.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 144.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 142.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 142.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "844x390",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 844,
+  "innerW": 844,
+  "grades": {
+   "#central-recentes": 2
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 86.2,
+    "largura": 724,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "844x390",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 768,
+  "innerW": 768,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 144.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 144.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 142.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 142.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "768x1024",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 768,
+  "innerW": 768,
+  "grades": {
+   "#central-recentes": 2
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 86.2,
+    "largura": 720,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "768x1024",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1024,
+  "innerW": 1024,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 100.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 100.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1024x768",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1024,
+  "innerW": 1024,
+  "grades": {
+   "#central-recentes": 2
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 960,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1024x768",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 118.2,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 118.2,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1280x800",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "grades": {
+   "#central-recentes": 3
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 1216,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1280x800",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1440,
+  "innerW": 1440,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 100.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 100.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 100.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1440x900",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1440,
+  "innerW": 1440,
+  "grades": {
+   "#central-recentes": 3
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 1376,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1440x900",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1920,
+  "innerW": 1920,
+  "grades": {
+   "#lista-fichas": 4
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1920x1080",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1920,
+  "innerW": 1920,
+  "grades": {
+   "#central-recentes": 4
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 1376,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1920x1080",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 2560,
+  "innerW": 2560,
+  "grades": {
+   "#lista-fichas": 4
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 118.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "2560x1440",
+  "tema": "claro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 2560,
+  "innerW": 2560,
+  "grades": {
+   "#central-recentes": 4
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 82,
+    "largura": 1376,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 98.6,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "2560x1440",
+  "tema": "claro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 320,
+  "innerW": 320,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 162.2,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 150,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 150,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 146.1,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "320x568",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 320,
+  "innerW": 320,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 120.2,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 106,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 106,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 102.1,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "320x568",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 360,
+  "innerW": 360,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 144.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 142.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 142.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 138.7,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "360x740",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 360,
+  "innerW": 360,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 132.2,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 328,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "360x740",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 390,
+  "innerW": 390,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 144.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 142.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 142.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 138.7,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "390x844",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 390,
+  "innerW": 390,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 120.2,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "390x844",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 430,
+  "innerW": 430,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 118.2,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 102,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 114.2,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 98.1,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "430x932",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 430,
+  "innerW": 430,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 102.6,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 98.6,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 98.6,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 94.7,
+    "largura": 398,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "430x932",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 844,
+  "innerW": 844,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 146.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 146.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 144.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 144.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "844x390",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 844,
+  "innerW": 844,
+  "grades": {
+   "#central-recentes": 2
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 88.2,
+    "largura": 724,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 100.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 100.6,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 96.7,
+    "largura": 356,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "844x390",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 768,
+  "innerW": 768,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 146.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 146.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 144.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 144.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": false,
+    "alvo": "44x44",
+    "entre": 8,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "768x1024",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 768,
+  "innerW": 768,
+  "grades": {
+   "#central-recentes": 2
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 88.2,
+    "largura": 720,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 100.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 100.6,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 96.7,
+    "largura": 354,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "768x1024",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1024,
+  "innerW": 1024,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 102.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 102.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 100.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 100.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1024x768",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1024,
+  "innerW": 1024,
+  "grades": {
+   "#central-recentes": 2
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 84,
+    "largura": 960,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 100.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 100.6,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 96.7,
+    "largura": 474,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1024x768",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 120.2,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 120.2,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 120.2,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 96.7,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1280x800",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "grades": {
+   "#central-recentes": 3
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 84,
+    "largura": 1216,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 100.6,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 100.6,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 100.6,
+    "largura": 397,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1280x800",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1440,
+  "innerW": 1440,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 102.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 102.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 102.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 96.7,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1440x900",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1440,
+  "innerW": 1440,
+  "grades": {
+   "#central-recentes": 3
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 84,
+    "largura": 1376,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 100.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 100.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 100.6,
+    "largura": 451,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1440x900",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1920,
+  "innerW": 1920,
+  "grades": {
+   "#lista-fichas": 4
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 120.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 120.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 120.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 120.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1920x1080",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1920,
+  "innerW": 1920,
+  "grades": {
+   "#central-recentes": 4
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 84,
+    "largura": 1376,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 116.9,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 116.9,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 116.9,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1920x1080",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 2560,
+  "innerW": 2560,
+  "grades": {
+   "#lista-fichas": 4
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 120.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 120.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 120.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 120.2,
+    "largura": 415,
+    "overflow": false,
+    "acoesNaLinhaDoNome": true,
+    "alvo": "32x32",
+    "entre": 4,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "2560x1440",
+  "tema": "contraste",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 2560,
+  "innerW": 2560,
+  "grades": {
+   "#central-recentes": 4
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Marcos Valente",
+    "altura": 84,
+    "largura": 1376,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Rafael Moura",
+    "altura": 116.9,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Helena Prado",
+    "altura": 116.9,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "Sem nome",
+    "altura": 116.9,
+    "largura": 335,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "2560x1440",
+  "tema": "contraste",
+  "tela": "central",
+  "erros": []
+ }
+]

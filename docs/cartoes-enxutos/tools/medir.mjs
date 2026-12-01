@@ -40,7 +40,7 @@ function semente(tema, longo) {
     const ficha = JSON.parse(JSON.stringify(fx[k].ficha));
     if (longo && k === 'especialista') { ficha.identificacao.nome = 'Helena Prado Vasconcelos de Albuquerque'; linhas[i].nome = ficha.identificacao.nome; }
     if (longo && k === 'ocultista') {
-      ficha.regrasOpcionais = Object.assign({}, ficha.regrasOpcionais, { nexExperiencia: true });
+      ficha.config = Object.assign({}, ficha.config, { nexENivel: true }); // "Ocultista · Nível n · NEX n%"
     }
     itens['op_f_' + ficha.id] = JSON.stringify(ficha);
   });
@@ -59,9 +59,10 @@ async function medirTela(page) {
     });
     document.querySelectorAll('#lista-fichas > li, #central-recentes > li, #central-continuar > article, #campanha-grade > li').forEach(c => {
       if (!c.offsetParent) return;
-      const corpo = c.querySelector('.cartao-agente__corpo');
-      const link = c.querySelector('.cartao-agente__link');
-      const nome = c.querySelector('.cartao-agente__nome').getBoundingClientRect();
+      // (tolera o cartão antigo, para medir o "antes" no commit anterior)
+      const corpo = c.querySelector('.cartao-agente__corpo') || c;
+      const link = c.querySelector('.cartao-agente__link, a') || c;
+      const nome = (c.querySelector('.cartao-agente__nome') || link).getBoundingClientRect();
       const acoes = c.querySelector('.cartao-agente__acoes');
       const botoes = Array.from(c.querySelectorAll('.cartao-agente__acao')).map(b => b.getBoundingClientRect());
       let entre = null;

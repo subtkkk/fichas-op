@@ -17557,9 +17557,9 @@ html[data-teclado="aberto"] {
     left: 0;
     z-index: var(--z-barra);
     display: flex;
-    gap: var(--gap-alvos);
+    gap: 0; /* cinco destinos: o rótulo "Campanhas" (65 px a 12 px) precisa da largura toda do item */
     height: calc(var(--cel-nav) + var(--seguro-base));
-    padding: 0 calc(var(--e2) + var(--seguro-dir)) var(--seguro-base) calc(var(--e2) + var(--seguro-esq));
+    padding: 0 calc(var(--e1) + var(--seguro-dir)) var(--seguro-base) calc(var(--e1) + var(--seguro-esq));
     background: var(--tinta-2);
     border-top: 1px solid var(--linha-2);
   }
@@ -18511,5 +18511,106 @@ html[data-teclado="aberto"] {
     bottom: auto;
     height: var(--vv-altura);
     max-height: var(--vv-altura);
+  }
+}
+
+/* ==========================================================================
+   34. CAMPANHAS — telas, lupa do Ir para no topo (celular e tablet)
+       Só tokens que já existem. As campanhas só aparecem com o Worker e a conta (js/ui-campanhas.js).
+   ========================================================================== */
+body[data-vista="campanhas"] .vista--campanhas,
+body[data-vista="campanha"] .vista--campanha {
+  display: block;
+}
+
+.campanhas,
+.campanha {
+  max-width: var(--largura-app);
+  margin: 0 auto;
+  padding: var(--e10) var(--margem-pagina) var(--e10);
+}
+
+.campanhas__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e6);
+  padding-bottom: var(--e6);
+  border-bottom: 1px solid var(--linha-1);
+}
+
+.campanhas__titulo {
+  margin-top: var(--e4);
+  font: 500 var(--t-tela) / 0.95 var(--fonte-display);
+  letter-spacing: -0.01em;
+}
+
+.campanhas__contagem {
+  margin-top: var(--e3);
+  font: 500 var(--t-rotulo)/1.3 var(--fonte-mono);
+  letter-spacing: 0.08em;
+  color: var(--papel-3);
+}
+
+.campanhas__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2-5);
+}
+
+.campanhas__acoes .botao--primario {
+  --acento: var(--latao);
+  --acento-claro: var(--latao-claro);
+}
+
+.campanhas .estado-vazio,
+.campanha .estado-vazio {
+  margin-top: var(--e6);
+}
+
+/* Lupa do Ir para: só no celular e no tablet (no computador vale o botão da barra e o Ctrl K) */
+.app-barra__lupa {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .campanhas,
+  .campanha {
+    padding-top: var(--e6);
+  }
+
+  .app-barra__lupa {
+    display: inline-flex;
+    width: var(--cel-alvo);
+    height: var(--cel-alvo);
+    padding: 0;
+  }
+
+  .app-barra__lupa .icone-ui {
+    width: 20px;
+    height: 20px;
+  }
+
+  .app-barra__conteudo > .app-barra__lupa {
+    margin-left: auto;
+  }
+
+  .linha-identidade > .app-barra__lupa {
+    flex: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .campanhas__cabecalho {
+    align-items: flex-start;
+  }
+
+  .campanhas__acoes {
+    width: 100%;
+  }
+
+  .campanhas__acoes .botao {
+    flex: 1 1 auto;
   }
 }

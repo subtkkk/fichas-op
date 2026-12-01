@@ -878,12 +878,12 @@ window.OP = window.OP || {};
           OP.uiPaginas.ir(antes, { rolar: false, anunciar: false });
         }
       }, esperado: 'inventario' },
-      { nome: 'E11 · Ir para: o botão da navegação inferior se chama Ir para e abre a busca por ele e por Ctrl K, com os grupos da tela; as abas trocam de página e o pager e o dock saíram', obtido: function () {
-        const botao = document.getElementById('nav-base-ir-para');
+      { nome: 'E11 · Ir para: a lupa do topo se chama Ir para e abre a busca por ela e por Ctrl K, com os grupos da tela; as abas trocam de página e o pager e o dock saíram', obtido: function () {
+        const botao = document.getElementById('botao-ir-para-topo');
         const dialogo = document.getElementById('dialogo-paginas');
         const abas = document.querySelectorAll('#abas-paginas [role="tab"]').length;
         const semDock = !document.getElementById('dock-indice') && document.querySelectorAll('[data-pagina-delta]').length === 0;
-        const rotulo = botao.querySelector('.nav-base__rotulo').textContent === 'Ir para' && botao.getAttribute('aria-haspopup') === 'dialog';
+        const rotulo = botao.getAttribute('aria-label') === 'Ir para' && botao.getAttribute('aria-haspopup') === 'dialog' && !document.getElementById('nav-base-ir-para');
         botao.click();
         const pelaBase = dialogo.open;
         const campo = document.getElementById('ir-para-campo');

@@ -7,6 +7,9 @@
    - #/ficha/<id>     abre a ficha <id> (OP.fichas.abrir) e mostra a ficha
    - #/ficha          a ficha aberta
    - #/compartilhada/<token>  a ficha de um link de compartilhamento (js/nuvem.js; só na memória)
+   - #/campanhas      lista de campanhas (js/ui-campanhas.js; só com o Worker e a conta)
+   - #/campanha/<id>  uma campanha; #/campanha/<id>/ficha/<ref> uma ficha dela, só para ler
+   - #/convite/<token>  o link de convite de uma campanha
    Âncoras comuns (ex.: #secao-pericias) não são rotas e são ignoradas.
    A tela ativa fica em <body data-vista="...">; o CSS mostra só ela.
    Avisos rápidos: OP.uiApp.aviso('ok'|'aviso'|'erro', texto) — sempre por
@@ -17,11 +20,16 @@ window.OP = window.OP || {};
 (function (OP) {
   'use strict';
 
-  const VISTAS = ['central', 'arquivo', 'ficha'];
+  const VISTAS = ['central', 'arquivo', 'campanhas', 'campanha', 'ficha'];
   const TITULOS = {
     central: 'Central de Operações · Dossiê',
-    arquivo: 'Arquivo de agentes · Dossiê'
+    arquivo: 'Arquivo de agentes · Dossiê',
+    campanhas: 'Campanhas · Dossiê',
+    campanha: 'Campanha · Dossiê' // js/ui-campanhas.js põe o nome da campanha depois de carregar
   };
+  const ID_CAMPANHA = /^[0-9a-f]{32}$/;
+  const TOKEN_CONVITE = /^[0-9a-f]{48}$/;
+  const REF_FICHA = /^[1-9][0-9]{0,11}$/;
   const DURACAO_AVISO = { ok: 4500, aviso: 6500, erro: 8000 };
   const LARGURA_COMPUTADOR = 1024; // px: a partir daqui o Último resultado fica na coluna da ficha; abaixo, na faixa de avisos (B.9.11)
   const REDUCAO_TECLADO = 150; // px: quanto a altura visível precisa encolher para valer como teclado virtual (C.3)
@@ -51,6 +59,18 @@ window.OP = window.OP || {};
     if (texto.indexOf('#/') !== 0) return null;
     const partes = texto.slice(2).split('/');
     if (partes[0] === 'compartilhada') return { vista: 'ficha', id: null, token: partes[1] || '' };
+    if (partes[0] === 'campanhas') return { vista: 'campanhas', id: null };
+    if (partes[0] === 'campanha') {
+      if (!ID_CAMPANHA.test(partes[1] || '')) return { vista: 'campanhas', id: null, invalida: true };
+      if (partes.length === 2) return { vista: 'campanha', id: null, campanha: partes[1] };
+      if (partes.length === 4 && partes[2] === 'ficha' && REF_FICHA.test(partes[3])) return { vista: 'ficha', id: null, campanha: partes[1], ref: partes[3] };
+      return { vista: 'campanhas', id: null, invalida: true };
+    }
+    if (partes[0] === 'convite') {
+      return TOKEN_CONVITE.test(partes[1] || '') && partes.length === 2
+        ? { vista: 'campanha', id: null, convite: partes[1] }
+        : { vista: 'campanhas', id: null, invalida: true };
+    }
     const vista = VISTAS.indexOf(partes[0]) !== -1 ? partes[0] : 'central';
     let id = null;
     if (vista === 'ficha' && partes[1]) {
@@ -64,6 +84,7 @@ window.OP = window.OP || {};
   }
 
   function hashDe(vista, id) {
+    if (vista === 'campanha' && id) return '#/campanha/' + id;
     return vista === 'ficha' && id ? '#/ficha/' + encodeURIComponent(id) : '#/' + vista;
   }
 
@@ -138,6 +159,23 @@ window.OP = window.OP || {};
     refs.abrindoLink = null;
     if (OP.fichas.ehExterna()) OP.nuvem.sairDoLink(); // saiu da ficha de um link: volta a ficha daqui
 
+    if (rota.invalida) {
+      aviso('erro', 'Este endereço de campanha não é válido.');
+      substituirHash('#/campanhas');
+      mostrarVista('campanhas');
+      return;
+    }
+    if (rota.campanha && rota.ref) { // a ficha de uma campanha abre no passo 9; por enquanto, a campanha
+      substituirHash(hashDe('campanha', rota.campanha));
+      aplicarRota();
+      return;
+    }
+    if (rota.vista === 'campanhas' || rota.vista === 'campanha') {
+      if (OP.uiCampanhas) OP.uiCampanhas.mostrar(rota);
+      mostrarVista(rota.vista);
+      return;
+    }
+
     if (rota.vista === 'ficha') {
       if (rota.id && rota.id !== OP.fichas.idAtual()) {
         const resultado = OP.fichas.abrir(rota.id);
@@ -164,7 +202,7 @@ window.OP = window.OP || {};
      ------------------------------------------------------------------------ */
 
   function atualizarNav() {
-    const vista = document.body.dataset.vista;
+    const vista = document.body.dataset.vista === 'campanha' ? 'campanhas' : document.body.dataset.vista; // a campanha também acende o item Campanhas
     refs.itensNav.forEach(function (item) {
       if (item.dataset.rota === vista) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');

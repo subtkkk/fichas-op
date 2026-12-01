@@ -337,6 +337,32 @@
           <p class="campanha__descricao" id="campanha-descricao" hidden></p>
           <div class="campanha__acoes" id="campanha-acoes"></div>
         </div>
+        <!-- Convite: só o mestre vê -->
+        <section class="campanha__convite" id="campanha-convite" aria-labelledby="campanha-convite-titulo" hidden>
+          <h2 class="rotulo-bloco" id="campanha-convite-titulo">Convite</h2>
+          <div class="campo">
+            <label for="campanha-convite-link">Link de convite</label>
+            <div class="compartilhar__link">
+              <input type="text" id="campanha-convite-link" class="controle" readonly spellcheck="false" autocomplete="off">
+              <button type="button" class="botao botao--primario" id="campanha-convite-copiar">Copiar</button>
+            </div>
+          </div>
+          <p class="compartilhar__aviso">Quem abrir o link e entrar com o Discord vira jogador desta campanha. Se o link vazar, gere um novo: o anterior para de funcionar (quem já entrou continua).</p>
+          <div class="campanha__convite-acoes">
+            <button type="button" class="botao" id="campanha-convite-novo">Gerar link novo</button>
+          </div>
+          <p class="aviso-neutro" id="campanha-convite-aviso" role="status" hidden></p>
+        </section>
+        <!-- Fichas da campanha (cartões; atualizados a cada 15 s) -->
+        <section class="campanha__fichas" id="campanha-fichas" aria-labelledby="campanha-fichas-titulo" hidden>
+          <div class="campanha__fichas-topo">
+            <h2 class="rotulo-bloco" id="campanha-fichas-titulo" tabindex="-1">Fichas</h2>
+            <p class="campanhas__contagem" id="campanha-fichas-contagem" role="status"></p>
+          </div>
+          <div class="campanha__visibilidade" id="campanha-visibilidade"></div>
+          <ul class="campanha__grade" id="campanha-grade" aria-labelledby="campanha-fichas-titulo" hidden></ul>
+          <div class="estado-vazio estado-vazio--compacto" id="campanha-fichas-vazio" hidden></div>
+        </section>
         <div class="estado-vazio estado-vazio--compacto" id="campanha-estado" hidden></div>
       </div>
     </section>
@@ -2085,6 +2111,28 @@
         <button type="submit" class="botao botao--primario" id="campanha-dlg-enviar">Criar campanha</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- ================= ADICIONAR FICHA À CAMPANHA (js/ui-campanhas.js) ================= -->
+  <dialog class="dialogo dialogo--campanha-ficha" id="dialogo-campanha-ficha" aria-labelledby="campanha-ficha-titulo">
+    <div class="dialogo__corpo">
+      <div class="dialogo__topo">
+        <h2 class="dialogo__titulo" id="campanha-ficha-titulo">Adicionar ficha</h2>
+        <button type="button" class="botao-icone" data-fechar-dialogo aria-label="Fechar">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+        </button>
+      </div>
+      <p class="dialogo__texto">O mestre vê a ficha inteira (biografia e diário também). Se ele liberar, os outros jogadores também veem, só para ler.</p>
+      <p class="aviso-neutro aviso-neutro--erro" id="campanha-ficha-erro" role="status" hidden></p>
+      <div id="campanha-ficha-bloqueio" hidden>
+        <p class="dialogo__texto" id="campanha-ficha-bloqueio-texto"></p>
+        <div class="dialogo__botoes">
+          <button type="button" class="botao botao--primario" id="campanha-ficha-bloqueio-botao">Continuar</button>
+        </div>
+      </div>
+      <p class="secao__nota" id="campanha-ficha-status" role="status" hidden></p>
+      <ul class="campanha-ficha__lista" id="campanha-ficha-lista" hidden></ul>
+    </div>
   </dialog>
 
   <!-- ================= ESCOLHER DO LIVRO (origens, poderes e rituais; js/ui-livro.js) ================= -->

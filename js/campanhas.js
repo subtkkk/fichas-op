@@ -29,7 +29,7 @@ window.OP = window.OP || {};
   ];
 
   const estado = { lista: null, atual: null, fichas: [], ocultas: 0, fichasAbertas: false, resumos: {} };
-  const acompanhando = { id: null, aoMudar: null, temporizador: 0, ocupado: false };
+  const acompanhando = { id: null, aoMudar: null, temporizador: 0, ocupado: false, repetir: false };
 
   /* ------------------------------------------------------------------------
      Funções puras
@@ -197,7 +197,11 @@ window.OP = window.OP || {};
 
   async function atualizar() {
     const id = acompanhando.id;
-    if (!id || acompanhando.ocupado) return;
+    if (!id) return;
+    if (acompanhando.ocupado) { // uma leitura está em andamento: repete logo depois, para não perder uma mudança que acabou de acontecer
+      acompanhando.repetir = true;
+      return;
+    }
     acompanhando.ocupado = true;
     try {
       await listarFichas(id);
@@ -208,6 +212,10 @@ window.OP = window.OP || {};
       if (acompanhando.id === id && acompanhando.aoMudar) acompanhando.aoMudar(erro);
     } finally {
       acompanhando.ocupado = false;
+      if (acompanhando.repetir) {
+        acompanhando.repetir = false;
+        if (acompanhando.id === id) atualizar();
+      }
     }
   }
 
@@ -234,6 +242,7 @@ window.OP = window.OP || {};
     acompanhando.temporizador = 0;
     acompanhando.id = null;
     acompanhando.aoMudar = null;
+    acompanhando.repetir = false;
   }
 
   /** Esquece o que veio do servidor quando a conta sai. */
@@ -281,6 +290,7 @@ window.OP = window.OP || {};
     adicionarFicha: adicionarFicha,
     tirarFicha: tirarFicha,
     acompanhar: acompanhar,
+    atualizar: atualizar,
     pararDeAcompanhar: pararDeAcompanhar
   };
 })(window.OP);

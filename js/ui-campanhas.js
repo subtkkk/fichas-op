@@ -13,6 +13,7 @@ window.OP = window.OP || {};
 
   const refs = {};
   const ui = { rota: null, geracao: 0 };
+  const fx = { id: null, papel: null, assinatura: '', carregou: false, foco: null }; // fichas da campanha na tela
 
   const TEXTO_SEM_SERVIDOR = 'As campanhas precisam do servidor do site e não funcionam com o arquivo aberto direto no computador.';
   const TEXTO_SEM_LOGIN = 'Entre com o Discord para criar campanhas e ver as fichas da sua mesa.';
@@ -215,6 +216,10 @@ window.OP = window.OP || {};
     refs.descricao.hidden = true;
     refs.descricao.textContent = '';
     refs.acoes.textContent = '';
+    refs.convite.hidden = true;
+    refs.fichas.hidden = true;
+    OP.campanhas.pararDeAcompanhar();
+    fx.id = null;
     ui.titulo = '';
   }
 
@@ -241,15 +246,27 @@ window.OP = window.OP || {};
 
   function desenharAcoesDaCapa(dados) {
     refs.acoes.textContent = '';
-    if (dados.papel !== 'mestre') return;
-    const editar = criar('button', 'botao', 'Editar campanha');
-    editar.type = 'button';
-    editar.addEventListener('click', function () { abrirJanela(dados, editar); });
-    refs.acoes.appendChild(editar);
-    if (ui.focarEditar) { // depois de salvar, o foco volta a quem abriu a janela (o botão foi redesenhado)
-      ui.focarEditar = false;
-      editar.focus();
+    if (dados.papel === 'mestre') {
+      const editar = criar('button', 'botao', 'Editar campanha');
+      editar.type = 'button';
+      editar.addEventListener('click', function () { abrirJanela(dados, editar); });
+      refs.acoes.appendChild(editar);
+      if (ui.focarEditar) { // depois de salvar, o foco volta a quem abriu a janela (o botão foi redesenhado)
+        ui.focarEditar = false;
+        editar.focus();
+      }
+      return;
     }
+    const adicionar = criar('button', 'botao botao--primario');
+    adicionar.type = 'button';
+    adicionar.appendChild(icone('mais'));
+    adicionar.appendChild(document.createTextNode('Adicionar ficha'));
+    adicionar.addEventListener('click', function () { abrirAdicionar(adicionar); });
+    const sair = criar('button', 'botao botao--fantasma', 'Sair da campanha');
+    sair.type = 'button';
+    sair.addEventListener('click', function () { sairDaCampanha(dados.campanha); });
+    refs.acoes.appendChild(adicionar);
+    refs.acoes.appendChild(sair);
   }
 
   /** Convite: prévia sem login e, com login, a entrada automática (§4 do plano). */
@@ -329,6 +346,8 @@ window.OP = window.OP || {};
       esconderEstado(refs.estadoCampanha);
       preencherCapa(dados.campanha, dados.papel);
       desenharAcoesDaCapa(dados);
+      desenharPainelConvite(dados);
+      iniciarFichas(dados);
     } catch (erro) {
       if (geracao !== ui.geracao) return;
       if (erro.status === 404) {
@@ -337,6 +356,449 @@ window.OP = window.OP || {};
         mostrarEstado(refs.estadoCampanha, { texto: erro.message, acoes: [{ texto: 'Tentar de novo', aoClicar: function () { redesenhar(); } }] });
       }
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     Convite (só o mestre): copiar o link e gerar um novo
+     ------------------------------------------------------------------------ */
+
+  function avisoDoConvite(texto) {
+    refs.conviteAviso.textContent = texto || '';
+    refs.conviteAviso.hidden = !texto;
+  }
+
+  function desenharPainelConvite(dados) {
+    const mestre = dados.papel === 'mestre' && Boolean(dados.convite);
+    refs.convite.hidden = !mestre;
+    avisoDoConvite('');
+    if (mestre) refs.conviteLink.value = OP.campanhas.urlDoConvite(dados.convite);
+  }
+
+  async function copiarConvite() {
+    const texto = refs.conviteLink.value;
+    if (!texto) return;
+    let copiou = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(texto);
+        copiou = true;
+      }
+    } catch (erro) { /* tenta o jeito antigo */ }
+    if (!copiou) {
+      refs.conviteLink.select();
+      try { copiou = document.execCommand('copy'); } catch (erro) { copiou = false; }
+    }
+    avisoDoConvite(copiou ? 'Link copiado.' : 'Não deu para copiar sozinho: selecione o link e copie.');
+    if (!copiou) refs.conviteLink.select();
+  }
+
+  function gerarLinkNovo() {
+    const id = ui.rota && ui.rota.campanha;
+    if (!id) return;
+    const abriu = OP.ui.confirmar({
+      titulo: 'Gerar um link novo?',
+      texto: 'O link atual para de funcionar. Quem já entrou continua na campanha.',
+      textoConfirmar: 'Gerar link novo',
+      perigo: true,
+      aoConfirmar: async function () {
+        avisoDoConvite('Gerando o link novo…');
+        try {
+          const d = await OP.campanhas.novoConvite(id);
+          if (!ui.rota || ui.rota.campanha !== id) return;
+          refs.conviteLink.value = OP.campanhas.urlDoConvite(d.convite);
+          avisoDoConvite('Link novo criado. O anterior não funciona mais.');
+        } catch (erro) {
+          avisoDoConvite(erro.message);
+        }
+      }
+    });
+    if (!abriu) refs.conviteNovo.focus();
+  }
+
+  /* ------------------------------------------------------------------------
+     Fichas da campanha: cartões, visibilidade, tirar, sair
+     ------------------------------------------------------------------------ */
+
+  function textoFichas(n) {
+    return n + (n === 1 ? ' ficha' : ' fichas');
+  }
+
+  /** Para onde o cartão leva: a ficha própria que existe neste navegador abre editável; as outras, só para ler. */
+  function destinoDoCartao(f) {
+    if (f.minha && f.ficha_id && OP.fichas.existe(f.ficha_id)) return '#/ficha/' + encodeURIComponent(f.ficha_id);
+    return '#/campanha/' + fx.id + '/ficha/' + f.ref;
+  }
+
+  function criarCartaoDeFicha(f) {
+    const pecas = OP.uiFichas.pecas;
+    const E = OP.campanhas.estado;
+    const guardado = E.resumos[String(f.ref)];
+    const resumo = guardado ? guardado.resumo : null;
+    const nome = pecas.nomeExibido(f.nome);
+    const dono = f.dono || 'Jogador';
+    const item = criar('li', 'cartao-agente cartao-agente--campanha');
+    item.setAttribute('data-ref', String(f.ref));
+    item.setAttribute('data-atualizado', String(f.atualizado_em || ''));
+
+    const topo = criar('div', 'cartao-agente__topo');
+    topo.appendChild(criar('span', 'cartao-campanha__dono', 'Jogador: ' + dono));
+    if (f.minha) topo.appendChild(criar('span', 'cartao-agente__selo', 'SUA FICHA'));
+    item.appendChild(topo);
+
+    const identidade = criar('div', 'cartao-agente__identidade');
+    if (resumo && resumo.retrato) {
+      const retrato = criar('img', 'retrato-mini');
+      retrato.setAttribute('alt', '');
+      retrato.setAttribute('src', resumo.retrato);
+      identidade.appendChild(retrato);
+    } else if (resumo) {
+      identidade.appendChild(pecas.criarMonograma(resumo, 'cartao-campanha__monograma'));
+    } else {
+      const selo = criar('span', 'monograma cartao-campanha__monograma');
+      selo.setAttribute('aria-hidden', 'true');
+      selo.appendChild(criar('span', 'monograma__letras', OP.uiFichas.monograma(f.nome)));
+      identidade.appendChild(selo);
+    }
+    const textos = criar('div', 'cartao-agente__textos');
+    const titulo = criar('h3', 'cartao-agente__nome');
+    const link = criar('a', 'cartao-agente__link', nome);
+    const destino = destinoDoCartao(f);
+    const editavel = destino.indexOf('#/ficha/') === 0;
+    link.setAttribute('href', destino);
+    const classe = resumo ? resumo.classeTexto : '';
+    link.setAttribute('aria-label', nome + (classe ? ' · ' + classe : '') + ', ' +
+      (f.minha ? 'sua ficha, abrir' + (editavel ? '' : ' só para ler') : 'de ' + dono + ', abrir só para ler'));
+    titulo.appendChild(link);
+    textos.appendChild(titulo);
+    textos.appendChild(criar('p', 'cartao-agente__classe', classe));
+    identidade.appendChild(textos);
+    item.appendChild(identidade);
+
+    if (resumo) item.appendChild(pecas.criarVitais(resumo));
+    else item.appendChild(criar('p', 'cartao-campanha__vitais-msg', guardado && guardado.erro ? 'Não foi possível ler esta ficha.' : 'Carregando vitais…'));
+
+    const pe = criar('div', 'cartao-campanha__pe');
+    pe.appendChild(pecas.criarTempo({ atualizadoEm: new Date(Number(f.atualizado_em) * 1000) }));
+    if (f.minha || fx.papel === 'mestre') {
+      const tirar = criar('button', 'botao botao--pequeno botao--fantasma', 'Tirar da campanha');
+      tirar.type = 'button';
+      tirar.setAttribute('data-tirar', String(f.ref));
+      tirar.setAttribute('aria-label', 'Tirar ' + nome + ' da campanha');
+      pe.appendChild(tirar);
+    }
+    item.appendChild(pe);
+    return item;
+  }
+
+  /** O que o jogador lê sobre a visibilidade; o mestre tem o interruptor. */
+  function desenharVisibilidade(dados) {
+    refs.visibilidade.textContent = '';
+    if (dados.papel === 'mestre') {
+      const rotulo = criar('label', 'alternar-regra');
+      const marca = criar('input');
+      marca.type = 'checkbox';
+      marca.checked = dados.campanha.fichas_abertas === true;
+      marca.addEventListener('change', function () { mudarVisibilidade(marca); });
+      const texto = criar('span', 'alternar-regra__texto');
+      texto.appendChild(criar('strong', '', 'Jogadores veem as fichas uns dos outros'));
+      texto.appendChild(criar('small', '', 'Desligado: só você vê as fichas. Ligado: cada jogador também abre as dos outros, só para ler.'));
+      rotulo.appendChild(marca);
+      rotulo.appendChild(texto);
+      refs.visibilidade.appendChild(rotulo);
+    } else {
+      refs.visibilidade.appendChild(criar('p', 'campanha__visibilidade-texto'));
+    }
+  }
+
+  async function mudarVisibilidade(marca) {
+    const id = fx.id;
+    const ligado = marca.checked;
+    marca.disabled = true;
+    try {
+      await OP.campanhas.editar(id, { fichas_abertas: ligado });
+      aviso('ok', ligado ? 'Agora os jogadores veem as fichas uns dos outros.' : 'Agora só você vê as fichas.');
+    } catch (erro) {
+      marca.checked = !ligado;
+      aviso('erro', erro.message);
+    }
+    marca.disabled = false;
+  }
+
+  function iniciarFichas(dados) {
+    fx.id = dados.campanha.id;
+    fx.papel = dados.papel;
+    fx.assinatura = '';
+    fx.carregou = false;
+    fx.foco = null;
+    refs.fichas.hidden = false;
+    refs.grade2.hidden = true;
+    refs.grade2.textContent = '';
+    refs.fichasContagem.textContent = '';
+    desenharVisibilidade(dados);
+    mostrarEstado(refs.fichasVazio, { texto: 'Carregando fichas…', ocupado: true });
+    OP.campanhas.acompanhar(fx.id, aoAtualizarFichas);
+  }
+
+  function focoDaGrade() {
+    const ativo = document.activeElement;
+    if (!ativo || !refs.grade2.contains(ativo)) return null;
+    const item = ativo.closest('li[data-ref]');
+    if (!item) return null;
+    return { ref: item.getAttribute('data-ref'), tirar: ativo.hasAttribute('data-tirar') };
+  }
+
+  function atualizarTempos() {
+    Array.prototype.forEach.call(refs.grade2.children, function (item) {
+      const antigo = item.querySelector('time');
+      const quando = Number(item.getAttribute('data-atualizado'));
+      if (!antigo || !quando) return;
+      antigo.replaceWith(OP.uiFichas.pecas.criarTempo({ atualizadoEm: new Date(quando * 1000) }));
+    });
+  }
+
+  function desenharFichas() {
+    const E = OP.campanhas.estado;
+    const fichas = E.fichas;
+    const assinatura = JSON.stringify([
+      fx.papel, E.fichasAbertas, E.ocultas,
+      fichas.map(function (f) {
+        const g = E.resumos[String(f.ref)];
+        return [f.ref, f.rev, f.nome, f.dono, f.minha, f.ficha_id ? OP.fichas.existe(f.ficha_id) : false, g ? (g.erro ? 'e' : 'r') : 'c'];
+      })
+    ]);
+    if (assinatura === fx.assinatura && fx.foco === null) {
+      atualizarTempos();
+      return;
+    }
+    fx.assinatura = assinatura;
+    const foco = focoDaGrade();
+    refs.fichasContagem.textContent = textoFichas(fichas.length);
+    if (fx.papel !== 'mestre') {
+      const texto = refs.visibilidade.querySelector('.campanha__visibilidade-texto');
+      if (texto) {
+        texto.textContent = (E.fichasAbertas ? 'As fichas dos outros jogadores estão visíveis.' : 'O mestre deixou as fichas dos outros jogadores visíveis só para ele.') +
+          (E.ocultas ? ' (' + textoFichas(E.ocultas) + ')' : '');
+      }
+    }
+    refs.grade2.textContent = '';
+    if (!fichas.length) {
+      refs.grade2.hidden = true;
+      if (fx.papel === 'mestre') {
+        mostrarEstado(refs.fichasVazio, { texto: 'Nenhuma ficha na campanha ainda. Mande o link de convite: cada jogador entra e adiciona a própria ficha.' });
+      } else {
+        mostrarEstado(refs.fichasVazio, {
+          texto: 'Você ainda não pôs uma ficha nesta campanha.',
+          acoes: [{ texto: 'Adicionar ficha', primario: true, icone: 'mais', aoClicar: function () { abrirAdicionar(refs.fichasVazio.querySelector('button')); } }]
+        });
+      }
+    } else {
+      esconderEstado(refs.fichasVazio);
+      fichas.forEach(function (f) { refs.grade2.appendChild(criarCartaoDeFicha(f)); });
+      refs.grade2.hidden = false;
+    }
+    // O foco: depois de Tirar, no cartão seguinte; numa atualização, de volta onde estava
+    let alvo = null;
+    if (fx.foco !== null) {
+      alvo = fx.foco === 'titulo' ? refs.fichasTitulo : refs.grade2.querySelector('[data-ref="' + fx.foco + '"] .cartao-agente__link');
+      fx.foco = null;
+      (alvo || refs.fichasTitulo).focus();
+    } else if (foco) {
+      const item = refs.grade2.querySelector('[data-ref="' + foco.ref + '"]');
+      alvo = item && (foco.tirar ? item.querySelector('[data-tirar]') : item.querySelector('.cartao-agente__link'));
+      if (alvo) alvo.focus();
+    }
+  }
+
+  function aoAtualizarFichas(erro) {
+    if (!fx.id || !ui.rota || ui.rota.campanha !== fx.id) return;
+    if (erro) {
+      if (erro.status === 404) {
+        redesenhar();
+      } else if (!fx.carregou) {
+        mostrarEstado(refs.fichasVazio, { texto: erro.message, acoes: [{ texto: 'Tentar de novo', aoClicar: function () { OP.campanhas.acompanhar(fx.id, aoAtualizarFichas); } }] });
+      }
+      return;
+    }
+    fx.carregou = true;
+    desenharFichas();
+  }
+
+  function tirarDoCartao(item) {
+    const ref = item.getAttribute('data-ref');
+    const ficha = OP.campanhas.estado.fichas.filter(function (f) { return String(f.ref) === ref; })[0];
+    if (!ficha) return;
+    const nome = OP.uiFichas.pecas.nomeExibido(ficha.nome);
+    const id = fx.id;
+    OP.ui.confirmar({
+      titulo: 'Tirar "' + nome + '" da campanha?',
+      texto: 'A ficha continua na conta e no arquivo de quem a tem; só deixa de aparecer aqui.',
+      textoConfirmar: 'Tirar da campanha',
+      aoConfirmar: async function () {
+        const itens = Array.prototype.slice.call(refs.grade2.children);
+        const posicao = itens.indexOf(item);
+        const vizinho = itens[posicao + 1] || itens[posicao - 1];
+        try {
+          await OP.campanhas.tirarFicha(id, ref);
+          if (fx.id !== id) return;
+          fx.foco = vizinho ? vizinho.getAttribute('data-ref') : 'titulo';
+          aviso('ok', 'Ficha "' + nome + '" tirada da campanha.');
+          OP.campanhas.atualizar();
+        } catch (erro) {
+          aviso('erro', erro.message);
+        }
+      }
+    });
+  }
+
+  function sairDaCampanha(campanha) {
+    OP.ui.confirmar({
+      titulo: 'Sair da campanha "' + campanha.nome + '"?',
+      texto: 'Suas fichas saem da campanha. Para voltar, você vai precisar do link de convite.',
+      textoConfirmar: 'Sair da campanha',
+      aoConfirmar: async function () {
+        try {
+          await OP.campanhas.sair(campanha.id);
+          OP.uiApp.irPara('campanhas');
+          aviso('ok', 'Você saiu da campanha "' + campanha.nome + '".');
+        } catch (erro) {
+          aviso('erro', erro.message);
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Janela Adicionar ficha (§7.5)
+     ------------------------------------------------------------------------ */
+
+  const add = { geracao: 0, ocupado: false, acao: '' };
+
+  function erroDaJanelaFicha(texto) {
+    refs.aErro.textContent = texto || '';
+    refs.aErro.hidden = !texto;
+  }
+
+  /** Por que ainda não dá para adicionar (ou null se dá), no padrão do bloqueio do Compartilhar. */
+  function bloqueioDoAdicionar() {
+    const c = OP.conta.estado;
+    if (!c.conectado) return { texto: 'Entre com o Discord para adicionar uma ficha.', acao: 'entrar', rotulo: 'Entrar com o Discord' };
+    if (!c.nuvem) return { texto: 'As fichas na conta ainda não foram ativadas neste servidor. Quem administra o site precisa rodar o worker/schema.sql de novo no banco.', acao: '' };
+    if (!OP.nuvem.estado.ativo) return { texto: 'A campanha abre a ficha a partir da sua conta, e "Salvar minhas fichas na conta" está desligado.', acao: 'ligar', rotulo: 'Ligar e continuar' };
+    if (!OP.fichas.listar().length) return { texto: 'Você ainda não tem fichas neste navegador.', acao: 'nova', rotulo: 'Nova ficha' };
+    return null;
+  }
+
+  function textoDaOpcao(resumo) {
+    return resumo ? resumo.classeTexto : '';
+  }
+
+  function criarOpcaoDeFicha(linha, jaEsta) {
+    const pecas = OP.uiFichas.pecas;
+    const ficha = OP.fichas.ler(linha.id);
+    const resumo = ficha ? OP.uiFichas.pecas.resumoDeFicha(ficha) : null;
+    const nome = pecas.nomeExibido(linha.nome);
+    const item = criar('li');
+    const botao = criar('button', 'campanha-ficha__opcao');
+    botao.type = 'button';
+    botao.setAttribute('data-ficha-id', linha.id);
+    if (resumo) botao.appendChild(pecas.criarMonograma(resumo, 'monograma--pequeno'));
+    else {
+      const selo = criar('span', 'monograma monograma--pequeno');
+      selo.setAttribute('aria-hidden', 'true');
+      selo.appendChild(criar('span', 'monograma__letras', OP.uiFichas.monograma(linha.nome)));
+      botao.appendChild(selo);
+    }
+    const textos = criar('span', 'campanha-ficha__textos');
+    textos.appendChild(criar('strong', 'campanha-ficha__nome', nome));
+    const classe = textoDaOpcao(resumo);
+    if (classe) textos.appendChild(criar('small', 'campanha-ficha__classe', classe));
+    botao.appendChild(textos);
+    const classeLida = classe.replace(/ · /g, ' ');
+    if (jaEsta) {
+      botao.setAttribute('aria-disabled', 'true');
+      botao.appendChild(criar('span', 'campanha-ficha__ja', 'Já está na campanha'));
+      botao.setAttribute('aria-label', nome + (classeLida ? ', ' + classeLida : '') + ', já está na campanha');
+    } else {
+      botao.setAttribute('aria-label', nome + (classeLida ? ', ' + classeLida : '') + ', adicionar');
+    }
+    botao.addEventListener('click', function () { escolherParaAdicionar(botao, linha, nome); });
+    item.appendChild(botao);
+    return item;
+  }
+
+  function desenharOpcoes() {
+    const jaEstao = {};
+    OP.campanhas.estado.fichas.forEach(function (f) { if (f.minha && f.ficha_id) jaEstao[f.ficha_id] = true; });
+    refs.aLista.textContent = '';
+    OP.fichas.listar().forEach(function (linha) { refs.aLista.appendChild(criarOpcaoDeFicha(linha, Boolean(jaEstao[linha.id]))); });
+    refs.aStatus.hidden = true;
+    refs.aLista.hidden = false;
+  }
+
+  async function prepararAdicionar(geracao) {
+    refs.aLista.hidden = true;
+    refs.aLista.textContent = '';
+    refs.aStatus.hidden = true;
+    const bloqueio = bloqueioDoAdicionar();
+    refs.aBloqueio.hidden = !bloqueio;
+    if (bloqueio) {
+      refs.aBloqueioTexto.textContent = bloqueio.texto;
+      refs.aBloqueioBotao.hidden = !bloqueio.acao;
+      refs.aBloqueioBotao.textContent = bloqueio.rotulo || '';
+      add.acao = bloqueio.acao;
+      if (bloqueio.acao === 'nova') refs.aBloqueioBotao.setAttribute('data-acao-app', 'nova-ficha');
+      else refs.aBloqueioBotao.removeAttribute('data-acao-app');
+      return;
+    }
+    refs.aStatus.textContent = 'Conferindo suas fichas na conta…';
+    refs.aStatus.hidden = false;
+    try {
+      await OP.nuvem.sincronizar();
+    } catch (erro) { /* a lista sai mesmo assim; garantirNaNuvem confere ao escolher */ }
+    if (geracao !== add.geracao) return;
+    desenharOpcoes();
+  }
+
+  function abrirAdicionar(quemAbriu) {
+    if (!refs.aDialogo) return;
+    add.geracao++;
+    erroDaJanelaFicha('');
+    OP.ui.abrirDialogo(refs.aDialogo, quemAbriu);
+    prepararAdicionar(add.geracao);
+  }
+
+  function aoBloqueioAdicionar() {
+    if (add.acao === 'ligar') {
+      OP.nuvem.definirAtivo(true);
+      add.geracao++;
+      prepararAdicionar(add.geracao);
+    } else if (add.acao === 'entrar') {
+      OP.conta.entrar();
+    } else if (add.acao === 'nova') {
+      refs.aDialogo.close(); // a ação "nova-ficha" do botão cria a ficha
+    }
+  }
+
+  async function escolherParaAdicionar(botao, linha, nome) {
+    if (botao.getAttribute('aria-disabled') === 'true' || add.ocupado || !fx.id) return;
+    add.ocupado = true;
+    erroDaJanelaFicha('');
+    botao.setAttribute('aria-busy', 'true');
+    refs.aStatus.textContent = 'Adicionando…';
+    refs.aStatus.hidden = false;
+    try {
+      const naConta = await OP.nuvem.garantirNaNuvem(linha.id);
+      if (!naConta) throw new Error('A ficha ainda não está na sua conta. Confira se "Salvar minhas fichas na conta" está ligado e tente de novo.');
+      await OP.campanhas.adicionarFicha(fx.id, linha.id);
+      refs.aDialogo.close();
+      aviso('ok', 'Ficha "' + nome + '" adicionada à campanha.');
+      OP.campanhas.atualizar();
+    } catch (erro) {
+      erroDaJanelaFicha(erro.message);
+      refs.aStatus.hidden = true;
+    }
+    botao.removeAttribute('aria-busy');
+    add.ocupado = false;
   }
 
   /* ------------------------------------------------------------------------
@@ -576,6 +1038,17 @@ window.OP = window.OP || {};
     refs.descricao = document.getElementById('campanha-descricao');
     refs.acoes = document.getElementById('campanha-acoes');
     refs.estadoCampanha = document.getElementById('campanha-estado');
+    refs.convite = document.getElementById('campanha-convite');
+    refs.conviteLink = document.getElementById('campanha-convite-link');
+    refs.conviteNovo = document.getElementById('campanha-convite-novo');
+    refs.conviteAviso = document.getElementById('campanha-convite-aviso');
+    refs.fichas = document.getElementById('campanha-fichas');
+    refs.fichasTitulo = document.getElementById('campanha-fichas-titulo');
+    refs.fichasContagem = document.getElementById('campanha-fichas-contagem');
+    refs.visibilidade = document.getElementById('campanha-visibilidade');
+    refs.grade2 = document.getElementById('campanha-grade');
+    refs.fichasVazio = document.getElementById('campanha-fichas-vazio');
+    refs.aDialogo = document.getElementById('dialogo-campanha-ficha');
     refs.dialogo = document.getElementById('dialogo-campanha');
     if (refs.dialogo) {
       refs.dTitulo = document.getElementById('campanha-dlg-titulo');
@@ -600,8 +1073,35 @@ window.OP = window.OP || {};
       });
       refs.dNome.addEventListener('input', function () { if (refs.dNome.value.trim()) marcarNomeInvalido(''); });
     }
+    if (refs.convite) {
+      document.getElementById('campanha-convite-copiar').addEventListener('click', copiarConvite);
+      refs.conviteNovo.addEventListener('click', gerarLinkNovo);
+      refs.conviteLink.addEventListener('focus', function () { refs.conviteLink.select(); });
+    }
+    if (refs.grade2) {
+      refs.grade2.addEventListener('click', function (evento) {
+        const botao = evento.target.closest('[data-tirar]');
+        if (botao) tirarDoCartao(botao.closest('li'));
+      });
+    }
+    if (refs.aDialogo) {
+      refs.aErro = document.getElementById('campanha-ficha-erro');
+      refs.aBloqueio = document.getElementById('campanha-ficha-bloqueio');
+      refs.aBloqueioTexto = document.getElementById('campanha-ficha-bloqueio-texto');
+      refs.aBloqueioBotao = document.getElementById('campanha-ficha-bloqueio-botao');
+      refs.aStatus = document.getElementById('campanha-ficha-status');
+      refs.aLista = document.getElementById('campanha-ficha-lista');
+      refs.aBloqueioBotao.addEventListener('click', aoBloqueioAdicionar);
+      refs.aDialogo.addEventListener('close', function () { add.geracao++; });
+      refs.aDialogo.addEventListener('click', function (evento) {
+        if (evento.target === refs.aDialogo || evento.target.closest('[data-fechar-dialogo]')) refs.aDialogo.close();
+      });
+    }
     if (refs.nova) refs.nova.addEventListener('click', function () { abrirJanela(null, refs.nova); });
-    if (OP.uiApp) OP.uiApp.aoTrocarVista(function (vista) { if (vista === 'campanha' && ui.titulo) document.title = ui.titulo; });
+    if (OP.uiApp) OP.uiApp.aoTrocarVista(function (vista) {
+      if (vista === 'campanha' && ui.titulo) document.title = ui.titulo;
+      if (vista !== 'campanha') OP.campanhas.pararDeAcompanhar(); // fora da tela da campanha não se consulta o servidor
+    });
     atualizarAcesso();
     OP.conta.aoMudar(aoContaMudar);
   }

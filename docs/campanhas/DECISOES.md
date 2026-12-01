@@ -21,3 +21,11 @@ Lacunas do `PLANO.md` resolvidas com a opção mais simples e segura.
 - Imagem de banner lida do disco: até 15 MB (como o retrato); o que sai da redução precisa passar em `bannerValido` ou a janela avisa.
 - A caixa de erro da janela Nova/Editar campanha usa `role="status"` (o teste E10 reserva `role="alert"` a Morrendo, Enlouquecendo e erro de armazenamento).
 - O link "Todas as campanhas" some na tela de convite (coluna de leitura de 720 px, como no wireframe do §7.4).
+
+## Cliente (passos 8 a 10)
+
+- `OP.campanhas.atualizar` passou a ser exportada (já existia por dentro): a tela a chama depois de adicionar ou tirar uma ficha. Se uma leitura já está em andamento, ela marca "repetir" e roda de novo ao terminar, para uma mudança recém-feita não esperar 15 s.
+- O cartão só é redesenhado quando algo mudou (ref, rev, nome, dono, estado do resumo); a cada leitura só o "Atualizada há …" é refeito. Quem estava com o foco num cartão ou no Tirar da campanha continua nele.
+- Antes de os vitais chegarem o cartão mostra só o nome e o monograma de letras (a classe e o NEX aparecem com o resumo).
+- Excluir campanha fica só na janela Editar campanha (passo 6), com a confirmação do §8; a tela da campanha não ganhou um segundo botão.
+- A janela Adicionar ficha sem ficha neste navegador reaproveita `data-acao-app="nova-ficha"`; o botão fecha a janela e o Arquivo cria a ficha.

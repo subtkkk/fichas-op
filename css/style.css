@@ -18345,6 +18345,7 @@ html[data-teclado="aberto"] {
   /* ---- Gaveta: ação principal acima do Cancelar, alça decorativa, até 90% da altura ---- */
   .dialogo--vital,
   .dialogo--confirmar,
+  .dialogo--campanha-ficha,
   .dialogo--defesa,
   .dialogo--rd,
   .dialogo--inventario,
@@ -18363,6 +18364,7 @@ html[data-teclado="aberto"] {
 
   .dialogo--vital[open],
   .dialogo--confirmar[open],
+  .dialogo--campanha-ficha[open],
   .dialogo--defesa[open],
   .dialogo--rd[open],
   .dialogo--inventario[open],
@@ -18374,6 +18376,7 @@ html[data-teclado="aberto"] {
 
   .dialogo--vital .dialogo__corpo,
   .dialogo--confirmar .dialogo__corpo,
+  .dialogo--campanha-ficha .dialogo__corpo,
   .dialogo--defesa .dialogo__corpo,
   .dialogo--rd .dialogo__corpo,
   .dialogo--inventario .dialogo__corpo,
@@ -18385,6 +18388,7 @@ html[data-teclado="aberto"] {
 
   .dialogo--vital .dialogo__corpo::before,
   .dialogo--confirmar .dialogo__corpo::before,
+  .dialogo--campanha-ficha .dialogo__corpo::before,
   .dialogo--defesa .dialogo__corpo::before,
   .dialogo--rd .dialogo__corpo::before,
   .dialogo--inventario .dialogo__corpo::before,
@@ -18410,6 +18414,7 @@ html[data-teclado="aberto"] {
   }
 
   .dialogo--confirmar .dialogo__botoes,
+  .dialogo--campanha-ficha .dialogo__botoes,
   .dialogo--campanha .dialogo__botoes,
   .dialogo--descanso .dialogo__botoes {
     flex-direction: column-reverse;
@@ -18489,6 +18494,7 @@ html[data-teclado="aberto"] {
   /* ---- Teclado virtual: gavetas e telas cheias seguem a área visível ---- */
   html[data-teclado="aberto"] .dialogo--vital,
   html[data-teclado="aberto"] .dialogo--confirmar,
+  html[data-teclado="aberto"] .dialogo--campanha-ficha,
   html[data-teclado="aberto"] .dialogo--defesa,
   html[data-teclado="aberto"] .dialogo--rd,
   html[data-teclado="aberto"] .dialogo--inventario,
@@ -18621,7 +18627,8 @@ body[data-vista="campanha"] .vista--campanha {
 }
 
 /* ---- Lista de campanhas: blocos com a anatomia de pasta do cartão de agente (§7.1) ---- */
-.campanhas__grade {
+.campanhas__grade,
+.campanha__grade {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--e4);
@@ -18631,13 +18638,15 @@ body[data-vista="campanha"] .vista--campanha {
 }
 
 @media (min-width: 768px) {
-  .campanhas__grade {
+  .campanhas__grade,
+  .campanha__grade {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1280px) {
-  .campanhas__grade {
+  .campanhas__grade,
+  .campanha__grade {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -18974,4 +18983,187 @@ body[data-vista="campanha"] .vista--campanha {
 
 .campanha[data-convite="sim"] .campanha__voltar {
   display: none;
+}
+
+/* ---- Convite e fichas da campanha (§7.3): painel do mestre, cartões de ficha, janela Adicionar ficha (§7.5) ---- */
+.campanha__convite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3-5);
+  max-width: 760px;
+  margin-top: var(--e8);
+  padding: var(--e5);
+  background: var(--tinta-2);
+  border: 1px solid var(--linha-1);
+  border-radius: var(--raio-3);
+}
+
+.campanha__convite .compartilhar__link {
+  flex-wrap: wrap;
+}
+
+.campanha__convite .compartilhar__link .controle {
+  flex: 1 1 14rem;
+}
+
+.campanha__convite .compartilhar__aviso {
+  max-width: 70ch;
+}
+
+.campanha__convite-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2-5);
+}
+
+.campanha__fichas {
+  margin-top: var(--e8);
+}
+
+.campanha__fichas-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e3);
+}
+
+.campanha__fichas-topo .campanhas__contagem {
+  margin-top: 0;
+}
+
+.campanha__fichas-topo .rotulo-bloco:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 4px;
+}
+
+.campanha__visibilidade {
+  max-width: 70ch;
+  margin-top: var(--e3-5);
+}
+
+.campanha__visibilidade-texto {
+  font-size: var(--t-pequeno);
+  color: var(--papel-2);
+}
+
+.cartao-campanha__dono {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cartao-campanha__monograma {
+  --tam: 64px;
+}
+
+.retrato-mini {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  background: var(--tinta-3);
+  border: 1px solid color-mix(in srgb, var(--latao) 55%, transparent);
+  border-radius: var(--raio-circulo);
+  box-shadow: var(--anel-selecao);
+}
+
+.cartao-agente--campanha .cartao-agente__classe:empty {
+  display: none;
+}
+
+.cartao-campanha__vitais-msg {
+  font-size: var(--t-pequeno);
+  color: var(--papel-3);
+}
+
+.cartao-campanha__pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e2);
+  margin-top: auto;
+  padding-top: var(--e3);
+  border-top: 1px solid var(--linha-1);
+}
+
+.cartao-campanha__pe .botao {
+  position: relative;
+  z-index: var(--z-elevado); /* acima do link estendido */
+  margin-left: auto;
+}
+
+.dialogo--campanha-ficha {
+  width: min(560px, calc(100vw - 24px));
+}
+
+.campanha-ficha__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.campanha-ficha__opcao {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--e2) var(--e3);
+  color: var(--papel);
+  text-align: left;
+  background: var(--tinta-3);
+  border: 1px solid var(--linha-1);
+  border-radius: var(--raio-2);
+  cursor: pointer;
+}
+
+.campanha-ficha__opcao:hover:not([aria-disabled="true"]) {
+  border-color: var(--linha-3);
+}
+
+.campanha-ficha__opcao:focus-visible {
+  outline: var(--foco-largura) solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+.campanha-ficha__opcao[aria-disabled="true"] {
+  color: var(--papel-3);
+  cursor: default;
+}
+
+.campanha-ficha__textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.campanha-ficha__nome {
+  font-size: var(--t-controle);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.campanha-ficha__classe,
+.campanha-ficha__ja {
+  font: 500 var(--t-rotulo)/1.3 var(--fonte-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--papel-3);
+}
+
+.campanha-ficha__ja {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media (pointer: coarse) {
+  .cartao-campanha__pe .botao,
+  .campanha__convite .botao {
+    min-height: var(--cel-alvo);
+  }
 }

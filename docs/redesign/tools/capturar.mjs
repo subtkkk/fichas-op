@@ -41,7 +41,7 @@ function infoViewport(nome) {
   const [w, h] = nome.split('x').map(Number);
   const celular = w <= 430 || (w <= 900 && h <= 500);
   const tablet = !celular && w <= 820;
-  return { nome, w, h, isMobile: celular, hasTouch: celular || tablet, desktop: w >= 1280 };
+  return { nome, w, h, isMobile: celular, hasTouch: celular || tablet, desktop: w >= 1024 };
 }
 
 /* ------------------------------ fixtures / semente ------------------------------ */
@@ -153,7 +153,9 @@ function montarJobs(fixtures) {
 }
 
 /* ------------------------------ medições no navegador ------------------------------ */
-const MEDIR = (larguraPedida) => {
+const MEDIR = (opcoes) => {
+  const larguraPedida = typeof opcoes === 'number' ? opcoes : (opcoes && opcoes.larg);
+  const ehDesktop = Boolean(opcoes && opcoes.desktop);
   const seletorDe = (el) => {
     if (!el || el.nodeType !== 1) return '';
     let s = el.tagName.toLowerCase();
@@ -293,6 +295,89 @@ const MEDIR = (larguraPedida) => {
   document.querySelectorAll('.pagina-painel').forEach(el => addSecao(el, '.pagina-painel'));
   if (dialogoAberto) addSecao(dialogoAberto, 'dialogo');
   out.secoes = secoes;
+
+  // --- sobreposição de texto: pares de elementos de texto visível cujos retângulos se cruzam > 2 px nas duas direções
+  {
+    const itens = new Map(); // el -> rects
+    const cortar = (el, r) => {
+      let x0 = r.left, y0 = r.top, x1 = r.right, y1 = r.bottom;
+      for (let p = el; p && p !== document.documentElement; p = p.parentElement) {
+        const cs = getComputedStyle(p);
+        if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+        const q = p.getBoundingClientRect();
+        if (cs.overflowX !== 'visible') { x0 = Math.max(x0, q.left); x1 = Math.min(x1, q.right); }
+        if (cs.overflowY !== 'visible') { y0 = Math.max(y0, q.top); y1 = Math.min(y1, q.bottom); }
+        if (x1 - x0 <= 0 || y1 - y0 <= 0) return null;
+      }
+      return { l: x0, t: y0, r: x1, b: y1 };
+    };
+    const w2 = document.createTreeWalker(escopo, NodeFilter.SHOW_TEXT);
+    let nn;
+    while ((nn = w2.nextNode())) {
+      if (!nn.nodeValue.replace(/\s+/g, '').length) continue;
+      const el = nn.parentElement;
+      if (!el || /^(SCRIPT|STYLE|NOSCRIPT|OPTION|TITLE)$/.test(el.tagName) || !visivel(el)) continue;
+      if (dialogoAberto === null && el.closest('dialog:not([open])')) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.opacity === '0') continue;
+      const rg = document.createRange(); rg.selectNodeContents(nn);
+      const lista = itens.get(el) || [];
+      Array.from(rg.getClientRects()).forEach(r => { if (r.width > 1 && r.height > 1 && r.bottom > 0 && r.right > 0) { const c = cortar(el, r); if (c && c.r - c.l > 1 && c.b - c.t > 1) lista.push(c); } });
+      if (lista.length) itens.set(el, lista);
+    }
+    const els = Array.from(itens.keys());
+    const caixa = els.map(e => { const l = itens.get(e); return { l: Math.min(...l.map(x => x.l)), t: Math.min(...l.map(x => x.t)), r: Math.max(...l.map(x => x.r)), b: Math.max(...l.map(x => x.b)) }; });
+    let total = 0; const ex = [];
+    for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
+      const a = caixa[i], b = caixa[j];
+      if (Math.min(a.r, b.r) - Math.max(a.l, b.l) <= 2 || Math.min(a.b, b.b) - Math.max(a.t, b.t) <= 2) continue;
+      if (els[i].contains(els[j]) || els[j].contains(els[i])) continue;
+      let cruza = false;
+      for (const ra of itens.get(els[i])) { for (const rb of itens.get(els[j])) { if (Math.min(ra.r, rb.r) - Math.max(ra.l, rb.l) > 2 && Math.min(ra.b, rb.b) - Math.max(ra.t, rb.t) > 2) { cruza = true; break; } } if (cruza) break; }
+      if (!cruza) continue;
+      total++;
+      if (ex.length < 10) ex.push({ a: seletorDe(els[i]), textoA: els[i].textContent.replace(/\s+/g, ' ').trim().slice(0, 30), b: seletorDe(els[j]), textoB: els[j].textContent.replace(/\s+/g, ' ').trim().slice(0, 30), cruzaX: Math.round(Math.min(a.r, b.r) - Math.max(a.l, b.l)), cruzaY: Math.round(Math.min(a.b, b.b) - Math.max(a.t, b.t)) });
+    }
+    out.sobreposicao = { total, elementosDeTexto: els.length, exemplos: ex };
+  }
+
+  // --- colunas da ficha (desktop): zonas visíveis lado a lado, e conteúdo livre (método único de C.4) na coluna mais apertada
+  if (ehDesktop && document.body.dataset.vista === 'ficha') {
+    const zonas = Array.from(document.querySelectorAll('.ficha-layout .zona')).filter(visivel).map(el => {
+      const r = el.getBoundingClientRect();
+      return { el, seletor: seletorDe(el), x: Math.round(r.left + window.scrollX), y: Math.round(r.top + window.scrollY), w: Math.round(r.width), h: Math.round(r.height), l: r.left, r: r.right, t: r.top, b: r.bottom };
+    });
+    // faixa = zona que cobre horizontalmente duas ou mais outras (não é coluna)
+    const cobre = (z) => zonas.filter(o => o !== z && o.l >= z.l - 2 && o.r <= z.r + 2).length >= 2;
+    let colunas = zonas.filter(z => !cobre(z));
+    let colunaUnica = false;
+    if (!colunas.length) { colunaUnica = true; colunas = [{ el: document.body, seletor: 'página inteira (pager, sem zonas visíveis)', x: 0, w: IW, l: 0, r: IW, t: 0, b: IH }]; }
+    const xs = new Set(colunas.map(z => z.x));
+    out.colunas = { lado_a_lado: colunaUnica ? 0 : xs.size, modo: colunaUnica ? 'pager' : 'zonas', zonas: zonas.map(z => ({ el: z.seletor, x: z.x, y: z.y, w: z.w, h: z.h, faixa: cobre(z) })), seletorUsado: '.ficha-layout .zona' };
+    // presos: união vertical de fixos/sticky visíveis que cruzam a coluna na horizontal; no desktop sem rolagem de página,
+    // tudo o que fica acima da coluna e a faixa no pé também contam (o quadro é layout de aplicativo, C.4 regra 3)
+    const uniao = (ints) => { const o = ints.slice().sort((a, b) => a[0] - b[0]); let tot = 0, fim = -Infinity; o.forEach(([a, b]) => { const ini = Math.max(a, fim); if (b > ini) tot += b - ini; fim = Math.max(fim, b); }); return tot; };
+    const presos = [];
+    document.querySelectorAll('body *').forEach(el => {
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
+      if (!visivel(el)) return;
+      const r = el.getBoundingClientRect();
+      if (r.height < 4 || r.width < 4 || r.bottom <= 0 || r.top >= IH) return;
+      if (r.height >= IH * 0.9 || cs.pointerEvents === 'none') return; // fundo decorativo (#atmosfera), não ocupa a coluna
+      presos.push({ el, r });
+    });
+    const paginaRola = document.documentElement.scrollHeight > IH + 1;
+    const porColuna = colunas.map(z => {
+      const ints = [];
+      presos.forEach(({ r }) => { if (Math.min(r.right, z.r) - Math.max(r.left, z.l) > 2) ints.push([Math.max(0, r.top), Math.min(IH, r.bottom)]); });
+      if (!paginaRola && !colunaUnica) { ints.push([0, Math.max(0, Math.min(IH, z.t))]); }
+      const px = Math.round(uniao(ints));
+      return { el: z.seletor, x: z.x, w: z.w, presoPx: px, livrePx: IH - px, livrePct: Math.round((IH - px) / IH * 1000) / 10 };
+    });
+    const pior = porColuna.reduce((m, c) => (!m || c.livrePct < m.livrePct ? c : m), null);
+    out.conteudoLivre = { metodo: 'C.4: altura visível menos a união vertical de fixos/sticky que cruzam a coluna' + (paginaRola ? ' (página rola: o que não é preso não conta)' : ' + tudo acima da coluna (página não rola)'), paginaRola, alturaVisivel: IH, porColuna, maisApertada: pior, livrePct: pior ? pior.livrePct : null };
+  }
   return out;
 };
 
@@ -408,7 +493,7 @@ async function executar(browser, job, fixtures) {
     }
 
     // medições
-    Object.assign(reg, await page.evaluate(MEDIR, vp.w));
+    Object.assign(reg, await page.evaluate(MEDIR, { larg: vp.w, desktop: vp.desktop }));
     if (!SEM_AXE) {
       try {
         await page.evaluate(axeSrc());
@@ -425,6 +510,25 @@ async function executar(browser, job, fixtures) {
     // screenshot (antes de mexer no foco)
     fs.mkdirSync(SAIDA, { recursive: true });
     await page.screenshot({ path: path.join(SAIDA, nomeArq), fullPage: tela.tipo === 'principal' });
+
+    if (vp.desktop && tela.tipo === 'principal') {
+      reg.avisosDesktop = await page.evaluate(async () => {
+        const R = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; };
+        const faixa = () => document.querySelector('#faixa-avisos, .faixa-avisos, [data-faixa-avisos]');
+        const contentor = () => document.getElementById('avisos-app');
+        const antes = { faixa: R(faixa()), contentor: R(contentor()) };
+        OP.uiApp.aviso('aviso', 'Verificação de faixa de avisos do desktop.');
+        await new Promise(r => setTimeout(r, 600));
+        const av = document.querySelector('.aviso-app:not([data-saindo="sim"])');
+        const durante = { faixa: R(faixa()), contentor: R(contentor()), aviso: R(av) };
+        const f = durante.faixa, a = durante.aviso;
+        const dentro = f && a ? (a.x >= f.x - 1 && a.y >= f.y - 1 && a.x + a.w <= f.x + f.w + 1 && a.y + a.h <= f.y + f.h + 1) : null;
+        const dif = antes.faixa && f ? { dy: f.y - antes.faixa.y, dh: f.h - antes.faixa.h } : null;
+        const res = { faixaExiste: Boolean(faixa()), aceite1_avisoContidoNaFaixa: f ? dentro : 'sem faixa', aceite2_diferencaFaixaSemEComAviso: dif ? dif : 'sem faixa', antes, durante };
+        if (av) av.querySelector('.aviso-app__fechar')?.click();
+        return res;
+      });
+    }
 
     reg.foco = await FOCO(page, 25);
   } catch (e) {

@@ -12,7 +12,7 @@
 | Prep. ferramentas da 01 | concluída | 1 | — | levantador (sonnet); baseline do 0520742; literais fora: espaço 984, fonte 393, raio 65, sombra 71, camada 30, duração 48, cor 2 |
 | 01 Sistema de design global | APROVADO na t3 (dívida do cartão do Arquivo → 03) | 3 | redesign-etapa-01 (site em a546fd0) | literais 0; textos <12 e campos <16 zerados; 652/652 |
 | 02 Navegação | APROVADA com dívidas (alerta de parada corrigido em 400872c: Ir para invisível fora da ficha) | 1 | redesign-etapa-02 | 653/653; A.10 sem piora; 9 dívidas |
-| 03 Desktop | preparando ferramentas | — | — | |
+| 03 Desktop | em andamento (tentativa única) | — | — | |
 | 04a Celular: casca | pendente | — | — | |
 | 04b Celular: conteúdo e gavetas | pendente | — | — | |
 | 05 Componentes | pendente | — | — | |

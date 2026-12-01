@@ -204,6 +204,16 @@ window.OP = window.OP || {};
       }
     });
     refs.hudSemClasse.hidden = !semClasse;
+    // Morrendo: estado e contador no PV do trilho, no lugar da barra (A.5; só no computador, pelo CSS)
+    const morrendo = derivados.condicoes && derivados.condicoes.morrendo;
+    const pvVital = refs.vitais.pv;
+    const hudMorrendo = document.getElementById('hud-morrendo');
+    if (pvVital && hudMorrendo) {
+      const ativo = Boolean(morrendo && morrendo.morrendo);
+      if (hudMorrendo.hidden === ativo) hudMorrendo.hidden = !ativo;
+      if (pvVital.getAttribute('data-morrendo') !== (ativo ? 'sim' : 'nao')) pvVital.setAttribute('data-morrendo', ativo ? 'sim' : 'nao');
+      if (ativo) definirTexto(document.getElementById('hud-morrendo-n'), morrendo.turnos + '/' + morrendo.limite);
+    }
     refs.hudTurno.classList.toggle('vital__turno--alerta', Boolean(derivados.conjuracao && derivados.conjuracao.passouLimite));
     desenharReacoes(derivados.defesa);
   }
@@ -639,7 +649,7 @@ window.OP = window.OP || {};
       fecharMenu(true);
       return;
     } else if (evento.key === 'Tab') {
-      fecharMenu(false); // o foco segue o Tab para o próximo controle depois do botão
+      fecharMenu(true); // o foco volta ao botão e o Tab (sem preventDefault) segue dali para o próximo controle
       return;
     } else if (evento.key.length === 1 && /\S/.test(evento.key)) {
       // Digitar a inicial vai ao próximo item que começa com ela

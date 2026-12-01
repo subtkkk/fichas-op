@@ -839,10 +839,10 @@ window.OP = window.OP || {};
       }, esperado: true },
 
       // --- Ficha em páginas ---
-      { nome: 'E11 · 9 páginas; 7 com aba (Resumo e Perícias só existem no celular)', obtido: function () {
+      { nome: 'E11 · 9 páginas; 7 com aba (Perícias é aba só em 1024–1279 e Resumo nunca; a aba de Perícias existe no DOM, escondida nas outras larguras)', obtido: function () {
         const p = OP.uiPaginas.paginas;
         return p.length + '/' + p.filter(function (x) { return x.aba; }).length + '/' + document.querySelectorAll('#abas-paginas [role="tab"]').length;
-      }, esperado: '9/7/7' },
+      }, esperado: '9/7/8' },
       { nome: 'E11 · Cada aba aponta para um painel que existe (tabpanel com rótulo)', obtido: function () {
         return Array.prototype.filter.call(document.querySelectorAll('#abas-paginas [role="tab"]'), function (aba) {
           const painel = document.getElementById(aba.getAttribute('aria-controls'));
@@ -858,7 +858,9 @@ window.OP = window.OP || {};
         const antes = OP.uiPaginas.atual();
         try {
           OP.uiPaginas.ir('rituais', { rolar: false, anunciar: false });
-          const ocultas = OP.uiPaginas.paginas.filter(function (p) { return p.aba; }).map(function (p) {
+          // A partir de 1600 px Rolagens é coluna (sempre à vista) e não conta como página trocada pelas abas
+          const quatroColunas = window.matchMedia('(min-width: 1600px)').matches;
+          const ocultas = OP.uiPaginas.paginas.filter(function (p) { return p.aba && !(quatroColunas && p.id === 'rolagens'); }).map(function (p) {
             return document.getElementById('pagina-' + p.id).hasAttribute('data-oculta');
           });
           return [OP.uiPaginas.atual(), ocultas.filter(function (o) { return !o; }).length, document.getElementById('aba-rituais').getAttribute('aria-selected')].join('/');
@@ -971,7 +973,7 @@ window.OP = window.OP || {};
         } finally {
           OP.uiPaginas.ir(antes, { rolar: false, anunciar: false, foco: false });
         }
-      }, esperado: 'true|inventario' },
+      }, esperado: window.matchMedia('(min-width: 1600px)').matches ? 'false|inventario' : 'true|inventario' }, // a partir de 1600 px Rolagens é coluna: não há "Voltar"
       { nome: 'E14 · O aviso "Escolha a classe" só aparece enquanto a ficha não tem classe', obtido: function () {
         const aviso = document.getElementById('aviso-classe');
         const semClasse = !OP.data.classes[OP.state.ficha.identificacao.classe];

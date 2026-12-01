@@ -2,10 +2,10 @@
    js/ui-paginas.js — a ficha em páginas (OP.uiPaginas)
    --------------------------------------------------------------------------
    A ficha não é mais uma rolagem contínua.
-   - Computador (a partir de 1280 px): três zonas sempre à vista (info do agente,
-     atributos + vitais + testes, perícias) e, à direita, abas com as outras
-     páginas (Combate, Habilidades, Rituais, Inventário, Biografia, Agente e
-     Rolagens).
+   - Computador (a partir de 1024 px; C.2): 1024–1279 duas colunas (Resumo | abas com
+     Perícias, Combate, Habilidades, Rituais, Inventário, Biografia, Agente e Rolagens);
+     1280–1599 três (Resumo | Perícias | abas sem Perícias); a partir de 1600 quatro
+     (Rolagens vira coluna e sai das abas).
    - Celular e tablet: uma página por vez. O rodapé tem as setas e o botão "Ir para"
      (abre a busca de destinos); deslizar para os lados também troca.
    - Ir para (etapa 02): diálogo #dialogo-paginas com busca. Reúne páginas, seções,
@@ -33,14 +33,40 @@ window.OP = window.OP || {};
     { id: 'rolagens', nome: 'Rolagens', nota: 'Dados, fórmulas e histórico', aba: true }
   ];
 
-  const LARGURA_COMPUTADOR = 1280; // px
+  const LARGURA_COMPUTADOR = 1024; // px
+  const LARGURA_TRES_COLUNAS = 1280; // px: a partir daqui Perícias é coluna (e não aba)
+  const LARGURA_QUATRO_COLUNAS = 1600; // px: a partir daqui Rolagens é coluna (e não aba)
   const refs = {};
   const estado = { desktop: 'combate', mobile: 'resumo', condicoes: 0, anterior: null };
   const posicoes = { ficha: null, rolagem: {} }; // rolagem de cada página (celular), por ficha
   let consulta = null;
+  let consultaTres = null;
+  let consultaQuatro = null;
 
   function emComputador() {
     return consulta ? consulta.matches : window.innerWidth >= LARGURA_COMPUTADOR;
+  }
+
+  function larguraDe(consultaLargura, minimo) {
+    return consultaLargura ? consultaLargura.matches : window.innerWidth >= minimo;
+  }
+
+  /** No computador, a página tem aba? Perícias vira coluna a partir de 1280 e Rolagens a partir de 1600; Resumo nunca tem aba. */
+  function temAba(pagina) {
+    if (!pagina) return false;
+    // Perícias só é aba em 1024–1279 (duas colunas); nas outras larguras é coluna (computador) ou página (celular)
+    if (pagina.id === 'pericias') return !larguraDe(consultaTres, LARGURA_TRES_COLUNAS);
+    if (!pagina.aba) return false;
+    if (pagina.id === 'rolagens') return !larguraDe(consultaQuatro, LARGURA_QUATRO_COLUNAS);
+    return true;
+  }
+
+  /** O elemento fica sempre à vista no computador (data-fixa; Rolagens também, a partir de 1600). */
+  function ehFixa(elemento) {
+    const id = elemento.getAttribute('data-pagina');
+    if (id === 'rolagens') return !temAba(paginaPorId('rolagens'));
+    if (id === 'pericias') return !temAba(paginaPorId('pericias')) && elemento.hasAttribute('data-fixa');
+    return elemento.hasAttribute('data-fixa');
   }
 
   function paginaPorId(id) {
@@ -48,7 +74,9 @@ window.OP = window.OP || {};
   }
 
   function atual() {
-    return emComputador() ? estado.desktop : estado.mobile;
+    if (!emComputador()) return estado.mobile;
+    const pagina = paginaPorId(estado.desktop);
+    return pagina && temAba(pagina) ? estado.desktop : 'combate';
   }
 
   function reduzMovimento() {
@@ -68,7 +96,7 @@ window.OP = window.OP || {};
   }
 
   function montarAbas() {
-    PAGINAS.filter(function (p) { return p.aba; }).forEach(function (pagina) {
+    PAGINAS.filter(function (p) { return p.aba || p.id === 'pericias'; }).forEach(function (pagina) {
       const numero = PAGINAS.indexOf(pagina) + 1;
       const aba = criar('button', 'aba-pagina');
       aba.setAttribute('aria-keyshortcuts', String(numero));
@@ -104,7 +132,7 @@ window.OP = window.OP || {};
     }
 
     Array.prototype.forEach.call(refs.ficha.querySelectorAll('[data-pagina]'), function (elemento) {
-      const fixa = elemento.hasAttribute('data-fixa');
+      const fixa = ehFixa(elemento);
       const visivel = (computador && fixa) || elemento.getAttribute('data-pagina') === id;
       // data-oculta (e não hidden): o CSS de impressão mostra tudo, sem depender de JavaScript
       elemento.toggleAttribute('data-oculta', !visivel);
@@ -112,6 +140,7 @@ window.OP = window.OP || {};
 
     // Abas (computador)
     Array.prototype.forEach.call(refs.abas.querySelectorAll('[role="tab"]'), function (aba) {
+      aba.hidden = !temAba(paginaPorId(aba.getAttribute('data-ir-pagina')));
       const marcada = aba.getAttribute('data-ir-pagina') === id;
       aba.setAttribute('aria-selected', String(marcada));
       aba.tabIndex = marcada ? 0 : -1;
@@ -122,6 +151,7 @@ window.OP = window.OP || {};
       if (texto) selo.setAttribute('aria-label', texto + ' condições ativas');
     });
     // Se as abas não couberem, a marcada é trazida para a vista
+    refs.abas.toggleAttribute('data-rola', refs.abas.scrollWidth > refs.abas.clientWidth + 2); // sombra de continuação na borda (P-32)
     const marcada = refs.abas.querySelector('[aria-selected="true"]');
     if (marcada && refs.abas.scrollWidth > refs.abas.clientWidth + 2) {
       const esquerda = marcada.offsetLeft;
@@ -186,15 +216,11 @@ window.OP = window.OP || {};
       estado.anterior = antes;
       if (!computador) guardarRolagem(antes);
     }
-    if (pagina.aba) {
-      estado.desktop = id;
-      estado.mobile = id;
-    } else {
-      estado.mobile = id;
-    }
+    if (temAba(pagina)) estado.desktop = id;
+    estado.mobile = id;
     aplicar();
     if (o.rolar !== false && !computador) window.scrollTo({ top: antes !== id ? rolagemGuardada(id) : 0, behavior: 'auto' });
-    if (o.foco && !(computador && !pagina.aba)) focarPagina(id);
+    if (o.foco && !(computador && !temAba(pagina))) focarPagina(id);
     if (o.anunciar !== false && OP.uiApp && OP.uiApp.anunciar) OP.uiApp.anunciar('Página ' + pagina.nome + '.');
   }
 
@@ -270,7 +296,7 @@ window.OP = window.OP || {};
   function aoTeclarNasAbas(evento) {
     const teclas = { ArrowRight: 1, ArrowLeft: -1, Home: 'inicio', End: 'fim' };
     if (!(evento.key in teclas)) return;
-    const abas = Array.prototype.slice.call(refs.abas.querySelectorAll('[role="tab"]'));
+    const abas = Array.prototype.slice.call(refs.abas.querySelectorAll('[role="tab"]')).filter(function (aba) { return !aba.hidden; });
     const indice = abas.indexOf(document.activeElement);
     if (indice === -1) return;
     evento.preventDefault();
@@ -338,8 +364,11 @@ window.OP = window.OP || {};
       const botao = refs.ficha.querySelector('[data-abrir-vital="pv"]');
       focar(botao);
     } else if (destino === 'pericias') {
-      if (!computador) ir('pericias', { anunciar: false, rolar: false });
+      if (!computador || temAba(paginaPorId('pericias'))) ir('pericias', { anunciar: false, rolar: false });
       focar(document.getElementById('busca-pericias'));
+    } else if (destino === 'rolagens') {
+      if (temAba(paginaPorId('rolagens')) || !computador) ir('rolagens', { anunciar: false, rolar: false });
+      focarPagina('rolagens');
     } else if (destino === 'abas') {
       if (computador) focar(refs.abas.querySelector('[aria-selected="true"]'));
       else focar(refs.dockIndice);
@@ -356,16 +385,16 @@ window.OP = window.OP || {};
     if (/^[1-9]$/.test(evento.key)) {
       // A numeração é a do índice (1 Resumo … 9 Rolagens), igual no computador e no celular
       const pagina = PAGINAS[Number(evento.key) - 1];
-      if (pagina && emComputador() && !pagina.aba) {
-        // Resumo e Perícias já estão à vista no computador: o foco vai para lá
+      if (pagina && emComputador() && !temAba(pagina)) {
+        // Página que é coluna (Resumo; Perícias a partir de 1280; Rolagens a partir de 1600): o foco vai para a coluna
         evento.preventDefault();
-        pular(pagina.id === 'resumo' ? 'vitais' : 'pericias');
+        pular(pagina.id === 'resumo' ? 'vitais' : pagina.id);
         return;
       }
       if (pagina) id = pagina.id;
     } else if (evento.key === '[' || evento.key === ']') {
       evento.preventDefault();
-      const lista = emComputador() ? PAGINAS.filter(function (p) { return p.aba; }) : PAGINAS;
+      const lista = emComputador() ? PAGINAS.filter(temAba) : PAGINAS;
       const posicao = lista.findIndex(function (p) { return p.id === atual(); });
       const destino = lista[posicao + (evento.key === ']' ? 1 : -1)];
       if (destino) ir(destino.id, { foco: true });
@@ -426,8 +455,8 @@ window.OP = window.OP || {};
   function irPaginaEscolhida(id) {
     const pagina = paginaPorId(id);
     if (!pagina) return;
-    if (emComputador() && !pagina.aba) {
-      pular(id === 'resumo' ? 'vitais' : 'pericias');
+    if (emComputador() && !temAba(pagina)) {
+      pular(id === 'resumo' ? 'vitais' : id);
       return;
     }
     ir(id, { foco: false });
@@ -788,6 +817,12 @@ window.OP = window.OP || {};
       const aoMudar = function () { aplicar(); };
       if (consulta.addEventListener) consulta.addEventListener('change', aoMudar);
       else if (consulta.addListener) consulta.addListener(aoMudar);
+      consultaTres = window.matchMedia('(min-width: ' + LARGURA_TRES_COLUNAS + 'px)');
+      consultaQuatro = window.matchMedia('(min-width: ' + LARGURA_QUATRO_COLUNAS + 'px)');
+      [consultaTres, consultaQuatro].forEach(function (c) {
+        if (c.addEventListener) c.addEventListener('change', aoMudar);
+        else if (c.addListener) c.addListener(aoMudar);
+      });
     }
 
     montarIrPara();
@@ -817,10 +852,15 @@ window.OP = window.OP || {};
     });
 
     // Indício de "tem mais embaixo": as zonas que rolam por dentro ganham um esmaecido no pé
-    const rolantes = [refs.ficha.querySelector('.zona--esq'), refs.ficha.querySelector('.zona--per'), refs.paginas].filter(Boolean);
+    // (a partir de 1600 px as páginas rolam cada uma por dentro, porque Rolagens vira coluna; as demais ficam como estavam)
+    const rolantes = [refs.ficha.querySelector('.zona--esq'), refs.ficha.querySelector('.zona--per'), refs.paginas]
+      .concat(Array.prototype.slice.call(refs.ficha.querySelectorAll('.pagina-painel'))).filter(Boolean);
     function marcarRolagem(elemento) {
       const mais = elemento.scrollTop + elemento.clientHeight < elemento.scrollHeight - 6;
       if (elemento.getAttribute('data-mais') !== String(mais)) elemento.setAttribute('data-mais', String(mais));
+      // Mais conteúdo acima (sombra de continuação no topo, P-32)
+      const acima = elemento.scrollTop > 6;
+      if (elemento.hasAttribute('data-acima') !== acima) elemento.toggleAttribute('data-acima', acima);
     }
     rolantes.forEach(function (elemento) {
       elemento.addEventListener('scroll', function () { marcarRolagem(elemento); }, { passive: true });

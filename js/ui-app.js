@@ -24,6 +24,7 @@ window.OP = window.OP || {};
   };
   const DURACAO_AVISO = { ok: 4500, aviso: 6500, erro: 8000 };
   const MAXIMO_AVISOS = 3;
+  const LARGURA_FAIXA_AVISOS = 1024; // px: a partir daqui os avisos moram na faixa do pé da janela (B.9.11)
 
   const refs = {};
   const ouvintes = [];
@@ -207,6 +208,7 @@ window.OP = window.OP || {};
     atualizarTitulo(vista);
     if (anterior !== vista || refs.focoPendente) {
       window.scrollTo(0, 0);
+      if (refs.principal) refs.principal.scrollTop = 0; // no computador Central e Arquivo rolam dentro de #app-rolagem
       // Na abertura da página o foco não é tirado do começo do documento: o primeiro Tab vai para "Ir para o conteúdo"
       if (refs.prontos || refs.focoPendente) focarTela(vista);
     }
@@ -266,13 +268,33 @@ window.OP = window.OP || {};
      Avisos rápidos (toasts)
      ------------------------------------------------------------------------ */
 
+  /** No computador os avisos moram na faixa do pé da janela, um por vez (B.9.11). */
+  function emFaixaDeAvisos() {
+    return refs.consultaFaixa ? refs.consultaFaixa.matches : window.innerWidth >= LARGURA_FAIXA_AVISOS;
+  }
+
   function fecharAviso(item) {
     if (!item || item.dataset.saindo === 'sim') return;
     item.dataset.saindo = 'sim';
     clearTimeout(Number(item.dataset.temporizador));
-    const remover = function () { if (item.parentNode) item.parentNode.removeChild(item); };
+    const remover = function () {
+      const pai = item.parentNode;
+      if (pai) pai.removeChild(item);
+      mostrarDaFila();
+    };
     if (reduzMovimento()) remover();
     else setTimeout(remover, 220);
+  }
+
+  /** Faixa do computador: o aviso com ação que foi coberto por outro com ação volta quando o atual sai. */
+  function mostrarDaFila() {
+    if (!refs.avisos || !emFaixaDeAvisos()) return;
+    if (refs.avisos.querySelector('.aviso-app:not([data-saindo="sim"]):not([data-fila="sim"])')) return;
+    const proximo = refs.avisos.querySelector('.aviso-app[data-fila="sim"]:not([data-saindo="sim"])');
+    if (!proximo) return;
+    proximo.removeAttribute('data-fila');
+    clearTimeout(Number(proximo.dataset.temporizador));
+    proximo.dataset.temporizador = String(setTimeout(function () { fecharAviso(proximo); }, 6500));
   }
 
   /**
@@ -283,6 +305,13 @@ window.OP = window.OP || {};
     if (!refs.avisos || !texto) return null;
     const o = opcoes || {};
     const t = DURACAO_AVISO[tipo] ? tipo : 'ok';
+    const comAcao = Boolean(o.acao && typeof o.acao.fazer === 'function');
+    // Faixa do computador (B.9.11): um aviso por vez. Um aviso com ação só é substituído por outro com ação;
+    // o novo sem ação, nesse caso, é só anunciado.
+    if (emFaixaDeAvisos() && !comAcao && refs.avisos.querySelector('.aviso-app:not([data-saindo="sim"]):not([data-fila="sim"]) .aviso-app__acao')) {
+      anunciar(String(texto));
+      return null;
+    }
     const item = document.createElement('div');
     item.className = 'aviso-app aviso-app--' + t;
     item.setAttribute('role', 'status'); // role="alert" fica só para Morrendo, Enlouquecendo e erro de armazenamento
@@ -325,9 +354,20 @@ window.OP = window.OP || {};
     fechar.addEventListener('click', function () { fecharAviso(item); });
     item.appendChild(fechar);
 
+    if (emFaixaDeAvisos()) {
+      // O que está na faixa sai (ou, se tem ação, espera a vez); o novo ocupa a faixa inteira
+      Array.prototype.forEach.call(refs.avisos.querySelectorAll('.aviso-app:not([data-saindo="sim"]):not([data-fila="sim"])'), function (atual) {
+        if (atual.querySelector('.aviso-app__acao') && comAcao) {
+          atual.setAttribute('data-fila', 'sim');
+          clearTimeout(Number(atual.dataset.temporizador));
+        } else {
+          fecharAviso(atual);
+        }
+      });
+    }
     refs.avisos.appendChild(item);
     const itens = refs.avisos.querySelectorAll('.aviso-app:not([data-saindo="sim"])');
-    if (itens.length > MAXIMO_AVISOS) fecharAviso(itens[0]);
+    if (!emFaixaDeAvisos() && itens.length > MAXIMO_AVISOS) fecharAviso(itens[0]);
 
     const duracao = Number(o.duracao) > 0 ? Number(o.duracao) : DURACAO_AVISO[t];
     item.dataset.temporizador = String(setTimeout(function () { fecharAviso(item); }, duracao));
@@ -358,8 +398,31 @@ window.OP = window.OP || {};
      Montagem
      ------------------------------------------------------------------------ */
 
+  /**
+   * Status de salvamento em repouso: no computador mora na faixa de avisos (pé da janela); no celular e no tablet
+   * continua na barra, como era (A.5). O mesmo nó muda de lugar, então quem o preenche (js/ui-fichas.js) não muda.
+   */
+  function posicionarStatus() {
+    const status = document.getElementById('status-salvamento');
+    const faixa = document.getElementById('faixa-avisos');
+    const acoes = document.querySelector('.app-barra__acoes');
+    if (!status || !faixa || !acoes) return;
+    if (emFaixaDeAvisos()) {
+      if (status.parentNode !== faixa) faixa.insertBefore(status, faixa.firstChild);
+    } else if (status.parentNode !== acoes) {
+      acoes.insertBefore(status, document.getElementById('botao-conta'));
+    }
+  }
+
   function montar() {
     refs.avisos = document.getElementById('avisos-app');
+    refs.principal = document.getElementById('app-rolagem');
+    refs.consultaFaixa = window.matchMedia ? window.matchMedia('(min-width: ' + LARGURA_FAIXA_AVISOS + 'px)') : null;
+    posicionarStatus();
+    if (refs.consultaFaixa) {
+      if (refs.consultaFaixa.addEventListener) refs.consultaFaixa.addEventListener('change', posicionarStatus);
+      else if (refs.consultaFaixa.addListener) refs.consultaFaixa.addListener(posicionarStatus);
+    }
     refs.anunciador = document.getElementById('anunciador');
     refs.itensNav = Array.prototype.slice.call(document.querySelectorAll('.nav-global__item[data-rota]'));
     refs.navFicha = document.getElementById('nav-ficha');

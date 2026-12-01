@@ -150,6 +150,8 @@
     </div>
   </header>
 
+  <!-- Região do conteúdo: no computador (≥1024 px) é o que rola entre a barra e a faixa de avisos; no celular e no tablet não tem caixa (display: contents) -->
+  <div class="app-rolagem" id="app-rolagem">
   <main class="app-principal" id="conteudo" tabindex="-1">
     <!-- O único <h1> da página: cada tela tem o seu título em <h2> -->
     <h1 class="visualmente-oculto" id="titulo-app">Dossiê, fichas de Ordem Paranormal RPG</h1>
@@ -421,7 +423,7 @@
                 <div class="secao__controles">
                   <!-- Abre a janela de edição (#dialogo-editar-atributos); o número avisa de pontos a distribuir -->
                   <button type="button" class="lapis" id="botao-editar-atributos" aria-haspopup="dialog" aria-controls="dialogo-editar-atributos"
-                          title="Editar atributos: base, bônus, pontos de criação e modo livre.">
+                          data-dica="Editar atributos">
                     <svg class="lapis__icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.6 2.9l2.5 2.5-8 8L2 14l.6-3.1z"/><path d="M9.2 4.3l2.5 2.5"/></svg>
                     <span class="visualmente-oculto">Editar atributos</span>
                     <span class="lapis__pendencia" id="pendencia-atributos" data-estado="pendente" hidden></span>
@@ -464,6 +466,8 @@
                     <span class="vital__valor" aria-hidden="true"><output data-saida="recursos.pv.atual">—</output><span class="vital__max">/<output data-saida="recursos.pv.max">—</output></span></span>
                   </button>
                   <div class="vital__barra" aria-hidden="true"><div class="barra__preenchimento" data-largura="recursos.pv.percentual"></div></div>
+                  <!-- Só no computador (≥1024 px): "Morrendo n/3" no lugar da barra; os controles ficam em Combate › Condições e estados -->
+                  <p class="vital__morrendo" id="hud-morrendo" hidden><svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-estado-3"/></svg>Morrendo <output id="hud-morrendo-n">0/3</output></p>
                   <div class="vital__botoes">
                     <button type="button" class="vital__botao" data-passo="-1" data-alvo="rec-pv-atual" aria-label="Diminuir 1 PV">−</button>
                     <button type="button" class="vital__botao" data-passo="1" data-alvo="rec-pv-atual" aria-label="Aumentar 1 PV">+</button>
@@ -475,10 +479,12 @@
                     <span class="vital__valor" aria-hidden="true"><output data-saida="recursos.pe.atual">—</output><span class="vital__max">/<output data-saida="recursos.pe.max">—</output></span></span>
                   </button>
                   <p class="vital__turno" id="hud-turno" title="PE gastos neste turno / limite por turno">
-                    <span class="vital__turno-rotulo">Turno</span>
+                    <span class="vital__turno-rotulo"><span class="vital__turno-curto">Turno</span><span class="vital__turno-longo">PE no turno</span></span>
                     <span class="vital__turno-valor"><output data-saida="conjuracao.peGastoTurno">0</output>/<output data-saida="conjuracao.limitePE">1</output></span>
                   </p>
                   <div class="vital__barra" aria-hidden="true"><div class="barra__preenchimento" data-largura="recursos.pe.percentual"></div></div>
+                  <!-- Só no computador (≥1024 px): Novo turno acompanha o contador "PE no turno" (A.5); mesmo handler de Cena e Rituais -->
+                  <button type="button" class="botao botao--pequeno vital__novo-turno" data-acao="novo-turno">Novo turno</button>
                   <div class="vital__botoes">
                     <button type="button" class="vital__botao" data-passo="-1" data-alvo="rec-pe-atual" aria-label="Diminuir 1 PE">−</button>
                     <button type="button" class="vital__botao" data-passo="1" data-alvo="rec-pe-atual" aria-label="Aumentar 1 PE">+</button>
@@ -538,7 +544,7 @@
         </div>
 
         <!-- ============ ZONA 3 · perícias (sempre à vista no computador) ============ -->
-        <div class="zona zona--per ficha__conteudo" data-pagina="pericias" data-fixa>
+        <div class="zona zona--per ficha__conteudo" role="tabpanel" id="pagina-pericias" aria-label="Perícias" data-pagina="pericias" data-fixa>
           <!-- ======================= PERÍCIAS ======================= -->
           <section class="secao secao--pericias" id="secao-pericias" data-modo="mesa" aria-labelledby="titulo-pericias">
             <div class="secao__cabecalho">
@@ -547,7 +553,7 @@
               <div class="secao__controles">
                 <!-- Abre a janela de edição (#dialogo-editar-pericias); o número avisa de pontos de treinamento -->
                 <button type="button" class="lapis" id="botao-editar-pericias" aria-haspopup="dialog" aria-controls="dialogo-editar-pericias"
-                        title="Editar perícias: grau, Concedida, outros bônus, pontos de treinamento e modo livre.">
+                        data-dica="Editar perícias">
                   <svg class="lapis__icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.6 2.9l2.5 2.5-8 8L2 14l.6-3.1z"/><path d="M9.2 4.3l2.5 2.5"/></svg>
                   <span class="visualmente-oculto">Editar perícias</span>
                   <span class="lapis__pendencia" id="pendencia-pericias" data-estado="pendente" hidden></span>
@@ -1404,7 +1410,7 @@
           </details>
           </div>
 
-            <div class="pagina-painel pagina-painel--rolagens" role="tabpanel" id="pagina-rolagens" aria-label="Rolagens" data-pagina="rolagens" tabindex="-1" data-oculta>
+            <div class="zona pagina-painel pagina-painel--rolagens" role="tabpanel" id="pagina-rolagens" aria-label="Rolagens" data-pagina="rolagens" tabindex="-1" data-oculta>
   <button type="button" class="rolagens__voltar" id="rolagens-voltar" hidden>‹ Voltar</button>
   <aside class="rolagens" id="rolagens" aria-labelledby="rolagens-titulo">
     <h2 class="rolagens__titulo" id="rolagens-titulo">
@@ -1759,10 +1765,16 @@
   <footer class="rodape">
     <p>Ferramenta de fã, não oficial. Nenhum texto do livro de regras é reproduzido aqui.</p>
   </footer>
+  </div>
 
 
   <!-- Avisos rápidos (resultado de criar, duplicar, exportar, excluir, importar) -->
-  <div class="avisos-app" id="avisos-app" role="status" aria-live="polite" aria-atomic="false"></div>
+  <!-- Faixa de avisos (B.9.11): no computador (≥1024 px) fica presa no pé da janela, 36 px (44 com toque), com o status de
+       salvamento em repouso (js/ui-app.js o traz da barra) e um aviso por vez; no celular e no tablet não tem caixa (display: contents)
+       e os avisos continuam como eram (a 04b faz a faixa deles). -->
+  <div class="faixa-avisos" id="faixa-avisos" data-faixa-avisos>
+    <div class="avisos-app" id="avisos-app" role="status" aria-live="polite" aria-atomic="false"></div>
+  </div>
 
   <!-- Região aria-live única e invisível: rolagens, descanso, rodadas, condições e "Desfazer" (OP.uiApp.anunciar) -->
   <div class="visualmente-oculto" id="anunciador" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -2150,7 +2162,7 @@
         <div><dt><kbd>Ctrl</kbd> <kbd>K</kbd> / <kbd>⌘</kbd> <kbd>K</kbd></dt><dd>Abre Ir para. Vale em qualquer tela, inclusive dentro de campos.</dd></div>
         <div><dt><kbd>/</kbd></dt><dd>Busca da tela, fora de campos: no Arquivo, vai para a busca de fichas; na ficha, abre Ir para.</dd></div>
         <div><dt><kbd>?</kbd></dt><dd>Abre a Ajuda de teclado (fora de campos).</dd></div>
-        <div><dt><kbd>1</kbd> … <kbd>9</kbd></dt><dd>Na ficha, fora de campos, vai à página pelo número: 1 Resumo, 2 Perícias, 3 Combate, 4 Habilidades, 5 Rituais, 6 Inventário, 7 Biografia, 8 Agente, 9 Rolagens.</dd></div>
+        <div><dt><kbd>1</kbd> … <kbd>9</kbd></dt><dd>Na ficha, fora de campos, vai à página pelo número: 1 Resumo, 2 Perícias, 3 Combate, 4 Habilidades, 5 Rituais, 6 Inventário, 7 Biografia, 8 Agente, 9 Rolagens. Quando a página é uma coluna da tela (Resumo; Perícias a partir de 1280 px; Rolagens a partir de 1600 px), a tecla leva o foco à coluna.</dd></div>
         <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Na ficha, vai à aba anterior ou à próxima.</dd></div>
         <div><dt><kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd></dt><dd>Entre as abas, com o foco numa aba.</dd></div>
         <div><dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Move e escolhe no Ir para e nas listas de escolha.</dd></div>

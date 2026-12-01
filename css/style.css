@@ -7385,19 +7385,19 @@ body.arrastando-arquivo::after {
 
 /* No computador a página rola dentro do cartão: a faixa gruda no topo dele.
    No celular e no tablet a página inteira rola: a faixa gruda abaixo dos vitais e do "Último resultado" (52px). */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .inv-faixa {
     top: 0;
   }
 }
 
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .inv-faixa {
     top: calc(var(--topo-fixo) + var(--e12));
   }
 }
 
-@media (max-width: 1279px) and (max-height: 520px) {
+@media (max-width: 1023px) and (max-height: 520px) {
   .inv-faixa {
     top: 0;
   }
@@ -11888,7 +11888,7 @@ kbd {
 }
 
 /* ---- Celular e tablet: uma página por vez ---- */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .ficha-layout {
     display: flex;
     flex-direction: column;
@@ -12049,7 +12049,7 @@ kbd {
   }
 }
 
-@media (min-width: 720px) and (max-width: 1279px) {
+@media (min-width: 720px) and (max-width: 1023px) {
   :root {
     --margem-pagina: 1.5rem;
     --topo-fixo: calc(var(--barra-altura) + var(--altura-trilho, 104px));
@@ -12067,7 +12067,7 @@ kbd {
 }
 
 /* ---- Computador: três zonas fixas na tela + abas ---- */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   body[data-vista="ficha"] .rodape {
     display: none;
   }
@@ -12375,7 +12375,7 @@ kbd {
 
 /* Computador com pouca altura (notebooks): os atributos viram uma fileira de cinco d20 (em vez do selo)
    e os vitais ficam mais juntos, para tudo caber na coluna sem rolar */
-@media (min-width: 1280px) and (max-height: 1000px) {
+@media (min-width: 1024px) and (max-height: 1000px) {
   .zona--esq .secao--atributos[data-modo="mesa"] .atributos__palco {
     width: 100%;
     aspect-ratio: auto;
@@ -12430,7 +12430,7 @@ kbd {
 }
 
 /* Tablet e telas de toque: a sigla do atributo ganha área de 44 px sem aumentar a linha */
-@media (max-width: 1279px), (pointer: coarse) {
+@media (max-width: 1023px), (pointer: coarse) {
   .atributo-sigla {
     min-width: 44px;
     min-height: 44px;
@@ -12514,7 +12514,7 @@ kbd {
 }
 
 /* Celular e tablet: presa logo abaixo da faixa de vitais, sem cobrir o conteúdo */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .zona--pag {
     display: contents;
   }
@@ -12719,7 +12719,7 @@ kbd {
   color: var(--papel);
 }
 
-@media (max-width: 1279px), (pointer: coarse) {
+@media (max-width: 1023px), (pointer: coarse) {
   .legenda-ic > summary {
     min-height: 44px;
   }
@@ -12753,7 +12753,7 @@ kbd {
 }
 
 /* Alvos de toque: links das Reações e do "Ir para" */
-@media (max-width: 1279px), (pointer: coarse) {
+@media (max-width: 1023px), (pointer: coarse) {
   .reacao .link,
   .reacao__dica .link {
     display: inline-flex;
@@ -12763,7 +12763,7 @@ kbd {
 }
 
 /* ---- Telas baixas: Defesa e testes enxutos para caber na coluna ---- */
-@media (min-width: 1280px) and (max-height: 860px) {
+@media (min-width: 1024px) and (max-height: 860px) {
   .zona--esq .secao--testes {
     padding: var(--e2-5) var(--e3);
   }
@@ -12791,7 +12791,7 @@ body[data-vista="ficha"] .rodape {
 }
 
 /* Notebooks (altura até 900px): faixa do agente, vitais e testes mais compactos, para tudo caber sem rolar */
-@media (min-width: 1280px) and (max-height: 900px) {
+@media (min-width: 1024px) and (max-height: 900px) {
   .zona--info .campo--nome label {
     display: none;
   }
@@ -12853,7 +12853,7 @@ body[data-vista="ficha"] .rodape {
 }
 
 /* Telas muito baixas (até 740px): dados menores na fileira de atributos e cartões de teste mais enxutos */
-@media (min-width: 1280px) and (max-height: 740px) {
+@media (min-width: 1024px) and (max-height: 740px) {
   .zona--esq .secao--atributos[data-modo="mesa"] .atributo {
     --dado: 46px;
   }
@@ -12901,7 +12901,7 @@ body[data-vista="ficha"] .rodape {
   font-size: var(--t-campo);
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   /* O jogador cabe na linha do nome, com o rótulo "Jogador" sempre visível (A.7) */
   .zona--info .campo--jogador {
     align-self: end;
@@ -12980,7 +12980,7 @@ body[data-vista="ficha"] .rodape {
 }
 
 /* "Tem mais embaixo": esmaecido no pé das zonas que rolam por dentro */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .zona[data-mais="true"],
   .paginas[data-mais="true"] {
     -webkit-mask-image: linear-gradient(to bottom, var(--cor-sombra) calc(100% - 28px), transparent);
@@ -13026,7 +13026,7 @@ body[data-vista="ficha"] .rodape {
 }
 
 /* ---- Celular e tablet ---- */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   /* Quem é o agente, no topo de qualquer página */
   .trilho__agente {
     margin: 0 0 var(--e1-5);
@@ -13090,7 +13090,7 @@ body[data-vista="ficha"] .rodape {
 }
 
 /* Tablet: a faixa de vitais usa o mesmo desenho compacto do celular */
-@media (min-width: 720px) and (max-width: 1279px) {
+@media (min-width: 720px) and (max-width: 1023px) {
   .vital {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -13118,7 +13118,7 @@ body[data-vista="ficha"] .rodape {
 }
 
 /* Muito baixo (até 740px): o numeral dos vitais volta a 24px e a faixa do agente aperta mais */
-@media (min-width: 1280px) and (max-height: 740px) {
+@media (min-width: 1024px) and (max-height: 740px) {
   .zona--esq .vital__valor {
     font-size: var(--t-titulo-bloco);
   }
@@ -13146,7 +13146,7 @@ body[data-vista="ficha"] .rodape {
 }
 
 /* Tablet e celular: o vital da faixa tem 44px de toque; os botões da barra também */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .vital__topo {
     min-height: 44px;
   }
@@ -13159,7 +13159,7 @@ body[data-vista="ficha"] .rodape {
   }
 }
 
-@media (min-width: 1280px) and (max-height: 740px) {
+@media (min-width: 1024px) and (max-height: 740px) {
   .zona--esq .secao--testes {
     padding: var(--e1-5) var(--e2-5);
   }
@@ -13175,7 +13175,7 @@ body[data-vista="ficha"] .rodape {
    ========================================================================== */
 
 /* ---- Cromo fixo opaco: o conteúdo não aparece por trás ---- */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .app-barra {
     background: var(--tinta-1);
     -webkit-backdrop-filter: none;
@@ -13214,7 +13214,7 @@ body[data-vista="ficha"] .rodape {
 }
 
 /* ---- Quem é o agente (celular): vira atalho para a página Agente ---- */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
 button.trilho__agente {
   display: flex;
   align-items: center;
@@ -13238,7 +13238,7 @@ button.trilho__agente::after {
 }
 
 /* ---- Telas de toque com layout de computador (tablet grande): alvos de 44px ---- */
-@media (pointer: coarse) and (min-width: 1280px) {
+@media (pointer: coarse) and (min-width: 1024px) {
   .vital__botao,
   .ficha-layout .botao-icone,
   .ficha-layout .atributo-sigla {
@@ -13272,7 +13272,7 @@ button.trilho__agente::after {
 }
 
 /* ---- Faixa de resultado vazia: uma linha fina ---- */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .resultado-rapido[data-vazio="sim"] {
     min-height: 34px;
     padding-top: var(--e1);
@@ -13294,13 +13294,13 @@ button.trilho__agente::after {
 }
 
 /* ---- Resultado: total maior e nome do teste legível ---- */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .resultado-rapido__total {
     font-size: var(--t-tela);
   }
 }
 
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .resultado-rapido__total {
     font-size: var(--t-nome);
   }
@@ -13315,7 +13315,7 @@ button.trilho__agente::after {
 .resultado-rapido__texto .resultado-rapido__alvo[data-resultado="acerto"] { color: var(--ok); }
 
 /* ---- Responsividade: campos sem corte e linhas que não se esticam ---- */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   /* Classe com mais espaço (o nome não corta) */
   .zona--info .secao--dossie .grade-campos {
     grid-template-columns: 72px minmax(0, 0.6fr) minmax(0, 0.5fr) minmax(0, 1.25fr) minmax(0, 1.15fr) minmax(80px, 0.7fr);
@@ -13407,27 +13407,27 @@ button.trilho__agente::after {
 }
 
 /* Com 12px nos rótulos, a coluna da esquerda aperta as linhas para continuar cabendo sem rolar */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .ficha-layout .zona--esq .teste__dados,
   .ficha-layout .zona--esq .hud__derivado dt {
     line-height: 1.05;
   }
 }
 
-@media (min-width: 1280px) and (max-height: 740px) {
+@media (min-width: 1024px) and (max-height: 740px) {
   .zona--esq {
     gap: var(--e1);
   }
 }
 
-@media (min-width: 1280px) and (max-height: 740px) {
+@media (min-width: 1024px) and (max-height: 740px) {
   .zona--esq .secao--testes {
     padding-top: var(--e1);
     padding-bottom: var(--e1);
   }
 }
 
-@media (min-width: 1280px) and (max-height: 740px) {
+@media (min-width: 1024px) and (max-height: 740px) {
   .ficha-layout .zona--info .secao--dossie.secao {
     padding-top: var(--e2);
     padding-bottom: var(--e2);
@@ -13439,7 +13439,7 @@ button.trilho__agente::after {
    ========================================================================== */
 
 /* Edição de perícias em telas baixas: o bloco de pontos vira uma linha só */
-@media (min-width: 1280px) and (max-height: 800px) {
+@media (min-width: 1024px) and (max-height: 800px) {
   .ficha-layout .zona--per .pericias__pontos {
     display: flex;
     flex-wrap: wrap;
@@ -13482,7 +13482,7 @@ button.trilho__agente::after {
 }
 
 /* ---- Celular e tablet, na mesa: os atributos são uma fileira de cinco d20 (um toque rola o teste) e vêm primeiro ---- */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   #secao-atributos {
     order: 1;
   }
@@ -13562,14 +13562,14 @@ button.trilho__agente::after {
   cursor: pointer;
 }
 
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .aviso-classe:not([hidden]) {
     display: block;
   }
 }
 
 /* ---- Resultado na faixa: o detalhe quebra em duas linhas em vez de cortar (crítico, vários d20) ---- */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .resultado-rapido:not([data-vazio="sim"]) .resultado-rapido__texto span {
     white-space: normal;
     display: -webkit-box;
@@ -13579,7 +13579,7 @@ button.trilho__agente::after {
 }
 
 /* ---- Celular deitado (pouca altura): vitais e resultado rolam junto, só o rodapé fica preso e fica mais baixo ---- */
-@media (max-width: 1279px) and (max-height: 520px) {
+@media (max-width: 1023px) and (max-height: 520px) {
   :root {
     --dock-altura: 3.25rem;
     --topo-fixo: 0px;
@@ -13606,7 +13606,7 @@ button.trilho__agente::after {
   }
 }
 
-@media (min-width: 720px) and (max-width: 1279px) {
+@media (min-width: 720px) and (max-width: 1023px) {
   .nav-global__item--ficha {
     flex: 0 0 auto;
   }
@@ -13650,7 +13650,7 @@ body {
 }
 
 /* Celular deitado: o resultado da rolagem fica preso no topo (o resto rola) */
-@media (max-width: 1279px) and (max-height: 520px) {
+@media (max-width: 1023px) and (max-height: 520px) {
   .resultado-rapido {
     position: sticky;
     top: 0;
@@ -13802,7 +13802,7 @@ body {
 }
 
 /* Celular: a faixa de resultado tem altura fixa (nada desce sob o dedo na primeira rolagem) */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .resultado-rapido,
   .resultado-rapido[data-vazio="sim"] {
     height: 56px;
@@ -13828,7 +13828,7 @@ body {
 }
 
 /* Celular deitado: vitais compactos e presos, resultado logo abaixo */
-@media (max-width: 1279px) and (max-height: 520px) {
+@media (max-width: 1023px) and (max-height: 520px) {
   .trilho {
     position: sticky;
     top: 0;
@@ -13862,7 +13862,7 @@ body {
   display: none;
 }
 
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .secao--atributos[data-modo="mesa"] .atributos__dica {
     display: block;
     margin: var(--e1-5) 0 var(--e3-5);
@@ -13873,7 +13873,7 @@ body {
 }
 
 /* Testes rápidos na coluna da esquerda: gaps menores para o nome ("Vontade") e "2d20 maior" caberem inteiros */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .zona--esq .teste__ir {
     gap: var(--e0-5) var(--e1);
     padding-inline: var(--e1);
@@ -13888,7 +13888,7 @@ body {
   }
 }
 
-@media (max-width: 1279px) and (max-height: 520px) {
+@media (max-width: 1023px) and (max-height: 520px) {
   button.trilho__agente {
     display: none;
   }
@@ -13930,14 +13930,14 @@ body {
 }
 
 /* Tablet: defesa e testes em quatro colunas */
-@media (min-width: 700px) and (max-width: 1279px) {
+@media (min-width: 700px) and (max-width: 1023px) {
   .ficha-layout .grade-testes {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 /* Celular deitado: sem a faixa de resultado enquanto não houver rolagem */
-@media (max-width: 1279px) and (max-height: 520px) {
+@media (max-width: 1023px) and (max-height: 520px) {
   .resultado-rapido[data-vazio="sim"] {
     display: none;
   }
@@ -13971,14 +13971,14 @@ body {
 }
 
 /* Celular deitado: a Defesa continua à vista nos vitais */
-@media (max-width: 1279px) and (max-height: 520px) {
+@media (max-width: 1023px) and (max-height: 520px) {
   .trilho .hud__derivados {
     display: grid;
   }
 }
 
 /* Celular: nomes de ataque, ritual e agente maiores (Cormorant tem x-height baixo) */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .ficha-layout .ataque[data-modo="resumo"] .ataque__nome,
   .ficha-layout .ritual[data-modo="resumo"] .ritual__nome,
   #campo-nome {
@@ -14040,7 +14040,7 @@ body {
 }
 
 /* Desktop: o cartão de defesa e testes não estica (sem espaço morto dentro dele) */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .zona--esq > .secao--testes {
     flex: none;
     align-self: stretch;
@@ -14048,7 +14048,7 @@ body {
 }
 
 /* Celular: cromo fixo um pouco mais baixo (mais área útil) */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .trilho__corpo {
     padding-top: var(--e1-5);
     padding-bottom: var(--e1-5);
@@ -14062,7 +14062,7 @@ body {
 }
 
 /* Celular deitado: a fileira de cinco d20 usa a altura inteira disponível sem estourar */
-@media (max-width: 1279px) and (max-height: 520px) {
+@media (max-width: 1023px) and (max-height: 520px) {
   .secao--atributos[data-modo="mesa"] .atributo {
     --dado: min(56px, 11vw);
   }
@@ -14266,7 +14266,7 @@ body[data-sem-sanidade="sim"] .campo-texto:has(#descanso-san) {
   display: none !important;
 }
 
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   body[data-sem-sanidade="sim"] .hud__vitais {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -14568,7 +14568,7 @@ body[data-nex-nivel="sim"] .campo--nex .campo__exposicao {
 }
 
 /* Faixa do agente no computador: a última coluna cresce para caber Nível e NEX lado a lado e a Classe nunca é cortada */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   body[data-nex-nivel="sim"] .zona--info .secao--dossie .grade-campos {
     grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr) minmax(118px, 1.1fr) minmax(100px, 1.2fr) minmax(190px, 0.9fr);
     column-gap: var(--e3);
@@ -15844,7 +15844,7 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
 
 /* Faixa do agente no computador: o grupo fica no canto superior direito, sem aumentar a altura da faixa (como estava o
    texto "regras opcionais"); o campo do jogador desce um pouco para não encostar nele */
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .zona--info .identificacao__ferramentas {
     position: absolute;
     top: var(--e1-5);
@@ -15985,7 +15985,7 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
   overflow: hidden;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .dialogo--ir-para {
     margin-top: 12vh;
     margin-bottom: auto;
@@ -16223,59 +16223,64 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
     min-width: 96px;
     padding: var(--e1) var(--e2-5);
   }
-
-/* Limite de PE (PD) por turno: ao lado do indicador de PE, e o deslocamento no cabeçalho de "Defesa e testes" */
-.vital__turno {
-  grid-area: turno;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--e0-5);
-  margin: 0;
-  cursor: help;
 }
 
-.vital__turno-rotulo {
-  font: 500 var(--t-rotulo)/1 var(--fonte-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--papel-3);
-}
+/* Limite de PE (PD) por turno: ao lado do indicador de PE, e o deslocamento no cabeçalho de "Defesa e testes".
+   Valem no celular (≤ 719 px, como já valiam, presas no @media sem fechamento da etapa 02) e no desktop (≥ 1024 px, C.2);
+   o tablet (720–1023 px) fica como estava até a 04a. */
+@media (max-width: 719px), (min-width: 1024px) {
+  .vital__turno {
+    grid-area: turno;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--e0-5);
+    margin: 0;
+    cursor: help;
+  }
 
-.vital__turno-valor {
-  font: 600 var(--t-pequeno)/1 var(--fonte-mono);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: var(--papel-2);
-}
+  .vital__turno-rotulo {
+    font: 500 var(--t-rotulo)/1 var(--fonte-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--papel-3);
+  }
 
-.vital__turno--alerta .vital__turno-valor {
-  color: var(--erro);
-}
+  .vital__turno-valor {
+    font: 600 var(--t-pequeno)/1 var(--fonte-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--papel-2);
+  }
 
-.secao__cabecalho--testes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--e1) var(--e3);
-}
+  .vital__turno--alerta .vital__turno-valor {
+    color: var(--erro);
+  }
 
-.testes__desloc {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--e1-5);
-  margin: 0;
-  font: 500 var(--t-rotulo)/1.2 var(--fonte-mono);
-  color: var(--papel-2);
-  white-space: nowrap;
-}
+  .secao__cabecalho--testes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--e1) var(--e3);
+  }
 
-.testes__desloc-rotulo {
-  font-size: var(--t-rotulo);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--papel-3);
+  .testes__desloc {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--e1-5);
+    margin: 0;
+    font: 500 var(--t-rotulo)/1.2 var(--fonte-mono);
+    color: var(--papel-2);
+    white-space: nowrap;
+  }
+
+  .testes__desloc-rotulo {
+    font-size: var(--t-rotulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--papel-3);
+  }
 }
 
 @media (max-width: 719px) {
@@ -16290,5 +16295,945 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
 
   .resumo-derivados dt {
     letter-spacing: 0.04em;
+  }
+}
+
+/* ==========================================================================
+   31. ETAPA 03 — LAYOUT DESKTOP (≥ 1024 px; 02-arquitetura.md C.2, C.6.6, B.9.11)
+       Multi-painel por faixa de largura, faixa do agente, colunas que rolam por dentro,
+       faixa de avisos no pé da janela, Central e Arquivo. Celular e tablet (≤ 1023) não mudam.
+   ========================================================================== */
+:root {
+  --faixa-avisos-altura: 36px; /* B.9.11: no desktop; 44 px com pointer: coarse */
+  --largura-ficha: 1760px;
+  --dur-dica: 400ms; /* B.9.14: espera do ponteiro parado antes da dica */
+}
+
+@media (pointer: coarse) {
+  :root {
+    --faixa-avisos-altura: 44px;
+  }
+}
+
+/* ---- Faixa de avisos (B.9.11) ---- */
+.app-rolagem {
+  display: contents;
+}
+
+@media (max-width: 1023px) {
+  .faixa-avisos {
+    display: contents;
+  }
+}
+
+@media (min-width: 1024px) {
+  .faixa-avisos {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-aviso);
+    display: flex;
+    align-items: center;
+    gap: var(--e4);
+    height: var(--faixa-avisos-altura);
+    padding: 0 var(--margem-pagina);
+    background: var(--tinta-2);
+    border-top: 1px solid var(--linha-2);
+  }
+
+  .faixa-avisos .status-salvamento {
+    flex: none;
+  }
+
+  /* O status em repouso aparece em todas as telas (na Central e no Arquivo também) */
+  body:not([data-vista="ficha"]) .faixa-avisos .status-salvamento:not(:empty) {
+    display: inline-flex;
+  }
+
+  .faixa-avisos .avisos-app {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    flex: 1;
+    display: block;
+    width: auto;
+    min-width: 0;
+    height: 100%;
+  }
+
+  /* Um aviso por vez, dentro da faixa, ao lado do status (que fica à esquerda); sem vidro e sem sombra */
+  .faixa-avisos .aviso-app {
+    position: absolute;
+    inset: 0;
+    gap: var(--e3);
+    padding: 0 var(--e1) 0 var(--e3);
+    background: var(--tinta-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+    border-radius: var(--raio-reto);
+    box-shadow: none;
+    animation: aviso-faixa-entrada var(--dur-2) var(--curva-saida);
+  }
+
+  .faixa-avisos .aviso-app[data-saindo="sim"] {
+    animation: aviso-faixa-saida var(--dur-saida) var(--curva) forwards;
+  }
+
+  .faixa-avisos .aviso-app[data-fila="sim"] {
+    display: none;
+  }
+
+  .faixa-avisos .aviso-app--erro {
+    border: 0;
+  }
+
+  .faixa-avisos .aviso-app__texto {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--t-pequeno);
+    line-height: 1.2;
+  }
+
+  .faixa-avisos .aviso-app__acao {
+    height: 28px;
+  }
+
+  .faixa-avisos .aviso-app__fechar {
+    width: 32px;
+    height: 32px;
+  }
+
+}
+
+/* O quadro do desktop: barra, região do conteúdo e faixa de avisos. A ficha ocupa 100dvh menos a barra e a faixa e não rola;
+   Central e Arquivo rolam por dentro da região (a faixa nunca cobre o conteúdo) e terminam com a mesma folga */
+@media screen and (min-width: 1024px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .app-barra {
+    flex: none;
+  }
+
+  .app-rolagem {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    margin-bottom: var(--faixa-avisos-altura);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  body[data-vista="ficha"] .app-rolagem {
+    overflow: hidden;
+  }
+
+  body[data-vista="ficha"] .app-principal,
+  body[data-vista="ficha"] .vista--ficha {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .ficha-layout {
+    height: 100%;
+  }
+
+  /* O que ficava preso sob a barra agora fica preso no alto da região que rola */
+  .arquivo__ferramentas {
+    top: var(--e3);
+  }
+}
+
+@media (pointer: coarse) and (min-width: 1024px) {
+  .faixa-avisos .aviso-app__acao,
+  .faixa-avisos .aviso-app__fechar {
+    height: 36px;
+  }
+
+  .faixa-avisos .aviso-app__fechar {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@keyframes aviso-faixa-entrada {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes aviso-faixa-saida {
+  to { opacity: 0; }
+}
+
+/* ---- Grades por faixa de largura (C.2) ---- */
+@media (min-width: 1024px) {
+  /* O contorno da zona das abas não ocupa espaço: as colunas internas (Rolagens) alinham com a zona */
+  .zona--pag {
+    border: 0;
+    outline: 1px solid var(--linha-2);
+    outline-offset: -1px;
+  }
+
+  .ficha-layout {
+    max-width: var(--largura-ficha);
+    gap: var(--e2);
+    padding-top: var(--e2);
+  }
+
+  :root {
+    --barra-altura: 3.5rem; /* 56 px (A.2) */
+  }
+
+  body[data-vista="ficha"] .app-barra__conteudo {
+    max-width: var(--largura-ficha);
+  }
+
+  /* Quadro do desktop (C.4): Último resultado de 56 px e abas de 44 px */
+  .resultado-rapido {
+    min-height: 56px;
+    padding-block: var(--e1-5);
+  }
+
+  .aba-pagina {
+    min-height: 44px;
+  }
+
+  /* Aba de página que virou coluna não aparece (Perícias a partir de 1280, Rolagens a partir de 1600) */
+  .aba-pagina[hidden] {
+    display: none;
+  }
+}
+
+/* 1024–1279: duas colunas. A = Resumo; B = Último resultado + abas (Perícias, Combate, …, Rolagens).
+   A zona de Perícias ocupa a mesma célula do conteúdo das abas (as duas nunca aparecem juntas). */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ficha-layout {
+    grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.6fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+
+  .zona--info {
+    grid-area: auto;
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .zona--esq {
+    grid-area: auto;
+    grid-column: 1;
+    grid-row: 2 / -1;
+  }
+
+  .zona--pag {
+    grid-area: auto;
+    grid-column: 2;
+    grid-row: 2 / -1;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0; /* o subgrid herdaria o espaço entre as colunas e abriria um vão entre o resultado, as abas e a página */
+  }
+
+  .zona--pag > .resultado-rapido {
+    grid-row: 1;
+  }
+
+  .zona--pag > .indice {
+    grid-row: 2;
+  }
+
+  .zona--pag > .paginas {
+    grid-row: 3;
+  }
+
+  .zona--per {
+    grid-area: auto;
+    grid-column: 2;
+    grid-row: 4;
+    z-index: var(--z-elevado);
+    background: var(--tinta-superficie);
+    border: 0;
+    border-radius: 0 0 var(--raio-4) var(--raio-4);
+    box-shadow: none;
+  }
+}
+
+/* 1280–1599: três colunas (A Resumo, B Perícias, C Último resultado + abas) */
+@media (min-width: 1280px) {
+  .ficha-layout {
+    grid-template-columns: minmax(300px, 0.9fr) minmax(330px, 1fr) minmax(400px, 1.35fr);
+  }
+}
+
+/* ≥ 1600: quatro colunas. D = Rolagens, com o Último resultado no topo; a faixa do agente cobre A e B
+   (decisão em DECISOES.md: o wireframe C.6.6 a estende até C, mas C e D começam no topo, como em 1280–1599). */
+@media (min-width: 1600px) {
+  .ficha-layout {
+    grid-template-columns: minmax(320px, 0.9fr) minmax(340px, 1fr) minmax(440px, 1.4fr) minmax(320px, 0.8fr);
+    grid-template-areas:
+      "info info pag pag"
+      "esq  per  pag pag";
+  }
+
+  .zona--pag {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .zona--pag > .indice {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .zona--pag > .resultado-rapido {
+    grid-column: 2;
+    grid-row: 1;
+    border-left: 1px solid var(--linha-2);
+  }
+
+  .zona--pag > .paginas {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: subgrid;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .zona--pag > .paginas > .pagina-painel {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--linha-2) transparent;
+  }
+
+  .zona--pag > .paginas > .pagina-painel--rolagens {
+    grid-column: 2;
+    padding: 0 var(--e2) var(--e4);
+    border-left: 1px solid var(--linha-2);
+  }
+
+  /* Rolagens já é coluna: o botão "Detalhes" do Último resultado leva o foco a ela, sem trocar de página */
+  .zona--pag > .indice {
+    border-bottom: 1px solid var(--linha-2);
+  }
+}
+
+/* Continuação das colunas que rolam por dentro: esmaecido no pé e no topo (P-32) */
+@media (min-width: 1024px) {
+  .zona[data-acima],
+  .paginas[data-acima],
+  .pagina-painel[data-acima] {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--cor-sombra) 28px);
+    mask-image: linear-gradient(to bottom, transparent, var(--cor-sombra) 28px);
+  }
+
+  .zona[data-acima][data-mais="true"],
+  .paginas[data-acima][data-mais="true"],
+  .pagina-painel[data-acima][data-mais="true"] {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--cor-sombra) 28px, var(--cor-sombra) calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, var(--cor-sombra) 28px, var(--cor-sombra) calc(100% - 28px), transparent);
+  }
+
+  .pagina-painel[data-mais="true"]:not([data-acima]) {
+    -webkit-mask-image: linear-gradient(to bottom, var(--cor-sombra) calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, var(--cor-sombra) calc(100% - 28px), transparent);
+  }
+
+  /* Perícias tem o topo preso (busca, filtros e Editar): só o pé esmaece */
+  .zona--per[data-acima],
+  .zona--per[data-acima][data-mais="true"] {
+    -webkit-mask-image: linear-gradient(to bottom, var(--cor-sombra) calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, var(--cor-sombra) calc(100% - 28px), transparent);
+  }
+
+  .zona--per[data-acima]:not([data-mais="true"]) {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ---- Faixa do agente (C.2): grade que quebra em duas linhas antes de cortar texto; à direita as ferramentas da ficha ---- */
+.vital__turno-longo,
+.vital__novo-turno {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ficha-layout .zona--info .secao--dossie.secao {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--e4);
+    row-gap: var(--e1);
+    padding: var(--e1-5) var(--e4);
+  }
+
+  .zona--info .secao--dossie .campo label {
+    margin-bottom: var(--e0-5);
+  }
+
+  .zona--info .secao--dossie .grade-campos {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: 64px minmax(200px, 1.6fr) minmax(128px, 1fr) minmax(160px, 1.3fr);
+    grid-template-areas:
+      "selo nome jog  nex"
+      "selo orig clas tril";
+    align-items: end;
+    gap: var(--e1-5) var(--e3);
+  }
+
+  body[data-nex-nivel="sim"] .zona--info .secao--dossie .grade-campos {
+    grid-template-columns: 64px minmax(200px, 1.5fr) minmax(128px, 0.9fr) minmax(190px, 1.3fr);
+    column-gap: var(--e3);
+  }
+
+  .zona--info .dossie__selo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .zona--info .secao--dossie .campo--jogador {
+    align-self: end;
+  }
+
+  .zona--info .secao--dossie .campo--jogador input {
+    height: 32px;
+    margin-bottom: 0;
+  }
+
+  .zona--info .campo select {
+    height: 32px;
+  }
+
+  /* Ferramentas da ficha: coluna à direita (Regras opcionais, Verificações, Ações da ficha) */
+  .zona--info .identificacao__ferramentas {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--e1-5);
+    margin: 0;
+  }
+
+  .zona--info .identificacao__ferramentas .botao {
+    justify-content: center;
+    width: 100%;
+    height: 32px;
+    padding: 0 var(--e2-5);
+    font-size: var(--t-pequeno);
+    white-space: nowrap;
+  }
+
+  .zona--info .acoes-ficha__ancora {
+    display: flex;
+  }
+
+  .zona--info .campo select {
+    padding-right: var(--e6);
+  }
+
+  /* Campos de origem, classe e trilha nunca cortam o texto com reticência (P-14) */
+  .zona--info .campo--origem select,
+  .zona--info .campo--classe select,
+  .zona--info .campo--trilha select,
+  .zona--info .campo--origem .seletor,
+  .zona--info .campo--trilha .seletor {
+    text-overflow: clip;
+  }
+}
+
+/* Faixa estreita (1280 a ~1366): as ferramentas descem para uma terceira linha, em fileira */
+@container ficha (max-width: 789px) {
+  .ficha-layout .zona--info .secao--dossie.secao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zona--info .identificacao__ferramentas {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .zona--info .identificacao__ferramentas .botao {
+    width: auto;
+    padding: 0 var(--e3);
+  }
+}
+
+/* Com a regra NEX e Experiência, Nível e NEX lado a lado pedem mais largura: as ferramentas descem também em faixas de até 859 px */
+@container ficha (max-width: 859px) {
+  body[data-nex-nivel="sim"] .ficha-layout .zona--info .secao--dossie.secao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-nex-nivel="sim"] .zona--info .identificacao__ferramentas {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  body[data-nex-nivel="sim"] .zona--info .identificacao__ferramentas .botao {
+    width: auto;
+    padding: 0 var(--e3);
+  }
+}
+
+/* ---- Coluna A: vitais com −/+ de 32 px e "PE no turno" com Novo turno ao lado (P-15) ---- */
+@media (min-width: 1024px) {
+  .vital__botao {
+    width: 32px;
+    height: 32px;
+  }
+
+  .vital__botoes {
+    justify-content: flex-end;
+  }
+
+  .vital--pe {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "topo  botoes"
+      "barra barra"
+      "turno novo";
+  }
+
+  .vital--pe .vital__turno {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--e2);
+    cursor: default;
+  }
+
+  .vital__turno-curto {
+    display: none;
+  }
+
+  .vital__turno-longo {
+    display: inline;
+  }
+
+  .vital__novo-turno {
+    grid-area: novo;
+    display: inline-flex;
+    justify-self: end;
+    height: 28px;
+  }
+
+  /* Morrendo: estado e contador no PV, no lugar da barra (A.5) */
+  .vital__morrendo {
+    grid-area: barra;
+    display: flex;
+    align-items: center;
+    gap: var(--e1-5);
+    margin: 0;
+    font: 600 var(--t-rotulo) / 1.2 var(--fonte-mono);
+    letter-spacing: var(--tr-rotulo);
+    text-transform: uppercase;
+    color: var(--erro);
+  }
+
+  .vital__morrendo .icone-ui {
+    width: 14px;
+    height: 14px;
+  }
+
+  .vital__morrendo[hidden] {
+    display: none;
+  }
+
+  .vital[data-morrendo="sim"] .vital__barra {
+    display: none;
+  }
+}
+
+/* ---- Coluna A: testes rápidos sem sobrepor o bônus e a fórmula (P-14) ---- */
+@media (min-width: 1024px) {
+  .zona--esq .teste__ir {
+    grid-template-areas:
+      "nome  bonus"
+      "dados dados";
+    column-gap: var(--e2);
+  }
+
+  .zona--esq .teste__bonus {
+    justify-self: end;
+  }
+}
+
+/* ---- Coluna B: Perícias com busca, filtros e Editar presos no topo da zona (--z-preso-local); linhas de 36 px ---- */
+@media (min-width: 1024px) {
+  .zona--per > .secao--pericias {
+    padding-top: 0;
+  }
+
+  .zona--per .secao--pericias > .secao__cabecalho,
+  .zona--per .secao--pericias > .pericias__ferramentas {
+    position: sticky;
+    z-index: var(--z-preso-local);
+    background: var(--tinta-superficie);
+  }
+
+  .zona--per .secao--pericias > .secao__cabecalho {
+    top: 0;
+    align-items: center;
+    height: var(--e8);
+    margin: 0;
+    padding-top: var(--e1);
+  }
+
+  .zona--per .secao--pericias > .pericias__ferramentas {
+    top: var(--e8);
+    margin-top: 0;
+    padding-bottom: var(--e1-5);
+  }
+
+  /* O cabeçalho da tabela fica fora da tela (só leitor de tela) e não é uma camada presa */
+  .zona--per .tabela-pericias thead th {
+    position: static;
+  }
+
+  .zona--per .pericias__ferramentas .busca input,
+  .zona--per .pericias__ferramentas .caixa,
+  .zona--per .pericias__ferramentas .legenda-ic > summary {
+    height: 32px;
+  }
+
+  .zona--per .secao--pericias[data-modo] .pericia {
+    min-height: 36px;
+  }
+
+  /* A janela de Perícias não precisa de mais altura presa: nome, busca e filtros cabem em duas linhas baixas */
+  .zona--per .secao__titulo {
+    margin-bottom: 0;
+    font-size: var(--t-medio);
+  }
+
+  /* Hover: a linha realça e o botão de rolar vai para o acento (nada novo só por hover: o botão já existe sem hover) */
+  .zona--per .pericia:hover,
+  .zona--esq .teste:hover {
+    background: var(--estado-hover);
+  }
+}
+
+@media (hover: hover) {
+  .zona--per .pericia:hover .botao-rolagem,
+  .zona--per .pericia:hover [data-rolar-pericia] {
+    color: var(--acento);
+    border-color: var(--acento-linha);
+  }
+}
+
+/* Abas que não cabem na coluna B (1024–1279): ficam mais justas */
+@container (max-width: 680px) {
+  .aba-pagina {
+    padding: 0 var(--e2);
+  }
+}
+
+/* ---- Rolagens como coluna D (≥ 1600): as opções empilham no espaço estreito ---- */
+@media (min-width: 1600px) {
+  .pagina-painel--rolagens .rolagens__opcoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina-painel--rolagens .rolagens__opcoes .botao-texto {
+    margin-top: 0;
+  }
+}
+
+/* ---- Central (C.2, C.6.1): herói em duas colunas, "Situação do arquivo" como rodapé de uma linha, aviso legal depois ---- */
+@media (min-width: 1024px) {
+  .central {
+    padding-top: var(--e8);
+    padding-bottom: var(--e6);
+  }
+
+  .central__heroi {
+    min-height: 0;
+    gap: var(--e8);
+  }
+
+  .central__selo,
+  .vista--central[data-vazia="sim"] .central__selo {
+    justify-self: end;
+    width: min(100%, 280px);
+  }
+
+  .central__grade {
+    grid-template-areas:
+      "continuar recentes"
+      "status    status";
+    gap: var(--e6) var(--e8);
+  }
+
+  .vista--central[data-vazia="sim"] .central__grade,
+  .central__grade:has(.central__bloco--recentes[hidden]) {
+    grid-template-areas:
+      "continuar"
+      "status";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .central__bloco--status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e2) var(--e4);
+    padding: var(--e3) var(--e4);
+  }
+
+  .central__bloco--status > .rotulo-bloco {
+    flex: none;
+    margin: 0;
+  }
+
+  .status-arquivo {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: var(--e1) var(--e4);
+  }
+
+  .status-arquivo__linha dt {
+    letter-spacing: 0.04em;
+  }
+
+  .status-arquivo__linha {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e2);
+  }
+
+  .status-arquivo__linha dd {
+    margin-top: 0;
+    font-size: var(--t-controle);
+  }
+
+  /* A linha cabe numa só: "Última atualização" já está em cada cartão (Atualizada ...) */
+  .status-arquivo__linha:nth-child(4) {
+    display: none;
+  }
+
+  .central__bloco--status > .aviso-neutro {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+
+  .central__status-acoes {
+    flex: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border-top: 0;
+  }
+}
+
+/* ---- Arquivo (C.2, C.6.2): cartões em 2 colunas (1024–1279) ou 3 (≥1280); ações sempre visíveis e rotuladas ---- */
+@media (min-width: 1024px) {
+  .arquivo__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Dívida da etapa 01: "ORIGEM · TRILHA" cabe numa linha (o texto a 12 px mede 118,8 px) */
+  .cartao-agente__detalhe {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+
+  .cartao-agente__detalhe dd {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* O rodapé deixa de ser uma caixa: a data fica com os detalhes e as ações ocupam uma linha só, na largura do cartão */
+  .cartao-agente__rodape {
+    display: contents;
+  }
+
+  .cartao-agente > .cartao-agente__rodape > .carimbo-tempo {
+    order: 5;
+    margin-top: calc(-1 * var(--e1));
+  }
+
+  .cartao-agente > .cartao-agente__rodape > .cartao-agente__acoes {
+    order: 6;
+  }
+
+  .cartao-agente__acoes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--e1-5);
+    margin-top: auto;
+    padding-top: var(--e3);
+    border-top: 1px solid var(--linha-1);
+    pointer-events: none;
+  }
+
+  /* "Abrir": o cartão inteiro já abre a ficha pelo link do nome; o rótulo só o torna visível e o clique passa para o link */
+  .cartao-agente__acoes::before {
+    content: "Abrir";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    font: 600 var(--t-controle) / 1 var(--fonte-ui);
+    color: var(--acento-texto, var(--papel));
+    background: var(--acento);
+    border-radius: var(--raio-2);
+  }
+
+  .cartao-agente__acoes .botao-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e1-5);
+    width: auto;
+    height: 32px;
+    padding: 0 var(--e2);
+    font: 500 var(--t-controle) / 1 var(--fonte-ui);
+    pointer-events: auto;
+  }
+
+  .cartao-agente__acoes .botao-icone::after {
+    content: attr(title);
+  }
+
+  .cartao-agente__acoes .botao-icone--perigo {
+    color: var(--erro);
+  }
+}
+
+@media (min-width: 1280px) {
+  .arquivo__grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- Dica de botão de ícone (B.9.14): no hover (ponteiro fino, 400 ms) e na hora no foco de teclado; nunca carrega informação que só ela tenha ---- */
+@media (min-width: 1024px) {
+  [data-dica]::after {
+    content: attr(data-dica);
+    position: absolute;
+    top: calc(100% + var(--e2));
+    right: 0;
+    z-index: var(--z-painel);
+    padding: var(--e1) var(--e2);
+    font: 500 var(--t-micro) / 1.3 var(--fonte-ui);
+    white-space: nowrap;
+    color: var(--papel);
+    background: var(--superficie-elevada);
+    border: 1px solid var(--linha-2);
+    border-radius: var(--raio-1);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  [data-dica]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  [data-dica]:hover::after {
+    visibility: visible;
+    pointer-events: auto;
+    animation: dica-entra var(--dur-1) var(--curva) var(--dur-dica) both;
+  }
+}
+
+@keyframes dica-entra {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---- Ficha sem classe (P-29): a chamada ocupa o lugar dos vitais ---- */
+@media (min-width: 1024px) {
+  .hud:has(#hud-sem-classe:not([hidden])) .hud__vitais,
+  .hud:has(#hud-sem-classe:not([hidden])) .hud__titulo {
+    display: none;
+  }
+
+  .hud {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #hud-sem-classe:not([hidden]) {
+    order: -1;
+    margin: 0 0 var(--e3);
+    padding: var(--e2-5) var(--e3-5);
+    font: 600 var(--t-corpo) / 1.3 var(--fonte-ui);
+    color: var(--papel);
+    background: var(--acento-suave);
+    border: 1px solid var(--acento-linha);
+    border-radius: var(--raio-2);
+  }
+}
+
+/* ---- Com toque (notebook com tela sensível): controles de 44 px em qualquer largura (B.8) ---- */
+@media (pointer: coarse) and (min-width: 1024px) {
+  .vital__botao,
+  .zona--info .identificacao__ferramentas .botao,
+  .vital__novo-turno {
+    height: 44px;
+  }
+
+  .vital__botao {
+    width: 44px;
+  }
+
+  .zona--per .pericias__ferramentas .busca input,
+  .zona--per .pericias__ferramentas .caixa,
+  .zona--per .pericias__ferramentas .legenda-ic > summary,
+  .zona--info .campo select,
+  .zona--info .secao--dossie .campo--jogador input {
+    height: 44px;
+  }
+
+  .zona--per .secao--pericias > .secao__cabecalho {
+    height: 44px;
+  }
+
+  .zona--per .secao--pericias > .pericias__ferramentas {
+    top: var(--altura-controle);
+  }
+
+  .zona--per .secao--pericias[data-modo] .pericia {
+    min-height: 44px;
+  }
+
+  .cartao-agente__acoes::before,
+  .cartao-agente__acoes .botao-icone {
+    height: 44px;
+  }
+}
+
+/* Faixa de abas que rola: sombra de continuação de 16 px no lado do conteúdo escondido (B.9.10) */
+@media (min-width: 1024px) {
+  .abas-paginas[data-rola] {
+    -webkit-mask-image: linear-gradient(to right, var(--cor-sombra) calc(100% - var(--e4)), transparent);
+    mask-image: linear-gradient(to right, var(--cor-sombra) calc(100% - var(--e4)), transparent);
   }
 }

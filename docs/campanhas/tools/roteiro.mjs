@@ -162,6 +162,14 @@ async function foto(pagina, nome, opcoes) {
   await pagina.screenshot(Object.assign({ path: path.join(SAIDA, nome + '-' + SUFIXO + '-' + ROTULO_VP + '.jpg'), type: 'jpeg', quality: 80 }, opcoes || {}));
 }
 
+/** Só a seção Fichas da campanha (no computador a página rola por dentro e a captura inteira não chega aos cartões). */
+async function fotoFichas(pagina, nome) {
+  const secao = pagina.locator('#campanha-fichas');
+  await secao.scrollIntoViewIfNeeded();
+  await pagina.waitForTimeout(350);
+  await secao.screenshot({ path: path.join(SAIDA, nome + '-' + SUFIXO + '-' + ROTULO_VP + '.jpg'), type: 'jpeg', quality: 80 });
+}
+
 async function semRolagemHorizontal(pagina) {
   return pagina.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1 && document.body.scrollWidth <= window.innerWidth + 1);
 }
@@ -256,6 +264,7 @@ try {
   conferir('o retrato da biografia aparece no cartão', await cartaoMarina.locator('img.retrato-mini').count() === 1);
   conferir('a ficha própria que existe aqui abre editável (#/ficha/…)', (await cartaoMarina.locator('a.cartao-agente__link').getAttribute('href')).startsWith('#/ficha/'));
   await foto(marina, '07-campanha-jogadora-com-ficha', { fullPage: true });
+  await fotoFichas(marina, '07-campanha-jogadora-com-ficha-fichas');
   // "Já está na campanha"
   await marina.locator('#campanha-acoes').getByRole('button', { name: 'Adicionar ficha' }).click();
   await marina.waitForSelector('#campanha-ficha-lista:not([hidden]) button');
@@ -335,6 +344,7 @@ try {
   const nomesMestre = await rafa.locator('#campanha-grade li .cartao-agente__link').allInnerTexts();
   conferir('o mestre vê as duas fichas em ordem alfabética', nomesMestre.join('|') === 'Marcos Valente|Rafael Moura', nomesMestre.join('|'));
   await foto(rafa, '10-campanha-mestre-duas-fichas', { fullPage: true });
+  await fotoFichas(rafa, '10-campanha-mestre-duas-fichas-fichas');
   // liga a chave
   await rafa.getByLabel('Jogadores veem as fichas uns dos outros').check();
   await rafa.waitForFunction(() => document.querySelector('#campanha-visibilidade input').checked && !document.querySelector('#campanha-visibilidade input').disabled);
@@ -344,6 +354,7 @@ try {
   const visDante = await dante.locator('#campanha-visibilidade').innerText();
   conferir('o jogador lê "estão visíveis"', /estão visíveis/.test(visDante), visDante);
   await foto(dante, '11-campanha-jogador-chave-ligada', { fullPage: true });
+  await fotoFichas(dante, '11-campanha-jogador-chave-ligada-fichas');
   const cartaoDeMarina = dante.locator('#campanha-grade li', { hasText: 'Rafael Moura' });
   conferir('o cartão de outra pessoa não tem "Tirar da campanha" para o jogador',
     await cartaoDeMarina.getByRole('button', { name: /Tirar/ }).count() === 0 && await dante.locator('#campanha-grade li', { hasText: 'Marcos Valente' }).getByRole('button', { name: /Tirar/ }).count() === 1);

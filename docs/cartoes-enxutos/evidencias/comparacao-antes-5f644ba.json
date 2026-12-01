@@ -1,0 +1,169 @@
+{
+ "baseline": "/tmp/claude-0/-home-user-fichas-op/38045551-938e-54fc-88fd-ef6e453d6a56/scratchpad/cap-antes",
+ "etapa": "/tmp/claude-0/-home-user-fichas-op/38045551-938e-54fc-88fd-ef6e453d6a56/scratchpad/cap-depois",
+ "tolerancias": {
+  "posicaoPx": 4,
+  "tamanhoPx": 8
+ },
+ "capturasComuns": 42,
+ "soNaBaseline": [],
+ "soNaEtapa": [],
+ "campoAusenteEmUmLado": {},
+ "totalDiferencas": 22,
+ "resumo": {
+  "cls": {
+   "diferencas": 3,
+   "telas": 3
+  },
+  "alvos.menor44": {
+   "diferencas": 12,
+   "telas": 12
+  },
+  "lcpMs mediana": {
+   "diferencas": 5,
+   "telas": 5
+  },
+  "total": {
+   "diferencas": 1,
+   "telas": 1
+  },
+  "aprovados": {
+   "diferencas": 1,
+   "telas": 1
+  }
+ },
+ "diferencas": [
+  {
+   "chave": "arquivo@768x1024/escuro",
+   "campo": "cls",
+   "antes": 0.025,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@768x1024/claro",
+   "campo": "cls",
+   "antes": 0.025,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@768x1024/contraste",
+   "campo": "cls",
+   "antes": 0.025,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1024x768/escuro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1024x768/claro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1024x768/contraste",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1280x800/escuro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1280x800/claro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1280x800/contraste",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1440x900/escuro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1920x1080/escuro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1920x1080/claro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1920x1080/contraste",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "agregado@320x568",
+   "campo": "lcpMs mediana",
+   "antes": 164,
+   "depois": 272
+  },
+  {
+   "chave": "agregado@390x844",
+   "campo": "lcpMs mediana",
+   "antes": 228,
+   "depois": 392
+  },
+  {
+   "chave": "agregado@1280x800",
+   "campo": "lcpMs mediana",
+   "antes": 152,
+   "depois": 244
+  },
+  {
+   "chave": "agregado@1440x900",
+   "campo": "lcpMs mediana",
+   "antes": 156,
+   "depois": 232
+  },
+  {
+   "chave": "agregado@1920x1080",
+   "campo": "lcpMs mediana",
+   "antes": 220,
+   "depois": 336
+  },
+  {
+   "chave": "testes",
+   "campo": "total",
+   "antes": 668,
+   "depois": 678
+  },
+  {
+   "chave": "testes",
+   "campo": "aprovados",
+   "antes": 668,
+   "depois": 678
+  }
+ ]
+}

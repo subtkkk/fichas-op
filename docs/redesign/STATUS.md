@@ -15,4 +15,4 @@
 | 03 Desktop | APROVADA com dívidas (defeito 1 corrigido em 495f4b2) | 1 | redesign-etapa-03 | 653/653; 2/3/4 colunas; overflow e sobreposição 0 |
 | 04 Celular (04a + 04b, plano encurtado) | APROVADA com dívidas | 1 | redesign-etapa-04 (a24c759) | 653/653; cabeçalho ≤24,7%; 0 controles sob aviso; pager e dock fora |
 | 05 Acabamento (essencial de 05, 06 e 07) | APROVADA com 3 dívidas menores | 1 | redesign-etapa-05 (5266148) | axe sério 0; 1 H1 por tela; alvos <24 = 0; movimento reduzido; Desfazer em fila; 654/654 | — | — | |
-| 08 Final | em andamento | — | — | |
+| 08 Final | concluída (aguarda revisão final do diff) | 1 | — | dívidas maiores corrigidas; matriz fase0 306 capturas; 654/654; A.10 61/66 dentro da meta; Lighthouse rodou; relatório em RELATORIO-FINAL.md |

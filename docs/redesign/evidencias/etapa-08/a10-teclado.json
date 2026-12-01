@@ -1,0 +1,580 @@
+{
+ "meta": {
+  "geradoEm": "2026-12-01 03:39 UTC",
+  "base": "http://127.0.0.1:8765/",
+  "viewport": "1440x900",
+  "chromium": "158.0.8127.36"
+ },
+ "tab": {
+  "passos": [
+   {
+    "n": 1,
+    "el": "a.pular",
+    "rotulo": "Ir para o conteúdo",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": false
+   },
+   {
+    "n": 2,
+    "el": "a.marca",
+    "rotulo": "Dossiê Ordem Paranormal, ir para a C",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 3,
+    "el": "a.nav-global__item[data-rota=central]",
+    "rotulo": "Central",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 4,
+    "el": "a.nav-global__item[data-rota=arquivo]",
+    "rotulo": "Arquivo 4",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 5,
+    "el": "a#nav-ficha[data-rota=ficha]",
+    "rotulo": "Ficha Marcos Valente",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 6,
+    "el": "button#botao-ir-para[data-tecla=Ctrl K]",
+    "rotulo": "Ir para",
+    "contorno": "3px solid",
+    "sombra": true,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 7,
+    "el": "button#botao-aparencia",
+    "rotulo": "Aparência",
+    "contorno": "3px solid",
+    "sombra": true,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 8,
+    "el": "button#botao-sobre",
+    "rotulo": "Sobre",
+    "contorno": "3px solid",
+    "sombra": true,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 9,
+    "el": "a.pular[data-pular=vitais]",
+    "rotulo": "Ir para os vitais",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": false
+   },
+   {
+    "n": 10,
+    "el": "a.pular[data-pular=pericias]",
+    "rotulo": "Ir para as perícias",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": false
+   },
+   {
+    "n": 11,
+    "el": "a.pular[data-pular=abas]",
+    "rotulo": "Ir para as páginas",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": false
+   },
+   {
+    "n": 12,
+    "el": "a.pular[data-pular=pagina]",
+    "rotulo": "Ir para a página aberta",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": false
+   },
+   {
+    "n": 13,
+    "el": "button#botao-regras-opcionais",
+    "rotulo": "Regras opcionais",
+    "contorno": "3px solid",
+    "sombra": true,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 14,
+    "el": "button#botao-verificacoes",
+    "rotulo": "Verificações (2)",
+    "contorno": "3px solid",
+    "sombra": true,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 15,
+    "el": "button#botao-acoes-ficha",
+    "rotulo": "Ações da ficha",
+    "contorno": "3px solid",
+    "sombra": true,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 16,
+    "el": "input#campo-nome[data-campo=identificacao.nome]",
+    "rotulo": "Nome do agente",
+    "contorno": "3px solid",
+    "sombra": true,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 17,
+    "el": "input#campo-jogador[data-campo=identificacao.joga]",
+    "rotulo": "Quem joga",
+    "contorno": "3px solid",
+    "sombra": true,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 18,
+    "el": "button.seletor",
+    "rotulo": "Origem: Caçador de Recompensas",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 19,
+    "el": "button.seletor",
+    "rotulo": "Classe: Combatente",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 20,
+    "el": "button.seletor",
+    "rotulo": "Trilha: Tropa de Choque",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 21,
+    "el": "button.seletor",
+    "rotulo": "NEX: 40%",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 22,
+    "el": "button#botao-editar-atributos[data-dica=Editar atributos]",
+    "rotulo": "Editar atributos 1",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 23,
+    "el": "button.atributo__rolar[data-rolar-atributo=agi]",
+    "rotulo": "Rolar teste de Agilidade",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 24,
+    "el": "button.atributo__rolar[data-rolar-atributo=for]",
+    "rotulo": "Rolar teste de Força",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 25,
+    "el": "button.atributo__rolar[data-rolar-atributo=int]",
+    "rotulo": "Rolar teste de Intelecto",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 26,
+    "el": "button.atributo__rolar[data-rolar-atributo=pre]",
+    "rotulo": "Rolar teste de Presença",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 27,
+    "el": "button.atributo__rolar[data-rolar-atributo=vig]",
+    "rotulo": "Rolar teste de Vigor",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 28,
+    "el": "button.vital__topo[data-abrir-vital=pv]",
+    "rotulo": "PV 31/72, ajustar (baixo)",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 29,
+    "el": "button.vital__botao[data-passo=-1]",
+    "rotulo": "Diminuir 1 PV",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 30,
+    "el": "button.vital__botao[data-passo=1]",
+    "rotulo": "Aumentar 1 PV",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 31,
+    "el": "button.vital__topo[data-abrir-vital=pe]",
+    "rotulo": "PE 9/24, ajustar (baixo)",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 32,
+    "el": "button.botao.botao--pequeno[data-acao=novo-turno]",
+    "rotulo": "Novo turno",
+    "contorno": "3px solid",
+    "sombra": true,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 33,
+    "el": "button.vital__botao[data-passo=-1]",
+    "rotulo": "Diminuir 1 PE",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 34,
+    "el": "button.vital__botao[data-passo=1]",
+    "rotulo": "Aumentar 1 PE",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 35,
+    "el": "button.vital__topo[data-abrir-vital=san]",
+    "rotulo": "SAN 22/33, ajustar",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 36,
+    "el": "button.vital__botao[data-passo=-1]",
+    "rotulo": "Diminuir 1 de Sanidade",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 37,
+    "el": "button.vital__botao[data-passo=1]",
+    "rotulo": "Aumentar 1 de Sanidade",
+    "contorno": "3px solid",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 38,
+    "el": "button.derivado__abrir[data-abrir-defesa=defesa]",
+    "rotulo": "Defesa, ver o cálculo: 22cond.",
+    "contorno": "3px none",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 39,
+    "el": "button.derivado__abrir[data-abrir-defesa=esquiva]",
+    "rotulo": "Esquiva, ver o cálculo: —",
+    "contorno": "3px none",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   },
+   {
+    "n": 40,
+    "el": "button.derivado__abrir[data-abrir-defesa=bloqueio]",
+    "rotulo": "Bloqueio, ver o cálculo: −10",
+    "contorno": "3px none",
+    "sombra": false,
+    "focoVisivel": true,
+    "naTela": true
+   }
+  ],
+  "total": 40,
+  "comFocoVisivel": 40,
+  "semFocoVisivel": [],
+  "foraDaTela": [
+   {
+    "n": 1,
+    "el": "a.pular"
+   },
+   {
+    "n": 9,
+    "el": "a.pular[data-pular=vitais]"
+   },
+   {
+    "n": 10,
+    "el": "a.pular[data-pular=pericias]"
+   },
+   {
+    "n": 11,
+    "el": "a.pular[data-pular=abas]"
+   },
+   {
+    "n": 12,
+    "el": "a.pular[data-pular=pagina]"
+   }
+  ]
+ },
+ "dialogo": {
+  "gatilho": "#botao-sobre",
+  "abriuComEnter": true,
+  "dialogo": "dialogo-sobre",
+  "focoDentroAoAbrir": true,
+  "fechouComEsc": true,
+  "focoVoltouAoGatilho": true
+ },
+ "teclas": [
+  {
+   "tecla": "1",
+   "antes": "combate",
+   "depois": "combate",
+   "dialogoAberto": null,
+   "mudouPagina": false,
+   "abriuDialogo": false,
+   "efeito": "só moveu o foco para button",
+   "semEfeito": false
+  },
+  {
+   "tecla": "2",
+   "antes": "combate",
+   "depois": "combate",
+   "dialogoAberto": null,
+   "mudouPagina": false,
+   "abriuDialogo": false,
+   "efeito": "só moveu o foco para #busca-pericias",
+   "semEfeito": false
+  },
+  {
+   "tecla": "3",
+   "antes": "combate",
+   "depois": "combate",
+   "dialogoAberto": null,
+   "mudouPagina": false,
+   "abriuDialogo": false,
+   "efeito": "só moveu o foco para #titulo-cena",
+   "semEfeito": false
+  },
+  {
+   "tecla": "4",
+   "antes": "combate",
+   "depois": "habilidades",
+   "dialogoAberto": null,
+   "mudouPagina": true,
+   "abriuDialogo": false,
+   "efeito": "página combate → habilidades",
+   "semEfeito": false
+  },
+  {
+   "tecla": "5",
+   "antes": "combate",
+   "depois": "rituais",
+   "dialogoAberto": null,
+   "mudouPagina": true,
+   "abriuDialogo": false,
+   "efeito": "página combate → rituais",
+   "semEfeito": false
+  },
+  {
+   "tecla": "6",
+   "antes": "combate",
+   "depois": "inventario",
+   "dialogoAberto": null,
+   "mudouPagina": true,
+   "abriuDialogo": false,
+   "efeito": "página combate → inventario",
+   "semEfeito": false
+  },
+  {
+   "tecla": "7",
+   "antes": "combate",
+   "depois": "biografia",
+   "dialogoAberto": null,
+   "mudouPagina": true,
+   "abriuDialogo": false,
+   "efeito": "página combate → biografia",
+   "semEfeito": false
+  },
+  {
+   "tecla": "8",
+   "antes": "combate",
+   "depois": "agente",
+   "dialogoAberto": null,
+   "mudouPagina": true,
+   "abriuDialogo": false,
+   "efeito": "página combate → agente",
+   "semEfeito": false
+  },
+  {
+   "tecla": "9",
+   "antes": "combate",
+   "depois": "rolagens",
+   "dialogoAberto": null,
+   "mudouPagina": true,
+   "abriuDialogo": false,
+   "efeito": "página combate → rolagens",
+   "semEfeito": false
+  },
+  {
+   "tecla": "[",
+   "antes": "habilidades",
+   "depois": "combate",
+   "dialogoAberto": null,
+   "mudouPagina": true,
+   "abriuDialogo": false,
+   "efeito": "página habilidades → combate",
+   "semEfeito": false
+  },
+  {
+   "tecla": "]",
+   "antes": "habilidades",
+   "depois": "rituais",
+   "dialogoAberto": null,
+   "mudouPagina": true,
+   "abriuDialogo": false,
+   "efeito": "página habilidades → rituais",
+   "semEfeito": false
+  },
+  {
+   "tecla": "?",
+   "antes": "combate",
+   "depois": "combate",
+   "dialogoAberto": "dialogo-ajuda",
+   "mudouPagina": false,
+   "abriuDialogo": true,
+   "efeito": "abriu diálogo dialogo-ajuda (\"Ajuda de teclado\")",
+   "semEfeito": false
+  },
+  {
+   "tecla": "/",
+   "antes": "combate",
+   "depois": "combate",
+   "dialogoAberto": "dialogo-paginas",
+   "mudouPagina": false,
+   "abriuDialogo": true,
+   "efeito": "abriu diálogo dialogo-paginas (\"Ir para\")",
+   "semEfeito": false
+  },
+  {
+   "tecla": "Control+k",
+   "antes": "combate",
+   "depois": "combate",
+   "dialogoAberto": "dialogo-paginas",
+   "mudouPagina": false,
+   "abriuDialogo": true,
+   "efeito": "abriu diálogo dialogo-paginas (\"Ir para\")",
+   "semEfeito": false
+  },
+  {
+   "tecla": "Control+k (foco em #campo-nome)",
+   "antes": "combate",
+   "depois": "combate",
+   "dialogoAberto": "dialogo-paginas",
+   "mudouPagina": false,
+   "abriuDialogo": true,
+   "efeito": "abriu diálogo dialogo-paginas",
+   "semEfeito": false
+  }
+ ],
+ "resumo": {
+  "tabComFocoVisivel": "40/40",
+  "tabSemFocoVisivel": 0,
+  "dialogoOk": true,
+  "teclasSemEfeito": [],
+  "teclasComEfeito": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "[",
+   "]",
+   "?",
+   "/",
+   "Control+k",
+   "Control+k (foco em #campo-nome)"
+  ]
+ }
+}

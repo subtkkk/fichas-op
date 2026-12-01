@@ -1,0 +1,10 @@
+Literais fora dos blocos de tokens: ../../../css/style.css (18338 linhas)
+categoria | fora | exceções (motivo) | em tokens | arquivo inteiro
+espaco | 0 | 0 {} | 0 | 0
+fonte | 0 | 0 {} | 4 | 4
+raio | 0 | 1 {"organica":1} | 0 | 1
+sombra | 0 | 12 {"fio":12} | 0 | 12
+camada | 0 | 0 {} | 0 | 0
+duracao | 0 | 0 {} | 0 | 0
+cor | 0 | 0 {} | 265 | 265
+

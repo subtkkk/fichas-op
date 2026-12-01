@@ -345,6 +345,13 @@ Glossário recolhido logo depois da capa: o título em rótulo mono com uma seta
 ### Capa do dossiê (signature)
 A identificação do agente: faixa com carimbo, código de registro, indicador do tema da ficha (botão que abre a Aparência, onde o tema é escolhido). Compartilhar, exportar e imprimir moram em Ações da ficha. Depois, o monograma no selo e o nome em serifa grande. É a única tela onde o carimbo aparece.
 
+### Dica de botão de ícone, títulos e alvos (etapa 05)
+- **Dica** (`data-dica`, só no computador, ponteiro fino): aparece à esquerda do botão (nunca sobre o selo dos atributos), 400 ms depois do hover e na hora no foco por teclado; fica enquanto o ponteiro estiver sobre o botão ou sobre ela; Esc a esconde sem mover o foco (`data-dica-oculta`, volta ao sair e entrar de novo). Repete o nome acessível, por isso nenhuma informação mora só nela.
+- **Títulos:** um só `<h1>` por tela (Central, Arquivo, nome do agente na ficha, este escondido visualmente), os blocos em `<h2>` e os subblocos em `<h3>`, sem pular nível.
+- **Nome acessível** começa pelo texto visível (ex.: "PV 31 /72, ajustar"; "AGI, atributo de Acrobacia…"); o monograma do agente é desenhado por CSS e fica fora do texto visível.
+- **Alvos:** o rótulo de uma caixa de marcação, os links em seta e a carga do inventário têm no mínimo 24 px de altura (WCAG 2.5.8); no toque, 44 px onde a spec pede.
+- **Fechar no fundo:** `abrirDialogo` fecha o diálogo com um toque no fundo (o gesto começa e termina fora da caixa); `data-fundo="manter"` desliga (Conta, com senha).
+
 ### Cortes (breakpoints)
 Variáveis CSS não entram em `@media`: os cortes são constantes documentadas, repetidas em um só lugar no JS (`LARGURA_COMPUTADOR` em `js/ui-paginas.js`; `js/ui-seletor.js:24`). Alvo do redesign (as consultas atuais do CSS mudam nas etapas 02 a 05):
 
@@ -371,7 +378,7 @@ Variáveis CSS não entram em `@media`: os cortes são constantes documentadas, 
 
 **Camadas.** `--z-abaixo` −1 · `--z-elevado` 1 · `--z-preso-local` 10 (sticky dentro de zona) · `--z-cabecalho` 30 (faixa de vitais, trilho) · `--z-barra` 40 · `--z-faixa` 50 · `--z-aviso` 70 · `--z-painel` 90 (painel de lista, balões). Diálogos de `showModal()` ficam na camada superior do navegador e não usam z-index.
 
-**Movimento.** `--dur-1` 120ms (cor, borda, fundo, foco) · `--dur-2` 200ms (entradas pequenas, troca de aba) · `--dur-3` 280ms (gaveta e janela entrando, barras de medida, resultado de rolagem; teto de 300ms) · `--dur-saida` 160ms (saídas) · `--dur-4` 600ms (só troca de tema e da luz da atmosfera) · `--dur-atmosfera` (1,1 a 2,6s: fundos animados e destaques longos). Curvas: `--curva` (estados), `--curva-saida` (entradas), `--curva-recolher` (saídas). Só `transform` e `opacity` se movem. `--dur-corte` (1ms) e `--dur-zero` servem ao corte de movimento reduzido.
+**Movimento.** `--dur-1` 120ms (cor, borda, fundo, foco) · `--dur-2` 200ms (entradas pequenas, troca de aba) · `--dur-3` 280ms (gaveta e janela entrando, barras de medida, resultado de rolagem; teto de 300ms) · `--dur-saida` 160ms (saídas) · `--dur-4` 600ms (só troca de tema e da luz da atmosfera) · `--dur-atmosfera` (1,1 a 2,6s: fundos animados e destaques longos). Curvas: `--curva` (estados), `--curva-saida` (entradas), `--curva-recolher` (saídas). Só `transform` e `opacity` se movem. `--dur-corte` (1ms) e `--dur-zero` servem ao corte de movimento reduzido. **Movimento reduzido** (`prefers-reduced-motion` ou `data-movimento="nao"`): nada se desloca nem escala; troca de aba, tela, gaveta, janela, aviso e resultado de rolagem fazem só um fade de `--dur-1` (`reducao-fade`), os enfeites (carimbo, pulso, giro) não rodam, a atmosfera fica parada e a `view-transition` é desligada.
 
 **Estados.** `--superficie-elevada` (gaveta, janela, menu, cartão interno), `--estado-selecionado` (acento 14%), `--estado-hover` (texto 6%), `--estado-pressionado` (texto 10%), `--opacidade-desabilitado` 0.45 (só controles).
 

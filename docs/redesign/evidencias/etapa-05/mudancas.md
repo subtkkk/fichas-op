@@ -1,0 +1,11 @@
+# Mudanças · etapa 05
+- `js/ui.js`: fila de Desfazer (cada aviso desfaz a própria remoção, posição pelo primeiro seguinte ainda na lista); nome acessível do atributo da perícia começa pela sigla.
+- `js/ui-aparencia.js`: `abrirDialogo` fecha no fundo (`data-fundo="manter"` desliga).
+- `js/ui-app.js`: Esc dispensa a dica (`data-dica-oculta`); rótulo "Rolagens <total>, último resultado".
+- `js/ui-dossie.js`: nomes acessíveis do vital, do tema e do trilho do agente; monograma por `data-mono`; H1 da ficha = nome do agente.
+- `js/ui-itens.js`: cabeçalho do item "<texto visível>, abrir|concluir" (sai "Recolher").
+- `js/tests-etapa10.js`: teste novo de Desfazer (total 654); expectativa do rótulo da sigla; "um único H1" conta o da tela à vista.
+- `index.html`: H1 por tela (Central, Arquivo, ficha), H3 → H2 nos blocos da Central e na lista do Arquivo, rótulo da marca, espaço entre nome e subtítulo do trilho, `data-fundo` na Conta, Ajuda de teclado (9 e Esc).
+- `css/style.css`: movimento reduzido por fade de `--dur-1` (dois blocos, sistema e `data-movimento="nao"`); dica à esquerda e oculta por Esc; alvos de 24 px (`.caixa`, `.link-seta`, `.inv-carga`); status em uma linha; Fechar das gavetas Ações e Rolagens; `.trilho__agente-mono::before`.
+- `DESIGN.md`, `DECISOES.md`, `DIVIDAS.md`; ferramenta `capturar.mjs` (regra axe experimental ligada, todos os nós do axe, medidor de alvos como a auditoria).
+- Dívidas da 04 tratadas: 1 (Desfazer), 2 (fundo), 4 (status), 5 (Fechar); a 3 fica para a 08.

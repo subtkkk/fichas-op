@@ -35,3 +35,8 @@
 | Etapa 04 (2, 4, 5) | Descansar/Regras sem fechar pelo fundo; status sempre em 2 linhas; Fechar das gavetas Ações e Rolagens desalinhado | menor | `js/ui-condicoes.js:719`, `css/style.css:17885`, gavetas | Etapa 05. |
 | Etapa 04 (3) | Linha de identidade em 320 px corta nome e classe | menor | linha de identidade | Etapa 08. |
 | Etapa 04 (6) | Nome de item quebrando no meio da palavra em 320 px ("medici/na") | menor | inventário | Etapa 08. |
+| Etapa 05 (1) | Dica do lápis de Perícias cobre 10 px do selo COND. em 1280 (dispensável por Esc) | menor | `css/style.css` `[data-dica]::after`, `.selo-cond` | Etapa 08: afastar o selo ou encurtar a dica. |
+| Etapa 05 (2) | Alvos < 44 px no computador (117 por tela em 1280/1440) ficam como estão; a meta da etapa era 24 | menor | vários | Etapa 08 (A.4: 44 só no toque). |
+| Etapa 05 (3) | Fora do escopo: unificar todas as duplicatas de B.10, página de amostra de componentes, INP | menor | B.10 | Etapa 08 ou depois. |
+| Etapa 05 (4) | `web-design-guidelines` não está disponível neste ambiente; a conferência foi feita com axe, `auditarTitulos` e as medições | menor | ambiente | Revisor ou etapa 08. |
+| Etapa 05 (5) | 15 capturas do conjunto não abrem (Sobre, Aparência, Conta no celular: o gatilho só existe no Ir para) | menor | `capturar.mjs` | Já era assim na 04; a etapa 08 troca o gatilho por Ir para. |

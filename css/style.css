@@ -13879,6 +13879,20 @@ body {
   }
 }
 
+/* Coluna A estreita (< 360 px de seção): os testes rápidos em uma coluna, para o nome ficar inteiro */
+@media (min-width: 1024px) {
+  .zona--esq .secao--testes {
+    container-type: inline-size;
+    container-name: testes;
+  }
+
+  @container testes (max-width: 359px) {
+    .zona--esq .grade-testes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
 /* Testes rápidos na coluna da esquerda: gaps menores para o nome ("Vontade") e "2d20 maior" caberem inteiros */
 @media (min-width: 1024px) {
   .zona--esq .teste__ir {
@@ -16752,10 +16766,11 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
   }
 }
 
-/* Faixa estreita (1280 a ~1366): as ferramentas descem para uma terceira linha, em fileira */
+/* Faixa do agente estreita (contêiner até 859 px, de 1024 a ~1440 e em 1920): as ferramentas descem para uma terceira linha, em fileira,
+   e origem, classe e trilha ficam com a largura toda, sem reticências (P-14); vale também com a regra NEX e Experiência */
 /* Só no desktop (≥1024): no celular e no tablet o contêiner ficha também existe e estas regras não valem */
 @media (min-width: 1024px) {
-  @container ficha (max-width: 789px) {
+  @container ficha (max-width: 859px) {
     .ficha-layout .zona--info .secao--dossie.secao {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -16768,25 +16783,6 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
     }
 
     .zona--info .identificacao__ferramentas .botao {
-      width: auto;
-      padding: 0 var(--e3);
-    }
-  }
-
-  /* Com a regra NEX e Experiência, Nível e NEX lado a lado pedem mais largura: as ferramentas descem também em faixas de até 859 px */
-  @container ficha (max-width: 859px) {
-    body[data-nex-nivel="sim"] .ficha-layout .zona--info .secao--dossie.secao {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    body[data-nex-nivel="sim"] .zona--info .identificacao__ferramentas {
-      grid-column: 1;
-      grid-row: 2;
-      flex-direction: row;
-      justify-content: flex-end;
-    }
-
-    body[data-nex-nivel="sim"] .zona--info .identificacao__ferramentas .botao {
       width: auto;
       padding: 0 var(--e3);
     }

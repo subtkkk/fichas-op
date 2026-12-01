@@ -18,3 +18,9 @@
 | Etapa 02 (8) | Busca do Ir para casa no meio da palavra ("vida" → Furtividade) | menor | `js/ui-paginas.js` `pontuar` | Etapa 08. |
 | Etapa 02 (9) | Alvos < 44 px +2/+3 em 30 telas do desktop; itens do menu com 36 px | menor | menu Ações, desktop | Etapas 05 e 07. |
 | Etapa 02 (10) | Raras 18–20 (Conta, Admin, Salvar uma cópia) não verificáveis sem Worker | menor | ambiente | Etapa 08 (dívida de ambiente). |
+| Etapa 03 (2) | Faixa do agente corta origem/trilha com reticências a 1440 | maior | `css/style.css` faixa do agente | Etapa 08. |
+| Etapa 03 (5) | Nomes dos testes com reticências na coluna A (1024, 1280, 1600) | maior | `css/style.css:16581`, `:16873` | Etapa 08: cartões de teste em uma coluna quando a coluna A < 360 px ou nome quebrando. |
+| Etapa 03 (3) | Conteúdo livre com toque a 1024×768 = 54,9% (< 55%) | maior | faixa do agente com toque | Etapa 08. |
+| Etapa 03 (4) | Dica de botão de ícone sem Esc e cobrindo conteúdo (WCAG 1.4.13) | maior | `css/style.css:17152` | Etapa 05 (acabamento). |
+| Etapa 03 (6, 7, 9, 10, 11) | Arquivo a 1024 em 2 linhas; "Abrir" do cartão como `::before`; Último resultado com reticências na coluna D; status longe da ficha a 2560; NEX −/+ só com a regra NEX e Experiência | menor | vários | Etapa 08. |
+| Etapa 03 (8) | Ação do aviso com 36 px no toque | menor | `css/style.css:16457` | Etapa 04 (celular). |

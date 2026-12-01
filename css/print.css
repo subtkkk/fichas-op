@@ -1759,3 +1759,27 @@ html[data-diario-impressao="sim"] .bio__diario {
   background: none;
   border: 0;
 }
+
+/* Cartões que abrem e fecham na tela (Origem, Classe, Trilha e rituais): no papel saem abertos e sem o cabeçalho de botão */
+.identidade__alternar {
+  display: contents;
+}
+
+.identidade__seta,
+.identidade__resumo-nome,
+.identidade__resumo-linha,
+.ritual__topo {
+  display: none;
+}
+
+.ritual__corpo {
+  display: contents;
+}
+
+.identidade__conteudo[hidden] {
+  display: flex !important;
+}
+
+.ritual__corpo[hidden] {
+  display: contents !important;
+}

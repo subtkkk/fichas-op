@@ -586,7 +586,17 @@ window.OP = window.OP || {};
         } finally {
           OP.state.definirSomenteLeitura(false);
         }
-      }, esperado: 'true|true|identificacao.nome' }
+      }, esperado: 'true|true|identificacao.nome' },
+      { nome: 'Páginas: a ordem dos atalhos 1–9 é Agente, Resumo, Perícias, Habilidades, Rituais, Inventário, Combate, Biografia, Rolagens', obtido: function () {
+        return OP.uiPaginas.paginas.map(function (p) { return p.id; }).join(',');
+      }, esperado: 'agente,resumo,pericias,habilidades,rituais,inventario,combate,biografia,rolagens' },
+      { nome: 'Cartões de Origem, Classe, Trilha e rituais: abrem e fecham pelo botão com aria-expanded e aria-controls', obtido: function () {
+        const botoes = Array.prototype.slice.call(document.querySelectorAll('[data-alternar-identidade], [data-alternar-ritual]'));
+        return botoes.length >= 3 && botoes.every(function (b) {
+          const alvo = document.getElementById(b.getAttribute('aria-controls'));
+          return b.tagName === 'BUTTON' && b.hasAttribute('aria-expanded') && alvo && alvo.hidden === (b.getAttribute('aria-expanded') === 'false');
+        });
+      }, esperado: true }
     ];
   }
 

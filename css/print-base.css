@@ -2959,6 +2959,7 @@ body {
 /* Campos empilhados (fora de uma .campos-linha): sem a base de largura do ataque */
 .habilidade__detalhes > .ataque__campo,
 .ritual > .ataque__campo,
+.ritual__corpo > .ataque__campo,
 .forma__corpo > .ataque__campo {
   flex: none;
 }

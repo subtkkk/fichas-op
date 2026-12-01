@@ -7,7 +7,7 @@
      1280–1599 três (Resumo | Perícias | abas sem Perícias); a partir de 1600 quatro
      (Rolagens vira coluna e sai das abas).
    - Celular e tablet (≤ 1023 px; etapa 04): uma página por vez, trocada pela faixa de abas presa
-     (Resumo … Agente), por [ e ], pelas teclas 1–8 e, opcionalmente, deslizando. Rolagens (9) é
+     (Agente … Biografia), por [ e ], pelas teclas 1–8 e, opcionalmente, deslizando. Rolagens (9) é
      uma gaveta (o mesmo nó #pagina-rolagens, levado para #dialogo-rolagens enquanto está aberta).
      O Ir para fica na navegação inferior. Não há mais pager nem dock.
    - Ir para (etapa 02): diálogo #dialogo-paginas com busca. Reúne páginas, seções,
@@ -24,14 +24,14 @@ window.OP = window.OP || {};
 
   // Ordem do índice no celular. aba: aparece nas abas do computador.
   const PAGINAS = [
+    { id: 'agente', nome: 'Agente', nota: 'Identificação, origem, classe e recursos', aba: true },
     { id: 'resumo', nome: 'Resumo', nota: 'Atributos, vitais, defesa e testes', aba: false },
     { id: 'pericias', nome: 'Perícias', nota: 'Grau, bônus e rolagem de cada perícia', aba: false },
-    { id: 'combate', nome: 'Combate', nota: 'Condições, defesa e ataques', aba: true },
     { id: 'habilidades', nome: 'Habilidades', nota: 'Habilidades e poderes', aba: true },
     { id: 'rituais', nome: 'Rituais', nota: 'Rituais, formas e custos', aba: true },
     { id: 'inventario', nome: 'Inventário', nota: 'Itens, carga e patente', aba: true },
+    { id: 'combate', nome: 'Combate', nota: 'Condições, defesa e ataques', aba: true },
     { id: 'biografia', nome: 'Biografia', nota: 'Retrato, notas e diário', aba: true },
-    { id: 'agente', nome: 'Agente', nota: 'Identificação, origem, classe e recursos', aba: true },
     { id: 'rolagens', nome: 'Rolagens', nota: 'Dados, fórmulas e histórico', aba: true }
   ];
 
@@ -433,7 +433,7 @@ window.OP = window.OP || {};
     if (document.querySelector('dialog[open]')) return;
     let id = null;
     if (/^[1-9]$/.test(evento.key)) {
-      // A numeração é a do índice (1 Resumo … 9 Rolagens), igual no computador e no celular
+      // A numeração é a do índice (1 Agente … 9 Rolagens), igual no computador e no celular
       const pagina = PAGINAS[Number(evento.key) - 1];
       if (pagina && emComputador() && !temAba(pagina)) {
         // Página que é coluna (Resumo; Perícias a partir de 1280; Rolagens a partir de 1600): o foco vai para a coluna

@@ -16762,40 +16762,43 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
 }
 
 /* Faixa estreita (1280 a ~1366): as ferramentas descem para uma terceira linha, em fileira */
-@container ficha (max-width: 789px) {
-  .ficha-layout .zona--info .secao--dossie.secao {
-    grid-template-columns: minmax(0, 1fr);
+/* Só no desktop (≥1024): no celular e no tablet o contêiner ficha também existe e estas regras não valem */
+@media (min-width: 1024px) {
+  @container ficha (max-width: 789px) {
+    .ficha-layout .zona--info .secao--dossie.secao {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .zona--info .identificacao__ferramentas {
+      grid-column: 1;
+      grid-row: 2;
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+
+    .zona--info .identificacao__ferramentas .botao {
+      width: auto;
+      padding: 0 var(--e3);
+    }
   }
 
-  .zona--info .identificacao__ferramentas {
-    grid-column: 1;
-    grid-row: 2;
-    flex-direction: row;
-    justify-content: flex-end;
-  }
+  /* Com a regra NEX e Experiência, Nível e NEX lado a lado pedem mais largura: as ferramentas descem também em faixas de até 859 px */
+  @container ficha (max-width: 859px) {
+    body[data-nex-nivel="sim"] .ficha-layout .zona--info .secao--dossie.secao {
+      grid-template-columns: minmax(0, 1fr);
+    }
 
-  .zona--info .identificacao__ferramentas .botao {
-    width: auto;
-    padding: 0 var(--e3);
-  }
-}
+    body[data-nex-nivel="sim"] .zona--info .identificacao__ferramentas {
+      grid-column: 1;
+      grid-row: 2;
+      flex-direction: row;
+      justify-content: flex-end;
+    }
 
-/* Com a regra NEX e Experiência, Nível e NEX lado a lado pedem mais largura: as ferramentas descem também em faixas de até 859 px */
-@container ficha (max-width: 859px) {
-  body[data-nex-nivel="sim"] .ficha-layout .zona--info .secao--dossie.secao {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  body[data-nex-nivel="sim"] .zona--info .identificacao__ferramentas {
-    grid-column: 1;
-    grid-row: 2;
-    flex-direction: row;
-    justify-content: flex-end;
-  }
-
-  body[data-nex-nivel="sim"] .zona--info .identificacao__ferramentas .botao {
-    width: auto;
-    padding: 0 var(--e3);
+    body[data-nex-nivel="sim"] .zona--info .identificacao__ferramentas .botao {
+      width: auto;
+      padding: 0 var(--e3);
+    }
   }
 }
 

@@ -12661,7 +12661,9 @@ kbd {
   font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 720px) {
+/* Defesa, Esquiva, Bloqueio e RD no Resumo até 1023 px: o trilho do desktop (≥1024) mostra os mesmos gatilhos;
+   abaixo disso o HUD de cima não existe mais (etapa 04), então o Resumo é o lugar deles também no tablet e em paisagem */
+@media (min-width: 1024px) {
   .resumo-derivados {
     display: none;
   }

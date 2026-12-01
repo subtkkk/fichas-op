@@ -584,6 +584,25 @@ window.OP = window.OP || {};
     });
   }
 
+  /**
+   * Dica de botão de ícone (B.9.14, WCAG 1.4.13): o CSS a mostra no hover e no foco; aqui o Esc a dispensa sem mover o foco
+   * (data-dica-oculta) e ela volta quando o ponteiro ou o foco saem do botão e entram de novo.
+   */
+  function montarDicas() {
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key !== 'Escape') return;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-dica]:hover, [data-dica]:focus-visible'), function (botao) {
+        botao.setAttribute('data-dica-oculta', '');
+      });
+    });
+    const devolver = function (evento) {
+      const botao = evento.target.closest ? evento.target.closest('[data-dica-oculta]') : null;
+      if (botao && !(evento.relatedTarget && botao.contains(evento.relatedTarget))) botao.removeAttribute('data-dica-oculta');
+    };
+    document.addEventListener('pointerout', devolver);
+    document.addEventListener('focusout', devolver);
+  }
+
   function montar() {
     refs.avisos = document.getElementById('avisos-app');
     refs.principal = document.getElementById('app-rolagem');
@@ -598,6 +617,7 @@ window.OP = window.OP || {};
     }
     montarBase();
     montarTeclado();
+    montarDicas();
     document.addEventListener('focusin', liberarFoco);
     refs.anunciador = document.getElementById('anunciador');
     refs.itensNav = Array.prototype.slice.call(document.querySelectorAll('.nav-global__item[data-rota], .nav-base__item[data-rota]'));

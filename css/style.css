@@ -17038,8 +17038,9 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
   [data-dica]::after {
     content: attr(data-dica);
     position: absolute;
-    top: calc(100% + var(--e2));
-    right: 0;
+    top: 50%;
+    right: calc(100% + var(--e2));
+    translate: 0 -50%;
     z-index: var(--z-painel);
     padding: var(--e1) var(--e2);
     font: 500 var(--t-micro) / 1.3 var(--fonte-ui);
@@ -17064,6 +17065,15 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
     visibility: visible;
     pointer-events: auto;
     animation: dica-entra var(--dur-1) var(--curva) var(--dur-dica) both;
+  }
+}
+
+/* Esc dispensa a dica sem mover o foco nem o ponteiro (1.4.13); ela volta quando o ponteiro ou o foco saem e entram de novo */
+@media (min-width: 1024px) {
+  [data-dica][data-dica-oculta]:is(:hover, :focus-visible)::after {
+    visibility: hidden;
+    opacity: 0;
+    animation: none;
   }
 }
 

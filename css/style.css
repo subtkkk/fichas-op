@@ -18949,3 +18949,29 @@ body[data-vista="campanha"] .vista--campanha {
     min-height: var(--cel-alvo);
   }
 }
+
+/* Paisagem baixa: a prévia 5:2 não passa de 40% da altura e os botões ficam numa linha só */
+@media (max-height: 500px) {
+  .campanha-dlg__previa {
+    width: min(100%, 100vh);
+  }
+
+  .dialogo--campanha .dialogo__botoes {
+    flex-direction: row-reverse;
+    align-items: center;
+  }
+
+  .dialogo--campanha .campanha-dlg__botoes .campanha-dlg__excluir {
+    margin-right: auto;
+    margin-left: 0;
+  }
+}
+
+/* ---- Convite (§7.4): coluna de leitura, sem o link de volta ---- */
+.campanha[data-convite="sim"] {
+  max-width: 720px;
+}
+
+.campanha[data-convite="sim"] .campanha__voltar {
+  display: none;
+}

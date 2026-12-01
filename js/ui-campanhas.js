@@ -246,13 +246,78 @@ window.OP = window.OP || {};
     editar.type = 'button';
     editar.addEventListener('click', function () { abrirJanela(dados, editar); });
     refs.acoes.appendChild(editar);
+    if (ui.focarEditar) { // depois de salvar, o foco volta a quem abriu a janela (o botão foi redesenhado)
+      ui.focarEditar = false;
+      editar.focus();
+    }
+  }
+
+  /** Convite: prévia sem login e, com login, a entrada automática (§4 do plano). */
+  async function desenharConvite() {
+    const geracao = ui.geracao;
+    const token = ui.rota.convite;
+    const situ = situacao();
+    if (situ === 'carregando' || situ === 'indisponivel') {
+      mostrarSituacao(refs.estadoCampanha, situ);
+      return;
+    }
+    const logado = OP.conta.estado.conectado;
+    if (logado && situ === 'sem-tabelas') {
+      mostrarSituacao(refs.estadoCampanha, situ);
+      return;
+    }
+    refs.sobretitulo.textContent = 'Convite para campanha';
+    mostrarEstado(refs.estadoCampanha, { texto: logado ? 'Entrando na campanha…' : 'Carregando o convite…', ocupado: true });
+    try {
+      const previa = await OP.campanhas.verConvite(token);
+      if (geracao !== ui.geracao) return;
+      if (logado && previa.papel && previa.id) { // já é mestre ou jogador: vai direto para a campanha
+        OP.uiApp.irPara('campanha', previa.id, { substituir: true });
+        return;
+      }
+      if (!logado) {
+        esconderEstado(refs.estadoCampanha);
+        preencherCapa({ nome: previa.nome, banner: previa.banner, descricao: '' }, null);
+        refs.sobretitulo.textContent = 'Convite para campanha';
+        refs.papel.textContent = 'Mestre: ' + (previa.mestre || 'Jogador');
+        refs.descricao.textContent = 'Entre com o Discord para participar. Depois, adicione a sua ficha para o mestre ver.';
+        refs.descricao.hidden = false;
+        definirTitulo(previa.nome);
+        const entrar = criar('button', 'botao botao--primario', 'Entrar com o Discord');
+        entrar.type = 'button';
+        entrar.addEventListener('click', function () { OP.conta.entrar(); });
+        refs.acoes.appendChild(entrar);
+        return;
+      }
+      const entrou = await OP.campanhas.entrar(token);
+      if (geracao !== ui.geracao) return;
+      OP.uiApp.irPara('campanha', entrou.id, { substituir: true });
+      aviso('ok', 'Você entrou na campanha "' + previa.nome + '".');
+    } catch (erro) {
+      if (geracao !== ui.geracao) return;
+      if (erro.status === 404) {
+        mostrarEstado(refs.estadoCampanha, {
+          texto: 'Este convite não existe mais: a campanha foi excluída ou o mestre gerou um link novo.',
+          acoes: [{ texto: 'Ver campanhas', primario: true, href: '#/campanhas' }]
+        });
+      } else if (erro.status === 503) {
+        mostrarEstado(refs.estadoCampanha, { texto: TEXTO_SEM_TABELAS });
+      } else {
+        mostrarEstado(refs.estadoCampanha, { texto: erro.message, acoes: [{ texto: 'Tentar de novo', aoClicar: function () { redesenhar(); } }] });
+      }
+    }
   }
 
   async function desenharCampanha() {
     const geracao = ui.geracao;
     limparCapa();
-    if (mostrarSituacao(refs.estadoCampanha, situacao())) return;
     const rota = ui.rota;
+    refs.raizCampanha.setAttribute('data-convite', rota.convite ? 'sim' : 'nao');
+    if (rota.convite) {
+      await desenharConvite();
+      return;
+    }
+    if (mostrarSituacao(refs.estadoCampanha, situacao())) return;
     if (!rota.campanha) {
       esconderEstado(refs.estadoCampanha);
       return;
@@ -433,7 +498,10 @@ window.OP = window.OP || {};
         const dados = await OP.campanhas.editar(jan.dados.campanha.id, campos);
         refs.dialogo.close();
         aviso('ok', 'Campanha salva.');
-        if (ui.rota && ui.rota.campanha === dados.campanha.id) redesenhar();
+        if (ui.rota && ui.rota.campanha === dados.campanha.id) {
+          ui.focarEditar = true;
+          redesenhar();
+        }
       } else {
         const dados = await OP.campanhas.criar(campos);
         refs.dialogo.close();

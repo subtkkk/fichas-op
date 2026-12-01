@@ -403,3 +403,319 @@ test('nuvem sem as tabelas novas: a API avisa que falta rodar o schema (e /api/e
   assert.equal(r.status, 503);
   assert.match((await r.json()).erro, /schema\.sql/);
 });
+
+/* ---------- Campanhas ---------- */
+
+const MESTRE = ADMIN;
+const TERCEIRO = '444444444444';
+const BANNER = 'data:image/jpeg;base64,/9j/4AAQ';
+const IDS = [MESTRE, JOGADOR, OUTRO, TERCEIRO];
+
+/** Nenhum discord_id de teste aparece no corpo. */
+function semDiscordId(corpo) {
+  const texto = JSON.stringify(corpo);
+  IDS.forEach((id) => assert.equal(texto.includes(id), false, 'a resposta expôs um discord_id'));
+}
+
+async function json(r) {
+  return { status: r.status, corpo: await r.json() };
+}
+
+async function criarCampanhaTeste(env, cookie, campos) {
+  const r = await json(await chamar(env, 'POST', '/api/campanhas', { cookie, json: Object.assign({ nome: 'A Ordem do Farol' }, campos) }));
+  assert.equal(r.status, 200, JSON.stringify(r.corpo));
+  return r.corpo;
+}
+
+/** Mestre com uma campanha; Marina (JOGADOR) e Dante (OUTRO) entram pelo convite; Helena (TERCEIRO) fica de fora. */
+async function mesa(env) {
+  const mestre = await entrar(env, MESTRE, 'Rafael Moura');
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  const dante = await entrar(env, OUTRO, 'Dante');
+  const fora = await entrar(env, TERCEIRO, 'Helena');
+  const criada = await criarCampanhaTeste(env, mestre, { descricao: 'Sessões às sextas.', banner: BANNER });
+  const id = criada.campanha.id;
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + criada.convite, { cookie: marina })).status, 200);
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + criada.convite, { cookie: dante })).status, 200);
+  return { mestre, marina, dante, fora, id, convite: criada.convite };
+}
+
+test('campanhas: toda rota exige login (menos a prévia do convite); /api/eu diz campanhas: true', async () => {
+  const env = ambiente();
+  const { id, convite, marina } = await mesa(env);
+  const rotas = [
+    ['GET', '/api/campanhas'], ['POST', '/api/campanhas'],
+    ['GET', '/api/campanhas/' + id], ['PATCH', '/api/campanhas/' + id], ['DELETE', '/api/campanhas/' + id],
+    ['POST', '/api/campanhas/' + id + '/convite'], ['POST', '/api/campanhas/' + id + '/sair'],
+    ['GET', '/api/campanhas/' + id + '/fichas'], ['POST', '/api/campanhas/' + id + '/fichas'],
+    ['GET', '/api/campanhas/' + id + '/fichas/1'], ['DELETE', '/api/campanhas/' + id + '/fichas/1'],
+    ['POST', '/api/convites/' + convite]
+  ];
+  for (const [metodo, caminho] of rotas) {
+    assert.equal((await chamar(env, metodo, caminho, { json: metodo === 'GET' || metodo === 'DELETE' ? undefined : {} })).status, 401, metodo + ' ' + caminho);
+  }
+  assert.equal((await chamar(env, 'GET', '/api/convites/' + convite)).status, 200);
+  const eu = await (await chamar(env, 'GET', '/api/eu', { cookie: marina })).json();
+  assert.equal(eu.campanhas, true);
+  assert.deepEqual(await (await chamar(env, 'GET', '/api/eu')).json(), { configurado: true, conectado: false });
+});
+
+test('campanhas: criar valida nome, descrição, banner, tamanho e o limite de 10', async () => {
+  const env = ambiente();
+  const mestre = await entrar(env, MESTRE, 'Rafael Moura');
+  const criar = (corpo, extras) => chamar(env, 'POST', '/api/campanhas', Object.assign({ cookie: mestre, json: corpo }, extras));
+  assert.equal((await criar({ nome: '' })).status, 400);
+  assert.equal((await criar({ nome: '   \n\t ' })).status, 400);
+  assert.equal((await criar({})).status, 400);
+  assert.equal((await criar({ nome: 42 })).status, 400);
+  assert.equal((await criar({ nome: ['x'] })).status, 400);
+  assert.equal((await criar({ nome: 'x'.repeat(81) })).status, 400);
+  assert.equal((await criar({ nome: 'ok', descricao: 'x'.repeat(2001) })).status, 400);
+  assert.equal((await criar({ nome: 'ok', descricao: { a: 1 } })).status, 400);
+  for (const banner of [
+    'data:image/png;base64,iVBORw0KGgo=', 'data:image/svg+xml;base64,PHN2Zz4=', 'javascript:alert(1)',
+    'data:image/jpeg;base64,' + 'A'.repeat(200001 - 23), 'data:image/jpeg;base64,abc"onerror=x', 'http://exemplo.com/a.jpg', 7
+  ]) {
+    assert.equal((await criar({ nome: 'ok', banner })).status, 400, String(banner).slice(0, 30));
+  }
+  // corpo grande: 413 pelo content-length e pelo texto lido
+  assert.equal((await criar({ nome: 'ok', descricao: 'x'.repeat(300001) })).status, 413);
+  const grandeSemTamanho = new Request(ORIGEM + '/api/campanhas', {
+    method: 'POST', headers: { cookie: mestre, origin: ORIGEM },
+    body: new ReadableStream({ start(c) { for (let i = 0; i < 40; i++) c.enqueue(new TextEncoder().encode('x'.repeat(10000))); c.close(); } }),
+    duplex: 'half'
+  });
+  assert.equal((await trabalhador.fetch(grandeSemTamanho, env)).status, 413);
+  // JSON inválido ou que não é objeto
+  for (const bruto of ['{nome:', 'null', '[1]', '"texto"', '']) {
+    const r = await chamar(env, 'POST', '/api/campanhas', { cookie: mestre, cabecalhos: { 'content-type': 'application/json' } });
+    assert.equal(r.status, 400);
+    const r2 = await trabalhador.fetch(new Request(ORIGEM + '/api/campanhas', { method: 'POST', headers: { cookie: mestre, origin: ORIGEM }, body: bruto || undefined }), env);
+    assert.equal(r2.status, 400, bruto);
+  }
+  // outra origem
+  assert.equal((await criar({ nome: 'ok' }, { origem: 'https://mal.exemplo' })).status, 403);
+
+  // nome normalizado; descrição com CRLF vira LF
+  const ok = await criarCampanhaTeste(env, mestre, { nome: '  A   Ordem\tdo  Farol ', descricao: 'linha 1\r\nlinha 2', banner: BANNER });
+  assert.equal(ok.campanha.nome, 'A Ordem do Farol');
+  assert.equal(ok.campanha.descricao, 'linha 1\nlinha 2');
+  assert.equal(ok.campanha.banner, BANNER);
+  assert.equal(ok.campanha.fichas_abertas, false);
+  assert.equal(ok.campanha.mestre, 'Rafael Moura');
+  assert.equal(ok.papel, 'mestre');
+  assert.match(ok.convite, /^[0-9a-f]{48}$/);
+  assert.match(ok.campanha.id, /^[0-9a-f]{32}$/);
+  semDiscordId(ok);
+  // 80 caracteres passam; criar com fichas_abertas não liga a chave
+  const longa = await criarCampanhaTeste(env, mestre, { nome: 'y'.repeat(80), fichas_abertas: true });
+  assert.equal(longa.campanha.fichas_abertas, false);
+  for (let i = 0; i < 8; i++) await criarCampanhaTeste(env, mestre, { nome: 'Campanha ' + i });
+  const cheia = await criar({ nome: 'A 11ª' });
+  assert.equal(cheia.status, 403);
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM campanhas').get().n, 10);
+  // tokens fortes e únicos
+  const linhas = env.DB.bruto.prepare('SELECT id, convite FROM campanhas').all();
+  assert.equal(new Set(linhas.map((l) => l.convite)).size, 10);
+  assert.equal(new Set(linhas.map((l) => l.id)).size, 10);
+});
+
+test('campanhas: lista do mestre e do jogador, em ordem alfabética e sem discord_id', async () => {
+  const env = ambiente();
+  const { mestre, marina, fora, id } = await mesa(env);
+  await criarCampanhaTeste(env, mestre, { nome: 'Bruno e o Farol' });
+  await criarCampanhaTeste(env, mestre, { nome: 'Álvaro' });
+  const outraMesa = await criarCampanhaTeste(env, marina, { nome: 'Mesa da Marina' });
+
+  const doMestre = await json(await chamar(env, 'GET', '/api/campanhas', { cookie: mestre }));
+  assert.deepEqual(doMestre.corpo.campanhas.map((c) => [c.nome, c.papel]), [['A Ordem do Farol', 'mestre'], ['Álvaro', 'mestre'], ['Bruno e o Farol', 'mestre']]);
+  semDiscordId(doMestre.corpo);
+
+  const daMarina = await json(await chamar(env, 'GET', '/api/campanhas', { cookie: marina }));
+  assert.deepEqual(daMarina.corpo.campanhas.map((c) => [c.id, c.papel, c.mestre]), [[id, 'jogador', 'Rafael Moura'], [outraMesa.campanha.id, 'mestre', 'Marina']]);
+  assert.equal(daMarina.corpo.campanhas[0].banner, BANNER);
+  assert.equal(daMarina.corpo.campanhas[0].convite, undefined);
+  semDiscordId(daMarina.corpo);
+
+  assert.deepEqual((await json(await chamar(env, 'GET', '/api/campanhas', { cookie: fora }))).corpo.campanhas, []);
+});
+
+test('convite: prévia sem login, entrada idempotente, o mestre não vira membro', async () => {
+  const env = ambiente();
+  const mestre = await entrar(env, MESTRE, 'Rafael Moura');
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  const criada = await criarCampanhaTeste(env, mestre, { descricao: 'segredo da mesa', banner: BANNER });
+
+  const previa = await json(await chamar(env, 'GET', '/api/convites/' + criada.convite));
+  assert.equal(previa.status, 200);
+  assert.deepEqual(previa.corpo, { nome: 'A Ordem do Farol', banner: BANNER, mestre: 'Rafael Moura', conectado: false, papel: null });
+  // logado e ainda de fora: sem id e sem descrição
+  const previaLogada = await json(await chamar(env, 'GET', '/api/convites/' + criada.convite, { cookie: marina }));
+  assert.deepEqual(previaLogada.corpo, { nome: 'A Ordem do Farol', banner: BANNER, mestre: 'Rafael Moura', conectado: true, papel: null });
+
+  assert.equal((await chamar(env, 'GET', '/api/convites/' + 'a'.repeat(48))).status, 404);
+  assert.equal((await chamar(env, 'GET', '/api/convites/curto')).status, 404);
+  assert.equal((await chamar(env, 'GET', '/api/convites/' + criada.convite.toUpperCase())).status, 404);
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + 'a'.repeat(48), { cookie: marina })).status, 404);
+  // não serve usar o id da campanha como convite
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + criada.campanha.id, { cookie: marina })).status, 404);
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + criada.convite, { cookie: marina, origem: 'https://mal.exemplo' })).status, 403);
+
+  const entrou = await json(await chamar(env, 'POST', '/api/convites/' + criada.convite, { cookie: marina }));
+  assert.deepEqual(entrou.corpo, { id: criada.campanha.id, papel: 'jogador' });
+  const repetiu = await json(await chamar(env, 'POST', '/api/convites/' + criada.convite, { cookie: marina }));
+  assert.deepEqual(repetiu.corpo, { id: criada.campanha.id, papel: 'jogador' });
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM campanha_membros').get().n, 1);
+  const depois = await json(await chamar(env, 'GET', '/api/convites/' + criada.convite, { cookie: marina }));
+  assert.equal(depois.corpo.papel, 'jogador');
+  assert.equal(depois.corpo.id, criada.campanha.id);
+
+  const doMestre = await json(await chamar(env, 'POST', '/api/convites/' + criada.convite, { cookie: mestre }));
+  assert.deepEqual(doMestre.corpo, { id: criada.campanha.id, papel: 'mestre' });
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM campanha_membros WHERE discord_id = ?').get(MESTRE).n, 0);
+  assert.equal((await json(await chamar(env, 'GET', '/api/convites/' + criada.convite, { cookie: mestre }))).corpo.papel, 'mestre');
+});
+
+test('convite: limite de 20 jogadores por campanha e de 50 participações por conta', async () => {
+  const env = ambiente();
+  const mestre = await entrar(env, MESTRE, 'Rafael Moura');
+  const criada = await criarCampanhaTeste(env, mestre);
+  for (let i = 0; i < 20; i++) {
+    const c = await entrar(env, String(900000000000 + i), 'J' + i);
+    assert.equal((await chamar(env, 'POST', '/api/convites/' + criada.convite, { cookie: c })).status, 200);
+  }
+  const vigesimoPrimeiro = await entrar(env, '990000000000', 'J20');
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + criada.convite, { cookie: vigesimoPrimeiro })).status, 403);
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM campanha_membros WHERE campanha_id = ?').get(criada.campanha.id).n, 20);
+
+  // 51 campanhas de 6 mestres; a 51ª participação é recusada
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  const convites = [];
+  for (let m = 0; m < 6; m++) {
+    const mm = await entrar(env, String(800000000000 + m), 'Mestre ' + m);
+    for (let i = 0; i < 10 && convites.length < 51; i++) convites.push((await criarCampanhaTeste(env, mm, { nome: 'C' + m + '-' + i })).convite);
+  }
+  for (let i = 0; i < 50; i++) assert.equal((await chamar(env, 'POST', '/api/convites/' + convites[i], { cookie: marina })).status, 200);
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + convites[50], { cookie: marina })).status, 403);
+  // quem já participa continua "entrando" (idempotente) mesmo com a conta cheia
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + convites[0], { cookie: marina })).status, 200);
+});
+
+test('convite: gerar link novo só o mestre; o antigo morre e os membros continuam', async () => {
+  const env = ambiente();
+  const { mestre, marina, fora, id, convite } = await mesa(env);
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/convite', { cookie: marina })).status, 403);
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/convite', { cookie: fora })).status, 404);
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/convite', { cookie: mestre, origem: 'https://mal.exemplo' })).status, 403);
+  const novo = await json(await chamar(env, 'POST', '/api/campanhas/' + id + '/convite', { cookie: mestre }));
+  assert.match(novo.corpo.convite, /^[0-9a-f]{48}$/);
+  assert.notEqual(novo.corpo.convite, convite);
+  assert.equal((await chamar(env, 'GET', '/api/convites/' + convite)).status, 404);
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + convite, { cookie: fora })).status, 404);
+  assert.equal((await chamar(env, 'GET', '/api/convites/' + novo.corpo.convite)).status, 200);
+  assert.equal((await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: marina })).status, 200);
+  assert.equal((await chamar(env, 'POST', '/api/convites/' + novo.corpo.convite, { cookie: fora })).status, 200);
+});
+
+test('campanhas: ler e editar (o jogador não vê o convite; só o mestre edita)', async () => {
+  const env = ambiente();
+  const { mestre, marina, fora, id, convite } = await mesa(env);
+  const doMestre = await json(await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: mestre }));
+  assert.equal(doMestre.corpo.papel, 'mestre');
+  assert.equal(doMestre.corpo.convite, convite);
+  assert.equal(doMestre.corpo.campanha.descricao, 'Sessões às sextas.');
+  const daMarina = await json(await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: marina }));
+  assert.equal(daMarina.corpo.papel, 'jogador');
+  assert.equal(daMarina.corpo.convite, undefined);
+  assert.equal(JSON.stringify(daMarina.corpo).includes(convite), false);
+  semDiscordId(daMarina.corpo);
+  semDiscordId(doMestre.corpo);
+  const deFora = await json(await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: fora }));
+  assert.equal(deFora.status, 404);
+  // a mesma resposta para "não existe" e "não é seu"
+  const inexistente = await json(await chamar(env, 'GET', '/api/campanhas/' + 'f'.repeat(32), { cookie: fora }));
+  assert.deepEqual(inexistente, deFora);
+
+  const editar = (cookie, corpo, extras) => chamar(env, 'PATCH', '/api/campanhas/' + id, Object.assign({ cookie, json: corpo }, extras));
+  env.agora(1000500);
+  const so = await json(await editar(mestre, { nome: 'Novo nome' }));
+  assert.equal(so.status, 200);
+  assert.equal(so.corpo.campanha.nome, 'Novo nome');
+  assert.equal(so.corpo.campanha.descricao, 'Sessões às sextas.');
+  assert.equal(so.corpo.campanha.banner, BANNER);
+  assert.equal(so.corpo.campanha.atualizado_em, 1000500);
+  assert.equal(so.corpo.convite, convite);
+  const semBanner = await json(await editar(mestre, { banner: '' }));
+  assert.equal(semBanner.corpo.campanha.banner, '');
+  assert.equal(semBanner.corpo.campanha.nome, 'Novo nome');
+  const aberta = await json(await editar(mestre, { fichas_abertas: true }));
+  assert.equal(aberta.corpo.campanha.fichas_abertas, true);
+  assert.equal((await editar(mestre, { fichas_abertas: 1 })).status, 400);
+  assert.equal((await editar(mestre, { fichas_abertas: 'true' })).status, 400);
+  assert.equal((await editar(mestre, { nome: '' })).status, 400);
+  assert.equal((await editar(mestre, { banner: 'javascript:alert(1)' })).status, 400);
+  assert.equal((await editar(mestre, {})).status, 400);
+  assert.equal((await editar(mestre, { mestre_id: JOGADOR, convite: 'a'.repeat(48), id: 'x' })).status, 400); // campos fora da lista não entram
+  assert.equal((await editar(mestre, { descricao: 'x'.repeat(300001) })).status, 413);
+  assert.equal((await editar(mestre, { nome: 'Outro' }, { origem: 'https://mal.exemplo' })).status, 403);
+  assert.equal((await editar(marina, { nome: 'Tomada' })).status, 403);
+  assert.equal((await editar(fora, { nome: 'Tomada' })).status, 404);
+  const final = env.DB.bruto.prepare('SELECT nome, mestre_id, convite FROM campanhas WHERE id = ?').get(id);
+  assert.deepEqual({ ...final }, { nome: 'Novo nome', mestre_id: MESTRE, convite });
+});
+
+test('campanhas: sair (jogador) e excluir (mestre)', async () => {
+  const env = ambiente();
+  const { mestre, marina, dante, fora, id, convite } = await mesa(env);
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/sair', { cookie: fora })).status, 404);
+  const doMestre = await json(await chamar(env, 'POST', '/api/campanhas/' + id + '/sair', { cookie: mestre }));
+  assert.equal(doMestre.status, 400);
+  assert.match(doMestre.corpo.erro, /exclua a campanha/);
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/sair', { cookie: marina, origem: 'https://mal.exemplo' })).status, 403);
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/sair', { cookie: marina })).status, 200);
+  assert.equal((await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: marina })).status, 404);
+  assert.deepEqual((await (await chamar(env, 'GET', '/api/campanhas', { cookie: marina })).json()).campanhas, []);
+
+  assert.equal((await chamar(env, 'DELETE', '/api/campanhas/' + id, { cookie: dante })).status, 403);
+  assert.equal((await chamar(env, 'DELETE', '/api/campanhas/' + id, { cookie: fora })).status, 404);
+  assert.equal((await chamar(env, 'DELETE', '/api/campanhas/' + id, { cookie: mestre, origem: 'https://mal.exemplo' })).status, 403);
+  assert.equal((await chamar(env, 'DELETE', '/api/campanhas/' + id, { cookie: mestre })).status, 200);
+  for (const tabela of ['campanhas', 'campanha_membros', 'campanha_fichas']) {
+    assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM ' + tabela).get().n, 0, tabela);
+  }
+  assert.equal((await chamar(env, 'GET', '/api/convites/' + convite)).status, 404);
+  assert.equal((await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: mestre })).status, 404);
+});
+
+test('campanhas sem as tabelas novas: /api/eu diz campanhas: false, as rotas dão 503 e as fichas continuam', async () => {
+  const env = ambiente();
+  env.DB.bruto.exec('DROP TABLE campanhas; DROP TABLE campanha_membros; DROP TABLE campanha_fichas;');
+  const jogador = await entrar(env, JOGADOR, 'Marina');
+  const eu = await (await chamar(env, 'GET', '/api/eu', { cookie: jogador })).json();
+  assert.equal(eu.campanhas, false);
+  assert.equal(eu.nuvem, true);
+  const r = await chamar(env, 'GET', '/api/campanhas', { cookie: jogador });
+  assert.equal(r.status, 503);
+  assert.match((await r.json()).erro, /schema\.sql/);
+  assert.equal((await chamar(env, 'POST', '/api/campanhas', { cookie: jogador, json: { nome: 'x' } })).status, 503);
+  assert.equal((await chamar(env, 'GET', '/api/convites/' + 'a'.repeat(48))).status, 503);
+  assert.equal((await chamar(env, 'GET', '/api/campanhas/' + 'a'.repeat(32), { cookie: jogador })).status, 503);
+  assert.equal((await chamar(env, 'PUT', '/api/fichas/f1', { cookie: jogador, json: { dados: FICHA, baseRev: 0 } })).status, 200);
+  assert.equal((await chamar(env, 'GET', '/api/fichas', { cookie: jogador })).status, 200);
+});
+
+test('campanhas: formatos inválidos de id e de ref dão 400', async () => {
+  const env = ambiente();
+  const { mestre, id } = await mesa(env);
+  for (const ruim of ['a'.repeat(31), 'A'.repeat(32), id.toUpperCase(), 'g'.repeat(32), 'a'.repeat(33), 'a'.repeat(31) + '%41']) {
+    assert.equal((await chamar(env, 'GET', '/api/campanhas/' + ruim, { cookie: mestre })).status, 400, ruim);
+    assert.equal((await chamar(env, 'GET', '/api/campanhas/' + ruim + '/fichas', { cookie: mestre })).status, 400, ruim);
+  }
+  for (const ref of ['0', 'abc', '-1', '01', '1.5', '1234567890123', '1e3']) {
+    assert.equal((await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas/' + ref, { cookie: mestre })).status, 400, ref);
+    assert.equal((await chamar(env, 'DELETE', '/api/campanhas/' + id + '/fichas/' + ref, { cookie: mestre })).status, 400, ref);
+  }
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/convite/1', { cookie: mestre })).status, 400);
+  assert.equal((await chamar(env, 'PUT', '/api/campanhas/' + id, { cookie: mestre, json: { nome: 'x' } })).status, 404);
+  assert.equal((await chamar(env, 'GET', '/api/campanhas/' + id + '/outra', { cookie: mestre })).status, 404);
+});

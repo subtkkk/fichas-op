@@ -60,6 +60,26 @@ window.OP = window.OP || {};
      ------------------------------------------------------------------------ */
 
   /** Abre um <dialog> como modal e devolve o foco a quem abriu quando ele fecha. */
+  // Toque no fundo (fora da caixa) fecha o diálogo: o clique tem de começar e terminar fora dela, para que
+  // arrastar a seleção de um campo até o fundo não feche. data-fundo="manter" desliga (formulário com senha).
+  const comFundo = new WeakSet();
+  function fecharNoFundo(dialogo) {
+    if (comFundo.has(dialogo)) return;
+    comFundo.add(dialogo);
+    let comecouFora = false;
+    const fora = function (evento) {
+      if (evento.target !== dialogo) return false;
+      const caixa = dialogo.getBoundingClientRect();
+      return evento.clientX < caixa.left || evento.clientX > caixa.right || evento.clientY < caixa.top || evento.clientY > caixa.bottom;
+    };
+    dialogo.addEventListener('pointerdown', function (evento) { comecouFora = fora(evento); });
+    dialogo.addEventListener('click', function (evento) {
+      const valia = comecouFora;
+      comecouFora = false;
+      if (valia && fora(evento) && dialogo.getAttribute('data-fundo') !== 'manter') dialogo.close();
+    });
+  }
+
   function abrirDialogo(dialogo, quemAbriu) {
     if (!dialogo || typeof dialogo.showModal !== 'function' || dialogo.open) return false;
     let origem = quemAbriu || document.activeElement;
@@ -70,6 +90,7 @@ window.OP = window.OP || {};
       origem = [doMenu, 'botao-ir-para', 'nav-base-ir-para'].filter(Boolean).map(function (id) { return document.getElementById(id); })
         .filter(function (el) { return el && el.getClientRects().length; })[0] || null;
     }
+    fecharNoFundo(dialogo);
     dialogo.showModal();
     dialogo.addEventListener('close', function devolver() {
       dialogo.removeEventListener('close', devolver);

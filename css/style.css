@@ -17885,12 +17885,12 @@ html[data-teclado="aberto"] {
     border-top: 1px solid var(--linha-2);
   }
 
-  /* Status em repouso: sempre com texto, em duas linhas ("Salvo às" sobre "12:04"), com o ponto de cor como reforço */
+  /* Status em repouso: sempre com texto, numa linha ("Salvo às 12:04") e em duas só se não couber, com o ponto de cor como reforço */
   body .faixa-avisos .status-salvamento:not(:empty) {
     display: inline-flex;
     flex: none;
-    gap: var(--e2);
-    max-width: 13ch;
+    flex-wrap: wrap;
+    gap: 0 var(--e2);
     font: 500 var(--t-rotulo)/1.15 var(--fonte-mono);
     text-align: left;
     white-space: normal;
@@ -18050,6 +18050,12 @@ html[data-teclado="aberto"] {
     flex: none;
     width: var(--cel-alvo);
     height: var(--cel-alvo);
+  }
+
+  /* Gavetas Ações e Rolagens: o Fechar acompanha o padding do corpo (a lista e o título já ficam a --e5 da borda) */
+  .dialogo--acoes .dialogo__topo,
+  .dialogo--rolagens .dialogo__topo {
+    padding-right: var(--e5);
   }
 
   .dialogo .dialogo__botoes {

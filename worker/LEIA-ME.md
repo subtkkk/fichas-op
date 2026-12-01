@@ -59,3 +59,20 @@ node --disable-warning=ExperimentalWarning --test worker/tests/worker.test.mjs
 ```
 
 Os testes rodam o Worker de verdade sobre um banco SQLite em memória (sem internet e sem conta no Cloudflare). O login real com o Discord só se confirma depois de publicado.
+
+## Testar no navegador
+
+Para testar o site com a conta (e as campanhas) sem o Cloudflare nem o Discord:
+
+```
+node --disable-warning=ExperimentalWarning worker/tests/servidor-local.mjs
+```
+
+Depois abra `http://localhost:8787/dev/entrar/rafa` (ou `marina`, `dante`, `helena`). A porta muda com `--porta 9000`.
+
+- `/api/*` vai para o Worker de verdade (`worker/index.js`) com um banco SQLite **em memória**: tudo some ao fechar o servidor.
+- O resto são os arquivos do site, sem o que o `.assetsignore` tira da publicação.
+- `/dev/entrar/<nome>` abre a sessão sem o Discord e leva a `#/campanhas`; com `?volta`, leva a `/?conta=ok`, como a volta do login de verdade (o site devolve ao endereço guardado em `op_voltar`). O botão "Entrar com o Discord" mostra a lista desses logins. `rafa` é o administrador.
+- Para ver duas pessoas ao mesmo tempo, use dois perfis do navegador ou uma janela anônima. O cookie da sessão é `Secure`: o Chromium o aceita em `http://localhost`; se outro navegador recusar, use o Chromium.
+
+**Nunca publique nem sirva este servidor em produção.** Os logins `/dev/entrar/…` deixam qualquer pessoa entrar como qualquer conta, inclusive a do administrador. Por isso ele escuta só em `127.0.0.1`, se recusa a subir com `NODE_ENV=production`, fica em `worker/` (fora da publicação) e o Worker publicado não o importa.

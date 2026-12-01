@@ -8,7 +8,7 @@
      • fica em worker/, que o .assetsignore tira da publicação, e o Worker de
        verdade (worker/index.js, o "main" do wrangler.jsonc) não importa este arquivo;
      • escuta só em 127.0.0.1 (não aceita conexões de outra máquina);
-     • se recusa a subir com NODE_ENV=production ou dentro de um Worker.
+     • se recusa a subir com NODE_ENV=production.
    O que faz: /api/* vai para o Worker de verdade, com um SQLite em memória
    (some ao fechar); o resto são os arquivos do site, como no Cloudflare.
 
@@ -26,7 +26,7 @@ import path from 'node:path';
 import trabalhador from '../index.js';
 import { criarBanco } from './d1-sqlite.mjs';
 
-if (process.env.NODE_ENV === 'production' || typeof process === 'undefined') {
+if (process.env.NODE_ENV === 'production') {
   console.error('servidor-local.mjs é só para teste no computador. Não rode com NODE_ENV=production.');
   process.exit(1);
 }

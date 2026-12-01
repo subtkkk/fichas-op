@@ -1,4 +1,4 @@
-Literais fora dos blocos de tokens: css/style.css (18229 linhas)
+Literais fora dos blocos de tokens: css/style.css (18232 linhas)
 categoria | fora | exceções (motivo) | em tokens | arquivo inteiro
 espaco | 0 | 0 {} | 0 | 0
 fonte | 0 | 0 {} | 4 | 4

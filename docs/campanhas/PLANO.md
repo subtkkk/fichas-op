@@ -6,6 +6,8 @@
 
 > **Ajuste do usuário (2026-12-01), substitui o item 7 do resumo, o §6.3 e o 1º item de "Decisões que o usuário pode querer revisar":** no celular e no tablet, **Campanhas entra na navegação inferior**, que fica **Central · Arquivo · Campanhas · Ficha · Rolagens** (Ficha e Rolagens continuam sumindo sem ficha aberta). O **Ir para sai da navegação inferior e vira um botão de lupa no topo da tela** (barra superior / linha de identidade), com nome acessível "Ir para" e alvo de 44 px, em todas as telas do celular e do tablet; o Ctrl K, o `/` e o Ir para do desktop não mudam. Em paisagem baixa, o trilho lateral leva os mesmos 5 itens. A tecla e os testes que procuram o Ir para na navegação inferior passam a procurá-lo no topo.
 
+> **Ajuste do usuário (banner), substitui as proporções 5:2 / 4:1 / 2:1 e o "até 1200×600" deste plano:** o banner tem **proporção fixa 3:1**. Ao escolher a imagem, o cliente recorta o centro em 3:1 e salva no máximo 1200 × 400 px; a prévia da janela, o bloco da lista e a capa (até 960 × 320 no desktop) usam 3:1. A janela diz "Banner (opcional) · proporção 3:1" e "Proporção fixa 3:1 (ex.: 1500 × 500 px)…".
+
 ## 0. Resumo das decisões
 
 1. **Campanhas dependem do Worker e da conta do Discord.** Sem Worker, a aba some, como o botão Conta. Sem login, a aba e o link de convite mostram o convite para entrar.

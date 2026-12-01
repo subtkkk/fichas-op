@@ -806,7 +806,7 @@ window.OP = window.OP || {};
      ------------------------------------------------------------------------ */
 
   const jan = { dados: null, banner: '', bannerMudou: false, ocupado: false };
-  const AJUDA_BANNER = 'PNG, JPEG ou WEBP. A imagem é reduzida e aparece cortada nas bordas, como na prévia.';
+  const AJUDA_BANNER = 'Proporção fixa 3:1 (ex.: 1500 × 500 px). PNG, JPEG ou WEBP. Se a imagem tiver outra proporção, fica o centro dela, como na prévia.';
   const ARQUIVO_MAXIMO = 15 * 1024 * 1024; // bytes lidos do disco (o resultado reduzido cabe em 200 mil caracteres)
   const QUALIDADES = [0.8, 0.7, 0.6, 0.5];
   const FATORES = [1, 0.75, 0.5]; // 1200, 900 e 600 px de largura máxima
@@ -816,7 +816,7 @@ window.OP = window.OP || {};
   }
 
   /**
-   * Reduz a imagem para no máximo 1200×600 e devolve um JPEG (data URL) que passa em bannerValido.
+   * Recorta o centro da imagem em 3:1, reduz para no máximo 1200×400 e devolve um JPEG (data URL) que passa em bannerValido.
    * Tenta qualidades de 0,8 a 0,5 e, se ainda pesar, 900 e 600 px de largura; '' se nada couber.
    */
   function reduzirBanner(imagem) {
@@ -832,7 +832,7 @@ window.OP = window.OP || {};
       if (!contexto) return '';
       contexto.fillStyle = '#ffffff'; // PNG transparente vira fundo branco no JPEG
       contexto.fillRect(0, 0, canvas.width, canvas.height);
-      contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+      contexto.drawImage(imagem, base.sx, base.sy, base.sl, base.sa, 0, 0, canvas.width, canvas.height);
       for (let q = 0; q < QUALIDADES.length; q++) {
         const texto = canvas.toDataURL('image/jpeg', QUALIDADES[q]);
         if (OP.campanhas.bannerValido(texto)) return texto;

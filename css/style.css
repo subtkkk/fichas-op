@@ -18725,7 +18725,7 @@ body[data-vista="campanha"] .vista--campanha {
 
 .bloco-campanha__banner {
   position: relative;
-  aspect-ratio: 5 / 2;
+  aspect-ratio: 3 / 1; /* proporção fixa do banner (js/campanhas.js, 1200 × 400) */
   overflow: hidden;
   background: var(--tinta-3);
   border-radius: var(--raio-3) var(--raio-3) 0 0;
@@ -18823,8 +18823,8 @@ body[data-vista="campanha"] .vista--campanha {
 .campanha__banner {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 1;
-  max-height: 200px; /* no desktop a capa não empurra as fichas para baixo da dobra */
+  max-width: 960px; /* 3:1 até 960 × 320: no desktop a capa não empurra as fichas para baixo da dobra */
+  aspect-ratio: 3 / 1;
   margin-bottom: var(--e6);
   overflow: hidden;
   background: var(--tinta-3);
@@ -18881,10 +18881,6 @@ body[data-vista="campanha"] .vista--campanha {
 }
 
 @media (max-width: 767px) {
-  .campanha__banner {
-    aspect-ratio: 2 / 1;
-  }
-
   .campanha__acoes .botao {
     flex: 1 1 100%;
   }
@@ -18902,7 +18898,7 @@ body[data-vista="campanha"] .vista--campanha {
 
 .campanha-dlg__previa {
   position: relative;
-  aspect-ratio: 5 / 2;
+  aspect-ratio: 3 / 1;
   overflow: hidden;
   background: color-mix(in oklab, var(--tinta-3) 80%, transparent);
   border: 1px dashed var(--linha-3);

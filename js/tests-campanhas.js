@@ -37,9 +37,12 @@ window.OP = window.OP || {};
           c.bannerValido(jpeg + 'A'.repeat(200001 - jpeg.length))
         ].join('/');
       }, esperado: 'true/false/false/false/false/false/true/false' },
-      { nome: 'Campanhas · dimensoesBanner mantém a proporção dentro de 1200×600', obtido: function () {
-        return [dim(4000, 1000), dim(800, 1600), dim(600, 200)].join('/');
-      }, esperado: '1200x300/300x600/600x200' },
+      { nome: 'Campanhas · dimensoesBanner: banner sempre 3:1 (até 1200×400), recortando o centro da imagem', obtido: function () {
+        const r = c.dimensoesBanner(4000, 1000); // mais larga que 3:1: corta as laterais
+        const v = c.dimensoesBanner(800, 1600);  // em pé: corta em cima e embaixo
+        return [dim(4000, 1000), dim(800, 1600), dim(600, 200), dim(3000, 1000),
+          r.sx + ',' + r.sy + ',' + r.sl + ',' + r.sa, v.sx + ',' + v.sy + ',' + v.sl + ',' + v.sa].join('/');
+      }, esperado: '1200x400/800x267/600x200/1200x400/500,0,3000,1000/0,667,800,267' },
       { nome: 'Campanhas · urlDoConvite termina em #/convite/<token>', obtido: function () {
         return c.urlDoConvite(tokenFalso).slice(-('#/convite/' + tokenFalso).length) === '#/convite/' + tokenFalso;
       }, esperado: true },

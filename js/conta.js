@@ -48,6 +48,7 @@ window.OP = window.OP || {};
 
   function desenhar() {
     refs.botao.hidden = !estado.disponivel;
+    if (refs.botaoTopo) refs.botaoTopo.hidden = !estado.disponivel; // Conta no topo do celular e do tablet
     refs.desconectado.hidden = estado.conectado;
     refs.conectado.hidden = !estado.conectado;
     if (!estado.conectado) return;
@@ -218,9 +219,11 @@ window.OP = window.OP || {};
     location.href = '/api/auth/discord';
   }
 
-  function abrir() {
+  function abrir(evento) {
     mostrarAviso('');
-    if (OP.ui && OP.ui.abrirDialogo) OP.ui.abrirDialogo(refs.dialogo, refs.botao);
+    // O foco volta ao botão que abriu (o da barra do computador ou o do topo do celular)
+    const gatilho = evento && evento.currentTarget && evento.currentTarget.nodeType === 1 ? evento.currentTarget : refs.botao;
+    if (OP.ui && OP.ui.abrirDialogo) OP.ui.abrirDialogo(refs.dialogo, gatilho);
     else refs.dialogo.showModal();
   }
 
@@ -241,6 +244,8 @@ window.OP = window.OP || {};
     if (OP.livro && OP.livro.aoMudar) OP.livro.aoMudar(desenharLivro);
 
     refs.botao.addEventListener('click', abrir);
+    refs.botaoTopo = document.getElementById('botao-conta-topo');
+    if (refs.botaoTopo) refs.botaoTopo.addEventListener('click', abrir);
     refs.form.addEventListener('submit', resgatar);
     document.getElementById('conta-sair').addEventListener('click', sair);
     refs.dialogo.addEventListener('click', function (evento) {

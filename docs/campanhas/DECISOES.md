@@ -30,3 +30,4 @@ Lacunas do `PLANO.md` resolvidas com a opção mais simples e segura.
 - Excluir campanha fica só na janela Editar campanha (passo 6), com a confirmação do §8; a tela da campanha não ganhou um segundo botão.
 - A janela Adicionar ficha sem ficha neste navegador reaproveita `data-acao-app="nova-ficha"`; o botão fecha a janela e o Arquivo cria a ficha.
 - Dívida (revisão): `GET /api/campanhas` manda o banner inteiro de cada campanha; se a lista ficar pesada, criar um endpoint próprio do banner (`/api/campanhas/<id>/banner?v=`).
+- Conta no topo do celular e do tablet (pedido do usuário): botão de ícone de 44 px ao lado da lupa na barra superior (Central, Arquivo, Campanhas), só com o Worker; abre o mesmo diálogo da Conta. Na ficha continua pelo Ir para (a linha de identidade já tem Verificações, Ações e a lupa).

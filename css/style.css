@@ -18603,8 +18603,14 @@ body[data-vista="campanha"] .vista--campanha {
     height: 20px;
   }
 
-  .app-barra__conteudo > .app-barra__lupa {
+  .app-barra__conteudo > .app-barra__lupa,
+  .app-barra__conteudo > .app-barra__conta-topo {
     margin-left: auto;
+  }
+
+  /* Com a Conta à vista, a lupa fica logo ao lado dela */
+  .app-barra__conteudo > .app-barra__conta-topo:not([hidden]) + .app-barra__lupa {
+    margin-left: var(--gap-alvos);
   }
 
   .linha-identidade > .app-barra__lupa {

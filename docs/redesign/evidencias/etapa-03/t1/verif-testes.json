@@ -1,0 +1,20 @@
+{
+ "1280x800": {
+  "total": 653,
+  "aprovados": 653,
+  "falhas": 0,
+  "linhasDeFalha": []
+ },
+ "1024x768": {
+  "total": 653,
+  "aprovados": 653,
+  "falhas": 0,
+  "linhasDeFalha": []
+ },
+ "390x844": {
+  "total": 653,
+  "aprovados": 653,
+  "falhas": 0,
+  "linhasDeFalha": []
+ }
+}

@@ -1,0 +1,431 @@
+{
+ "meta": {
+  "base": "http://127.0.0.1:8765/",
+  "geradoEm": "2026-12-01T01:40 UTC",
+  "fixture": "combatente",
+  "viewport": "794x1123",
+  "pdfBytes": 224206,
+  "pdfForaDoGit": false
+ },
+ "pdf": {
+  "paginas": 3,
+  "tamanhoPagina": "594.96 x 841.92 pts (A4)",
+  "porPagina": [
+   {
+    "pagina": 1,
+    "titulos": [
+     "Identificação",
+     "Atributos",
+     "Recursos",
+     "Condições e estados",
+     "Condições ativas",
+     "Perícias",
+     "Cálculo da defesa",
+     "Inventário",
+     "Defesa e testes"
+    ],
+    "caracteres": 2119
+   },
+   {
+    "pagina": 2,
+    "titulos": [
+     "Ataques",
+     "Inventário",
+     "Habilidades e poderes",
+     "Rituais",
+     "Biografia"
+    ],
+    "caracteres": 1959
+   },
+   {
+    "pagina": 3,
+    "titulos": [
+     "Aliados",
+     "Rivais"
+    ],
+    "caracteres": 108
+   }
+  ]
+ },
+ "vista": "ficha",
+ "secoes": [
+  {
+   "ordemDom": 0,
+   "id": "secao-identificacao",
+   "classe": "secao.secao--dossie",
+   "titulo": "Identificação",
+   "visivel": true,
+   "display": "block",
+   "y": 39,
+   "x": 0,
+   "w": 794,
+   "h": 59
+  },
+  {
+   "ordemDom": 1,
+   "id": "secao-atributos",
+   "classe": "secao.secao--atributos",
+   "titulo": "Atributos",
+   "visivel": true,
+   "display": "block",
+   "y": 103,
+   "x": 0,
+   "w": 794,
+   "h": 69
+  },
+  {
+   "ordemDom": 2,
+   "id": "secao-testes",
+   "classe": "secao.secao--testes",
+   "titulo": "Defesa e testes",
+   "visivel": true,
+   "display": "block",
+   "y": 537,
+   "x": 0,
+   "w": 794,
+   "h": 68
+  },
+  {
+   "ordemDom": 3,
+   "id": "secao-pericias",
+   "classe": "secao.secao--pericias",
+   "titulo": "Perícias",
+   "visivel": true,
+   "display": "block",
+   "y": 610,
+   "x": 0,
+   "w": 794,
+   "h": 447
+  },
+  {
+   "ordemDom": 4,
+   "id": "pagina-combate",
+   "classe": "pagina-painel.ficha__conteudo",
+   "titulo": "Cena",
+   "visivel": false,
+   "display": "contents",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 5,
+   "id": "secao-cena",
+   "classe": "secao.secao--cena",
+   "titulo": "Cena",
+   "visivel": false,
+   "display": "none",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 6,
+   "id": "secao-ataques",
+   "classe": "secao.secao--ataques",
+   "titulo": "Ataques",
+   "visivel": true,
+   "display": "block",
+   "y": 1063,
+   "x": 0,
+   "w": 794,
+   "h": 181
+  },
+  {
+   "ordemDom": 7,
+   "id": "secao-condicoes",
+   "classe": "secao.secao--condicoes",
+   "titulo": "Condições e estados",
+   "visivel": true,
+   "display": "block",
+   "y": 292,
+   "x": 0,
+   "w": 794,
+   "h": 211
+  },
+  {
+   "ordemDom": 8,
+   "id": "secao-defesa",
+   "classe": "secao.secao--defesa",
+   "titulo": "Cálculo da defesa",
+   "visivel": true,
+   "display": "block",
+   "y": 508,
+   "x": 0,
+   "w": 794,
+   "h": 24
+  },
+  {
+   "ordemDom": 9,
+   "id": "pagina-habilidades",
+   "classe": "pagina-painel.ficha__conteudo",
+   "titulo": "Habilidades e poderes",
+   "visivel": false,
+   "display": "contents",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 10,
+   "id": "secao-habilidades",
+   "classe": "secao.secao--habilidades",
+   "titulo": "Habilidades e poderes",
+   "visivel": true,
+   "display": "block",
+   "y": 1249,
+   "x": 0,
+   "w": 794,
+   "h": 153
+  },
+  {
+   "ordemDom": 11,
+   "id": "secao-livro",
+   "classe": "secao.secao--livro",
+   "titulo": "Efeitos automáticos",
+   "visivel": false,
+   "display": "none",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 12,
+   "id": "pagina-rituais",
+   "classe": "pagina-painel.ficha__conteudo",
+   "titulo": "Rituais",
+   "visivel": false,
+   "display": "contents",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 13,
+   "id": "secao-rituais",
+   "classe": "secao.secao--rituais",
+   "titulo": "Rituais",
+   "visivel": true,
+   "display": "block",
+   "y": 1407,
+   "x": 0,
+   "w": 794,
+   "h": 107
+  },
+  {
+   "ordemDom": 14,
+   "id": "pagina-inventario",
+   "classe": "pagina-painel.ficha__conteudo",
+   "titulo": "Inventário",
+   "visivel": false,
+   "display": "contents",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 15,
+   "id": "secao-inventario",
+   "classe": "secao.secao--inventario",
+   "titulo": "Inventário",
+   "visivel": true,
+   "display": "block",
+   "y": 1519,
+   "x": 0,
+   "w": 794,
+   "h": 264
+  },
+  {
+   "ordemDom": 16,
+   "id": "pagina-biografia",
+   "classe": "pagina-painel.ficha__conteudo",
+   "titulo": "Biografia",
+   "visivel": false,
+   "display": "contents",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 17,
+   "id": "secao-biografia",
+   "classe": "secao.secao--biografia",
+   "titulo": "Biografia",
+   "visivel": true,
+   "display": "block",
+   "y": 1789,
+   "x": 0,
+   "w": 794,
+   "h": 175
+  },
+  {
+   "ordemDom": 18,
+   "id": "pagina-agente",
+   "classe": "pagina-painel.ficha__conteudo",
+   "titulo": "Verificações (2)",
+   "visivel": false,
+   "display": "contents",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 19,
+   "id": "secao-identidade",
+   "classe": "secao.secao--identidade",
+   "titulo": "Origem, classe e trilha",
+   "visivel": false,
+   "display": "none",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 20,
+   "id": "secao-alteracoes",
+   "classe": "secao.secao--alteracoes",
+   "titulo": "Alterações de NEX",
+   "visivel": false,
+   "display": "none",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  },
+  {
+   "ordemDom": 21,
+   "id": "secao-recursos",
+   "classe": "secao.secao--recursos",
+   "titulo": "Recursos",
+   "visivel": true,
+   "display": "block",
+   "y": 178,
+   "x": 0,
+   "w": 794,
+   "h": 109
+  },
+  {
+   "ordemDom": 22,
+   "id": "pagina-rolagens",
+   "classe": "zona.pagina-painel.pagina-painel--rolagens",
+   "titulo": "Rolagens",
+   "visivel": false,
+   "display": "none",
+   "y": 0,
+   "x": 0,
+   "w": 0,
+   "h": 0
+  }
+ ],
+ "ordemVisivelPorY": [
+  "secao-identificacao",
+  "secao-atributos",
+  "secao-recursos",
+  "secao-condicoes",
+  "secao-defesa",
+  "secao-testes",
+  "secao-pericias",
+  "secao-ataques",
+  "secao-habilidades",
+  "secao-rituais",
+  "secao-inventario",
+  "secao-biografia"
+ ],
+ "titulosVisiveis": [
+  {
+   "nivel": 1,
+   "texto": "Dossiê, fichas de Ordem Paranormal RPG",
+   "y": -1
+  },
+  {
+   "nivel": 2,
+   "texto": "Ficha de Marcos Valente",
+   "y": -1
+  },
+  {
+   "nivel": 2,
+   "texto": "Identificação",
+   "y": 44
+  },
+  {
+   "nivel": 2,
+   "texto": "Atributos",
+   "y": 108
+  },
+  {
+   "nivel": 2,
+   "texto": "Recursos",
+   "y": 183
+  },
+  {
+   "nivel": 2,
+   "texto": "Condições e estados",
+   "y": 297
+  },
+  {
+   "nivel": 3,
+   "texto": "Condições ativas",
+   "y": 331
+  },
+  {
+   "nivel": 2,
+   "texto": "Cálculo da defesa",
+   "y": 513
+  },
+  {
+   "nivel": 2,
+   "texto": "Defesa e testes",
+   "y": 544
+  },
+  {
+   "nivel": 2,
+   "texto": "Perícias",
+   "y": 615
+  },
+  {
+   "nivel": 2,
+   "texto": "Ataques",
+   "y": 1068
+  },
+  {
+   "nivel": 2,
+   "texto": "Habilidades e poderes",
+   "y": 1254
+  },
+  {
+   "nivel": 2,
+   "texto": "Rituais",
+   "y": 1412
+  },
+  {
+   "nivel": 2,
+   "texto": "Inventário",
+   "y": 1524
+  },
+  {
+   "nivel": 2,
+   "texto": "Biografia",
+   "y": 1794
+  },
+  {
+   "nivel": 3,
+   "texto": "Aliados",
+   "y": 1872
+  },
+  {
+   "nivel": 3,
+   "texto": "Rivais",
+   "y": 1872
+  }
+ ],
+ "alturaDoc": 1969
+}

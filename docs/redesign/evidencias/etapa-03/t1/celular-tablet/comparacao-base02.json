@@ -1,0 +1,89 @@
+{
+ "baseline": "/home/user/fichas-op/docs/redesign/evidencias/etapa-03/t1/celular-tablet-base02",
+ "etapa": "/home/user/fichas-op/docs/redesign/evidencias/etapa-03/t1/celular-tablet",
+ "tolerancias": {
+  "posicaoPx": 4,
+  "tamanhoPx": 8
+ },
+ "capturasComuns": 57,
+ "soNaBaseline": [],
+ "soNaEtapa": [],
+ "campoAusenteEmUmLado": {},
+ "totalDiferencas": 10,
+ "resumo": {
+  "secao removida": {
+   "diferencas": 3,
+   "telas": 3
+  },
+  "secao nova": {
+   "diferencas": 6,
+   "telas": 6
+  },
+  "lcpMs mediana": {
+   "diferencas": 1,
+   "telas": 1
+  }
+ },
+ "diferencas": [
+  {
+   "chave": "ficha-combatente-pericias@360x740/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-pericias@360x740/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@360x740/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-rolagens~1"
+  },
+  {
+   "chave": "ficha-combatente-pericias@390x844/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-pericias@390x844/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@390x844/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-rolagens~1"
+  },
+  {
+   "chave": "ficha-combatente-pericias@768x1024/escuro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-pericias@768x1024/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@768x1024/escuro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-rolagens~1"
+  },
+  {
+   "chave": "agregado@360x740",
+   "campo": "lcpMs mediana",
+   "antes": 360,
+   "depois": 224
+  }
+ ]
+}

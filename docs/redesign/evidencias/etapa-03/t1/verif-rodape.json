@@ -1,0 +1,111 @@
+{
+ "cartao": {
+  "x": 32,
+  "y": 379,
+  "w": 448,
+  "h": 345
+ },
+ "rodape": {
+  "caixa": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0
+  },
+  "display": "contents",
+  "grid": "none",
+  "flexWrap": "wrap",
+  "gap": "8px",
+  "justify": "space-between"
+ },
+ "rodapeFilhos": [
+  {
+   "classe": "carimbo-tempo",
+   "tag": "TIME",
+   "caixa": {
+    "x": 49,
+    "y": 632,
+    "w": 414,
+    "h": 16
+   },
+   "display": "block",
+   "filhos": []
+  },
+  {
+   "classe": "cartao-agente__acoes",
+   "tag": "DIV",
+   "caixa": {
+    "x": 49,
+    "y": 664,
+    "w": 414,
+    "h": 45
+   },
+   "display": "grid",
+   "filhos": [
+    {
+     "classe": "botao-icone",
+     "tag": "BUTTON",
+     "caixa": {
+      "x": 154,
+      "y": 677,
+      "w": 99,
+      "h": 32
+     }
+    },
+    {
+     "classe": "botao-icone",
+     "tag": "BUTTON",
+     "caixa": {
+      "x": 259,
+      "y": 677,
+      "w": 99,
+      "h": 32
+     }
+    },
+    {
+     "classe": "botao-icone botao-icone--perigo",
+     "tag": "BUTTON",
+     "caixa": {
+      "x": 364,
+      "y": 677,
+      "w": 99,
+      "h": 32
+     }
+    }
+   ]
+  }
+ ],
+ "detalheDt": {
+  "caixa": {
+   "x": 49,
+   "y": 513,
+   "w": 414,
+   "h": 20
+  },
+  "grid": "128px 278px"
+ },
+ "dtFonte": "12px",
+ "dtTransform": "uppercase",
+ "dtLetraEsp": "0.72px",
+ "nBotoesAcoes": 3,
+ "botoesAcoes": [
+  {
+   "x": 154,
+   "y": 677,
+   "w": 99,
+   "h": 32
+  },
+  {
+   "x": 259,
+   "y": 677,
+   "w": 99,
+   "h": 32
+  },
+  {
+   "x": 364,
+   "y": 677,
+   "w": 99,
+   "h": 32
+  }
+ ]
+}

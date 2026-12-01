@@ -1,0 +1,103 @@
+{
+ "viewport": "1440x900",
+ "tema": "escuro",
+ "arquivo": [
+  {
+   "nome": "Marcos Valente",
+   "cartaoLargura": 448,
+   "rodapeAlturaPx": 0,
+   "rodapeFilhosTopos": [
+    632,
+    664
+   ],
+   "rodapeUmaLinha": false,
+   "dtTexto": "Origem · trilha",
+   "dtAlturaPx": 16,
+   "dtLinhaPx": 16,
+   "dtLinhas": 1,
+   "dtLarguraPx": 128,
+   "dtCaixaGrade": "128px 278px"
+  },
+  {
+   "nome": "Rafael Moura",
+   "cartaoLargura": 448,
+   "rodapeAlturaPx": 0,
+   "rodapeFilhosTopos": [
+    632,
+    664
+   ],
+   "rodapeUmaLinha": false,
+   "dtTexto": "Origem · trilha",
+   "dtAlturaPx": 16,
+   "dtLinhaPx": 16,
+   "dtLinhas": 1,
+   "dtLarguraPx": 128,
+   "dtCaixaGrade": "128px 278px"
+  },
+  {
+   "nome": "Helena Prado",
+   "cartaoLargura": 448,
+   "rodapeAlturaPx": 0,
+   "rodapeFilhosTopos": [
+    632,
+    664
+   ],
+   "rodapeUmaLinha": false,
+   "dtTexto": "Origem · trilha",
+   "dtAlturaPx": 16,
+   "dtLinhaPx": 16,
+   "dtLinhas": 1,
+   "dtLarguraPx": 128,
+   "dtCaixaGrade": "128px 278px"
+  },
+  {
+   "nome": "Sem nome",
+   "cartaoLargura": 448,
+   "rodapeAlturaPx": 0,
+   "rodapeFilhosTopos": [
+    963,
+    994
+   ],
+   "rodapeUmaLinha": false,
+   "dtTexto": "Origem · trilha",
+   "dtAlturaPx": 16,
+   "dtLinhaPx": 16,
+   "dtLinhas": 1,
+   "dtLarguraPx": 128,
+   "dtCaixaGrade": "128px 278px"
+  }
+ ],
+ "menuAcoes": {
+  "antesDeAbrir": {
+   "id": null,
+   "tag": "body",
+   "role": null,
+   "texto": "Ir para o conteúdo\n\n  \n  \n    \n    \n    \n    \n    \n    \n    ",
+   "dentroDoMenu": false
+  },
+  "aposAbrir": {
+   "id": null,
+   "tag": "button",
+   "role": "menuitem",
+   "texto": "Regras opcionaisnenhuma ligada",
+   "dentroDoMenu": true
+  },
+  "menuVisivel": true,
+  "ordemDoTabNaPagina": {
+   "indiceBotao": 9,
+   "proximos": [
+    "campo-nome",
+    "campo-jogador"
+   ]
+  },
+  "aposTab1": {
+   "id": "campo-nome",
+   "tag": "input",
+   "role": null,
+   "texto": "",
+   "dentroDoMenu": false
+  },
+  "menuAbertoAposTab": false,
+  "ariaExpandedAposTab": "false"
+ }
+}

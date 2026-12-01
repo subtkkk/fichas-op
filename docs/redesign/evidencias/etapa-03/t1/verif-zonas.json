@@ -1,0 +1,146 @@
+{
+ "1600x900": {
+  "zonas": [
+   {
+    "id": null,
+    "classe": "zona.zona--info",
+    "pagina": "agente",
+    "oculta": false,
+    "display": "block",
+    "x": 32,
+    "r": 726,
+    "w": 694,
+    "h": 169,
+    "y": 65
+   },
+   {
+    "id": null,
+    "classe": "zona.zona--esq",
+    "pagina": null,
+    "oculta": false,
+    "display": "flex",
+    "x": 32,
+    "r": 357,
+    "w": 325,
+    "h": 598,
+    "y": 242
+   },
+   {
+    "id": "pagina-pericias",
+    "classe": "zona.zona--per",
+    "pagina": "pericias",
+    "oculta": false,
+    "display": "block",
+    "x": 365,
+    "r": 726,
+    "w": 361,
+    "h": 598,
+    "y": 242
+   },
+   {
+    "id": null,
+    "classe": "zona.zona--pag",
+    "pagina": null,
+    "oculta": false,
+    "display": "grid",
+    "x": 734,
+    "r": 1568,
+    "w": 834,
+    "h": 775,
+    "y": 65
+   },
+   {
+    "id": "pagina-rolagens",
+    "classe": "zona",
+    "pagina": "rolagens",
+    "oculta": false,
+    "display": "block",
+    "x": 1244,
+    "r": 1568,
+    "w": 324,
+    "h": 706,
+    "y": 134
+   }
+  ],
+  "paresQueSeCruzamVisiveis": [
+   {
+    "a": "zona.zona--pag[null]",
+    "b": "pagina-rolagens",
+    "ox": 324,
+    "oy": 706
+   }
+  ]
+ },
+ "1920x1080": {
+  "zonas": [
+   {
+    "id": null,
+    "classe": "zona.zona--info",
+    "pagina": "agente",
+    "oculta": false,
+    "display": "block",
+    "x": 112,
+    "r": 895,
+    "w": 783,
+    "h": 169,
+    "y": 65
+   },
+   {
+    "id": null,
+    "classe": "zona.zona--esq",
+    "pagina": null,
+    "oculta": false,
+    "display": "flex",
+    "x": 112,
+    "r": 479,
+    "w": 367,
+    "h": 778,
+    "y": 242
+   },
+   {
+    "id": "pagina-pericias",
+    "classe": "zona.zona--per",
+    "pagina": "pericias",
+    "oculta": false,
+    "display": "block",
+    "x": 487,
+    "r": 895,
+    "w": 408,
+    "h": 778,
+    "y": 242
+   },
+   {
+    "id": null,
+    "classe": "zona.zona--pag",
+    "pagina": null,
+    "oculta": false,
+    "display": "grid",
+    "x": 903,
+    "r": 1808,
+    "w": 905,
+    "h": 955,
+    "y": 65
+   },
+   {
+    "id": "pagina-rolagens",
+    "classe": "zona",
+    "pagina": "rolagens",
+    "oculta": false,
+    "display": "block",
+    "x": 1478,
+    "r": 1808,
+    "w": 330,
+    "h": 886,
+    "y": 134
+   }
+  ],
+  "paresQueSeCruzamVisiveis": [
+   {
+    "a": "zona.zona--pag[null]",
+    "b": "pagina-rolagens",
+    "ox": 330,
+    "oy": 886
+   }
+  ]
+ }
+}

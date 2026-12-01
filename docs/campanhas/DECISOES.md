@@ -29,3 +29,4 @@ Lacunas do `PLANO.md` resolvidas com a opção mais simples e segura.
 - Antes de os vitais chegarem o cartão mostra só o nome e o monograma de letras (a classe e o NEX aparecem com o resumo).
 - Excluir campanha fica só na janela Editar campanha (passo 6), com a confirmação do §8; a tela da campanha não ganhou um segundo botão.
 - A janela Adicionar ficha sem ficha neste navegador reaproveita `data-acao-app="nova-ficha"`; o botão fecha a janela e o Arquivo cria a ficha.
+- Dívida (revisão): `GET /api/campanhas` manda o banner inteiro de cada campanha; se a lista ficar pesada, criar um endpoint próprio do banner (`/api/campanhas/<id>/banner?v=`).

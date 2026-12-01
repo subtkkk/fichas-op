@@ -307,7 +307,7 @@ try {
   await rafa.waitForFunction(id => location.hash === '#/campanha/' + id, idCampanha, { timeout: 10000 });
   await rafa.waitForSelector('#campanha-grade li');
   conferir('Voltar à campanha leva de volta à campanha', true);
-  conferir('o mestre não ficou com a ficha de Marina na memória (arquivo local intacto)', await rafa.evaluate(() => !OP.fichas.ehExterna() && !localStorage.getItem('op_f_campanha')));
+  conferir('o mestre não ficou com a ficha de Marina na memória (arquivo local intacto)', await rafa.evaluate(() => !OP.fichas.ehExterna() && !Object.keys(localStorage).some(k => k.startsWith('op_f_campanha'))));
 
   /* ------------------------------------------------------------------
      4. Jogador (Dante): chave desligada, adiciona a dele, mestre liga a chave

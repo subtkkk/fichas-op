@@ -18818,7 +18818,7 @@ body[data-vista="campanha"] .vista--campanha {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 1;
-  max-height: 300px;
+  max-height: 200px; /* no desktop a capa não empurra as fichas para baixo da dobra */
   margin-bottom: var(--e6);
   overflow: hidden;
   background: var(--tinta-3);

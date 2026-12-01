@@ -920,6 +920,11 @@ window.OP = window.OP || {};
 
   /** Roda todas as verificações e mostra o resultado no console. */
   function runTests() {
+    // Os testes mexem na ficha aberta: com uma ficha de outra pessoa (link ou campanha), só leitura, eles não rodam
+    if (OP.fichas && OP.fichas.ehExterna && OP.fichas.ehExterna()) {
+      console.warn('[OP] Testes não rodam com uma ficha de outra pessoa aberta (link ou campanha). Abra uma ficha sua ou a Central.');
+      return { total: 0, aprovados: 0, falhas: 0, aviso: 'ficha externa aberta' };
+    }
     let aprovados = 0;
     const lista = casos();
     if (OP.som) OP.som.silenciar(true); // os testes clicam em botões de rolar

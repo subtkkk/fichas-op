@@ -59,6 +59,7 @@
     <symbol id="ic-backup" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="5" rx="1"/><rect x="3.5" y="11" width="17" height="9" rx="1"/><path d="M8 15.5h8"/></symbol>
     <symbol id="ic-duplicar" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="12.5" rx="1.5"/><path d="M16 8V4.8a1.3 1.3 0 0 0-1.3-1.3H4.8a1.3 1.3 0 0 0-1.3 1.3v9.9A1.3 1.3 0 0 0 4.8 16H8"/></symbol>
     <symbol id="ic-lixeira" viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1.2 14h9.6l1.2-14"/></symbol>
+    <symbol id="ic-tirar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 12h7"/></symbol>
     <symbol id="ic-imprimir" viewBox="0 0 24 24"><path d="M6.5 9V3.5h11V9"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M6.5 14h11v6.5h-11z"/></symbol>
     <symbol id="ic-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
     <symbol id="ic-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -230,7 +231,7 @@
               <h2 class="rotulo-bloco" id="central-recentes-titulo">Atualizadas recentemente</h2>
               <a class="link-seta" href="#/arquivo">Ver arquivo completo<svg class="icone-ui" aria-hidden="true"><use href="#ic-seta"/></svg></a>
             </div>
-            <ol class="recentes" id="central-recentes"></ol>
+            <ol class="grade-fichas" id="central-recentes"></ol>
           </section>
 
           <!-- Situação do arquivo neste navegador -->
@@ -296,7 +297,7 @@
 
         <!-- Cartões gerados por js/ui-fichas.js (nomes só por textContent) -->
         <h2 class="visualmente-oculto" id="arquivo-lista-titulo">Fichas salvas neste navegador</h2>
-        <ul class="arquivo__grade" id="lista-fichas" aria-labelledby="arquivo-lista-titulo"></ul>
+        <ul class="arquivo__grade grade-fichas" id="lista-fichas" aria-labelledby="arquivo-lista-titulo"></ul>
         <div class="estado-vazio" id="arquivo-vazio" hidden></div>
         <div class="estado-vazio estado-vazio--compacto" id="arquivo-sem-resultado" hidden>
           <p class="estado-vazio__titulo">Nenhum agente corresponde à busca.</p>
@@ -364,7 +365,7 @@
             <p class="campanhas__contagem" id="campanha-fichas-contagem" role="status"></p>
           </div>
           <div class="campanha__visibilidade" id="campanha-visibilidade"></div>
-          <ul class="campanha__grade" id="campanha-grade" aria-labelledby="campanha-fichas-titulo" hidden></ul>
+          <ul class="campanha__grade grade-fichas" id="campanha-grade" aria-labelledby="campanha-fichas-titulo" hidden></ul>
           <div class="estado-vazio estado-vazio--compacto" id="campanha-fichas-vazio" hidden></div>
         </section>
         <div class="estado-vazio estado-vazio--compacto" id="campanha-estado" hidden></div>
@@ -2490,5 +2491,6 @@
   <script src="js/tests-itens.js"></script>
   <script src="js/tests-atmosfera.js"></script>
   <script src="js/tests-campanhas.js"></script>
+  <script src="js/tests-cartoes.js"></script>
 </body>
 </html>

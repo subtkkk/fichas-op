@@ -14,5 +14,5 @@
 | 02 Navegação | APROVADA com dívidas (alerta de parada corrigido em 400872c: Ir para invisível fora da ficha) | 1 | redesign-etapa-02 | 653/653; A.10 sem piora; 9 dívidas |
 | 03 Desktop | APROVADA com dívidas (defeito 1 corrigido em 495f4b2) | 1 | redesign-etapa-03 | 653/653; 2/3/4 colunas; overflow e sobreposição 0 |
 | 04 Celular (04a + 04b, plano encurtado) | APROVADA com dívidas | 1 | redesign-etapa-04 (a24c759) | 653/653; cabeçalho ≤24,7%; 0 controles sob aviso; pager e dock fora |
-| 05 Acabamento (essencial de 05, 06 e 07) | em andamento | — | — | |
-| 08 Final | pendente | — | — | |
+| 05 Acabamento (essencial de 05, 06 e 07) | APROVADA com 3 dívidas menores | 1 | redesign-etapa-05 (5266148) | axe sério 0; 1 H1 por tela; alvos <24 = 0; movimento reduzido; Desfazer em fila; 654/654 | — | — | |
+| 08 Final | em andamento | — | — | |

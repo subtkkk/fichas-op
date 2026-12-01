@@ -40,3 +40,5 @@
 | Etapa 05 (3) | Fora do escopo: unificar todas as duplicatas de B.10, página de amostra de componentes, INP | menor | B.10 | Etapa 08 ou depois. |
 | Etapa 05 (4) | `web-design-guidelines` não está disponível neste ambiente; a conferência foi feita com axe, `auditarTitulos` e as medições | menor | ambiente | Revisor ou etapa 08. |
 | Etapa 05 (5) | 15 capturas do conjunto não abrem (Sobre, Aparência, Conta no celular: o gatilho só existe no Ir para) | menor | `capturar.mjs` | Já era assim na 04; a etapa 08 troca o gatilho por Ir para. |
+| Etapa 05 rev. (2) | Fila de Desfazer guarda a marca e o item removido na memória depois que o aviso expira | menor | `js/ui.js` `remocoesDesfaziveis` | Etapa 08: apagar a marca no fim do prazo. |
+| Etapa 05 rev. (3) | Nome acessível dos vitais "PV 31 /72" com espaço antes da barra | menor | `js/ui-dossie.js` `rotulo` | Etapa 08. |

@@ -6,8 +6,10 @@
      Perícias, Combate, Habilidades, Rituais, Inventário, Biografia, Agente e Rolagens);
      1280–1599 três (Resumo | Perícias | abas sem Perícias); a partir de 1600 quatro
      (Rolagens vira coluna e sai das abas).
-   - Celular e tablet: uma página por vez. O rodapé tem as setas e o botão "Ir para"
-     (abre a busca de destinos); deslizar para os lados também troca.
+   - Celular e tablet (≤ 1023 px; etapa 04): uma página por vez, trocada pela faixa de abas presa
+     (Resumo … Agente), por [ e ], pelas teclas 1–8 e, opcionalmente, deslizando. Rolagens (9) é
+     uma gaveta (o mesmo nó #pagina-rolagens, levado para #dialogo-rolagens enquanto está aberta).
+     O Ir para fica na navegação inferior. Não há mais pager nem dock.
    - Ir para (etapa 02): diálogo #dialogo-paginas com busca. Reúne páginas, seções,
      perícias e ações da ficha, dados e destinos do site; abre por Ctrl K, "/" e
      pelos botões da barra e do rodapé. APG Combobox com listbox.
@@ -45,6 +47,11 @@ window.OP = window.OP || {};
 
   function emComputador() {
     return consulta ? consulta.matches : window.innerWidth >= LARGURA_COMPUTADOR;
+  }
+
+  /** Celular e tablet: as páginas da faixa de abas (Rolagens é gaveta); no computador, as que têm aba. */
+  function paginasDaFaixa() {
+    return emComputador() ? PAGINAS.filter(temAba) : PAGINAS.filter(function (p) { return p.id !== 'rolagens'; });
   }
 
   function larguraDe(consultaLargura, minimo) {
@@ -96,7 +103,7 @@ window.OP = window.OP || {};
   }
 
   function montarAbas() {
-    PAGINAS.filter(function (p) { return p.aba || p.id === 'pericias'; }).forEach(function (pagina) {
+    PAGINAS.forEach(function (pagina) {
       const numero = PAGINAS.indexOf(pagina) + 1;
       const aba = criar('button', 'aba-pagina');
       aba.setAttribute('aria-keyshortcuts', String(numero));
@@ -127,20 +134,23 @@ window.OP = window.OP || {};
     // "Voltar" na página Rolagens: de onde a pessoa veio (por "Detalhes", por exemplo)
     if (refs.voltar) {
       const origem = estado.anterior && estado.anterior !== 'rolagens' ? paginaPorId(estado.anterior) : null;
-      refs.voltar.hidden = !(id === 'rolagens' && origem);
+      refs.voltar.hidden = !(computador && id === 'rolagens' && origem);
       if (origem) refs.voltar.textContent = '‹ Voltar a ' + origem.nome;
     }
 
     Array.prototype.forEach.call(refs.ficha.querySelectorAll('[data-pagina]'), function (elemento) {
       const fixa = ehFixa(elemento);
-      const visivel = (computador && fixa) || elemento.getAttribute('data-pagina') === id;
+      const dono = elemento.getAttribute('data-pagina');
+      // No celular Rolagens é gaveta: só aparece enquanto ela está aberta (o nó mora no diálogo)
+      const visivel = (computador && fixa) || (dono === 'rolagens' ? (!computador && Boolean(refs.gaveta && refs.gaveta.open)) : dono === id);
       // data-oculta (e não hidden): o CSS de impressão mostra tudo, sem depender de JavaScript
       elemento.toggleAttribute('data-oculta', !visivel);
     });
 
     // Abas (computador)
     Array.prototype.forEach.call(refs.abas.querySelectorAll('[role="tab"]'), function (aba) {
-      aba.hidden = !temAba(paginaPorId(aba.getAttribute('data-ir-pagina')));
+      const paginaDaAba = paginaPorId(aba.getAttribute('data-ir-pagina'));
+      aba.hidden = computador ? !temAba(paginaDaAba) : paginaDaAba.id === 'rolagens';
       const marcada = aba.getAttribute('data-ir-pagina') === id;
       aba.setAttribute('aria-selected', String(marcada));
       aba.tabIndex = marcada ? 0 : -1;
@@ -153,26 +163,25 @@ window.OP = window.OP || {};
     // Se as abas não couberem, a marcada é trazida para a vista
     refs.abas.toggleAttribute('data-rola', refs.abas.scrollWidth > refs.abas.clientWidth + 2); // sombra de continuação na borda (P-32)
     const marcada = refs.abas.querySelector('[aria-selected="true"]');
-    if (marcada && refs.abas.scrollWidth > refs.abas.clientWidth + 2) {
-      const esquerda = marcada.offsetLeft;
-      const direita = esquerda + marcada.offsetWidth;
-      if (esquerda < refs.abas.scrollLeft) refs.abas.scrollLeft = Math.max(0, esquerda - 8);
-      else if (direita > refs.abas.scrollLeft + refs.abas.clientWidth) refs.abas.scrollLeft = direita - refs.abas.clientWidth + 8;
-    }
+    if (marcada && refs.abas.scrollWidth > refs.abas.clientWidth + 2) trazerAbaParaAVista(marcada);
+    marcarBordasDasAbas();
+  }
 
-    // Rodapé (celular)
-    const posicao = PAGINAS.findIndex(function (p) { return p.id === id; });
-    const pagina = paginaPorId(id);
-    if (refs.dockNome.textContent !== pagina.nome) refs.dockNome.textContent = pagina.nome;
-    const contador = (posicao + 1) + '/' + PAGINAS.length;
-    if (refs.dockContador.textContent !== contador) refs.dockContador.textContent = contador;
-    refs.dockIndice.setAttribute('aria-label', 'Ir para, ' + pagina.nome + ', ' + (posicao + 1) + ' de ' + PAGINAS.length);
-    refs.dockSetas.forEach(function (seta) {
-      const delta = Number(seta.getAttribute('data-pagina-delta'));
-      const destino = posicao + delta;
-      seta.disabled = destino < 0 || destino >= PAGINAS.length;
-      if (!seta.disabled) seta.setAttribute('aria-label', (delta < 0 ? 'Página anterior: ' : 'Próxima página: ') + PAGINAS[destino].nome);
-    });
+  /** Continuação (B.9.10): marca se a faixa está no começo ou no fim, para a sombra aparecer só no lado com conteúdo escondido. */
+  function marcarBordasDasAbas() {
+    const faixa = refs.abas;
+    const maximo = faixa.scrollWidth - faixa.clientWidth;
+    faixa.toggleAttribute('data-inicio', faixa.scrollLeft <= 2);
+    faixa.toggleAttribute('data-fim', faixa.scrollLeft >= maximo - 2);
+  }
+
+  /** A aba marcada fica sempre dentro da faixa (rolagem horizontal da própria faixa, sem rolar a página). */
+  function trazerAbaParaAVista(aba) {
+    const faixa = refs.abas.getBoundingClientRect();
+    const caixa = aba.getBoundingClientRect();
+    if (!faixa.width || !caixa.width) return;
+    if (caixa.left < faixa.left + 8) refs.abas.scrollLeft += caixa.left - faixa.left - 8;
+    else if (caixa.right > faixa.right - 8) refs.abas.scrollLeft += caixa.right - faixa.right + 8;
   }
 
   function focarPagina(id) {
@@ -209,6 +218,11 @@ window.OP = window.OP || {};
     const pagina = paginaPorId(id);
     if (!pagina) return;
     const computador = emComputador();
+    // Celular e tablet: Rolagens é a gaveta (a página atual não muda)
+    if (id === 'rolagens' && !computador) {
+      abrirGavetaRolagens(o.origem);
+      return;
+    }
     // As páginas com aba valem nos dois tamanhos (quem redimensiona a janela leva a página junto);
     // Resumo e Perícias só existem como página no celular
     const antes = atual();
@@ -284,9 +298,46 @@ window.OP = window.OP || {};
   }
 
   function mudarPor(delta) {
-    const posicao = PAGINAS.findIndex(function (p) { return p.id === atual(); });
-    const destino = PAGINAS[posicao + delta];
+    const lista = paginasDaFaixa();
+    const posicao = lista.findIndex(function (p) { return p.id === atual(); });
+    const destino = lista[posicao + delta];
     if (destino) ir(destino.id, { foco: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     Gaveta Rolagens (≤ 1023 px): o nó #pagina-rolagens é levado para o diálogo enquanto ele está aberto
+     e volta ao seu lugar em #paginas ao fechar (um só DOM, sem cópia)
+     ------------------------------------------------------------------------ */
+
+  function abrirGavetaRolagens(origem) {
+    const no = document.getElementById('pagina-rolagens');
+    const lugar = document.getElementById('rolagens-gaveta-lugar');
+    if (!refs.gaveta || !no || !lugar || refs.gaveta.open) return;
+    if (document.querySelector('dialog[open]')) return;
+    refs.gavetaMarca = document.createComment('pagina-rolagens');
+    no.parentNode.insertBefore(refs.gavetaMarca, no);
+    lugar.appendChild(no);
+    no.removeAttribute('data-oculta');
+    const quem = origem || document.activeElement;
+    if (!OP.ui.abrirDialogo || !OP.ui.abrirDialogo(refs.gaveta, quem)) {
+      devolverRolagens();
+      return;
+    }
+    refs.gaveta.setAttribute('data-aberta', 'sim');
+    if (refs.navRolagens) refs.navRolagens.setAttribute('aria-expanded', 'true');
+    if (OP.uiApp && OP.uiApp.anunciar) OP.uiApp.anunciar('Rolagens.');
+  }
+
+  function devolverRolagens() {
+    const no = document.getElementById('pagina-rolagens');
+    if (no && refs.gavetaMarca && refs.gavetaMarca.parentNode) {
+      refs.gavetaMarca.parentNode.insertBefore(no, refs.gavetaMarca);
+      refs.gavetaMarca.parentNode.removeChild(refs.gavetaMarca);
+    }
+    refs.gavetaMarca = null;
+    if (refs.gaveta) refs.gaveta.removeAttribute('data-aberta');
+    if (refs.navRolagens) refs.navRolagens.setAttribute('aria-expanded', 'false');
+    aplicar();
   }
 
   /* ------------------------------------------------------------------------
@@ -370,8 +421,7 @@ window.OP = window.OP || {};
       if (temAba(paginaPorId('rolagens')) || !computador) ir('rolagens', { anunciar: false, rolar: false });
       focarPagina('rolagens');
     } else if (destino === 'abas') {
-      if (computador) focar(refs.abas.querySelector('[aria-selected="true"]'));
-      else focar(refs.dockIndice);
+      focar(refs.abas.querySelector('[aria-selected="true"]'));
     } else if (destino === 'pagina') {
       focarPagina(atual());
     }
@@ -394,7 +444,7 @@ window.OP = window.OP || {};
       if (pagina) id = pagina.id;
     } else if (evento.key === '[' || evento.key === ']') {
       evento.preventDefault();
-      const lista = emComputador() ? PAGINAS.filter(temAba) : PAGINAS;
+      const lista = paginasDaFaixa();
       const posicao = lista.findIndex(function (p) { return p.id === atual(); });
       const destino = lista[posicao + (evento.key === ']' ? 1 : -1)];
       if (destino) ir(destino.id, { foco: true });
@@ -773,6 +823,8 @@ window.OP = window.OP || {};
     refs.dialogo.addEventListener('close', function () { window.clearTimeout(busca.temporizador); });
     const barra = document.getElementById('botao-ir-para');
     if (barra) barra.addEventListener('click', function () { abrirIrPara(barra); });
+    const base = document.getElementById('nav-base-ir-para');
+    if (base) base.addEventListener('click', function () { abrirIrPara(base); });
   }
 
   function montar() {
@@ -780,10 +832,8 @@ window.OP = window.OP || {};
     refs.abas = document.getElementById('abas-paginas');
     refs.paginas = document.getElementById('paginas');
     refs.dialogo = document.getElementById('dialogo-paginas');
-    refs.dockIndice = document.getElementById('dock-indice');
-    refs.dockNome = document.getElementById('dock-nome');
-    refs.dockContador = document.getElementById('dock-contador');
-    refs.dockSetas = Array.prototype.slice.call(document.querySelectorAll('[data-pagina-delta]'));
+    refs.gaveta = document.getElementById('dialogo-rolagens');
+    refs.navRolagens = document.getElementById('nav-base-rolagens');
     if (!refs.ficha || !refs.abas) return;
 
     montarAbas();
@@ -793,6 +843,8 @@ window.OP = window.OP || {};
       if (aba) ir(aba.getAttribute('data-ir-pagina'), { anunciar: false });
     });
     refs.abas.addEventListener('keydown', aoTeclarNasAbas);
+    refs.abas.addEventListener('scroll', marcarBordasDasAbas, { passive: true });
+    window.addEventListener('resize', marcarBordasDasAbas);
     refs.voltar = document.getElementById('rolagens-voltar');
     if (refs.voltar) refs.voltar.addEventListener('click', function () { if (estado.anterior) ir(estado.anterior, { foco: false }); });
     const avisoClasse = document.getElementById('aviso-classe');
@@ -804,17 +856,29 @@ window.OP = window.OP || {};
     });
     const trilhoAgente = document.getElementById('trilho-agente');
     if (trilhoAgente) trilhoAgente.addEventListener('click', function () { ir('agente', { foco: true }); });
-    refs.dockSetas.forEach(function (seta) {
-      seta.addEventListener('click', function () { mudarPor(Number(seta.getAttribute('data-pagina-delta'))); });
-    });
-    refs.dockIndice.addEventListener('click', function () { abrirIrPara(refs.dockIndice); });
+    if (refs.navRolagens) refs.navRolagens.addEventListener('click', function () { ir('rolagens', { origem: refs.navRolagens }); });
+    if (refs.gaveta) {
+      // O evento "close" é assíncrono: fechar por código devolve o nó na hora (o Esc e o fundo passam pelo evento)
+      const fecharGaveta = refs.gaveta.close.bind(refs.gaveta);
+      refs.gaveta.close = function (retorno) {
+        fecharGaveta(retorno);
+        devolverRolagens();
+      };
+      refs.gaveta.addEventListener('close', devolverRolagens);
+      refs.gaveta.addEventListener('click', function (evento) {
+        if (evento.target === refs.gaveta || evento.target.closest('[data-fechar-dialogo]')) refs.gaveta.close();
+      });
+    }
     refs.dialogo.addEventListener('click', function (evento) {
       if (evento.target.closest('[data-fechar-dialogo]') || evento.target === refs.dialogo) refs.dialogo.close();
     });
 
     consulta = window.matchMedia ? window.matchMedia('(min-width: ' + LARGURA_COMPUTADOR + 'px)') : null;
     if (consulta) {
-      const aoMudar = function () { aplicar(); };
+      const aoMudar = function () {
+        if (consulta.matches && refs.gaveta && refs.gaveta.open) refs.gaveta.close(); // virou computador: a gaveta dá lugar à aba/coluna
+        aplicar();
+      };
       if (consulta.addEventListener) consulta.addEventListener('change', aoMudar);
       else if (consulta.addListener) consulta.addListener(aoMudar);
       consultaTres = window.matchMedia('(min-width: ' + LARGURA_TRES_COLUNAS + 'px)');

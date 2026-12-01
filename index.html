@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0a0b0d">
   <title>Dossiê · Fichas de Ordem Paranormal</title>
@@ -332,10 +332,10 @@
                  A 03 leva o grupo para a faixa do agente; a 04a, para a linha de identidade. -->
             <div class="identificacao__ferramentas" role="group" aria-label="Ferramentas da ficha">
               <button type="button" class="botao botao--pequeno regras-opcionais" id="botao-regras-opcionais" aria-haspopup="dialog">Regras opcionais<span class="regras-opcionais__marca" id="regras-opcionais-marca" hidden></span></button>
-              <button type="button" class="botao botao--pequeno" id="botao-verificacoes" aria-controls="verificacoes"><span>Verificações (<span id="botao-verificacoes-n">0</span>)</span></button>
+              <button type="button" class="botao botao--pequeno" id="botao-verificacoes" aria-controls="verificacoes"><svg class="icone-ui verificacoes__icone" aria-hidden="true" focusable="false"><use href="#ic-estado-2"/></svg><span><span class="verificacoes__rotulo">Verificações </span><span class="verificacoes__n">(<span id="botao-verificacoes-n">0</span>)</span></span></button>
               <span class="acoes-ficha__ancora">
                 <button type="button" class="botao botao--pequeno" id="botao-acoes-ficha" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-acoes-ficha">
-                  <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-ficha"/></svg>Ações da ficha
+                  <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-ficha"/></svg><span>Ações<span class="acoes-ficha__resto"> da ficha</span></span>
                 </button>
                 <div class="menu-acoes" id="menu-acoes-ficha" role="menu" aria-label="Ações da ficha" hidden></div>
               </span>
@@ -413,7 +413,7 @@
         </div>
 
         <!-- ============ ZONA 2 · atributos, vitais, defesa e testes (sempre à vista no computador) ============ -->
-        <div class="zona zona--esq ficha__conteudo">
+        <div class="zona zona--esq ficha__conteudo" id="pagina-resumo" role="tabpanel" aria-label="Resumo">
             <!-- ======================= ATRIBUTOS ======================= -->
             <section class="secao secao--atributos" id="secao-atributos" data-modo="mesa" data-pagina="resumo" data-fixa aria-labelledby="titulo-atributos">
               <button type="button" class="aviso-classe" id="aviso-classe" hidden>Escolha a classe para calcular os vitais <span aria-hidden="true">→</span></button>
@@ -453,10 +453,18 @@
 
             </section>
 
+        <!-- Linha de identidade (etapa 04; só no celular e no tablet, rola com a página): monograma, nome, "Classe · NEX n%" e,
+             vindas do grupo de ferramentas da página Agente (js/ui-dossie.js), Verificações e Ações da ficha. No computador a faixa do agente já mostra. -->
+        <div class="linha-identidade" id="linha-identidade">
+          <button type="button" class="trilho__agente" id="trilho-agente" aria-label="Abrir a página Agente (nome, classe e NEX)">
+            <span class="trilho__agente-mono" id="trilho-agente-mono" aria-hidden="true">?</span>
+            <span class="trilho__agente-texto" id="trilho-agente-texto"><span class="trilho__agente-nome" id="trilho-agente-nome"></span><span class="trilho__agente-sub" id="trilho-agente-sub"></span></span>
+          </button>
+          <div class="linha-identidade__acoes" id="linha-identidade-acoes" role="group" aria-label="Ferramentas da ficha"></div>
+        </div>
+
         <aside class="trilho" id="trilho-vitais" aria-label="Painel do agente">
           <div class="trilho__corpo">
-            <!-- Só no celular e no tablet: quem é o agente desta ficha (no computador a faixa do agente já mostra) -->
-            <button type="button" class="trilho__agente" id="trilho-agente" aria-label="Abrir a página Agente (nome, classe e NEX)"><span class="trilho__agente-texto" id="trilho-agente-texto"></span></button>
             <section class="hud" aria-labelledby="hud-titulo">
               <h2 class="hud__titulo" id="hud-titulo">Vitais</h2>
               <div class="hud__vitais">
@@ -1482,6 +1490,18 @@
   </aside>
             </div>
           </div>
+          <!-- Gaveta Rolagens (etapa 04; ≤ 1023 px): ao abrir, js/ui-paginas.js leva o nó #pagina-rolagens para cá e devolve ao fechar -->
+          <dialog class="dialogo dialogo--rolagens" id="dialogo-rolagens" aria-labelledby="rolagens-gaveta-titulo">
+            <div class="dialogo__corpo">
+              <div class="dialogo__topo">
+                <h2 class="dialogo__titulo" id="rolagens-gaveta-titulo">Rolagens</h2>
+                <button type="button" class="botao-icone" data-fechar-dialogo aria-label="Fechar Rolagens">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+                </button>
+              </div>
+              <div class="dialogo__rolagens-lugar" id="rolagens-gaveta-lugar"></div>
+            </div>
+          </dialog>
         </div>
 
         <!-- Edição de atributos e de perícias (abrem pelo lápis do título de cada seção; js/ui.js). Os campos ficam
@@ -1638,22 +1658,6 @@
         </dialog>
       </div>
 
-      <!-- Celular: botão-índice com setas (js/ui-paginas.js). No computador fica escondido. -->
-      <nav class="dock" id="dock-paginas" aria-label="Navegação entre páginas">
-        <button type="button" class="dock__seta" data-pagina-delta="-1" aria-label="Página anterior">
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg>
-        </button>
-        <button type="button" class="dock__indice" id="dock-indice" aria-haspopup="dialog" aria-controls="dialogo-paginas">
-          <svg class="dock__icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
-          <span class="dock__rotulo">Ir para</span>
-          <span class="dock__nome" id="dock-nome">Resumo</span>
-          <span class="dock__contador" id="dock-contador" aria-hidden="true">1/9</span>
-        </button>
-        <button type="button" class="dock__seta" data-pagina-delta="1" aria-label="Próxima página">
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5"/></svg>
-        </button>
-      </nav>
-
       <!-- Ir para (etapa 02): busca de destinos e ações, APG Combobox com listbox (js/ui-paginas.js). Fora da ficha só mostra Dados e Dossiê. -->
 
       <!-- Ações da ficha (etapa 02): abaixo de 1024 px a lista abre neste diálogo; no computador é o menu sob o botão
@@ -1775,6 +1779,33 @@
   <div class="faixa-avisos" id="faixa-avisos" data-faixa-avisos>
     <div class="avisos-app" id="avisos-app" role="status" aria-live="polite" aria-atomic="false"></div>
   </div>
+
+  <!-- Navegação inferior (etapa 04; só em ≤ 1023 px, trilho lateral em paisagem baixa): Central, Arquivo, Ficha, Rolagens e Ir para,
+       sempre com rótulo. Ficha e Rolagens somem sem ficha (js/ui-app.js). No computador a navegação é a da barra. -->
+  <nav class="nav-base" id="nav-base" aria-label="Navegação principal">
+    <a class="nav-base__item" href="#/central" data-rota="central">
+      <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-central"/></svg>
+      <span class="nav-base__rotulo">Central</span>
+    </a>
+    <a class="nav-base__item" href="#/arquivo" data-rota="arquivo" id="nav-base-arquivo">
+      <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-arquivo"/></svg>
+      <span class="nav-base__rotulo">Arquivo</span>
+      <span class="nav-base__contagem" id="nav-base-contagem" aria-hidden="true"></span>
+    </a>
+    <a class="nav-base__item" href="#/ficha" data-rota="ficha" id="nav-base-ficha">
+      <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-ficha"/></svg>
+      <span class="nav-base__rotulo">Ficha</span>
+    </a>
+    <button type="button" class="nav-base__item" id="nav-base-rolagens" aria-haspopup="dialog" aria-expanded="false">
+      <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-dado"/></svg>
+      <span class="nav-base__rotulo">Rolagens</span>
+      <span class="nav-base__selo" id="nav-base-selo" aria-hidden="true" hidden></span>
+    </button>
+    <button type="button" class="nav-base__item" id="nav-base-ir-para" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-busca"/></svg>
+      <span class="nav-base__rotulo">Ir para</span>
+    </button>
+  </nav>
 
   <!-- Região aria-live única e invisível: rolagens, descanso, rodadas, condições e "Desfazer" (OP.uiApp.anunciar) -->
   <div class="visualmente-oculto" id="anunciador" role="status" aria-live="polite" aria-atomic="true"></div>

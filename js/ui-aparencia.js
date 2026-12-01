@@ -67,7 +67,7 @@ window.OP = window.OP || {};
     // "Ações da ficha", se o item era dele, ou ao Ir para
     if (origem && origem.getClientRects && !origem.getClientRects().length) {
       const doMenu = origem.closest && origem.closest('.acoes-ficha__lista') ? 'botao-acoes-ficha' : null;
-      origem = [doMenu, 'botao-ir-para', 'dock-indice'].filter(Boolean).map(function (id) { return document.getElementById(id); })
+      origem = [doMenu, 'botao-ir-para', 'nav-base-ir-para'].filter(Boolean).map(function (id) { return document.getElementById(id); })
         .filter(function (el) { return el && el.getClientRects().length; })[0] || null;
     }
     dialogo.showModal();

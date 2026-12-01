@@ -839,10 +839,10 @@ window.OP = window.OP || {};
       }, esperado: true },
 
       // --- Ficha em páginas ---
-      { nome: 'E11 · 9 páginas; 7 com aba (Perícias é aba só em 1024–1279 e Resumo nunca; a aba de Perícias existe no DOM, escondida nas outras larguras)', obtido: function () {
+      { nome: 'E11 · 9 páginas; 7 com aba no computador (Perícias é aba só em 1024–1279 e Resumo nunca); as 9 abas existem no DOM e o celular mostra Resumo a Agente (Rolagens é gaveta)', obtido: function () {
         const p = OP.uiPaginas.paginas;
         return p.length + '/' + p.filter(function (x) { return x.aba; }).length + '/' + document.querySelectorAll('#abas-paginas [role="tab"]').length;
-      }, esperado: '9/7/8' },
+      }, esperado: '9/7/9' },
       { nome: 'E11 · Cada aba aponta para um painel que existe (tabpanel com rótulo)', obtido: function () {
         return Array.prototype.filter.call(document.querySelectorAll('#abas-paginas [role="tab"]'), function (aba) {
           const painel = document.getElementById(aba.getAttribute('aria-controls'));
@@ -878,13 +878,14 @@ window.OP = window.OP || {};
           OP.uiPaginas.ir(antes, { rolar: false, anunciar: false });
         }
       }, esperado: 'inventario' },
-      { nome: 'E11 · Ir para: o botão do dock se chama Ir para e abre a busca pelo dock e por Ctrl K, com os grupos da tela; as setas continuam', obtido: function () {
-        const dock = document.getElementById('dock-indice');
+      { nome: 'E11 · Ir para: o botão da navegação inferior se chama Ir para e abre a busca por ele e por Ctrl K, com os grupos da tela; as abas trocam de página e o pager e o dock saíram', obtido: function () {
+        const botao = document.getElementById('nav-base-ir-para');
         const dialogo = document.getElementById('dialogo-paginas');
-        const setas = document.querySelectorAll('[data-pagina-delta]').length;
-        const rotulo = /^Ir para/.test(dock.getAttribute('aria-label') || '') && dock.querySelector('.dock__rotulo').textContent === 'Ir para';
-        dock.click();
-        const pelaDock = dialogo.open;
+        const abas = document.querySelectorAll('#abas-paginas [role="tab"]').length;
+        const semDock = !document.getElementById('dock-indice') && document.querySelectorAll('[data-pagina-delta]').length === 0;
+        const rotulo = botao.querySelector('.nav-base__rotulo').textContent === 'Ir para' && botao.getAttribute('aria-haspopup') === 'dialog';
+        botao.click();
+        const pelaBase = dialogo.open;
         const campo = document.getElementById('ir-para-campo');
         const combobox = campo.getAttribute('role') === 'combobox' && campo.type === 'search';
         const grupos = dialogo.querySelectorAll('.ir-para__grupo-titulo').length;
@@ -893,8 +894,8 @@ window.OP = window.OP || {};
         const peloAtalho = dialogo.open;
         dialogo.close();
         const esperadoGrupos = document.body.dataset.vista === 'ficha' ? 6 : 2;
-        return setas + '/' + rotulo + '/' + pelaDock + '/' + peloAtalho + '/' + combobox + '/' + (grupos === esperadoGrupos);
-      }, esperado: '2/true/true/true/true/true' },
+        return abas + '/' + semDock + '/' + rotulo + '/' + pelaBase + '/' + peloAtalho + '/' + combobox + '/' + (grupos === esperadoGrupos);
+      }, esperado: '9/true/true/true/true/true/true' },
       { nome: 'E11 · Ir para abre visível na tela atual (Central, Arquivo ou ficha): o diálogo tem tamanho e o campo recebe o foco', obtido: function () {
         const dialogo = document.getElementById('dialogo-paginas');
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true }));
@@ -961,19 +962,28 @@ window.OP = window.OP || {};
           OP.uiPaginas.ir(antes, { rolar: false, anunciar: false, foco: false });
         }
       }, esperado: 'BUTTON|agente' },
-      { nome: 'E14 · Rolagens: "Voltar" aparece com a página de origem e leva de volta a ela', obtido: function () {
+      { nome: 'E14 · Rolagens: "Voltar" aparece com a página de origem e leva de volta a ela (em ≤ 1023 px Rolagens é a gaveta, o mesmo nó, e a página atual não muda)', obtido: function () {
         const antes = OP.uiPaginas.atual();
         const botao = document.getElementById('rolagens-voltar');
+        const gaveta = document.getElementById('dialogo-rolagens');
+        const pequena = window.matchMedia('(max-width: 1023px)').matches;
         try {
           OP.uiPaginas.ir('inventario', { rolar: false, anunciar: false });
           OP.uiPaginas.ir('rolagens', { rolar: false, anunciar: false });
+          if (pequena) {
+            const naGaveta = gaveta.open && gaveta.contains(document.getElementById('pagina-rolagens')) && document.querySelectorAll('#pagina-rolagens').length === 1;
+            gaveta.close();
+            const devolvido = !gaveta.contains(document.getElementById('pagina-rolagens')) && document.getElementById('paginas').contains(document.getElementById('pagina-rolagens'));
+            return (naGaveta && devolvido ? 'gaveta' : 'falhou') + '|' + OP.uiPaginas.atual();
+          }
           const visivel = !botao.hidden && /Inventário/.test(botao.textContent);
           botao.click();
           return visivel + '|' + OP.uiPaginas.atual();
         } finally {
+          if (gaveta.open) gaveta.close();
           OP.uiPaginas.ir(antes, { rolar: false, anunciar: false, foco: false });
         }
-      }, esperado: window.matchMedia('(min-width: 1600px)').matches ? 'false|inventario' : 'true|inventario' }, // a partir de 1600 px Rolagens é coluna: não há "Voltar"
+      }, esperado: window.matchMedia('(max-width: 1023px)').matches ? 'gaveta|inventario' : (window.matchMedia('(min-width: 1600px)').matches ? 'false|inventario' : 'true|inventario') }, // a partir de 1600 px Rolagens é coluna: não há "Voltar"
       { nome: 'E14 · O aviso "Escolha a classe" só aparece enquanto a ficha não tem classe', obtido: function () {
         const aviso = document.getElementById('aviso-classe');
         const semClasse = !OP.data.classes[OP.state.ficha.identificacao.classe];

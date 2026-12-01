@@ -23,8 +23,8 @@ window.OP = window.OP || {};
     arquivo: 'Arquivo de agentes · Dossiê'
   };
   const DURACAO_AVISO = { ok: 4500, aviso: 6500, erro: 8000 };
-  const MAXIMO_AVISOS = 3;
-  const LARGURA_FAIXA_AVISOS = 1024; // px: a partir daqui os avisos moram na faixa do pé da janela (B.9.11)
+  const LARGURA_COMPUTADOR = 1024; // px: a partir daqui o Último resultado fica na coluna da ficha; abaixo, na faixa de avisos (B.9.11)
+  const REDUCAO_TECLADO = 150; // px: quanto a altura visível precisa encolher para valer como teclado virtual (C.3)
 
   const refs = {};
   const ouvintes = [];
@@ -171,8 +171,15 @@ window.OP = window.OP || {};
     });
     const semFicha = OP.fichas.ehRascunho();
     const externa = OP.fichas.ehExterna() ? OP.nuvem.estado.externa : null;
+    const hrefFicha = externa ? '#/compartilhada/' + externa.token : semFicha ? '#/ficha' : hashDe('ficha', OP.fichas.idAtual());
     refs.navFicha.hidden = semFicha;
-    refs.navFicha.setAttribute('href', externa ? '#/compartilhada/' + externa.token : semFicha ? '#/ficha' : hashDe('ficha', OP.fichas.idAtual()));
+    refs.navFicha.setAttribute('href', hrefFicha);
+    // Navegação inferior: Ficha e Rolagens somem sem ficha
+    if (refs.baseFicha) {
+      refs.baseFicha.hidden = semFicha;
+      refs.baseFicha.setAttribute('href', hrefFicha);
+    }
+    if (refs.baseRolagens) refs.baseRolagens.hidden = semFicha;
   }
 
   function atualizarTitulo(vista) {
@@ -268,19 +275,42 @@ window.OP = window.OP || {};
      Avisos rápidos (toasts)
      ------------------------------------------------------------------------ */
 
-  /** No computador os avisos moram na faixa do pé da janela, um por vez (B.9.11). */
+  /** Em todas as larguras os avisos moram na faixa de avisos, um por vez (B.9.11). */
   function emFaixaDeAvisos() {
-    return refs.consultaFaixa ? refs.consultaFaixa.matches : window.innerWidth >= LARGURA_FAIXA_AVISOS;
+    return true;
+  }
+
+  /** O que está na faixa agora: o aviso visível (fora da fila e da saída). */
+  function avisoVisivel() {
+    return refs.avisos ? refs.avisos.querySelector('.aviso-app:not([data-saindo="sim"]):not([data-fila="sim"])') : null;
+  }
+
+  /**
+   * Com um aviso na faixa o Último resultado sai com `hidden` (nenhum controle fica por baixo do aviso, B.9.11 aceite 3);
+   * quando o aviso sai, volta. Um aviso com ação mostra "Desfazer (n)" quando há mais de um com ação (fila).
+   */
+  function sincronizarFaixa() {
+    if (refs.resultado) refs.resultado.hidden = Boolean(avisoVisivel()) && refs.resultado.parentNode === refs.faixa;
+    const comAcao = refs.avisos ? refs.avisos.querySelectorAll('.aviso-app:not([data-saindo="sim"]) .aviso-app__acao') : [];
+    Array.prototype.forEach.call(comAcao, function (botao) {
+      const base = botao.getAttribute('data-rotulo') || botao.textContent;
+      botao.setAttribute('data-rotulo', base);
+      const visivel = !botao.closest('[data-fila="sim"]');
+      const texto = visivel && comAcao.length > 1 ? base + ' (' + comAcao.length + ')' : base;
+      if (botao.textContent !== texto) botao.textContent = texto;
+    });
   }
 
   function fecharAviso(item) {
     if (!item || item.dataset.saindo === 'sim') return;
     item.dataset.saindo = 'sim';
     clearTimeout(Number(item.dataset.temporizador));
+    sincronizarFaixa();
     const remover = function () {
       const pai = item.parentNode;
       if (pai) pai.removeChild(item);
       mostrarDaFila();
+      sincronizarFaixa();
     };
     if (reduzMovimento()) remover();
     else setTimeout(remover, 220);
@@ -366,8 +396,7 @@ window.OP = window.OP || {};
       });
     }
     refs.avisos.appendChild(item);
-    const itens = refs.avisos.querySelectorAll('.aviso-app:not([data-saindo="sim"])');
-    if (!emFaixaDeAvisos() && itens.length > MAXIMO_AVISOS) fecharAviso(itens[0]);
+    sincronizarFaixa();
 
     const duracao = Number(o.duracao) > 0 ? Number(o.duracao) : DURACAO_AVISO[t];
     item.dataset.temporizador = String(setTimeout(function () { fecharAviso(item); }, duracao));
@@ -399,32 +428,148 @@ window.OP = window.OP || {};
      ------------------------------------------------------------------------ */
 
   /**
-   * Status de salvamento em repouso: no computador mora na faixa de avisos (pé da janela); no celular e no tablet
-   * continua na barra, como era (A.5). O mesmo nó muda de lugar, então quem o preenche (js/ui-fichas.js) não muda.
+   * Status de salvamento em repouso: mora na faixa de avisos em todas as larguras (A.5, B.9.10). O mesmo nó vai da barra
+   * para a faixa, então quem o preenche (js/ui-fichas.js) não muda.
    */
   function posicionarStatus() {
     const status = document.getElementById('status-salvamento');
     const faixa = document.getElementById('faixa-avisos');
-    const acoes = document.querySelector('.app-barra__acoes');
-    if (!status || !faixa || !acoes) return;
-    if (emFaixaDeAvisos()) {
-      if (status.parentNode !== faixa) faixa.insertBefore(status, faixa.firstChild);
-    } else if (status.parentNode !== acoes) {
-      acoes.insertBefore(status, document.getElementById('botao-conta'));
+    if (!status || !faixa) return;
+    if (status.parentNode !== faixa) faixa.insertBefore(status, faixa.firstChild);
+  }
+
+  /**
+   * Último resultado de rolagem (B.9.11): no computador fica na coluna da ficha; em ≤ 1023 px o mesmo nó vai para a faixa de
+   * avisos (com o botão "Histórico", que abre a gaveta Rolagens) e volta quando a janela passa de 1024 px.
+   */
+  function posicionarResultado() {
+    const caixa = refs.resultado;
+    if (!caixa || !refs.faixa) return;
+    const celular = !(refs.consultaComputador && refs.consultaComputador.matches);
+    const botao = document.getElementById('rr-detalhes');
+    if (celular && caixa.parentNode !== refs.faixa) {
+      refs.marcaResultado = document.createComment('resultado-rapido');
+      caixa.parentNode.insertBefore(refs.marcaResultado, caixa);
+      refs.faixa.insertBefore(caixa, refs.faixa.querySelector('.status-salvamento'));
+    } else if (!celular && caixa.parentNode === refs.faixa && refs.marcaResultado && refs.marcaResultado.parentNode) {
+      refs.marcaResultado.parentNode.insertBefore(caixa, refs.marcaResultado);
+      refs.marcaResultado.parentNode.removeChild(refs.marcaResultado);
+      refs.marcaResultado = null;
+      caixa.hidden = false;
     }
+    if (botao) {
+      const texto = celular ? 'Histórico' : 'Detalhes';
+      if (botao.textContent !== texto) botao.textContent = texto;
+    }
+    sincronizarFaixa();
+  }
+
+  /** Navegação inferior: contagem do Arquivo e selo do último total em Rolagens (B.9.10), com o nome acessível completo. */
+  function montarBase() {
+    refs.baseFicha = document.getElementById('nav-base-ficha');
+    refs.baseRolagens = document.getElementById('nav-base-rolagens');
+    const arquivo = document.getElementById('nav-base-arquivo');
+    const origem = document.getElementById('nav-contagem');
+    const contagem = document.getElementById('nav-base-contagem');
+    if (arquivo && origem && contagem) {
+      const copiar = function () {
+        const n = origem.textContent.trim();
+        if (contagem.textContent !== n) contagem.textContent = n;
+        arquivo.setAttribute('aria-label', n && n !== '0' ? 'Arquivo, ' + n + (n === '1' ? ' ficha' : ' fichas') : 'Arquivo');
+      };
+      copiar();
+      if ('MutationObserver' in window) new MutationObserver(copiar).observe(origem, { childList: true, characterData: true, subtree: true });
+    }
+    const selo = document.getElementById('nav-base-selo');
+    const caixa = refs.resultado;
+    if (selo && caixa && refs.baseRolagens) {
+      const total = document.getElementById('rr-total');
+      const atualizar = function () {
+        const vazio = caixa.getAttribute('data-vazio') !== 'nao';
+        const texto = vazio ? '' : total.textContent.trim();
+        const critico = caixa.getAttribute('data-critico') === 'sim';
+        const falha = caixa.getAttribute('data-falha') === 'sim';
+        selo.hidden = !texto;
+        if (selo.textContent !== texto) selo.textContent = texto;
+        selo.setAttribute('data-estado', critico ? 'critico' : falha ? 'falha' : 'total');
+        refs.baseRolagens.setAttribute('aria-label', texto ? 'Rolagens, último resultado ' + texto + (critico ? ', crítico' : falha ? ', falha' : '') : 'Rolagens');
+        // Uma rolagem nova substitui um aviso sem ação (B.9.11); o com ação espera a vez e o total segue no selo
+        if (!vazio) {
+          const atual = avisoVisivel();
+          if (atual && !atual.querySelector('.aviso-app__acao')) fecharAviso(atual);
+        }
+        sincronizarFaixa();
+      };
+      atualizar();
+      if ('MutationObserver' in window) {
+        new MutationObserver(atualizar).observe(caixa, { attributes: true, attributeFilter: ['data-vazio', 'data-critico', 'data-falha'] });
+        new MutationObserver(atualizar).observe(total, { childList: true, characterData: true, subtree: true });
+      }
+    }
+  }
+
+  /**
+   * Teclado virtual básico (C.3): html[data-teclado="aberto"] enquanto um campo de texto tem foco e a altura visível
+   * (visualViewport) está ≥ 150 px abaixo da referência (a altura visível sem campo focado). Nesse estado o CSS tira a
+   * base (faixa de avisos e navegação) e solta o cabeçalho preso. --vv-altura e --vv-topo seguem a área visível e só
+   * as gavetas e telas cheias as usam.
+   */
+  function montarTeclado() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const raiz = document.documentElement;
+    const referencia = { altura: vv.height, orientacao: window.innerWidth > window.innerHeight };
+    let quadro = 0;
+    function campoDeTexto(el) {
+      if (!el) return false;
+      if (el.tagName === 'TEXTAREA') return true;
+      return el.tagName === 'INPUT' && /^(text|search|number|email|tel|url|password)$/.test(el.type || 'text');
+    }
+    function atualizar() {
+      quadro = 0;
+      const paisagem = window.innerWidth > window.innerHeight;
+      const foco = campoDeTexto(document.activeElement);
+      if (paisagem !== referencia.orientacao || (!foco && Math.abs(vv.height - referencia.altura) < REDUCAO_TECLADO)) {
+        referencia.orientacao = paisagem;
+        if (!foco) referencia.altura = vv.height;
+      }
+      raiz.style.setProperty('--vv-altura', Math.round(vv.height) + 'px');
+      raiz.style.setProperty('--vv-topo', Math.round(vv.offsetTop) + 'px');
+      const aberto = foco && referencia.altura - vv.height >= REDUCAO_TECLADO;
+      if (aberto !== (raiz.getAttribute('data-teclado') === 'aberto')) {
+        if (aberto) raiz.setAttribute('data-teclado', 'aberto');
+        else raiz.removeAttribute('data-teclado');
+      }
+      if (aberto && document.activeElement && document.activeElement.scrollIntoView) {
+        document.activeElement.scrollIntoView({ block: 'nearest' });
+      }
+    }
+    function agendar() {
+      if (!quadro) quadro = window.requestAnimationFrame(atualizar);
+    }
+    vv.addEventListener('resize', agendar);
+    vv.addEventListener('scroll', agendar);
+    document.addEventListener('focusin', agendar);
+    document.addEventListener('focusout', function () { window.setTimeout(agendar, 0); });
+    atualizar();
   }
 
   function montar() {
     refs.avisos = document.getElementById('avisos-app');
     refs.principal = document.getElementById('app-rolagem');
-    refs.consultaFaixa = window.matchMedia ? window.matchMedia('(min-width: ' + LARGURA_FAIXA_AVISOS + 'px)') : null;
+    refs.faixa = document.getElementById('faixa-avisos');
+    refs.resultado = document.getElementById('resultado-rapido');
+    refs.consultaComputador = window.matchMedia ? window.matchMedia('(min-width: ' + LARGURA_COMPUTADOR + 'px)') : null;
     posicionarStatus();
-    if (refs.consultaFaixa) {
-      if (refs.consultaFaixa.addEventListener) refs.consultaFaixa.addEventListener('change', posicionarStatus);
-      else if (refs.consultaFaixa.addListener) refs.consultaFaixa.addListener(posicionarStatus);
+    posicionarResultado();
+    if (refs.consultaComputador) {
+      if (refs.consultaComputador.addEventListener) refs.consultaComputador.addEventListener('change', posicionarResultado);
+      else if (refs.consultaComputador.addListener) refs.consultaComputador.addListener(posicionarResultado);
     }
+    montarBase();
+    montarTeclado();
     refs.anunciador = document.getElementById('anunciador');
-    refs.itensNav = Array.prototype.slice.call(document.querySelectorAll('.nav-global__item[data-rota]'));
+    refs.itensNav = Array.prototype.slice.call(document.querySelectorAll('.nav-global__item[data-rota], .nav-base__item[data-rota]'));
     refs.navFicha = document.getElementById('nav-ficha');
 
     window.addEventListener('hashchange', aplicarRota);

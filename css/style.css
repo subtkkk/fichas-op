@@ -10013,7 +10013,7 @@ html[data-transicao="tema"]::view-transition-new(root) {
   bottom: 0;
   left: 0;
   width: 100%;
-  max-height: min(78dvh, 640px);
+  max-height: min(90dvh, 640px);
   padding-bottom: env(safe-area-inset-bottom, 0);
   border-bottom: 0;
   border-radius: var(--raio-4) var(--raio-4) 0 0;
@@ -11727,10 +11727,6 @@ kbd {
   display: none;
 }
 
-.dock {
-  display: none;
-}
-
 .abas-paginas {
   display: flex;
   gap: 0;
@@ -11968,71 +11964,6 @@ kbd {
     bottom: calc(var(--dock-altura) + var(--e3) + var(--seguro-base));
   }
 
-  /* ---- Rodapé: setas + botão-índice ---- */
-  body[data-vista="ficha"] .dock {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: var(--z-barra);
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr) 52px;
-    gap: var(--e2-5);
-    padding: var(--e2) calc(var(--e3) + var(--seguro-dir)) calc(var(--e2) + var(--seguro-base)) calc(var(--e3) + var(--seguro-esq));
-    background: color-mix(in srgb, var(--tinta-1) 96%, transparent);
-    -webkit-backdrop-filter: var(--vidro-desfoque);
-    backdrop-filter: var(--vidro-desfoque);
-    border-top: 1px solid var(--linha-2);
-    box-shadow: var(--sombra-gaveta);
-  }
-
-  .dock__seta,
-  .dock__indice {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    color: var(--papel);
-    background: color-mix(in srgb, var(--cor-texto) 4%, transparent);
-    border: 1px solid var(--linha-2);
-    border-radius: var(--raio-pilula);
-    cursor: pointer;
-  }
-
-  .dock__seta svg,
-  .dock__icone {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .dock__seta:disabled {
-    color: var(--papel-4);
-    cursor: default;
-    opacity: 0.55;
-  }
-
-  .dock__indice {
-    gap: var(--e2-5);
-    padding: 0 var(--e4);
-    font: 600 var(--t-corpo)/1 var(--fonte-ui);
-    background: var(--acento-suave);
-    border-color: var(--acento-linha);
-  }
-
-  .dock__icone {
-    color: var(--acento);
-  }
-
-  .dock__contador {
-    font: 500 var(--t-rotulo) var(--fonte-mono);
-    color: var(--papel-2);
-  }
-
   /* Ir para e Ações da ficha: sobem de baixo (a 04b os transforma em tela cheia e gaveta) */
   .dialogo--ir-para,
   .dialogo--acoes {
@@ -12244,10 +12175,6 @@ kbd {
 
   .zona--info .campo label {
     margin-bottom: var(--e1);
-  }
-
-  .dock {
-    display: none;
   }
 
   /* Faixa do agente: o NEX nunca fica espremido */
@@ -13182,11 +13109,6 @@ body[data-vista="ficha"] .rodape {
     backdrop-filter: none;
   }
 
-  body[data-vista="ficha"] .dock {
-    background: var(--tinta-1);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
 }
 
 /* ---- Teste puro de atributo: o d20 é o botão ---- */
@@ -13594,11 +13516,6 @@ button.trilho__agente::after {
   .trilho,
   .resultado-rapido {
     position: static;
-  }
-
-  body[data-vista="ficha"] .dock {
-    padding-top: var(--e1);
-    padding-bottom: calc(var(--e1) + var(--seguro-base));
   }
 
   .trilho__agente {
@@ -16147,15 +16064,6 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
 }
 
 /* Rodapé do celular: o botão-índice agora se chama Ir para */
-.dock__rotulo {
-  font: 600 var(--t-corpo) / 1 var(--fonte-ui);
-}
-
-.dock__nome {
-  font: 500 var(--t-rotulo) / 1 var(--fonte-mono);
-  color: var(--papel-2);
-}
-
 /* ---- Cena (topo de Combate) ---- */
 .cena__botoes {
   display: flex;
@@ -16320,10 +16228,49 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
   display: contents;
 }
 
-@media (max-width: 1023px) {
-  .faixa-avisos {
-    display: contents;
-  }
+/* Um aviso por vez, dentro da faixa (todas as larguras); sem vidro e sem sombra */
+.faixa-avisos .aviso-app {
+  position: absolute;
+  inset: 0;
+  gap: var(--e3);
+  padding: 0 var(--e1) 0 var(--e3);
+  background: var(--tinta-2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: var(--raio-reto);
+  box-shadow: none;
+  animation: aviso-faixa-entrada var(--dur-2) var(--curva-saida);
+}
+
+.faixa-avisos .aviso-app[data-saindo="sim"] {
+  animation: aviso-faixa-saida var(--dur-saida) var(--curva) forwards;
+}
+
+.faixa-avisos .aviso-app[data-fila="sim"] {
+  display: none;
+}
+
+.faixa-avisos .aviso-app--erro {
+  border: 0;
+}
+
+.faixa-avisos .aviso-app__texto {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--t-pequeno);
+  line-height: 1.2;
+}
+
+.faixa-avisos .aviso-app__acao {
+  height: 28px;
+}
+
+.faixa-avisos .aviso-app__fechar {
+  width: 32px;
+  height: 32px;
 }
 
 @media (min-width: 1024px) {
@@ -16361,52 +16308,6 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
     min-width: 0;
     height: 100%;
   }
-
-  /* Um aviso por vez, dentro da faixa, ao lado do status (que fica à esquerda); sem vidro e sem sombra */
-  .faixa-avisos .aviso-app {
-    position: absolute;
-    inset: 0;
-    gap: var(--e3);
-    padding: 0 var(--e1) 0 var(--e3);
-    background: var(--tinta-2);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    border: 0;
-    border-radius: var(--raio-reto);
-    box-shadow: none;
-    animation: aviso-faixa-entrada var(--dur-2) var(--curva-saida);
-  }
-
-  .faixa-avisos .aviso-app[data-saindo="sim"] {
-    animation: aviso-faixa-saida var(--dur-saida) var(--curva) forwards;
-  }
-
-  .faixa-avisos .aviso-app[data-fila="sim"] {
-    display: none;
-  }
-
-  .faixa-avisos .aviso-app--erro {
-    border: 0;
-  }
-
-  .faixa-avisos .aviso-app__texto {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: var(--t-pequeno);
-    line-height: 1.2;
-  }
-
-  .faixa-avisos .aviso-app__acao {
-    height: 28px;
-  }
-
-  .faixa-avisos .aviso-app__fechar {
-    width: 32px;
-    height: 32px;
-  }
-
 }
 
 /* O quadro do desktop: barra, região do conteúdo e faixa de avisos. A ficha ocupa 100dvh menos a barra e a faixa e não rola;
@@ -17238,5 +17139,1090 @@ body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
   .abas-paginas[data-rola] {
     -webkit-mask-image: linear-gradient(to right, var(--cor-sombra) calc(100% - var(--e4)), transparent);
     mask-image: linear-gradient(to right, var(--cor-sombra) calc(100% - var(--e4)), transparent);
+  }
+}
+
+/* ==========================================================================
+   32. ETAPA 04 — CELULAR E TABLET (≤ 1023 px): CASCA (02-arquitetura.md A.3, B.8, B.9.6, B.9.10, B.9.11, C.3–C.5)
+       Navegação inferior (trilho lateral em paisagem baixa), cabeçalho preso de no máximo duas camadas (vitais e faixa de abas),
+       linha de identidade, faixa de avisos, base e área segura. Superfícies sólidas (sem vidro nas camadas presas).
+       O computador (≥ 1024) não muda. Medidas só por tokens; as variantes (compacta, tablet, baixo) trocam os tokens.
+   ========================================================================== */
+:root {
+  --cel-vitais: 104px;   /* camada 1 cheia (retrato): célula de 44 + 8 + 44 e 8 de respiro (C.4) */
+  --cel-compacto: 52px;  /* camada 1 compacta e cabeçalho de paisagem com barras */
+  --cel-celula: 104px;   /* célula de vital compacta (valor e barra) */
+  --cel-abas: 44px;      /* camada 2: faixa de abas */
+  --cel-nav: 56px;       /* navegação inferior, sem a área segura */
+  --cel-trilho: 72px;    /* trilho lateral (paisagem baixa), sem a área segura */
+  --cel-faixa: 44px;     /* faixa de avisos (B.9.11) */
+  --cel-alvo: 44px;
+  --cabecalho-preso: calc(var(--cel-vitais) + var(--cel-abas));
+  --base-altura: calc(var(--cel-faixa) + var(--cel-nav) + var(--seguro-base)); /* faixa de avisos + navegação + área segura */
+  --vv-altura: 100dvh;   /* área visível com o teclado virtual (js/ui-app.js); só gavetas e telas cheias usam */
+  --vv-topo: 0px;
+}
+
+/* Compacta (B.8): retrato abaixo de 592 de altura visível ou largura < 360: uma linha de 52 px, sem −/+ */
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 591px), (max-width: 359px) {
+  :root {
+    --cel-vitais: var(--cel-compacto);
+  }
+}
+
+/* Tablet retrato: uma linha de 56 px com −/+ ao lado de cada valor */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --cel-vitais: 56px;
+  }
+}
+
+/* Baixo (paisagem, altura ≤ 500): trilho lateral no lugar da navegação inferior; cabeçalho de 48 + 44 */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --cel-vitais: 48px;
+    --base-altura: calc(var(--cel-faixa) + var(--seguro-base));
+  }
+}
+
+/* Baixo compacto (paisagem com barras, altura ≤ 367): uma camada de 52 px (vitais compactos e abas na mesma linha) */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 367px) {
+  :root {
+    --cabecalho-preso: var(--cel-compacto);
+  }
+}
+
+/* Teclado virtual aberto num campo da página (C.3): nada fica preso */
+html[data-teclado="aberto"] {
+  --cabecalho-preso: 0px;
+  --base-altura: 0px;
+}
+
+.nav-base,
+.linha-identidade,
+.verificacoes__icone {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --faixa-avisos-altura: var(--cel-faixa);
+    --topo-fixo: 0px;
+  }
+
+  html[data-vista="ficha"] {
+    --topo-fixo: var(--cabecalho-preso);
+  }
+
+  html {
+    scroll-padding-top: var(--topo-fixo);
+    scroll-padding-bottom: var(--base-altura);
+  }
+
+  html[data-teclado="aberto"] {
+    scroll-padding-top: var(--e2);
+    scroll-padding-bottom: var(--e2);
+  }
+
+  body {
+    padding-right: var(--seguro-dir);
+    padding-bottom: var(--base-altura);
+    padding-left: var(--seguro-esq);
+  }
+
+  /* ---- Barra superior: só a marca, rola com a página; Aparência, Conta, Sobre e Ir para ficam no Ir para (A.5) ---- */
+  .app-barra,
+  body[data-vista="ficha"] .app-barra {
+    position: relative;
+    padding-right: 0;
+    padding-left: 0;
+    background: var(--tinta-1);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .app-barra::after {
+    display: none;
+  }
+
+  .app-barra__conteudo {
+    gap: var(--e3);
+    height: var(--cel-nav);
+    padding: 0 var(--margem-pagina);
+  }
+
+  .app-barra .nav-global,
+  .app-barra .app-barra__acoes {
+    display: none;
+  }
+
+  .marca__texto {
+    display: flex;
+  }
+
+  /* Na ficha a barra some (a linha de identidade faz o papel); as faixas de estado do topo continuam e rolam */
+  body[data-vista="ficha"] .app-barra {
+    background: transparent;
+    border-bottom: 0;
+  }
+
+  body[data-vista="ficha"] .app-barra__conteudo {
+    display: none;
+  }
+
+  /* Arquivo: busca e filtros rolam com a página (nada preso além da ficha) */
+  .arquivo__ferramentas {
+    position: static;
+    background: var(--tinta-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  /* ---- Navegação inferior (B.9.6) ---- */
+  .nav-base {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-barra);
+    display: flex;
+    gap: var(--gap-alvos);
+    height: calc(var(--cel-nav) + var(--seguro-base));
+    padding: 0 calc(var(--e2) + var(--seguro-dir)) var(--seguro-base) calc(var(--e2) + var(--seguro-esq));
+    background: var(--tinta-2);
+    border-top: 1px solid var(--linha-2);
+  }
+
+  .nav-base__item {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e0-5);
+    min-width: 0;
+    min-height: var(--cel-alvo);
+    padding: var(--e1) var(--e0-5);
+    font: 500 var(--t-rotulo-nav)/1.1 var(--fonte-ui);
+    color: var(--papel-3);
+    text-align: center;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-radius: var(--raio-2);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-base__item .icone-ui {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav-base__rotulo {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-base__item:active {
+    background: var(--estado-pressionado);
+  }
+
+  .nav-base__item:focus-visible {
+    outline: var(--foco-largura) solid var(--cor-foco);
+    outline-offset: calc(-1 * var(--foco-largura));
+  }
+
+  /* Ativo: ícone e rótulo em acento e traço de 2 px em ouro no topo do item */
+  .nav-base__item[aria-current="page"],
+  .nav-base__item[aria-expanded="true"] {
+    color: var(--acento);
+  }
+
+  .nav-base__item[aria-current="page"]::before,
+  .nav-base__item[aria-expanded="true"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: var(--e3);
+    left: var(--e3);
+    height: 2px;
+    background: var(--latao);
+  }
+
+  /* Contagem do Arquivo e selo do último total (B.9.10): a forma muda em cada estado, não só a cor */
+  .nav-base__contagem,
+  .nav-base__selo {
+    position: absolute;
+    top: var(--e0-5);
+    left: calc(50% + var(--e1));
+    min-width: 18px;
+    height: 18px;
+    padding: 0 var(--e1);
+    font: 600 var(--t-rotulo)/16px var(--fonte-mono);
+    color: var(--papel);
+    text-align: center;
+    background: var(--tinta-4);
+    border: 1px solid var(--linha-2);
+    border-radius: var(--raio-pilula);
+  }
+
+  .nav-base__contagem:empty {
+    display: none;
+  }
+
+  .nav-base__selo[data-estado="critico"] {
+    height: 20px;
+    line-height: 16px;
+    border: 2px solid var(--cor-carimbo);
+    border-radius: var(--raio-1);
+  }
+
+  .nav-base__selo[data-estado="falha"] {
+    height: 20px;
+    line-height: 16px;
+    border: 2px dashed var(--erro);
+    border-radius: var(--raio-1);
+  }
+
+  /* ---- Linha de identidade (rola com a página) ---- */
+  .linha-identidade {
+    order: -2;
+    display: flex;
+    align-items: center;
+    gap: var(--e2);
+    padding: var(--e2) 0;
+  }
+
+  body .linha-identidade button.trilho__agente {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--e2-5);
+    align-items: center;
+    width: auto;
+    min-width: 0;
+    min-height: var(--cel-alvo);
+    margin: 0;
+    overflow: hidden;
+    font: inherit;
+    color: var(--papel);
+    text-align: left;
+  }
+
+  body .linha-identidade button.trilho__agente::after {
+    content: none;
+  }
+
+  .trilho__agente-mono {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font: 600 var(--t-controle)/1 var(--fonte-display);
+    color: var(--acento);
+    background: var(--acento-suave);
+    border: 1px solid var(--acento-linha);
+    border-radius: var(--raio-circulo);
+  }
+
+  body .linha-identidade .trilho__agente-texto {
+    display: flex;
+    flex-direction: column;
+    gap: var(--e0-5);
+    min-width: 0;
+  }
+
+  .trilho__agente-nome,
+  .trilho__agente-sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .trilho__agente-nome {
+    font: 600 var(--t-medio)/1.15 var(--fonte-ui);
+    color: var(--papel);
+  }
+
+  .trilho__agente-sub {
+    font: 500 var(--t-rotulo)/1.1 var(--fonte-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--papel-3);
+  }
+
+  .linha-identidade__acoes {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--gap-alvos);
+  }
+
+  .linha-identidade__acoes .acoes-ficha__ancora {
+    display: block;
+    position: static;
+  }
+
+  .linha-identidade__acoes .botao {
+    min-height: var(--cel-alvo);
+    white-space: nowrap;
+  }
+
+  .verificacoes__icone {
+    display: inline-block;
+  }
+
+  /* Estreito: Verificações vira ícone e contagem e "Ações da ficha" vira "Ações" (o nome completo segue para leitores de tela) */
+  @media (max-width: 479px) {
+    .verificacoes__rotulo,
+    .acoes-ficha__resto {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .linha-identidade__acoes .botao {
+      padding-right: var(--e2-5);
+      padding-left: var(--e2-5);
+    }
+  }
+
+  .linha-identidade__acoes .verificacoes__icone {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* ---- Cabeçalho preso, camada 1: vitais (C.3) ---- */
+  .trilho {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-cabecalho);
+    order: -1;
+    height: var(--cel-vitais);
+    margin: 0 calc(-1 * var(--margem-pagina));
+  }
+
+  body .trilho .trilho__corpo {
+    height: 100%;
+    padding: var(--e1) var(--margem-pagina);
+    background: var(--tinta-2);
+    border-width: 0;
+    border-radius: var(--raio-reto);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body .trilho .hud {
+    display: block;
+    height: 100%;
+  }
+
+  body .trilho .hud__derivados,
+  body .trilho .vital__turno {
+    display: none !important;
+  }
+
+  body .trilho .hud__vitais {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-alvos);
+    height: 100%;
+    margin: 0;
+  }
+
+  /* Cada vital: botão do valor (abre a gaveta) com a barra de 3 px dentro, e − / + de 44 px */
+  body .trilho .vital,
+  body .trilho .vital--pe {
+    display: grid;
+    grid-template-areas: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--cel-alvo) var(--cel-alvo);
+    gap: var(--gap-alvos);
+    min-width: 0;
+  }
+
+  /* Duas linhas (sigla e nível sobre o valor): a palavra do nível ("CRÍTICO") nunca estoura a célula estreita */
+  body .trilho .vital__topo {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--e0-5);
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: var(--cel-alvo);
+    margin: 0;
+    padding: var(--e0-5) var(--e1-5) var(--e2);
+    overflow: hidden;
+    background: var(--tinta-3);
+    border: 1px solid var(--linha-2);
+    border-radius: var(--raio-2);
+  }
+
+  body .trilho .vital__topo > .vital__sigla {
+    flex: none;
+    line-height: 1;
+  }
+
+  body .trilho .vital[data-nivel] .vital__sigla::after {
+    display: inline;
+    margin: 0 0 0 var(--e1);
+  }
+
+  body .trilho .vital__valor {
+    flex-wrap: nowrap;
+    align-items: baseline;
+    min-width: 0;
+    font-size: var(--t-vital);
+    white-space: nowrap;
+  }
+
+  body .trilho .vital__max {
+    font-size: var(--t-pequeno);
+  }
+
+  body .trilho .vital__barra {
+    grid-area: 1 / 1;
+    align-self: end;
+    height: 3px;
+    margin: 0 var(--e2) var(--e1);
+    pointer-events: none;
+  }
+
+  body .trilho .vital__botoes {
+    grid-area: 2 / 1;
+    display: flex;
+    gap: var(--gap-alvos);
+    justify-content: center;
+  }
+
+  body .trilho .vital__botao {
+    flex: none;
+    width: var(--cel-alvo);
+    min-width: var(--cel-alvo);
+    height: var(--cel-alvo);
+    min-height: var(--cel-alvo);
+    font-size: var(--t-vital);
+    color: var(--papel);
+    background: var(--tinta-3);
+  }
+
+  /* Morrendo no lugar da barra do PV ("Morrendo 1/3") */
+  body .trilho .vital__morrendo {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: center;
+    margin: 0 0 var(--e0-5);
+    font: 600 var(--t-rotulo)/1 var(--fonte-mono);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  body .trilho .vital[data-morrendo="sim"] .vital__barra {
+    display: none;
+  }
+
+  /* Compacta: uma linha de 52 px, células-botão de 44 px (valor e barra), sem −/+ (±1 pela gaveta) */
+  @media (max-width: 767px) and (orientation: portrait) and (max-height: 591px), (max-width: 359px) {
+    body .trilho .vital,
+    body .trilho .vital--pe {
+      grid-template-rows: var(--cel-alvo);
+    }
+
+    body .trilho .vital__botoes {
+      display: none;
+    }
+  }
+
+  /* Tablet e paisagem: −/+ ao lado do valor, numa linha */
+  @media (min-width: 768px), (orientation: landscape) and (max-height: 500px) {
+    body .trilho .vital,
+    body .trilho .vital--pe {
+      grid-template-columns: var(--cel-alvo) minmax(0, 1fr) var(--cel-alvo);
+      grid-template-rows: var(--cel-alvo);
+    }
+
+    body .trilho .vital__botoes {
+      display: contents;
+    }
+
+    body .trilho .vital__botao[data-passo="-1"] {
+      grid-area: 1 / 1;
+    }
+
+    body .trilho .vital__botao[data-passo="1"] {
+      grid-area: 1 / 3;
+    }
+
+    body .trilho .vital__topo,
+    body .trilho .vital__barra,
+    body .trilho .vital__morrendo {
+      grid-column: 2;
+    }
+
+    /* Botão largo: sigla (com o nível embaixo) à esquerda do valor */
+    body .trilho .vital__topo {
+      flex-direction: row;
+      gap: var(--e2);
+      align-items: center;
+      padding: var(--e1) var(--e2) var(--e2);
+    }
+
+    body .trilho .vital[data-nivel] .vital__sigla::after {
+      display: block;
+      margin: var(--e0-5) 0 0;
+    }
+  }
+
+  /* ---- Cabeçalho preso, camada 2: faixa de abas (B.9.6) ---- */
+  .indice {
+    position: sticky;
+    top: var(--cel-vitais);
+    z-index: var(--z-cabecalho);
+    order: -1;
+    display: block;
+    height: var(--cel-abas);
+    margin: 0 calc(-1 * var(--margem-pagina));
+    background: var(--tinta-2);
+    border-bottom: 1px solid var(--linha-2);
+  }
+
+  .indice .abas-paginas {
+    position: relative;
+    gap: 0;
+    height: 100%;
+    padding: 0;
+    overscroll-behavior-x: contain;
+  }
+
+  .indice .aba-pagina {
+    flex: 0 0 auto;
+    min-height: var(--cel-abas);
+    padding: 0 var(--e3);
+    font: 600 var(--t-controle)/1 var(--fonte-ui);
+    border-bottom-width: 3px;
+  }
+
+  .indice .aba-pagina[aria-selected="true"] {
+    color: var(--papel);
+    border-bottom-color: var(--acento);
+  }
+
+  .indice .aba-pagina:focus-visible {
+    outline: var(--foco-largura) solid var(--cor-foco);
+    outline-offset: calc(-1 * var(--foco-largura));
+  }
+
+  /* Continuação (B.9.10): sombra de 16 px só no lado que tem mais conteúdo */
+  .abas-paginas[data-rola]:not([data-fim]) {
+    -webkit-mask-image: linear-gradient(to right, var(--cor-sombra) calc(100% - var(--e4)), transparent);
+    mask-image: linear-gradient(to right, var(--cor-sombra) calc(100% - var(--e4)), transparent);
+  }
+
+  .abas-paginas[data-rola][data-fim]:not([data-inicio]) {
+    -webkit-mask-image: linear-gradient(to left, var(--cor-sombra) calc(100% - var(--e4)), transparent);
+    mask-image: linear-gradient(to left, var(--cor-sombra) calc(100% - var(--e4)), transparent);
+  }
+
+  .abas-paginas[data-rola]:not([data-fim]):not([data-inicio]) {
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--cor-sombra) var(--e4), var(--cor-sombra) calc(100% - var(--e4)), transparent);
+    mask-image: linear-gradient(to right, transparent, var(--cor-sombra) var(--e4), var(--cor-sombra) calc(100% - var(--e4)), transparent);
+  }
+
+  /* Nada mais preso: a faixa do Inventário e o cabeçalho da tabela de perícias rolam com a página */
+  .inv-faixa,
+  .tabela-pericias thead th {
+    position: static;
+  }
+
+  /* A página termina com folga (a base é do body) e cada seção rola com o cabeçalho em conta */
+  .ficha-layout {
+    padding-bottom: var(--e5);
+  }
+
+  .ficha-layout .ficha__conteudo > .secao,
+  .ficha-layout .zona > .secao,
+  .pagina-painel > .secao {
+    scroll-margin-top: var(--topo-fixo);
+  }
+
+  /* Teclado virtual: as duas camadas presas soltam e rolam com a página; a base sai (o trilho lateral fica) */
+  html[data-teclado="aberto"] .trilho,
+  html[data-teclado="aberto"] .indice {
+    position: static;
+  }
+
+  html[data-teclado="aberto"] .nav-base,
+  html[data-teclado="aberto"] .faixa-avisos {
+    display: none;
+  }
+
+  html[data-teclado="aberto"] body {
+    padding-bottom: 0;
+  }
+}
+
+/* Paisagem baixa: trilho lateral de 72 px (+ área segura) no lugar da navegação inferior */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+  body {
+    padding-left: calc(var(--cel-trilho) + var(--seguro-esq));
+  }
+
+  .nav-base {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    flex-direction: column;
+    justify-content: center;
+    width: calc(var(--cel-trilho) + var(--seguro-esq));
+    height: auto;
+    padding: var(--seguro-topo) 0 var(--seguro-base) var(--seguro-esq);
+    border-top: 0;
+    border-right: 1px solid var(--linha-2);
+  }
+
+  .nav-base__item {
+    flex: 0 0 var(--cel-nav);
+    width: 100%;
+  }
+
+  .nav-base__item[aria-current="page"]::before,
+  .nav-base__item[aria-expanded="true"]::before {
+    top: var(--e3);
+    right: auto;
+    bottom: var(--e3);
+    left: 0;
+    width: 2px;
+    height: auto;
+  }
+
+  html[data-teclado="aberto"] .nav-base {
+    display: flex;
+  }
+
+  .linha-identidade {
+    padding: var(--e1) 0;
+  }
+}
+
+/* Paisagem com barras (altura ≤ 367): uma camada só, vitais compactos à esquerda e as abas no resto da linha */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 367px) {
+  .trilho {
+    width: calc(3 * var(--cel-celula) + 2 * var(--gap-alvos));
+    height: var(--cel-compacto);
+    margin-right: 0;
+  }
+
+  body .trilho .vital,
+  body .trilho .vital--pe {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--cel-alvo);
+  }
+
+  body .trilho .vital__botoes {
+    display: none;
+  }
+
+  body .trilho .vital__topo,
+  body .trilho .vital__barra,
+  body .trilho .vital__morrendo {
+    grid-column: 1;
+  }
+
+  body .trilho .vital__topo {
+    flex-direction: column;
+    gap: var(--e0-5);
+    padding: var(--e0-5) var(--e1-5) var(--e2);
+  }
+
+  body .trilho .vital[data-nivel] .vital__sigla::after {
+    display: inline;
+    margin: 0 0 0 var(--e1);
+  }
+
+  .indice {
+    top: 0;
+    height: var(--cel-compacto);
+    margin-top: calc(-1 * var(--cel-compacto));
+    margin-left: calc(3 * var(--cel-celula) + 3 * var(--gap-alvos));
+  }
+
+  .indice .abas-paginas {
+    align-items: center;
+  }
+}
+
+/* ---- Faixa de avisos do celular e do tablet (B.9.11): 44 px fixa logo acima da navegação; no pé do conteúdo em paisagem baixa ---- */
+@media (max-width: 1023px) {
+  .faixa-avisos {
+    position: fixed;
+    right: 0;
+    bottom: calc(var(--cel-nav) + var(--seguro-base));
+    left: 0;
+    z-index: var(--z-aviso);
+    display: flex;
+    align-items: center;
+    gap: var(--e2);
+    height: var(--cel-faixa);
+    padding: 0 calc(var(--margem-pagina) + var(--seguro-dir)) 0 calc(var(--margem-pagina) + var(--seguro-esq));
+    background: var(--tinta-2);
+    border-top: 1px solid var(--linha-2);
+  }
+
+  /* Status em repouso: sempre com texto, em duas linhas ("Salvo às" sobre "12:04"), com o ponto de cor como reforço */
+  body .faixa-avisos .status-salvamento:not(:empty) {
+    display: inline-flex;
+    flex: none;
+    gap: var(--e2);
+    max-width: 13ch;
+    font: 500 var(--t-rotulo)/1.15 var(--fonte-mono);
+    text-align: left;
+    white-space: normal;
+  }
+
+  body .faixa-avisos .avisos-app {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: auto;
+    pointer-events: none;
+  }
+
+  .faixa-avisos .aviso-app {
+    padding: 0 var(--e1) 0 calc(var(--margem-pagina) + var(--seguro-esq));
+    pointer-events: auto;
+  }
+
+  .faixa-avisos .aviso-app__acao {
+    height: var(--cel-alvo);
+    min-height: var(--cel-alvo);
+    padding: 0 var(--e3);
+  }
+
+  .faixa-avisos .aviso-app__fechar {
+    width: var(--cel-alvo);
+    height: var(--cel-alvo);
+  }
+
+  /* Último resultado compacto (o mesmo nó #resultado-rapido, levado para a faixa por js/ui-app.js) */
+  .faixa-avisos .resultado-rapido {
+    position: static;
+    flex: 1 1 0;
+    gap: var(--e2-5);
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .faixa-avisos .resultado-rapido[data-vazio="sim"],
+  body:not([data-vista="ficha"]) .faixa-avisos .resultado-rapido {
+    display: none;
+  }
+
+  .faixa-avisos .resultado-rapido__total {
+    min-width: 0;
+    font: 600 var(--t-vital)/1 var(--fonte-mono);
+  }
+
+  .faixa-avisos .resultado-rapido__texto {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .faixa-avisos .resultado-rapido__texto strong {
+    display: block;
+    overflow: hidden;
+    font: 600 var(--t-pequeno)/1.2 var(--fonte-ui);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .faixa-avisos .resultado-rapido__texto span:not(.resultado-rapido__alvo) {
+    display: none;
+  }
+
+  .faixa-avisos .resultado-rapido__texto .resultado-rapido__alvo {
+    display: block;
+    font: 600 var(--t-rotulo)/1.1 var(--fonte-mono);
+  }
+
+  .faixa-avisos .resultado-rapido__critico {
+    flex: none;
+  }
+
+  .faixa-avisos .resultado-rapido #rr-detalhes {
+    flex: none;
+    min-height: var(--cel-alvo);
+    padding: 0 var(--e3);
+  }
+}
+
+/* Paisagem baixa: a faixa no pé do conteúdo, do trilho lateral até a área segura da direita */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+  .faixa-avisos {
+    bottom: 0;
+    left: calc(var(--cel-trilho) + var(--seguro-esq));
+    padding-bottom: var(--seguro-base);
+    height: calc(var(--cel-faixa) + var(--seguro-base));
+  }
+
+  body .faixa-avisos .avisos-app {
+    bottom: var(--seguro-base);
+  }
+}
+
+/* ==========================================================================
+   33. ETAPA 04 — DIÁLOGOS COMO GAVETA, TELA CHEIA E JANELA (B.9.7, C.3, C.5)
+       ≤ 767 de largura ou ≤ 500 de altura: gaveta inferior (até 90% da altura, só os cantos de cima arredondados) ou tela cheia,
+       conforme a tabela B.9.7; Fechar sempre visível (topo preso). Tablet (768–1023): janela centrada; só Ações da ficha e
+       Rolagens continuam gavetas. Teclado virtual: gavetas e telas cheias limitadas a --vv-altura (js/ui-app.js).
+   ========================================================================== */
+@media (max-width: 1023px) {
+  /* Ir para no tablet: janela no topo (12vh), como no computador; no celular é tela cheia (abaixo) */
+  .dialogo--ir-para {
+    width: min(640px, calc(100vw - 24px));
+    margin: 12vh auto auto;
+    border-width: 1px;
+    border-radius: var(--raio-4);
+  }
+}
+
+/* Gaveta no tablet (Ações da ficha, Rolagens): presa embaixo, largura de leitura */
+@media (min-width: 768px) and (max-width: 1023px) and (min-height: 501px) {
+  .dialogo--acoes,
+  .dialogo--rolagens {
+    inset: auto 0 0;
+    width: min(100%, 720px);
+    max-width: none;
+    max-height: 90dvh;
+    margin: 0 auto;
+    border-width: 1px 1px 0;
+    border-radius: var(--raio-4) var(--raio-4) 0 0;
+  }
+}
+
+@media (max-width: 767px), (max-height: 500px) {
+  /* ---- Base: superfície sólida (sem vidro), cabeçalho e rodapé presos, corpo que rola ---- */
+  .dialogo {
+    background: var(--tinta-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    overscroll-behavior: contain;
+  }
+
+  .dialogo .dialogo__topo {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-elevado);
+    min-height: calc(var(--cel-alvo) + var(--e3));
+    margin: 0 calc(-1 * var(--e5));
+    padding: var(--e2) var(--e3) var(--e2) var(--e5);
+    background: var(--tinta-2);
+    border-bottom: 1px solid var(--linha-1);
+  }
+
+  .dialogo .dialogo__topo .botao-icone {
+    flex: none;
+    width: var(--cel-alvo);
+    height: var(--cel-alvo);
+  }
+
+  .dialogo .dialogo__botoes {
+    position: sticky;
+    bottom: calc(-1 * var(--e5));
+    z-index: var(--z-elevado);
+    margin: 0 calc(-1 * var(--e5)) calc(-1 * var(--e5));
+    padding: var(--e3) var(--e5) calc(var(--e3) + var(--seguro-base));
+    background: var(--tinta-2);
+    border-top: 1px solid var(--linha-1);
+  }
+
+  /* ---- Gaveta: ação principal acima do Cancelar, alça decorativa, até 90% da altura ---- */
+  .dialogo--vital,
+  .dialogo--confirmar,
+  .dialogo--defesa,
+  .dialogo--rd,
+  .dialogo--inventario,
+  .dialogo--descanso,
+  .dialogo--acoes,
+  .dialogo--rolagens {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: 0;
+    border-width: 1px 0 0;
+    border-radius: var(--raio-4) var(--raio-4) 0 0;
+  }
+
+  .dialogo--vital[open],
+  .dialogo--confirmar[open],
+  .dialogo--defesa[open],
+  .dialogo--rd[open],
+  .dialogo--inventario[open],
+  .dialogo--descanso[open],
+  .dialogo--acoes[open],
+  .dialogo--rolagens[open] {
+    animation: gaveta-subir var(--dur-3) var(--curva-saida);
+  }
+
+  .dialogo--vital .dialogo__corpo,
+  .dialogo--confirmar .dialogo__corpo,
+  .dialogo--defesa .dialogo__corpo,
+  .dialogo--rd .dialogo__corpo,
+  .dialogo--inventario .dialogo__corpo,
+  .dialogo--descanso .dialogo__corpo,
+  .dialogo--acoes .dialogo__corpo,
+  .dialogo--rolagens .dialogo__corpo {
+    padding-bottom: calc(var(--e5) + var(--seguro-base));
+  }
+
+  .dialogo--vital .dialogo__corpo::before,
+  .dialogo--confirmar .dialogo__corpo::before,
+  .dialogo--defesa .dialogo__corpo::before,
+  .dialogo--rd .dialogo__corpo::before,
+  .dialogo--inventario .dialogo__corpo::before,
+  .dialogo--descanso .dialogo__corpo::before,
+  .dialogo--acoes .dialogo__corpo::before,
+  .dialogo--rolagens .dialogo__corpo::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    width: 36px;
+    height: 4px;
+    margin-bottom: calc(-1 * var(--e2));
+    background: var(--linha-3);
+    border-radius: var(--raio-pilula);
+  }
+
+  .dialogo--rolagens .dialogo__rolagens-lugar {
+    margin: 0 calc(-1 * var(--e5));
+  }
+
+  .dialogo--rolagens .rolagens__titulo {
+    display: none;
+  }
+
+  .dialogo--confirmar .dialogo__botoes,
+  .dialogo--descanso .dialogo__botoes {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  /* ---- Tela cheia: 100dvh (fallback 100vh), cabeçalho e rodapé presos ---- */
+  .dialogo--ir-para,
+  .dialogo--edicao,
+  .dialogo--livro,
+  .dialogo--regras,
+  .dialogo--fontes,
+  .dialogo--aparencia,
+  .dialogo--sobre,
+  .dialogo--conta,
+  .dialogo--compartilhar,
+  .dialogo--ajuda {
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    border-width: 0;
+    border-radius: var(--raio-reto);
+  }
+
+  .dialogo--ir-para[open],
+  .dialogo--edicao[open],
+  .dialogo--livro[open],
+  .dialogo--regras[open],
+  .dialogo--fontes[open],
+  .dialogo--aparencia[open],
+  .dialogo--sobre[open],
+  .dialogo--conta[open],
+  .dialogo--compartilhar[open],
+  .dialogo--ajuda[open] {
+    animation: fundo-abrir var(--dur-3) var(--curva);
+  }
+
+  .dialogo--ir-para .dialogo__corpo,
+  .dialogo--edicao .dialogo__corpo,
+  .dialogo--regras .dialogo__corpo,
+  .dialogo--fontes .dialogo__corpo,
+  .dialogo--aparencia .dialogo__corpo,
+  .dialogo--sobre .dialogo__corpo,
+  .dialogo--conta .dialogo__corpo,
+  .dialogo--compartilhar .dialogo__corpo,
+  .dialogo--ajuda .dialogo__corpo {
+    min-height: 100%;
+    padding-bottom: calc(var(--e5) + var(--seguro-base));
+  }
+
+  .dialogo--ir-para {
+    overflow: auto;
+  }
+
+  .dialogo--ir-para .ir-para {
+    max-height: none;
+  }
+
+  /* As janelas que já tinham a própria regra de tela cheia abaixo de 600: o topo é o preso comum */
+  .dialogo--descanso .dialogo__topo,
+  .dialogo--aparencia .dialogo__topo,
+  .dialogo--sobre .dialogo__topo,
+  .dialogo--ajuda .dialogo__topo,
+  .dialogo--fontes .dialogo__topo {
+    margin: 0 calc(-1 * var(--e5));
+    padding: var(--e2) var(--e3) var(--e2) var(--e5);
+  }
+
+  /* ---- Teclado virtual: gavetas e telas cheias seguem a área visível ---- */
+  html[data-teclado="aberto"] .dialogo--vital,
+  html[data-teclado="aberto"] .dialogo--confirmar,
+  html[data-teclado="aberto"] .dialogo--defesa,
+  html[data-teclado="aberto"] .dialogo--rd,
+  html[data-teclado="aberto"] .dialogo--inventario,
+  html[data-teclado="aberto"] .dialogo--descanso,
+  html[data-teclado="aberto"] .dialogo--acoes,
+  html[data-teclado="aberto"] .dialogo--rolagens {
+    top: calc(var(--vv-topo) + var(--vv-altura));
+    bottom: auto;
+    max-height: min(90dvh, calc(var(--vv-altura) - var(--e2)));
+    translate: 0 -100%;
+  }
+
+  html[data-teclado="aberto"] .dialogo--ir-para,
+  html[data-teclado="aberto"] .dialogo--edicao,
+  html[data-teclado="aberto"] .dialogo--livro,
+  html[data-teclado="aberto"] .dialogo--regras,
+  html[data-teclado="aberto"] .dialogo--fontes,
+  html[data-teclado="aberto"] .dialogo--aparencia,
+  html[data-teclado="aberto"] .dialogo--sobre,
+  html[data-teclado="aberto"] .dialogo--conta,
+  html[data-teclado="aberto"] .dialogo--compartilhar,
+  html[data-teclado="aberto"] .dialogo--ajuda {
+    top: var(--vv-topo);
+    bottom: auto;
+    height: var(--vv-altura);
+    max-height: var(--vv-altura);
   }
 }

@@ -255,7 +255,10 @@ window.OP = window.OP || {};
         ? 'Nível ' + OP.calc.nivelDaFicha(ficha) + ' · NEX ' + OP.calc.numero(ficha.identificacao.nex) + '%'
         : 'NEX ' + OP.calc.numero(ficha.identificacao.nex) + '%');
     if (refs.avisoClasse) refs.avisoClasse.hidden = Boolean(classe);
-    definirTexto(refs.trilhoAgente, [nome || 'Sem nome', classe ? classe.nome : 'escolha a classe', nivel].join(' · '));
+    // Linha de identidade: monograma · nome · "Classe · NEX n%"
+    definirTexto(refs.trilhoMono, OP.uiFichas.monograma(nome));
+    definirTexto(refs.trilhoNome, nome || 'Sem nome');
+    definirTexto(refs.trilhoSub, [classe ? classe.nome : 'escolha a classe', nivel].join(' · '));
     // Outra ficha: o primeiro valor dela não é uma variação
     if (ficha.id !== idDesenhado) Object.keys(ultimoValor).forEach(function (id) { delete ultimoValor[id]; });
     desenharVitais(derivados);
@@ -663,6 +666,20 @@ window.OP = window.OP || {};
     if (destino) destino.focus();
   }
 
+  /** Leva os botões Verificações e Ações da ficha (os mesmos nós) para a linha de identidade em ≤ 1023 px e de volta no computador. */
+  function posicionarFerramentas() {
+    const linha = document.getElementById('linha-identidade-acoes');
+    const grupo = document.querySelector('.identificacao__ferramentas');
+    const ancora = refs.botaoAcoes ? refs.botaoAcoes.closest('.acoes-ficha__ancora') : null;
+    if (!linha || !grupo || !ancora || !refs.botaoVerificacoes) return;
+    const computador = menuEmUso();
+    const destino = computador ? grupo : linha;
+    if (refs.botaoVerificacoes.parentNode !== destino) destino.appendChild(refs.botaoVerificacoes);
+    if (ancora.parentNode !== destino) destino.appendChild(ancora);
+    refs.botaoAcoes.setAttribute('aria-haspopup', computador ? 'menu' : 'dialog');
+    refs.botaoAcoes.setAttribute('aria-controls', computador ? 'menu-acoes-ficha' : 'dialogo-acoes-ficha');
+  }
+
   function montarAcoes() {
     refs.botaoAcoes = document.getElementById('botao-acoes-ficha');
     refs.menuAcoes = document.getElementById('menu-acoes-ficha');
@@ -699,9 +716,12 @@ window.OP = window.OP || {};
     document.addEventListener('focusin', function (evento) {
       if (MENU.aberto && !refs.menuAcoes.contains(evento.target) && !refs.botaoAcoes.contains(evento.target)) fecharMenu(false);
     });
+    // Verificações e Ações da ficha moram na linha de identidade em ≤ 1023 px e na faixa do agente no computador (A.5);
+    // abaixo de 1024 o botão abre um diálogo (gaveta), não um menu
+    posicionarFerramentas();
     // Mudou de largura com o menu aberto: fecha (a apresentação troca)
     if (MENU.consulta) {
-      const aoMudar = function () { fecharMenu(false); };
+      const aoMudar = function () { fecharMenu(false); posicionarFerramentas(); };
       if (MENU.consulta.addEventListener) MENU.consulta.addEventListener('change', aoMudar);
       else if (MENU.consulta.addListener) MENU.consulta.addListener(aoMudar);
     }
@@ -742,7 +762,9 @@ window.OP = window.OP || {};
     refs.seloIcone = document.getElementById('dossie-selo-icone');
     refs.tituloTela = document.getElementById('ficha-titulo');
     refs.campoNome = document.getElementById('campo-nome');
-    refs.trilhoAgente = document.getElementById('trilho-agente-texto');
+    refs.trilhoMono = document.getElementById('trilho-agente-mono');
+    refs.trilhoNome = document.getElementById('trilho-agente-nome');
+    refs.trilhoSub = document.getElementById('trilho-agente-sub');
     refs.avisoClasse = document.getElementById('aviso-classe');
     refs.hudSemClasse = document.getElementById('hud-sem-classe');
     refs.hudTurno = document.getElementById('hud-turno');

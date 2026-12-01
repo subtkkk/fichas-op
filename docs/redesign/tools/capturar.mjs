@@ -100,12 +100,16 @@ function telasModais(vp) {
     f('bloqueio', pg('resumo', 'combate'), ['[data-abrir-defesa="bloqueio"]']),
     f('rd', pg('resumo', 'combate'), ['[data-abrir-rd]']),
     f('regras-opcionais', 'agente', ['#botao-regras-opcionais']),
+    f('menu-acoes-ficha', 'agente', [], { menu: true, tipo: 'estado' }),
+    f('ir-para', 'resumo', [], { tecla: 'Control+K' }),
+    f('ir-para-busca-pdf', 'resumo', [], { tecla: 'Control+K', digitar: 'pdf' }),
+    { id: 'ficha-combatente-combate-cena', tipo: 'estado', conjunto: 'cheio', fx: 'combatente', pagina: 'combate', rolarPara: '#secao-cena' },
     f('descansar', 'combate', ['#botao-descansar']),
     f('patente', 'inventario', ['#inv-patente-abrir']),
     f('carga', 'inventario', ['#inv-carga-abrir']),
-    f('tema-ficha', 'agente', ['#dossie-tema']),
-    f('compartilhar', 'agente', ['#botao-compartilhar']),
-    f('fontes-ficha', 'agente', ['#botao-fontes']),
+    f('tema-ficha', 'agente', ['[data-acao-ficha="tema"]', '#dossie-tema'], { menu: true }),
+    f('compartilhar', 'agente', ['#botao-compartilhar'], { menu: true }),
+    f('fontes-ficha', 'agente', ['#botao-fontes'], { menu: true }),
     f('seletor', 'agente', ['.seletor__caixa'], { seletorEscolher: true }),
     f('sobre', null, ['#botao-sobre'], { conjunto: 'vazio', rota: '#/central' }),
     f('aparencia', null, ['#botao-aparencia'], { conjunto: 'vazio', rota: '#/central' }),
@@ -371,8 +375,16 @@ async function executar(browser, job, fixtures) {
       await page.evaluate((p) => { if (OP.uiPaginas) OP.uiPaginas.ir(p, { anunciar: false }); }, tela.pagina);
       await page.waitForTimeout(250);
     }
+    if (tela.menu) {
+      try { await clicarPrimeiroVisivel(page, ['#botao-acoes-ficha']); await page.waitForTimeout(250); } catch (e) {}
+    }
+    if (tela.rolarPara) {
+      await page.evaluate((s) => { const e = document.querySelector(s); if (e) e.scrollIntoView({ block: 'start' }); }, tela.rolarPara);
+      await page.waitForTimeout(200);
+    }
     if (tela.tecla) {
       await page.keyboard.press(tela.tecla);
+      if (tela.digitar) { await page.waitForTimeout(250); await page.keyboard.type(tela.digitar); await page.waitForTimeout(250); }
     } else if (tela.sel && tela.sel.length) {
       const usado = await clicarPrimeiroVisivel(page, tela.sel);
       if (!usado) { reg.aberto = false; reg.nota = 'gatilho não visível/inexistente: ' + tela.sel.join(' | '); }

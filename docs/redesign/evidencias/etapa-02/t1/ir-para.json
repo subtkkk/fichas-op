@@ -1,0 +1,892 @@
+[
+ {
+  "rara": 1,
+  "nome": "Regras opcionais",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "regras opcionais",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Regras opcionaisAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 2,
+  "nome": "Tema da ficha",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "tema da ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Tema da fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "cor",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Tema da fichaAções da ficha",
+    "AparênciaDossiê"
+   ]
+  }
+ },
+ {
+  "rara": 3,
+  "nome": "Fontes",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "fontes",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "FontesAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 4,
+  "nome": "Termos da ficha",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "termos da ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Termos da fichaAgenteSeções da ficha",
+    "Termos da fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 5,
+  "nome": "Exportar ficha (.json)",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "exportar ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Exportar ficha (.json)Ações da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "levar",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Exportar ficha (.json)Ações da ficha",
+    "Backup de todasDados"
+   ]
+  }
+ },
+ {
+  "rara": 6,
+  "nome": "Baixar .md",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "baixar .md",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Baixar .mdAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 7,
+  "nome": "Imprimir / PDF",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "imprimir",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Imprimir / PDFAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "pdf",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Imprimir / PDFAções da ficha"
+   ]
+  }
+ },
+ {
+  "rara": 8,
+  "nome": "Compartilhar ficha",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "compartilhar ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Compartilhar fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 9,
+  "nome": "Duplicar ficha",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "duplicar ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Duplicar fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 10,
+  "nome": "Excluir ficha",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "excluir ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Excluir fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 11,
+  "nome": "Importar .json",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "importar",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Importar .jsonDados"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 12,
+  "nome": "Backup de todas",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "backup de todas",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Backup de todasDados"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "salvar",
+   "achou": true,
+   "posicao": 2,
+   "total": 2,
+   "primeiras": [
+    "Exportar ficha (.json)Ações da ficha",
+    "Backup de todasDados"
+   ]
+  }
+ },
+ {
+  "rara": 13,
+  "nome": "Aparência",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "aparencia",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "AparênciaDossiê"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "tema",
+   "achou": true,
+   "posicao": 2,
+   "total": 2,
+   "primeiras": [
+    "Tema da fichaAções da ficha",
+    "AparênciaDossiê"
+   ]
+  }
+ },
+ {
+  "rara": 14,
+  "nome": "Sobre",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "sobre",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "SobreDossiê",
+    "SobrevivênciaPerícias"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 15,
+  "nome": "Ajuda de teclado",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "ajuda de teclado",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Ajuda de tecladoDossiê?"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "atalho",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Ajuda de tecladoDossiê?"
+   ]
+  }
+ },
+ {
+  "rara": 16,
+  "nome": "Atalhos 1-9, [ ], /, Ctrl K",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "atalhos",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Ajuda de tecladoDossiê?"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "tecla",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Ajuda de tecladoDossiê?"
+   ]
+  }
+ },
+ {
+  "rara": 17,
+  "nome": "Modo livre",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "modo livre",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Editar atributosAções da ficha",
+    "Editar períciasAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "livre",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Editar atributosAções da ficha",
+    "Editar períciasAções da ficha"
+   ]
+  }
+ },
+ {
+  "rara": 18,
+  "nome": "Conta",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "conta",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "porSinonimo": {
+   "consulta": "admin",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "nota": "sem Worker local a entrada Conta não aparece (A.6: só se houver Worker)"
+ },
+ {
+  "rara": 19,
+  "nome": "Admin",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "admin",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "porSinonimo": {
+   "consulta": "administração",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "nota": "sem Worker local a entrada Conta não aparece (A.6: só se houver Worker)"
+ },
+ {
+  "rara": 20,
+  "nome": "Ficha compartilhada: Salvar uma cópia / Sair",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "salvar uma cópia",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  },
+  "nota": "só existe em ficha compartilhada (precisa de Worker)"
+ },
+ {
+  "rara": 21,
+  "nome": "Falha ao salvar -> Backup de todas",
+  "viewport": "1440x900",
+  "porNome": {
+   "consulta": "backup",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Backup de todasDados"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "salvar",
+   "achou": true,
+   "posicao": 2,
+   "total": 2,
+   "primeiras": [
+    "Exportar ficha (.json)Ações da ficha",
+    "Backup de todasDados"
+   ]
+  }
+ },
+ {
+  "rara": 1,
+  "nome": "Regras opcionais",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "regras opcionais",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Regras opcionaisAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 2,
+  "nome": "Tema da ficha",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "tema da ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Tema da fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "cor",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Tema da fichaAções da ficha",
+    "AparênciaDossiê"
+   ]
+  }
+ },
+ {
+  "rara": 3,
+  "nome": "Fontes",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "fontes",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "FontesAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 4,
+  "nome": "Termos da ficha",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "termos da ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Termos da fichaAgenteSeções da ficha",
+    "Termos da fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 5,
+  "nome": "Exportar ficha (.json)",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "exportar ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Exportar ficha (.json)Ações da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "levar",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Exportar ficha (.json)Ações da ficha",
+    "Backup de todasDados"
+   ]
+  }
+ },
+ {
+  "rara": 6,
+  "nome": "Baixar .md",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "baixar .md",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Baixar .mdAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 7,
+  "nome": "Imprimir / PDF",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "imprimir",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Imprimir / PDFAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "pdf",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Imprimir / PDFAções da ficha"
+   ]
+  }
+ },
+ {
+  "rara": 8,
+  "nome": "Compartilhar ficha",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "compartilhar ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Compartilhar fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 9,
+  "nome": "Duplicar ficha",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "duplicar ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Duplicar fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 10,
+  "nome": "Excluir ficha",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "excluir ficha",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Excluir fichaAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 11,
+  "nome": "Importar .json",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "importar",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Importar .jsonDados"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 12,
+  "nome": "Backup de todas",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "backup de todas",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Backup de todasDados"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "salvar",
+   "achou": true,
+   "posicao": 2,
+   "total": 2,
+   "primeiras": [
+    "Exportar ficha (.json)Ações da ficha",
+    "Backup de todasDados"
+   ]
+  }
+ },
+ {
+  "rara": 13,
+  "nome": "Aparência",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "aparencia",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "AparênciaDossiê"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "tema",
+   "achou": true,
+   "posicao": 2,
+   "total": 2,
+   "primeiras": [
+    "Tema da fichaAções da ficha",
+    "AparênciaDossiê"
+   ]
+  }
+ },
+ {
+  "rara": 14,
+  "nome": "Sobre",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "sobre",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "SobreDossiê",
+    "SobrevivênciaPerícias"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  }
+ },
+ {
+  "rara": 15,
+  "nome": "Ajuda de teclado",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "ajuda de teclado",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Ajuda de tecladoDossiê"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "atalho",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Ajuda de tecladoDossiê"
+   ]
+  }
+ },
+ {
+  "rara": 16,
+  "nome": "Atalhos 1-9, [ ], /, Ctrl K",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "atalhos",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Ajuda de tecladoDossiê"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "tecla",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Ajuda de tecladoDossiê"
+   ]
+  }
+ },
+ {
+  "rara": 17,
+  "nome": "Modo livre",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "modo livre",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Editar atributosAções da ficha",
+    "Editar períciasAções da ficha"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "livre",
+   "achou": true,
+   "posicao": 1,
+   "total": 2,
+   "primeiras": [
+    "Editar atributosAções da ficha",
+    "Editar períciasAções da ficha"
+   ]
+  }
+ },
+ {
+  "rara": 18,
+  "nome": "Conta",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "conta",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "porSinonimo": {
+   "consulta": "admin",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "nota": "sem Worker local a entrada Conta não aparece (A.6: só se houver Worker)"
+ },
+ {
+  "rara": 19,
+  "nome": "Admin",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "admin",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "porSinonimo": {
+   "consulta": "administração",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "nota": "sem Worker local a entrada Conta não aparece (A.6: só se houver Worker)"
+ },
+ {
+  "rara": 20,
+  "nome": "Ficha compartilhada: Salvar uma cópia / Sair",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "salvar uma cópia",
+   "achou": false,
+   "posicao": 0,
+   "total": 0,
+   "primeiras": []
+  },
+  "porSinonimo": {
+   "consulta": null,
+   "achou": null,
+   "nota": "A.6 não lista sinônimo fixo para esta entrada"
+  },
+  "nota": "só existe em ficha compartilhada (precisa de Worker)"
+ },
+ {
+  "rara": 21,
+  "nome": "Falha ao salvar -> Backup de todas",
+  "viewport": "390x844",
+  "porNome": {
+   "consulta": "backup",
+   "achou": true,
+   "posicao": 1,
+   "total": 1,
+   "primeiras": [
+    "Backup de todasDados"
+   ]
+  },
+  "porSinonimo": {
+   "consulta": "salvar",
+   "achou": true,
+   "posicao": 2,
+   "total": 2,
+   "primeiras": [
+    "Exportar ficha (.json)Ações da ficha",
+    "Backup de todasDados"
+   ]
+  }
+ }
+]

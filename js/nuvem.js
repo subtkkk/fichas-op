@@ -20,9 +20,11 @@
 
    Compartilhar por link
    - O dono liga um link por ficha: "ver" (qualquer pessoa, sem conta) ou
-     "editar" (quem abrir precisa entrar com o Discord). O link é
-     <site>/#/compartilhada/<token>: o token fica no # e não vai para o servidor
-     em registros nem para outros sites.
+     "editar" (quem abrir precisa entrar com o Discord). O link é curto,
+     <site>/f/<código>: o Worker mostra o card de prévia (WhatsApp, Discord…) e
+     leva ao endereço longo. Sem código (banco sem a tabela links_curtos), é o
+     longo, <site>/#/compartilhada/<token>: o token fica no # e não vai para o
+     servidor em registros nem para outros sites. Os dois continuam valendo.
    - Quem abre vê a ficha só na memória (OP.fichas.abrirExterna): nada é gravado
      neste navegador. Em "ver", o estado recusa qualquer mudança. Em "editar", as
      mudanças vão para a ficha do dono (com o mesmo controle de versão) e a tela
@@ -436,7 +438,11 @@ window.OP = window.OP || {};
      Compartilhar: o link da ficha
      ------------------------------------------------------------------------ */
 
-  function urlDoLink(token) {
+  const CODIGO_CURTO = /^[0-9A-Za-z]{10}$/;
+
+  /** Link curto <origem>/f/<código> quando há código; senão o longo, com o token depois do #. */
+  function urlDoLink(token, codigo) {
+    if (typeof codigo === 'string' && CODIGO_CURTO.test(codigo)) return location.origin + '/f/' + codigo;
     return location.origin + location.pathname + '#/compartilhada/' + token;
   }
 
@@ -452,7 +458,7 @@ window.OP = window.OP || {};
   async function lerLink(id) {
     const r = await pedirJson('GET', '/api/fichas/' + encodeURIComponent(id) + '/link');
     if (!r.ok) throw new Error(r.dados.erro || 'Não foi possível ler o link.');
-    return r.dados.link ? { token: r.dados.link.token, modo: r.dados.link.modo, url: urlDoLink(r.dados.link.token) } : null;
+    return r.dados.link ? { token: r.dados.link.token, modo: r.dados.link.modo, url: urlDoLink(r.dados.link.token, r.dados.link.codigo) } : null;
   }
 
   /** Liga o link (ou muda o modo). novo = true troca o endereço (o antigo para de funcionar). */
@@ -460,7 +466,7 @@ window.OP = window.OP || {};
     if (!(await garantirNaNuvem(id))) throw new Error(estado.erro || 'A ficha ainda não está na conta. Confira se "Salvar minhas fichas na conta" está ligado.');
     const r = await pedirJson('PUT', '/api/fichas/' + encodeURIComponent(id) + '/link', { modo: modo, novo: novo === true });
     if (!r.ok) throw new Error(r.dados.erro || 'Não foi possível criar o link.');
-    return { token: r.dados.link.token, modo: r.dados.link.modo, url: urlDoLink(r.dados.link.token) };
+    return { token: r.dados.link.token, modo: r.dados.link.modo, url: urlDoLink(r.dados.link.token, r.dados.link.codigo) };
   }
 
   async function pararLink(id) {

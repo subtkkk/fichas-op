@@ -46,6 +46,20 @@ window.OP = window.OP || {};
       { nome: 'Campanhas · urlDoConvite termina em #/convite/<token>', obtido: function () {
         return c.urlDoConvite(tokenFalso).slice(-('#/convite/' + tokenFalso).length) === '#/convite/' + tokenFalso;
       }, esperado: true },
+      { nome: 'Links curtos · urlDoConvite com código vira <origem>/c/<código>; sem código ou fora do formato, continua #/convite/<token>', obtido: function () {
+        const longo = '#/convite/' + tokenFalso;
+        const curto = c.urlDoConvite(tokenFalso, 'aB3dE5gH7k');
+        return [curto.endsWith('/c/aB3dE5gH7k'), curto.indexOf('#') === -1]
+          .concat([null, 'curto', 'aB3dE5gH7k"><'].map(function (x) { return c.urlDoConvite(tokenFalso, x).endsWith(longo); }))
+          .join('/');
+      }, esperado: 'true/true/true/true/true' },
+      { nome: 'Links curtos · urlDoLink com código vira <origem>/f/<código>; sem código ou fora do formato, continua #/compartilhada/<token>', obtido: function () {
+        const longo = '#/compartilhada/' + tokenFalso;
+        const curto = OP.nuvem.urlDoLink(tokenFalso, 'aB3dE5gH7k');
+        return [curto.endsWith('/f/aB3dE5gH7k'), curto.indexOf('#') === -1]
+          .concat([null, 'curto', 'aB3dE5gH7k"><'].map(function (x) { return OP.nuvem.urlDoLink(tokenFalso, x).endsWith(longo); }))
+          .join('/');
+      }, esperado: 'true/true/true/true/true' },
       { nome: 'Campanhas · rotaDeVolta aceita as rotas de campanha, convite e link de ficha e recusa #/ficha/x e javascript:', obtido: function () {
         return [
           c.rotaDeVolta('#/campanhas'),

@@ -61,8 +61,14 @@ window.OP = window.OP || {};
     };
   }
 
-  /** Endereço do convite: o token fica depois do # e não vai para o servidor nem para outros sites. */
-  function urlDoConvite(token) {
+  const CODIGO_CURTO = /^[0-9A-Za-z]{10}$/;
+
+  /**
+   * Endereço do convite: curto, <origem>/c/<código> (o Worker mostra o card de prévia e leva ao
+   * longo), quando há código; senão o longo, com o token depois do # (não vai para o servidor).
+   */
+  function urlDoConvite(token, codigo) {
+    if (typeof codigo === 'string' && CODIGO_CURTO.test(codigo)) return location.origin + '/c/' + codigo;
     return location.origin + location.pathname + '#/convite/' + token;
   }
 
@@ -136,7 +142,10 @@ window.OP = window.OP || {};
 
   async function novoConvite(id) {
     const d = await chamar('POST', caminhoDe(id) + '/convite');
-    if (estado.atual && estado.atual.convite) estado.atual.convite = d.convite;
+    if (estado.atual && estado.atual.convite) {
+      estado.atual.convite = d.convite;
+      estado.atual.convite_codigo = d.convite_codigo || null;
+    }
     return d;
   }
 

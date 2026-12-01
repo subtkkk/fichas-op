@@ -1,8 +1,9 @@
 /* ==========================================================================
    worker/index.js — API da conta (Cloudflare Workers + D1)
    --------------------------------------------------------------------------
-   Roda no mesmo endereço do site: o Worker atende só /api/*; o resto são os
-   arquivos estáticos (wrangler.jsonc). O que fica aqui:
+   Roda no mesmo endereço do site: o Worker atende /api/*, os links curtos
+   /f/ e /c/ (card de prévia) e / (só o endereço completo da imagem do card);
+   o resto são os arquivos estáticos (wrangler.jsonc). O que fica aqui:
      • login com o Discord (OAuth, escopo "identify"; o token do Discord não é guardado);
      • sessões por cookie HttpOnly (só o hash do token vai para o banco);
      • códigos de acesso de uso único e curta validade, que liberam "escopos"
@@ -495,7 +496,7 @@ async function apagarFichaNuvem(env, usuario, id) {
 
 async function lerLinkDaFicha(env, usuario, id) {
   const l = await env.DB.prepare('SELECT token, modo, criado_em FROM links_ficha WHERE discord_id = ? AND ficha_id = ?').bind(usuario.discord_id, id).first();
-  return resposta({ link: l ? { token: l.token, modo: l.modo, criado_em: l.criado_em } : null });
+  return resposta({ link: l ? { token: l.token, modo: l.modo, criado_em: l.criado_em, codigo: await codigoCurto(env, 'f', l.token) } : null });
 }
 
 /** Liga o link (ou muda o modo). corpo.novo = true troca o token: o link antigo para de funcionar. */
@@ -509,14 +510,14 @@ async function definirLinkDaFicha(request, env, usuario, id) {
   const t = agora(env);
   if (atual && !(corpo && corpo.novo === true)) {
     await env.DB.prepare('UPDATE links_ficha SET modo = ? WHERE token = ?').bind(modo, atual.token).run();
-    return resposta({ link: { token: atual.token, modo: modo } });
+    return resposta({ link: { token: atual.token, modo: modo, codigo: await codigoCurto(env, 'f', atual.token) } });
   }
   const token = aleatorioHex(24);
   await env.DB.batch([
     env.DB.prepare('DELETE FROM links_ficha WHERE discord_id = ? AND ficha_id = ?').bind(usuario.discord_id, id),
     env.DB.prepare('INSERT INTO links_ficha (token, discord_id, ficha_id, modo, criado_em) VALUES (?, ?, ?, ?, ?)').bind(token, usuario.discord_id, id, modo, t)
   ]);
-  return resposta({ link: { token: token, modo: modo } });
+  return resposta({ link: { token: token, modo: modo, codigo: await codigoCurto(env, 'f', token) } });
 }
 
 async function apagarLinkDaFicha(env, usuario, id) {
@@ -687,7 +688,10 @@ async function respostaDaCampanha(env, id, papel) {
   ).bind(id).first();
   if (!c) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
   const saida = { campanha: campanhaParaResposta(c, c.mestre_nome), papel: papel };
-  if (papel === 'mestre') saida.convite = c.convite;
+  if (papel === 'mestre') {
+    saida.convite = c.convite;
+    saida.convite_codigo = await codigoCurto(env, 'c', c.convite);
+  }
   return resposta(saida);
 }
 
@@ -783,7 +787,7 @@ async function novoConvite(env, usuario, id) {
   if (a.papel !== 'mestre') return erro(403, MSG_SO_MESTRE);
   const convite = aleatorioHex(24);
   await env.DB.prepare('UPDATE campanhas SET convite = ? WHERE id = ? AND mestre_id = ?').bind(convite, id, usuario.discord_id).run();
-  return resposta({ convite: convite });
+  return resposta({ convite: convite, convite_codigo: await codigoCurto(env, 'c', convite) });
 }
 
 async function sairDaCampanha(env, usuario, id) {
@@ -931,6 +935,346 @@ async function tirarFichaCampanha(env, usuario, id, ref) {
 }
 
 /* ------------------------------------------------------------------------
+   Links curtos e card de prévia
+   /f/<código> (ficha) e /c/<código> (convite) devolvem um HTML pequeno com as
+   meta tags do card (WhatsApp, Discord, Telegram…) e levam o navegador, pelo
+   JavaScript, ao endereço longo de sempre (/#/compartilhada/<token> ou
+   /#/convite/<token>). O código fica em links_curtos, ligado ao token: se o
+   token muda (link novo, desligar, excluir), o código para de valer junto.
+   ------------------------------------------------------------------------ */
+
+const CODIGO_CURTO_VALIDO = /^[0-9A-Za-z]{10}$/;
+const ALFABETO_CURTO = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const TAMANHO_CODIGO_CURTO = 10;
+const TOKEN_INEXISTENTE = '0'.repeat(48); // leva o app à mensagem de link que não existe mais
+const CARD_PADRAO = '/img/card.png';
+const LIMITE_TITULO_CARD = 80, LIMITE_DESCRICAO_CARD = 200, LIMITE_CAMPO_CARD = 60;
+const LIMITE_IMAGEM_CARD = 300000; // caracteres do data URL (≈ 225 KB): o WhatsApp ignora imagens pesadas
+const INICIO_IMAGEM_CARD = /^data:image\/(jpeg|png);base64,/;
+const IMAGEM_CARD = /^data:image\/(jpeg|png);base64,([A-Za-z0-9+/]+={0,2})$/;
+const SITE_NOME = 'Dossiê · Fichas de Ordem Paranormal';
+const TEXTO_SITE = 'Fichas de Ordem Paranormal no navegador: a ficha faz as contas, rola os dados e acompanha o agente durante a sessão. Ferramenta de fã, não oficial.';
+const ALT_CARD_PADRAO = 'Selo do Dossiê com o nome Fichas de Ordem Paranormal';
+const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0b0d'/%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1.4'%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3Cpath d='M16 7 25 16 16 25 7 16z'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23c9a45c'/%3E%3C/g%3E%3C/svg%3E";
+const MARCA_CARD_RELATIVO = 'content="img/card.png"';
+const cacheNomes = new WeakMap();
+
+/** Código de 10 caracteres em base62 (sorteio sem viés: só bytes < 248 = 4 × 62; cerca de 59,5 bits). */
+function gerarCodigoCurto() {
+  let codigo = '';
+  while (codigo.length < TAMANHO_CODIGO_CURTO) {
+    const sorteio = crypto.getRandomValues(new Uint8Array(16));
+    for (let i = 0; i < sorteio.length && codigo.length < TAMANHO_CODIGO_CURTO; i++) {
+      if (sorteio[i] < 248) codigo += ALFABETO_CURTO[sorteio[i] % 62];
+    }
+  }
+  return codigo;
+}
+
+/** O código curto do token (criado na primeira vez e reaproveitado depois), ou null sem a tabela. */
+async function codigoCurto(env, tipo, token) {
+  try {
+    const achado = await env.DB.prepare('SELECT codigo FROM links_curtos WHERE token = ? AND tipo = ?').bind(token, tipo).first();
+    if (achado) return achado.codigo;
+    for (let i = 0; i < 3; i++) { // INSERT OR IGNORE: dois pedidos ao mesmo tempo ficam com o mesmo código; colisão de código tenta outro
+      await env.DB.prepare('INSERT OR IGNORE INTO links_curtos (codigo, tipo, token, criado_em) VALUES (?, ?, ?, ?)')
+        .bind(gerarCodigoCurto(), tipo, token, agora(env)).run();
+      const linha = await env.DB.prepare('SELECT codigo FROM links_curtos WHERE token = ? AND tipo = ?').bind(token, tipo).first();
+      if (linha) return linha.codigo;
+    }
+  } catch (e) { /* tabela links_curtos ainda não criada: o site usa o link longo */ }
+  return null;
+}
+
+function escaparHtml(texto) {
+  return String(texto).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+/** Texto de uma linha para o card: sem controles nem bidirecionais, espaços juntos e corte com "…" (sem partir emoji). */
+function textoCurto(valor, limite) {
+  const limpo = String(valor === null || valor === undefined ? '' : valor)
+    .replace(/[\u0000-\u001F\u007F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  const letras = Array.from(limpo);
+  if (letras.length <= limite) return limpo;
+  let corte = letras.slice(0, limite - 1).join('');
+  const espaco = corte.lastIndexOf(' ');
+  if (espaco > corte.length / 2) corte = corte.slice(0, espaco);
+  return corte.replace(/[\s.,;:!?·…\-–—]+$/, '') + '…';
+}
+
+function limitarInteiro(valor, min, max) {
+  const n = Math.trunc(Number(valor)) || min;
+  return Math.min(max, Math.max(min, n));
+}
+
+function lerObjeto(texto) {
+  try {
+    const o = JSON.parse(texto);
+    return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+/** O JSON de um arquivo data/*.js do site: do marcador "OP.data.x =" até o último ";". */
+async function lerDadosDoSite(env, url, caminho, variavel) {
+  const r = await env.ASSETS.fetch(new URL(caminho, url).href);
+  if (!r.ok) throw new Error('arquivo do site indisponível: ' + caminho);
+  const texto = await r.text();
+  const marca = 'OP.data.' + variavel + ' =';
+  const inicio = texto.indexOf(marca);
+  const fim = texto.lastIndexOf(';');
+  if (inicio === -1 || fim <= inicio) throw new Error('formato inesperado: ' + caminho);
+  return JSON.parse(texto.slice(inicio + marca.length, fim));
+}
+
+/** Nomes de classe e origem lidos dos mesmos arquivos do site (um cache por ASSETS; falhas não ficam no cache). */
+async function nomesDoSite(env, url) {
+  const vazio = { classes: Object.create(null), origens: Object.create(null) };
+  if (!env.ASSETS) return vazio;
+  if (cacheNomes.has(env.ASSETS)) return cacheNomes.get(env.ASSETS);
+  try {
+    const classes = await lerDadosDoSite(env, url, '/data/classes.js', 'classes');
+    const origens = await lerDadosDoSite(env, url, '/data/origens.js', 'origens');
+    const nomes = { classes: Object.create(null), origens: Object.create(null) };
+    Object.keys(classes || {}).forEach(function (k) {
+      const c = classes[k];
+      if (!c || typeof c !== 'object' || typeof c.id !== 'string' || typeof c.nome !== 'string') return;
+      nomes.classes[c.id] = { nome: c.nome, porEstagio: c.unidadeProgressao === 'estagio', estagioMax: Number(c.estagioMax) || 5 };
+    });
+    Object.keys(origens || {}).forEach(function (k) {
+      const o = origens[k];
+      if (o && typeof o === 'object' && typeof o.id === 'string' && typeof o.nome === 'string') nomes.origens[o.id] = o.nome;
+    });
+    cacheNomes.set(env.ASSETS, nomes);
+    return nomes;
+  } catch (e) {
+    return vazio;
+  }
+}
+
+const CONSULTAS_CURTAS = {
+  f: {
+    card: 'SELECT l.token, f.nome, f.classe, f.nex, f.rev, u.nome AS dono_nome, ' +
+      "json_extract(f.dados, '$.identificacao') AS ident, " +
+      "json_extract(f.dados, '$.config.nexENivel') AS nex_e_nivel, " +
+      "substr(json_extract(f.dados, '$.biografia.retrato'), 1, 23) AS imagem_inicio, " +
+      "length(json_extract(f.dados, '$.biografia.retrato')) AS imagem_tamanho " +
+      'FROM links_curtos c JOIN links_ficha l ON l.token = c.token ' +
+      'JOIN fichas_nuvem f ON f.discord_id = l.discord_id AND f.id = l.ficha_id ' +
+      'LEFT JOIN usuarios u ON u.discord_id = l.discord_id ' +
+      "WHERE c.codigo = ? AND c.tipo = 'f'",
+    imagem: "SELECT json_extract(f.dados, '$.biografia.retrato') AS imagem FROM links_curtos c " +
+      'JOIN links_ficha l ON l.token = c.token JOIN fichas_nuvem f ON f.discord_id = l.discord_id AND f.id = l.ficha_id ' +
+      "WHERE c.codigo = ? AND c.tipo = 'f'"
+  },
+  c: {
+    card: 'SELECT k.convite AS token, k.nome, k.descricao, k.atualizado_em, u.nome AS mestre_nome, ' +
+      'substr(k.banner, 1, 23) AS imagem_inicio, length(k.banner) AS imagem_tamanho ' +
+      'FROM links_curtos c JOIN campanhas k ON k.convite = c.token ' +
+      "LEFT JOIN usuarios u ON u.discord_id = k.mestre_id WHERE c.codigo = ? AND c.tipo = 'c'",
+    imagem: "SELECT k.banner AS imagem FROM links_curtos c JOIN campanhas k ON k.convite = c.token WHERE c.codigo = ? AND c.tipo = 'c'"
+  }
+};
+
+function imagemUtil(linha) {
+  return INICIO_IMAGEM_CARD.test(linha.imagem_inicio || '') && Number(linha.imagem_tamanho) <= LIMITE_IMAGEM_CARD;
+}
+
+/** "Jogador Bia · Ocultista · origem Acadêmico · NEX 35%" (Sobrevivente: "Estágio n"; regra NEX e Experiência: "Nível n · NEX n%"). */
+function descricaoDaFicha(f, ident, nomes) {
+  const partes = [];
+  const jogador = textoCurto(ident.jogador, LIMITE_CAMPO_CARD) || textoCurto(f.dono_nome, LIMITE_CAMPO_CARD);
+  if (jogador) partes.push('jogador ' + jogador);
+  const classe = typeof f.classe === 'string' ? nomes.classes[f.classe] : undefined;
+  if (classe) partes.push(classe.nome);
+  let origem = '';
+  if (ident.origem === 'outra') origem = textoCurto(ident.origemTexto, LIMITE_CAMPO_CARD);
+  else if (typeof ident.origem === 'string' && nomes.origens[ident.origem]) origem = nomes.origens[ident.origem];
+  if (origem) partes.push('origem ' + origem);
+  const nex = limitarInteiro(f.nex, 0, 99);
+  if (classe && classe.porEstagio) partes.push('Estágio ' + limitarInteiro(ident.estagio, 1, classe.estagioMax));
+  else if (f.nex_e_nivel === 1) partes.push('Nível ' + limitarInteiro(ident.nivel, 1, 20) + ' · NEX ' + nex + '%');
+  else partes.push('NEX ' + nex + '%');
+  const texto = partes.join(' · ');
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+async function cardDaFicha(env, url, codigo, f) {
+  const origem = url.origin;
+  const ident = lerObjeto(f.ident);
+  const titulo = textoCurto(f.nome, LIMITE_TITULO_CARD) || 'Ficha sem nome';
+  const comImagem = imagemUtil(f);
+  return {
+    titulo: titulo,
+    tituloPagina: titulo + ' · Dossiê',
+    descricao: descricaoDaFicha(f, ident, await nomesDoSite(env, url)),
+    url: origem + '/f/' + codigo,
+    imagem: comImagem ? origem + '/f/' + codigo + '/imagem?v=' + f.rev : origem + CARD_PADRAO,
+    imagemPadrao: !comImagem,
+    imagemAlt: comImagem ? 'Retrato de ' + titulo : ALT_CARD_PADRAO,
+    cartao: comImagem ? 'summary' : 'summary_large_image',
+    destino: '/#/compartilhada/' + f.token
+  };
+}
+
+function cardDoConvite(url, codigo, k) {
+  const origem = url.origin;
+  const titulo = textoCurto(k.nome, LIMITE_TITULO_CARD) || 'Campanha';
+  const mestre = textoCurto(k.mestre_nome, LIMITE_CAMPO_CARD);
+  const padrao = (mestre ? 'Convite de ' + mestre + ' para' : 'Convite para') +
+    ' uma campanha de Ordem Paranormal no Dossiê. Entre com o Discord para participar e adicionar a sua ficha.';
+  const comImagem = imagemUtil(k);
+  return {
+    titulo: titulo,
+    tituloPagina: titulo + ' · Campanha · Dossiê',
+    descricao: textoCurto(k.descricao, LIMITE_DESCRICAO_CARD) || padrao,
+    url: origem + '/c/' + codigo,
+    imagem: comImagem ? origem + '/c/' + codigo + '/imagem?v=' + k.atualizado_em : origem + CARD_PADRAO,
+    imagemPadrao: !comImagem,
+    imagemAlt: comImagem ? 'Banner da campanha ' + titulo : ALT_CARD_PADRAO,
+    cartao: 'summary_large_image',
+    destino: '/#/convite/' + k.token
+  };
+}
+
+function cardInexistente(url, tipo) {
+  return {
+    titulo: SITE_NOME,
+    tituloPagina: SITE_NOME,
+    descricao: TEXTO_SITE,
+    url: url.origin + '/',
+    imagem: url.origin + CARD_PADRAO,
+    imagemPadrao: true,
+    imagemAlt: ALT_CARD_PADRAO,
+    cartao: 'summary_large_image',
+    destino: (tipo === 'c' ? '/#/convite/' : '/#/compartilhada/') + TOKEN_INEXISTENTE
+  };
+}
+
+/** A página do card. Todo valor passa por escaparHtml; o script leva só o destino (prefixo fixo + token conferido). */
+function paginaDoCard(c, nonce) {
+  const e = escaparHtml;
+  const linhas = [
+    '<!DOCTYPE html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '<meta charset="UTF-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<meta name="robots" content="noindex">',
+    '<meta name="color-scheme" content="dark">',
+    '<meta name="theme-color" content="#c9a45c">',
+    '<title>' + e(c.tituloPagina) + '</title>',
+    '<meta name="description" content="' + e(c.descricao) + '">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="' + e(SITE_NOME) + '">',
+    '<meta property="og:locale" content="pt_BR">',
+    '<meta property="og:title" content="' + e(c.titulo) + '">',
+    '<meta property="og:description" content="' + e(c.descricao) + '">',
+    '<meta property="og:url" content="' + e(c.url) + '">',
+    '<meta property="og:image" content="' + e(c.imagem) + '">'
+  ];
+  if (c.imagemPadrao) linhas.push('<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">');
+  linhas.push(
+    '<meta property="og:image:alt" content="' + e(c.imagemAlt) + '">',
+    '<meta name="twitter:card" content="' + e(c.cartao) + '">',
+    '<link rel="icon" type="image/svg+xml" href="' + e(FAVICON) + '">',
+    '<style nonce="' + e(nonce) + '">html{background:#0a0b0d;color:#ece6da;font:16px/1.5 system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center}</style>',
+    '<script nonce="' + e(nonce) + '">location.replace(' + JSON.stringify(c.destino) + ');</script>',
+    '</head>',
+    '<body><p>Abrindo o Dossiê…</p><noscript><p>Ative o JavaScript para abrir o Dossiê.</p></noscript></body>',
+    '</html>'
+  );
+  return linhas.join('\n');
+}
+
+function respostaHtml(request, card, status) {
+  const nonce = aleatorioHex(16);
+  const cabecalhos = new Headers({
+    'content-type': 'text/html; charset=utf-8',
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff',
+    'x-robots-tag': 'noindex',
+    'referrer-policy': 'no-referrer',
+    'content-security-policy': "default-src 'none'; script-src 'nonce-" + nonce + "'; style-src 'nonce-" + nonce + "'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  });
+  return new Response(request.method === 'HEAD' ? null : paginaDoCard(card, nonce), { status: status, headers: cabecalhos });
+}
+
+/** Os bytes do retrato ou do banner (só JPEG/PNG leves, conferidos de novo), ou 404. */
+function respostaImagem(request, dataUrl) {
+  const m = typeof dataUrl === 'string' && dataUrl.length <= LIMITE_IMAGEM_CARD ? IMAGEM_CARD.exec(dataUrl) : null;
+  let bytes = null;
+  if (m) {
+    try {
+      const bin = atob(m[2]);
+      bytes = Uint8Array.from(bin, function (ch) { return ch.charCodeAt(0); });
+    } catch (e) {
+      bytes = null;
+    }
+  }
+  if (!bytes) {
+    return new Response(request.method === 'HEAD' ? null : 'Não encontrado.', {
+      status: 404,
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' }
+    });
+  }
+  return new Response(request.method === 'HEAD' ? null : bytes, {
+    status: 200,
+    headers: {
+      'content-type': 'image/' + m[1],
+      'cache-control': 'private, max-age=300',
+      'x-content-type-options': 'nosniff',
+      'x-robots-tag': 'noindex',
+      'content-security-policy': "default-src 'none'; sandbox"
+    }
+  });
+}
+
+async function linkCurto(request, env, tipo, codigo, querImagem) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('Método não permitido.', { status: 405, headers: { 'content-type': 'text/plain; charset=utf-8', 'allow': 'GET, HEAD', 'cache-control': 'no-store' } });
+  }
+  const url = new URL(request.url);
+  let linha = null;
+  if (env.DB && CODIGO_CURTO_VALIDO.test(codigo)) {
+    try {
+      linha = await env.DB.prepare(CONSULTAS_CURTAS[tipo][querImagem ? 'imagem' : 'card']).bind(codigo).first();
+    } catch (e) {
+      if (!/no such table/i.test(String(e && e.message))) console.error('Erro no link curto:', e && e.message);
+      linha = null;
+    }
+  }
+  if (querImagem) return respostaImagem(request, linha && linha.imagem);
+  if (linha && TOKEN_LINK_VALIDO.test(linha.token)) {
+    const card = tipo === 'f' ? await cardDaFicha(env, url, codigo, linha) : cardDoConvite(url, codigo, linha);
+    return respostaHtml(request, card, 200);
+  }
+  return respostaHtml(request, cardInexistente(url, tipo), 404);
+}
+
+/** A página inicial com o endereço completo da imagem do card (o index.html traz o relativo). Qualquer falha: o arquivo original. */
+async function paginaInicial(request, env) {
+  if (!env.ASSETS) return erro(404, 'Não encontrado.');
+  const original = await env.ASSETS.fetch(request);
+  if (request.method !== 'GET' || original.status !== 200 || !/^text\/html\b/i.test(original.headers.get('content-type') || '')) return original;
+  try {
+    const texto = await original.clone().text();
+    const novo = texto.split(MARCA_CARD_RELATIVO).join('content="' + escaparHtml(new URL(CARD_PADRAO, request.url).href) + '"');
+    if (novo === texto) return original;
+    const cabecalhos = new Headers(original.headers);
+    cabecalhos.delete('content-length');
+    cabecalhos.delete('content-encoding');
+    return new Response(novo, { status: 200, headers: cabecalhos });
+  } catch (e) {
+    return original;
+  }
+}
+
+/* ------------------------------------------------------------------------
    Roteador
    ------------------------------------------------------------------------ */
 
@@ -938,6 +1282,11 @@ async function tratar(request, env) {
   const url = new URL(request.url);
   const metodo = request.method;
   const caminho = url.pathname.replace(/\/+$/, '') || '/';
+
+  // Links curtos (card de prévia) e a página inicial: o Worker roda antes dos arquivos nesses caminhos (wrangler.jsonc)
+  const curto = caminho.match(/^\/([fc])\/([^/]+)(\/imagem)?$/);
+  if (curto) return linkCurto(request, env, curto[1], curto[2], Boolean(curto[3]));
+  if (caminho === '/') return paginaInicial(request, env);
 
   if (!caminho.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(request) : erro(404, 'Não encontrado.');
   if (!env.DB) return erro(503, 'O banco de dados ainda não foi ligado.');
@@ -1040,4 +1389,4 @@ export default {
   }
 };
 
-export { gerarCodigo, normalizarCodigo, ehAdmin };
+export { gerarCodigo, normalizarCodigo, ehAdmin, gerarCodigoCurto, escaparHtml, textoCurto, SITE_NOME, TEXTO_SITE };

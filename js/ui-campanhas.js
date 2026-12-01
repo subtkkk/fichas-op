@@ -371,7 +371,7 @@ window.OP = window.OP || {};
     const mestre = dados.papel === 'mestre' && Boolean(dados.convite);
     refs.convite.hidden = !mestre;
     avisoDoConvite('');
-    if (mestre) refs.conviteLink.value = OP.campanhas.urlDoConvite(dados.convite);
+    if (mestre) refs.conviteLink.value = OP.campanhas.urlDoConvite(dados.convite, dados.convite_codigo);
   }
 
   async function copiarConvite() {
@@ -405,7 +405,7 @@ window.OP = window.OP || {};
         try {
           const d = await OP.campanhas.novoConvite(id);
           if (!ui.rota || ui.rota.campanha !== id) return;
-          refs.conviteLink.value = OP.campanhas.urlDoConvite(d.convite);
+          refs.conviteLink.value = OP.campanhas.urlDoConvite(d.convite, d.convite_codigo);
           avisoDoConvite('Link novo criado. O anterior não funciona mais.');
         } catch (erro) {
           avisoDoConvite(erro.message);

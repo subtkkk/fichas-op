@@ -327,6 +327,9 @@ Só tokens que já existem: Ouro de Arquivo (`--latao`), Cormorant e IBM Plex, `
 - **Adicionar ficha** (`dialogo--campanha-ficha`): gaveta em ≤767 ou altura ≤500 e janela de 560px no resto; aviso de privacidade fixo no topo; cada ficha é um botão de 52px (monograma, nome, "Classe · NEX"); "Já está na campanha" com `aria-disabled`; bloqueio com **Ligar e continuar** quando "Salvar na conta" está desligado.
 - **Vocabulário (A.7):** tirar uma ficha de uma campanha é **Tirar da campanha**. "Excluir" continua reservado a apagar uma coisa inteira (ficha ou campanha).
 
+### Card de prévia dos links
+`img/card.png` (1200×630, gerado por `docs/links-curtos/tools/gerar-card.mjs`): fundo `tinta-1` com moldura de 1px em `linha-2` a 24px da borda; no centro, o selo da marca (`marca__selo`) em `ouro-de-arquivo`, "Dossiê" em Cormorant 600 de 128px (`papel`), "Fichas de Ordem Paranormal" em IBM Plex Mono 500 de 24px, caixa alta (`papel-2`), um traço de 48×2px em ouro e, no pé, "Ferramenta de fã · não oficial" em mono de 15px (`papel-4`). Cores chapadas, **sem degradê nem grão**, e tudo dentro do **quadrado central de 630px** (o WhatsApp recorta o centro na miniatura). As páginas dos links curtos usam `theme-color` `#c9a45c` (a faixa do embed no Discord); a imagem própria do card é o banner da campanha ou o retrato da ficha.
+
 ### Trilho de vitais (signature)
 O painel de instrumentos da ficha: vidro fumê com um halo do acento no canto. Mostra PV, SAN e PE com barra de medida, valor e botões de ±1 e os derivados. Cada vital indica o nível (ok, baixo, crítico, zero ou indefinido); zerado, a palavra "zerado" substitui a barra. No celular, vira a faixa presa no topo.
 

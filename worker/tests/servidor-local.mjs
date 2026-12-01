@@ -9,8 +9,9 @@
        verdade (worker/index.js, o "main" do wrangler.jsonc) não importa este arquivo;
      • escuta só em 127.0.0.1 (não aceita conexões de outra máquina);
      • se recusa a subir com NODE_ENV=production.
-   O que faz: /api/* vai para o Worker de verdade, com um SQLite em memória
-   (some ao fechar); o resto são os arquivos do site, como no Cloudflare.
+   O que faz: /api/*, / e os links curtos /f/* e /c/* vão para o Worker de
+   verdade, com um SQLite em memória (some ao fechar) e os arquivos do site em
+   env.ASSETS; o resto são os arquivos do site, como no Cloudflare.
 
    Uso:
      node --disable-warning=ExperimentalWarning worker/tests/servidor-local.mjs [--porta 8787]
@@ -78,27 +79,38 @@ function ignorado(relativo) {
   });
 }
 
-async function servirArquivo(caminhoUrl, res) {
+/** Lê um arquivo do site com as regras da publicação (raiz, .assetsignore, "" → index.html): { status, tipo, corpo }. */
+async function lerArquivoDoSite(caminhoUrl) {
+  const naoAchado = { status: 404, tipo: 'text/plain; charset=utf-8', corpo: 'Não encontrado.' };
   let relativo;
   try { relativo = decodeURIComponent(caminhoUrl).replace(/^\/+/, ''); } catch (e) { relativo = null; }
   if (relativo === '') relativo = 'index.html';
   const absoluto = relativo === null ? null : path.resolve(RAIZ, relativo);
   // Nada fora da raiz do site nem o que não é publicado
-  if (!absoluto || !absoluto.startsWith(RAIZ + path.sep) || ignorado(path.relative(RAIZ, absoluto).split(path.sep).join('/'))) {
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    return res.end('Não encontrado.');
-  }
+  if (!absoluto || !absoluto.startsWith(RAIZ + path.sep) || ignorado(path.relative(RAIZ, absoluto).split(path.sep).join('/'))) return naoAchado;
   try {
     const info = await stat(absoluto);
     if (!info.isFile()) throw new Error('não é arquivo');
-    const corpo = await readFile(absoluto);
-    res.writeHead(200, { 'content-type': TIPOS[path.extname(absoluto).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
-    res.end(corpo);
+    return { status: 200, tipo: TIPOS[path.extname(absoluto).toLowerCase()] || 'application/octet-stream', corpo: await readFile(absoluto) };
   } catch (e) {
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end('Não encontrado.');
+    return naoAchado;
   }
 }
+
+async function servirArquivo(caminhoUrl, res) {
+  const a = await lerArquivoDoSite(caminhoUrl);
+  res.writeHead(a.status, a.status === 200 ? { 'content-type': a.tipo, 'cache-control': 'no-store' } : { 'content-type': a.tipo });
+  res.end(a.corpo);
+}
+
+// Os arquivos do site também para o Worker (env.ASSETS), como no Cloudflare
+env.ASSETS = {
+  async fetch(entrada) {
+    const url = new URL(typeof entrada === 'string' ? entrada : entrada.url);
+    const a = await lerArquivoDoSite(url.pathname);
+    return new Response(a.corpo, { status: a.status, headers: { 'content-type': a.tipo, 'cache-control': 'no-store' } });
+  }
+};
 
 /* ---------- Login de teste (só aqui; o Worker não tem nada disso) ---------- */
 
@@ -174,7 +186,8 @@ const servidor = createServer(async function (req, res) {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(paginaDeLogin());
     }
-    if (caminho.startsWith('/api/')) return await chamarWorker(req, res, url);
+    // Como o run_worker_first do wrangler.jsonc: /api/*, a página inicial e os links curtos (/f/*, /c/*) vão ao Worker
+    if (caminho.startsWith('/api/') || caminho === '/' || /^\/[fc]\//.test(caminho)) return await chamarWorker(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405, { 'content-type': 'text/plain; charset=utf-8' });
       return res.end('Método não permitido.');

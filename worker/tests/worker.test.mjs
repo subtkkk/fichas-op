@@ -2,8 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import trabalhador from '../index.js';
-import { gerarCodigo, normalizarCodigo } from '../index.js';
+import { gerarCodigo, normalizarCodigo, gerarCodigoCurto, escaparHtml, textoCurto, SITE_NOME, TEXTO_SITE } from '../index.js';
 import { criarBanco } from './d1-sqlite.mjs';
+import { readFileSync } from 'node:fs';
 
 const ORIGEM = 'https://fichas.exemplo.workers.dev';
 const ADMIN = '111111111111';
@@ -246,6 +247,7 @@ test('sem configuração, a API avisa em vez de quebrar; fora de /api vão os ar
   assert.equal((await chamar(semBanco, 'GET', '/api/eu')).status, 503);
   const estaticos = ambiente({ ASSETS: { fetch: async () => new Response('pagina') } });
   assert.equal(await (await chamar(estaticos, 'GET', '/index.html')).text(), 'pagina');
+  assert.equal(await (await chamar(estaticos, 'GET', '/f')).text(), 'pagina');
 });
 
 /* ---------- Fichas na nuvem e link de compartilhamento ---------- */
@@ -914,4 +916,327 @@ test('apagar a ficha da conta tira ela das campanhas; sem as tabelas de campanha
   semTabelas.DB.bruto.exec('DROP TABLE campanhas; DROP TABLE campanha_membros; DROP TABLE campanha_fichas;');
   assert.equal((await chamar(semTabelas, 'DELETE', '/api/fichas/f1', { cookie: jog })).status, 200);
   assert.equal((await chamar(semTabelas, 'GET', '/api/fichas/f1', { cookie: jog })).status, 404);
+});
+
+/* ---------- Links curtos e card de prévia ---------- */
+
+const RAIZ = new URL('../../', import.meta.url);
+const ZEROS = '0'.repeat(48);
+const PNG_1X1 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+const JPEG_MINIMO = 'data:image/jpeg;base64,/9j/4AAQSkZJRg==';
+
+/** ASSETS que lê do repositório só "/" (index.html), /data/*.js e /img/*.png. */
+function assetsDoDisco() {
+  return {
+    async fetch(entrada) {
+      const caminho = new URL(typeof entrada === 'string' ? entrada : entrada.url).pathname;
+      let arquivo = null;
+      let tipo = '';
+      if (caminho === '/') { arquivo = 'index.html'; tipo = 'text/html; charset=utf-8'; }
+      else if (/^\/data\/[a-z0-9-]+\.js$/.test(caminho)) { arquivo = caminho.slice(1); tipo = 'text/javascript; charset=utf-8'; }
+      else if (/^\/img\/[a-z0-9-]+\.png$/.test(caminho)) { arquivo = caminho.slice(1); tipo = 'image/png'; }
+      if (!arquivo) return new Response('não', { status: 404 });
+      try {
+        return new Response(readFileSync(new URL(arquivo, RAIZ)), { status: 200, headers: { 'content-type': tipo, etag: '"teste"' } });
+      } catch (e) {
+        return new Response('não', { status: 404 });
+      }
+    }
+  };
+}
+
+/** As meta tags no formato <meta property|name="X" content="Y">, com o escape desfeito. */
+function metas(html) {
+  const saida = {};
+  for (const m of html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)">/g)) {
+    saida[m[1]] = m[2].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  }
+  return saida;
+}
+
+function semScript(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/, '');
+}
+
+/** Põe a ficha na conta, liga o link e abre /f/<código>. */
+async function cardDe(env, cookie, id, dados) {
+  await porNaConta(env, cookie, id, dados);
+  const link = (await (await chamar(env, 'PUT', '/api/fichas/' + id + '/link', { cookie, json: { modo: 'ver' } })).json()).link;
+  const r = await chamar(env, 'GET', '/f/' + link.codigo);
+  const html = await r.text();
+  return { r, html, m: metas(html), codigo: link.codigo, token: link.token };
+}
+
+test('código curto: formato e sorteio; textoCurto e escaparHtml', () => {
+  assert.match(gerarCodigoCurto(), /^[0-9A-Za-z]{10}$/);
+  assert.equal(new Set(Array.from({ length: 1000 }, gerarCodigoCurto)).size, 1000);
+  assert.equal(textoCurto('a\u0000b‎c‮d⁦e\n f', 100), 'a b c d e f');
+  assert.equal(textoCurto(null, 10), '');
+  const cortado = textoCurto('palavra '.repeat(50), 30);
+  assert.ok(cortado.endsWith('…'));
+  assert.ok(Array.from(cortado).length <= 30);
+  const emoji = textoCurto('😀'.repeat(300), 200);
+  assert.equal(Array.from(emoji).length, 200);
+  assert.doesNotMatch(emoji, /[\uD800-\uDBFF](?![\uDC00-\uDFFF])/);
+  assert.equal(escaparHtml('& < > " \''), '&amp; &lt; &gt; &quot; &#39;');
+});
+
+test('link curto da ficha: criado uma vez, reaproveitado, trocado com o token e derrubado ao desligar ou excluir', async () => {
+  const env = ambiente();
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  await porNaConta(env, marina, 'f1', FICHA);
+  const criado = (await (await chamar(env, 'PUT', '/api/fichas/f1/link', { cookie: marina, json: { modo: 'ver' } })).json()).link;
+  assert.match(criado.codigo, /^[0-9A-Za-z]{10}$/);
+  const lido = (await (await chamar(env, 'GET', '/api/fichas/f1/link', { cookie: marina })).json()).link;
+  assert.equal(lido.codigo, criado.codigo);
+  const editar = (await (await chamar(env, 'PUT', '/api/fichas/f1/link', { cookie: marina, json: { modo: 'editar' } })).json()).link;
+  assert.equal(editar.codigo, criado.codigo);
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM links_curtos').get().n, 1);
+
+  const novo = (await (await chamar(env, 'PUT', '/api/fichas/f1/link', { cookie: marina, json: { modo: 'ver', novo: true } })).json()).link;
+  assert.notEqual(novo.codigo, criado.codigo);
+  assert.equal((await chamar(env, 'GET', '/f/' + criado.codigo)).status, 404);
+  assert.equal((await chamar(env, 'GET', '/f/' + novo.codigo)).status, 200);
+
+  await chamar(env, 'DELETE', '/api/fichas/f1/link', { cookie: marina });
+  assert.equal((await chamar(env, 'GET', '/f/' + novo.codigo)).status, 404);
+  const religado = (await (await chamar(env, 'PUT', '/api/fichas/f1/link', { cookie: marina, json: { modo: 'ver' } })).json()).link;
+  assert.equal((await chamar(env, 'GET', '/f/' + religado.codigo)).status, 200);
+  await chamar(env, 'DELETE', '/api/fichas/f1', { cookie: marina });
+  assert.equal((await chamar(env, 'GET', '/f/' + religado.codigo)).status, 404);
+});
+
+test('convite curto: só o mestre recebe; link novo troca o código; excluir derruba', async () => {
+  const env = ambiente();
+  const { mestre, marina, id } = await mesa(env);
+  const a = (await json(await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: mestre }))).corpo;
+  assert.match(a.convite_codigo, /^[0-9A-Za-z]{10}$/);
+  const b = (await json(await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: mestre }))).corpo;
+  assert.equal(b.convite_codigo, a.convite_codigo);
+  const editada = (await json(await chamar(env, 'PATCH', '/api/campanhas/' + id, { cookie: mestre, json: { nome: 'Outro nome' } }))).corpo;
+  assert.equal(editada.convite_codigo, a.convite_codigo);
+  const doJogador = (await json(await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: marina }))).corpo;
+  assert.equal(doJogador.convite_codigo, undefined);
+  assert.equal(JSON.stringify(doJogador).includes(a.convite_codigo), false);
+
+  const novo = (await json(await chamar(env, 'POST', '/api/campanhas/' + id + '/convite', { cookie: mestre }))).corpo;
+  assert.match(novo.convite_codigo, /^[0-9A-Za-z]{10}$/);
+  assert.notEqual(novo.convite_codigo, a.convite_codigo);
+  const velho = await chamar(env, 'GET', '/c/' + a.convite_codigo);
+  assert.equal(velho.status, 404);
+  assert.ok((await velho.text()).includes(JSON.stringify('/#/convite/' + ZEROS)));
+  assert.equal((await chamar(env, 'GET', '/c/' + novo.convite_codigo)).status, 200);
+
+  await chamar(env, 'DELETE', '/api/campanhas/' + id, { cookie: mestre });
+  assert.equal((await chamar(env, 'GET', '/c/' + novo.convite_codigo)).status, 404);
+});
+
+test('card da ficha: título, jogador, classe, origem e progressão (nomes lidos dos arquivos do site)', async () => {
+  const env = ambiente({ ASSETS: assetsDoDisco() });
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  const bia = await cardDe(env, marina, 'b1', { identificacao: { nome: 'Bia Ferraz', jogador: 'Bia', classe: 'ocultista', origem: 'academico', nex: 35 } });
+  assert.equal(bia.r.status, 200);
+  assert.equal(bia.m['og:description'], 'Jogador Bia · Ocultista · origem Acadêmico · NEX 35%');
+  assert.equal(bia.m['og:title'], 'Bia Ferraz');
+  assert.ok(bia.html.includes('<title>Bia Ferraz · Dossiê</title>'));
+  assert.equal(bia.m['og:url'], ORIGEM + '/f/' + bia.codigo);
+  assert.equal(bia.m['og:image'], ORIGEM + '/img/card.png');
+  assert.equal(bia.m['og:image:width'], '1200');
+  assert.equal(bia.m['og:image:height'], '630');
+  assert.equal(bia.m['twitter:card'], 'summary_large_image');
+  assert.ok(bia.html.includes(JSON.stringify('/#/compartilhada/' + bia.token)));
+
+  const semNada = await cardDe(env, marina, 'b2', { identificacao: { nome: 'Sem Classe', nex: 5 } });
+  assert.equal(semNada.m['og:description'], 'Jogador Marina · NEX 5%');
+  const leo = await cardDe(env, marina, 'b3', { identificacao: { nome: 'Leo', jogador: 'Leo', classe: 'sobrevivente', origem: 'policial', estagio: 2, nex: 0 } });
+  assert.equal(leo.m['og:description'], 'Jogador Leo · Sobrevivente · origem Policial · Estágio 2');
+  const nivel = await cardDe(env, marina, 'b4', { identificacao: { nome: 'Leo', jogador: 'Leo', classe: 'especialista', origem: 'agente-de-saude', nivel: 7, nex: 35 }, config: { nexENivel: true } });
+  assert.equal(nivel.m['og:description'], 'Jogador Leo · Especialista · origem Agente de Saúde · Nível 7 · NEX 35%');
+  const estranha = await cardDe(env, marina, 'b5', { identificacao: { nome: '', jogador: 'Leo', classe: 'xyz', origem: 'nao-existe', nex: 10 } });
+  assert.equal(estranha.m['og:description'], 'Jogador Leo · NEX 10%');
+  assert.equal(estranha.m['og:title'], 'Ficha sem nome');
+
+  const semAssets = ambiente();
+  const m2 = await entrar(semAssets, JOGADOR, 'Marina');
+  const semNomes = await cardDe(semAssets, m2, 'b1', { identificacao: { nome: 'Bia Ferraz', jogador: 'Bia', classe: 'ocultista', origem: 'academico', nex: 35 } });
+  assert.equal(semNomes.m['og:description'], 'Jogador Bia · NEX 35%');
+});
+
+test('card do convite: descrição (cortada e numa linha), texto padrão, banner e card padrão', async () => {
+  const env = ambiente();
+  const { mestre, id } = await mesa(env);
+  const codigo = (await json(await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: mestre }))).corpo.convite_codigo;
+  const ler = async () => { const html = await (await chamar(env, 'GET', '/c/' + codigo)).text(); return { html, m: metas(html) }; };
+  let c = await ler();
+  assert.equal(c.m['og:title'], 'A Ordem do Farol');
+  assert.equal(c.m['og:description'], 'Sessões às sextas.');
+  assert.equal(c.m['og:image'], ORIGEM + '/c/' + codigo + '/imagem?v=1000000');
+  assert.equal(c.m['og:image:width'], undefined);
+  assert.equal(c.m['og:image:alt'], 'Banner da campanha A Ordem do Farol');
+  assert.equal(c.m['twitter:card'], 'summary_large_image');
+  const img = await chamar(env, 'GET', '/c/' + codigo + '/imagem');
+  assert.equal(img.headers.get('content-type'), 'image/jpeg');
+  const bytes = new Uint8Array(await img.arrayBuffer());
+  assert.deepEqual([bytes[0], bytes[1]], [0xFF, 0xD8]);
+
+  await chamar(env, 'PATCH', '/api/campanhas/' + id, { cookie: mestre, json: { descricao: 'linha 1\nlinha 2' } });
+  assert.equal((await ler()).m['og:description'], 'linha 1 linha 2');
+  await chamar(env, 'PATCH', '/api/campanhas/' + id, { cookie: mestre, json: { descricao: 'palavra '.repeat(250).trim() } });
+  const longa = (await ler()).m['og:description'];
+  assert.ok(Array.from(longa).length <= 200);
+  assert.ok(longa.endsWith('…'));
+  await chamar(env, 'PATCH', '/api/campanhas/' + id, { cookie: mestre, json: { descricao: '', banner: '' } });
+  c = await ler();
+  assert.equal(c.m['og:description'], 'Convite de Rafael Moura para uma campanha de Ordem Paranormal no Dossiê. Entre com o Discord para participar e adicionar a sua ficha.');
+  assert.equal(c.m['og:image'], ORIGEM + '/img/card.png');
+  assert.equal(c.m['og:image:width'], '1200');
+  assert.ok(c.html.includes('<title>A Ordem do Farol · Campanha · Dossiê</title>'));
+});
+
+test('imagem do retrato: PNG e JPEG leves viram a imagem do card; WEBP e pesada ficam com o card padrão', async () => {
+  const env = ambiente();
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  const png = await cardDe(env, marina, 'r1', { identificacao: { nome: 'Com Retrato', nex: 5 }, biografia: { retrato: PNG_1X1 } });
+  assert.equal(png.m['twitter:card'], 'summary');
+  assert.equal(png.m['og:image'], ORIGEM + '/f/' + png.codigo + '/imagem?v=1');
+  assert.equal(png.m['og:image:alt'], 'Retrato de Com Retrato');
+  const img = await chamar(env, 'GET', '/f/' + png.codigo + '/imagem');
+  assert.equal(img.status, 200);
+  assert.equal(img.headers.get('content-type'), 'image/png');
+  assert.deepEqual(Array.from(new Uint8Array(await img.arrayBuffer())).slice(0, 4), [0x89, 0x50, 0x4E, 0x47]);
+  const cabeca = await chamar(env, 'HEAD', '/f/' + png.codigo + '/imagem');
+  assert.equal(cabeca.status, 200);
+  assert.equal((await cabeca.text()), '');
+
+  const jpeg = await cardDe(env, marina, 'r2', { identificacao: { nome: 'JPEG', nex: 5 }, biografia: { retrato: JPEG_MINIMO } });
+  assert.equal((await chamar(env, 'GET', '/f/' + jpeg.codigo + '/imagem')).headers.get('content-type'), 'image/jpeg');
+  const webp = await cardDe(env, marina, 'r3', { identificacao: { nome: 'WEBP', nex: 5 }, biografia: { retrato: 'data:image/webp;base64,UklGRg==' } });
+  assert.equal(webp.m['og:image'], ORIGEM + '/img/card.png');
+  const pesada = await cardDe(env, marina, 'r4', { identificacao: { nome: 'Pesada', nex: 5 }, biografia: { retrato: 'data:image/jpeg;base64,' + 'A'.repeat(300000) } });
+  assert.equal(pesada.m['og:image'], ORIGEM + '/img/card.png');
+  assert.equal(pesada.m['twitter:card'], 'summary_large_image');
+
+  const semRetrato = await cardDe(env, marina, 'r5', { identificacao: { nome: 'Sem', nex: 5 } });
+  assert.equal((await chamar(env, 'GET', '/f/' + semRetrato.codigo + '/imagem')).status, 404);
+  assert.equal((await chamar(env, 'GET', '/f/naoexiste1/imagem')).status, 404);
+  assert.equal((await chamar(env, 'GET', '/f/x%22/imagem')).status, 404);
+
+  await chamar(env, 'PUT', '/api/fichas/r1', { cookie: marina, json: { dados: { identificacao: { nome: 'Com Retrato', nex: 10 }, biografia: { retrato: PNG_1X1 } }, baseRev: 1 } });
+  assert.equal(metas(await (await chamar(env, 'GET', '/f/' + png.codigo)).text())['og:image'], ORIGEM + '/f/' + png.codigo + '/imagem?v=2');
+});
+
+test('card: todo texto de usuário sai escapado; nenhum token fora do script nem discord_id', async () => {
+  const env = ambiente();
+  const mal = '"><script>alert(1)</script><img src=x onerror=alert(2)> & \'aspas\'';
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  const f = await cardDe(env, marina, 'm1', { identificacao: { nome: mal, jogador: mal, classe: 'ocultista', origem: 'outra', origemTexto: mal, nex: 5 } });
+  for (const html of [f.html]) {
+    assert.equal(html.includes('<script>alert'), false);
+    assert.equal(html.includes('<img src=x'), false);
+    assert.equal(html.split('<script').length - 1, 1);
+  }
+  assert.equal(f.m['og:title'], textoCurto(mal, 80));
+  assert.equal(f.m['og:description'], 'Jogador ' + textoCurto(mal, 60) + ' · origem ' + textoCurto(mal, 60) + ' · NEX 5%');
+  semDiscordId(f.html);
+  assert.equal(semScript(f.html).includes(f.token), false);
+
+  const { mestre, id, convite } = await mesa(env);
+  await chamar(env, 'PATCH', '/api/campanhas/' + id, { cookie: mestre, json: { nome: '<b>"Farol"</b> & cia', descricao: mal } });
+  const codigo = (await json(await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: mestre }))).corpo.convite_codigo;
+  const html = await (await chamar(env, 'GET', '/c/' + codigo)).text();
+  const m = metas(html);
+  assert.equal(html.includes('<b>'), false);
+  assert.equal(html.includes('<script>alert'), false);
+  assert.equal(html.includes('<img src=x'), false);
+  assert.equal(html.split('<script').length - 1, 1);
+  assert.equal(m['og:title'], textoCurto('<b>"Farol"</b> & cia', 80));
+  assert.equal(m['og:description'], textoCurto(mal, 200));
+  semDiscordId(html);
+  assert.equal(semScript(html).includes(convite), false);
+});
+
+test('link curto inexistente, métodos e cabeçalhos', async () => {
+  const env = ambiente();
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  const f = await cardDe(env, marina, 'h1', FICHA);
+  for (const caminho of ['/f/abc', '/f/' + 'a'.repeat(11), '/c/aaaaaaaaaa', '/c/' + f.codigo]) {
+    const r = await chamar(env, 'GET', caminho);
+    assert.equal(r.status, 404, caminho);
+    const html = await r.text();
+    const m = metas(html);
+    assert.equal(m['og:title'], SITE_NOME);
+    assert.equal(m['og:description'], TEXTO_SITE);
+    assert.ok(html.includes(ZEROS), caminho);
+  }
+  const post = await chamar(env, 'POST', '/f/' + f.codigo);
+  assert.equal(post.status, 405);
+  assert.equal(post.headers.get('allow'), 'GET, HEAD');
+  const cabeca = await chamar(env, 'HEAD', '/f/' + f.codigo);
+  assert.equal(cabeca.status, 200);
+  assert.equal(await cabeca.text(), '');
+  assert.match(cabeca.headers.get('content-type'), /^text\/html/);
+  const r = await chamar(env, 'GET', '/f/' + f.codigo);
+  assert.equal(r.headers.get('cache-control'), 'no-store');
+  assert.equal(r.headers.get('x-robots-tag'), 'noindex');
+  assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+  const nonce = r.headers.get('content-security-policy').match(/script-src 'nonce-([0-9a-f]+)'/)[1];
+  assert.ok((await r.text()).includes('<script nonce="' + nonce + '">'));
+  const semBanco = ambiente({ DB: undefined, ASSETS: assetsDoDisco() });
+  const sb = await chamar(semBanco, 'GET', '/f/aaaaaaaaaa');
+  assert.equal(sb.status, 404);
+  assert.equal(metas(await sb.text())['og:title'], SITE_NOME);
+});
+
+test('sem a tabela links_curtos: o site recebe código null e /f/ dá o card genérico, sem 5xx', async () => {
+  const env = ambiente();
+  const { mestre, id } = await mesa(env);
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  await porNaConta(env, marina, 'f1', FICHA);
+  env.DB.bruto.exec('DROP TABLE links_curtos');
+  const link = await chamar(env, 'PUT', '/api/fichas/f1/link', { cookie: marina, json: { modo: 'ver' } });
+  assert.equal(link.status, 200);
+  assert.equal((await link.json()).link.codigo, null);
+  assert.equal((await (await chamar(env, 'GET', '/api/fichas/f1/link', { cookie: marina })).json()).link.codigo, null);
+  assert.equal((await json(await chamar(env, 'GET', '/api/campanhas/' + id, { cookie: mestre }))).corpo.convite_codigo, null);
+  const novo = await json(await chamar(env, 'POST', '/api/campanhas/' + id + '/convite', { cookie: mestre }));
+  assert.equal(novo.status, 200);
+  assert.equal(novo.corpo.convite_codigo, null);
+  const r = await chamar(env, 'GET', '/f/aaaaaaaaaa');
+  assert.equal(r.status, 404);
+  assert.equal(metas(await r.text())['og:title'], SITE_NOME);
+  assert.equal((await chamar(env, 'GET', '/c/aaaaaaaaaa/imagem')).status, 404);
+});
+
+test('página inicial: o Worker põe o endereço completo da imagem do card (mesmo texto do Worker)', async () => {
+  const env = ambiente({ ASSETS: assetsDoDisco() });
+  const r = await chamar(env, 'GET', '/');
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-type'), /^text\/html/);
+  assert.equal(r.headers.get('etag'), '"teste"');
+  const html = await r.text();
+  assert.ok(html.includes('content="https://fichas.exemplo.workers.dev/img/card.png"'));
+  assert.equal(html.includes('content="img/card.png"'), false);
+  const m = metas(html);
+  assert.equal(m['og:description'], TEXTO_SITE);
+  assert.equal(m['og:title'], SITE_NOME);
+});
+
+test('página inicial: outros casos passam iguais (texto, HEAD, 304, HTML sem a marca)', async () => {
+  const comMarca = '<meta property="og:image" content="img/card.png">';
+  const falso = (corpo, status, tipo) => ambiente({ ASSETS: { fetch: async () => new Response(status === 304 ? null : corpo, { status, headers: { 'content-type': tipo } }) } });
+  assert.equal(await (await chamar(falso(comMarca, 200, 'text/plain'), 'GET', '/')).text(), comMarca);
+  const cabeca = await chamar(falso(comMarca, 200, 'text/html'), 'HEAD', '/');
+  assert.equal(cabeca.status, 200);
+  assert.equal((await chamar(falso(comMarca, 304, 'text/html'), 'GET', '/')).status, 304);
+  assert.equal(await (await chamar(falso('<p>sem marca</p>', 200, 'text/html'), 'GET', '/')).text(), '<p>sem marca</p>');
+});
+
+test('nomes do site com dados inválidos: o card sai sem classe e sem origem, com 200', async () => {
+  const lixo = { fetch: async () => new Response('OP.data.classes = { nada aqui', { status: 200 }) };
+  const env = ambiente({ ASSETS: lixo });
+  const marina = await entrar(env, JOGADOR, 'Marina');
+  const f = await cardDe(env, marina, 'l1', { identificacao: { nome: 'Bia', jogador: 'Bia', classe: 'ocultista', origem: 'academico', nex: 35 } });
+  assert.equal(f.r.status, 200);
+  assert.equal(f.m['og:description'], 'Jogador Bia · NEX 35%');
 });

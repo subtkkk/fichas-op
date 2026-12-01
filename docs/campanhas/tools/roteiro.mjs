@@ -170,6 +170,45 @@ async function fotoFichas(pagina, nome) {
   await secao.screenshot({ path: path.join(SAIDA, nome + '-' + SUFIXO + '-' + ROTULO_VP + '.jpg'), type: 'jpeg', quality: 80 });
 }
 
+/** Abre um link curto (/f/… ou /c/…): a página do Worker leva ao endereço longo pelo JavaScript. */
+async function abrirLinkCurto(pagina, link) {
+  await pagina.goto(link, { waitUntil: 'commit' }); // 'commit' evita o erro "navigation interrupted" do redirecionamento por JS
+  await pagina.waitForURL((u) => u.pathname === '/', { waitUntil: 'load', timeout: 15000 });
+}
+
+/** As meta tags do card (<meta property|name="X" content="Y">), com o escape desfeito. */
+function metas(html) {
+  const saida = {};
+  for (const m of html.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)">/g)) {
+    saida[m[1]] = m[2].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  }
+  return saida;
+}
+
+function escapar(texto) {
+  return String(texto).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/** SIMULAÇÃO de uma bolha de prévia no estilo do WhatsApp (imagem, título, descrição, domínio), só para evidência. */
+async function simularCard(m, nome) {
+  const p = await navegador.newPage({ viewport: { width: 420, height: 560 }, deviceScaleFactor: 2 });
+  const miniatura = m['twitter:card'] === 'summary';
+  const imagem = miniatura
+    ? '<div style="display:flex;gap:10px;padding:8px"><img src="' + escapar(m['og:image']) + '" style="width:84px;height:84px;object-fit:cover;border-radius:6px">'
+    : '<img src="' + escapar(m['og:image']) + '" style="display:block;width:100%;aspect-ratio:1.91;object-fit:cover"><div style="padding:8px 10px">';
+  await p.setContent('<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#0b141a;font:14px/1.35 system-ui,sans-serif;padding:24px">' +
+    '<div style="max-width:340px;margin-left:auto;background:#005c4b;border-radius:10px;padding:4px;color:#e9edef">' +
+    '<div style="background:#025144;border-radius:8px;overflow:hidden">' + imagem +
+    '<div><div style="font-weight:600">' + escapar(m['og:title']) + '</div>' +
+    '<div style="color:#b5c6c0;font-size:13px;margin-top:2px">' + escapar(m['og:description']) + '</div>' +
+    '<div style="color:#8fa39d;font-size:12px;margin-top:4px">' + escapar(new URL(m['og:url']).host) + '</div></div></div></div>' +
+    '<div style="padding:6px 6px 2px;color:#7fb3ff;word-break:break-all">' + escapar(m['og:url']) + '</div></div>' +
+    '<p style="color:#8696a0;font-size:12px;text-align:center;margin-top:16px">simulação: não é captura do WhatsApp</p></body>');
+  await p.waitForLoadState('networkidle').catch(() => {});
+  await p.screenshot({ path: path.join(SAIDA, nome + '-' + SUFIXO + '-' + ROTULO_VP + '.jpg'), type: 'jpeg', quality: 85, fullPage: true });
+  await p.close();
+}
+
 async function semRolagemHorizontal(pagina) {
   return pagina.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1 && document.body.scrollWidth <= window.innerWidth + 1);
 }
@@ -211,7 +250,9 @@ try {
   const idCampanha = idDaCampanha(rafa);
   await rafa.waitForSelector('#campanha-convite:not([hidden])');
   const link = await rafa.locator('#campanha-convite-link').inputValue();
-  conferir('a tela da campanha mostra o painel Convite com o link', /#\/convite\/[0-9a-f]{48}$/.test(link), link);
+  conferir('a tela da campanha mostra o painel Convite com o link curto (/c/<código>)', /\/c\/[0-9A-Za-z]{10}$/.test(link), link);
+  const tokenConvite = await rafa.evaluate(() => OP.campanhas.estado.atual.convite);
+  conferir('o mestre ainda tem o token longo do convite', /^[0-9a-f]{48}$/.test(tokenConvite), tokenConvite);
   conferir('o mestre vê o botão Editar campanha e o interruptor de visibilidade',
     await rafa.getByRole('button', { name: 'Editar campanha' }).isVisible() &&
     await rafa.getByLabel('Jogadores veem as fichas uns dos outros').isVisible());
@@ -231,7 +272,7 @@ try {
      ------------------------------------------------------------------ */
   titulo('2. Marina entra pelo link e adiciona a ficha');
   const marina = await abrirPessoa('marina', 'ocultista', { retrato: true });
-  await marina.goto(link);
+  await abrirLinkCurto(marina, link);
   await marina.waitForFunction(id => location.hash === '#/campanha/' + id, idCampanha, { timeout: 15000 });
   conferir('o link de convite leva a #/campanha/<id>', true);
   await marina.waitForSelector('#campanha-fichas-vazio:not([hidden])');
@@ -449,12 +490,23 @@ try {
   await marina.setViewportSize({ width: LARGURA, height: ALTURA });
   await ir(rafa, '#/campanha/' + idCampanha);
 
-  // link de ficha (#/compartilhada/…) continua igual
-  const urlLinkFicha = await marina.evaluate(async () => (await OP.nuvem.definirLink(OP.fichas.idAtual(), 'ver', false)).url);
+  // link de ficha: o curto (/f/<código>) abre a ficha; o longo (#/compartilhada/…) continua valendo
+  const linkFicha = await marina.evaluate(async () => {
+    const l = await OP.nuvem.definirLink(OP.fichas.idAtual(), 'ver', false);
+    return { url: l.url, token: l.token };
+  });
+  conferir('o Compartilhar dá o link curto da ficha (/f/<código>)', /\/f\/[0-9A-Za-z]{10}$/.test(linkFicha.url), linkFicha.url);
+  await marina.evaluate(() => OP.uiNuvem.abrirCompartilhar());
+  await marina.waitForFunction(() => /\/f\/[0-9A-Za-z]{10}$/.test(document.getElementById('compartilhar-link').value), null, { timeout: 15000 });
+  conferir('a janela Compartilhar mostra o link curto', (await marina.locator('#compartilhar-link').inputValue()) === linkFicha.url);
+  await foto(marina, '12a-compartilhar-link-curto');
+  await marina.keyboard.press('Escape');
+  await marina.locator('#dialogo-compartilhar[open]').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+  const nomeFichaMarina = await marina.evaluate(() => String(OP.state.ficha.identificacao.nome || '').trim());
   const anonimo = await navegador.newContext({ viewport: { width: LARGURA, height: ALTURA }, isMobile: CELULAR, hasTouch: CELULAR, locale: 'pt-BR' });
   contextos.push(anonimo);
   const visitante = await anonimo.newPage();
-  await visitante.goto(urlLinkFicha);
+  await abrirLinkCurto(visitante, linkFicha.url);
   await visitante.waitForFunction(() => document.body.dataset.externa === 'sim', null, { timeout: 15000 });
   const faixaLink = await visitante.locator('#faixa-compartilhada').innerText();
   conferir('o link de ficha abre a faixa "Ficha de Marina." com Salvar uma cópia e Sair',
@@ -463,6 +515,19 @@ try {
   await visitante.locator('#faixa-compartilhada-sair').click();
   await visitante.waitForFunction(() => location.hash === '#/central');
   conferir('Sair do link de ficha continua levando à Central', true);
+  await visitante.goto(BASE + '#/compartilhada/' + linkFicha.token);
+  await visitante.waitForFunction(() => document.body.dataset.externa === 'sim', null, { timeout: 15000 });
+  conferir('o link longo antigo continua abrindo a ficha', true);
+  const htmlFicha = await (await visitante.request.get(linkFicha.url)).text();
+  const cardFicha = metas(htmlFicha);
+  conferir('card da ficha: og:title é o nome da ficha', cardFicha['og:title'] === nomeFichaMarina, cardFicha['og:title'] + ' / ' + nomeFichaMarina);
+  conferir('card da ficha: og:description traz a classe e o NEX', cardFicha['og:description'].includes('Ocultista') && /NEX \d+%/.test(cardFicha['og:description']), cardFicha['og:description']);
+  conferir('card da ficha: og:image é o retrato (/f/<código>/imagem?v=)', cardFicha['og:image'].startsWith(BASE + 'f/') && cardFicha['og:image'].includes('/imagem?v='), cardFicha['og:image']);
+  const imagemFicha = await visitante.request.get(cardFicha['og:image']);
+  conferir('card da ficha: a imagem vem como image/png', imagemFicha.status() === 200 && imagemFicha.headers()['content-type'] === 'image/png', imagemFicha.headers()['content-type']);
+  conferir('card da ficha: twitter:card é summary', cardFicha['twitter:card'] === 'summary', cardFicha['twitter:card']);
+  conferir('card da ficha: nenhum token fora do script', !htmlFicha.replace(/<script[\s\S]*?<\/script>/, '').includes(linkFicha.token));
+  await simularCard(cardFicha, '17-card-ficha');
 
   /* ------------------------------------------------------------------
      7. Tirar, sair, link novo, sem login e excluir
@@ -495,7 +560,12 @@ try {
   contextos.push(cego);
   const sem = await cego.newPage();
   await sem.route('**/api/auth/discord**', rota => rota.fulfill({ status: 200, contentType: 'text/html', body: '<p>login do Discord (simulado)</p>' }));
-  await sem.goto(link);
+  await sem.goto(BASE + '#/convite/' + tokenConvite);
+  await sem.waitForSelector('#campanha-acoes button');
+  conferir('o link longo do convite continua abrindo a prévia', (await sem.locator('#campanha-titulo').innerText()) === NOME_CAMPANHA);
+  await abrirLinkCurto(sem, link);
+  const hashConvite = await sem.evaluate(() => location.hash);
+  conferir('o link curto do convite leva a #/convite/<token>', hashConvite === '#/convite/' + tokenConvite, hashConvite);
   await sem.waitForSelector('#campanha-acoes button');
   conferir('sem login: a prévia mostra o nome da campanha e Entrar com o Discord',
     (await sem.locator('#campanha-titulo').innerText()) === NOME_CAMPANHA && await sem.getByRole('button', { name: 'Entrar com o Discord' }).isVisible());
@@ -503,14 +573,24 @@ try {
   await sem.getByRole('button', { name: 'Entrar com o Discord' }).click();
   await sem.waitForTimeout(400);
   const voltar = await sem.evaluate(() => sessionStorage.getItem('op_voltar'));
-  conferir('o clique grava op_voltar com o endereço do convite', voltar === new URL(link).hash, voltar);
+  conferir('o clique grava op_voltar com o endereço do convite', voltar === hashConvite, voltar);
+  const htmlConvite = await (await sem.request.get(link)).text();
+  const cardConvite = metas(htmlConvite);
+  conferir('card do convite: og:title é o nome da campanha', cardConvite['og:title'] === NOME_CAMPANHA, cardConvite['og:title']);
+  conferir('card do convite: og:description é a descrição numa linha', cardConvite['og:description'] === 'Uma célula do Ordo Veritas na costa. Primeira sessão: sexta.', cardConvite['og:description']);
+  const imagemConvite = cardConvite['og:image'] ? await sem.request.get(cardConvite['og:image']) : null;
+  conferir('card do convite: og:image é o banner (/c/<código>/imagem?v=, image/jpeg)',
+    cardConvite['og:image'].includes('/c/') && cardConvite['og:image'].includes('/imagem?v=') && imagemConvite && imagemConvite.headers()['content-type'] === 'image/jpeg', cardConvite['og:image']);
+  conferir('card do convite: twitter:card é summary_large_image', cardConvite['twitter:card'] === 'summary_large_image', cardConvite['twitter:card']);
+  conferir('card do convite: o token só aparece dentro do script', !htmlConvite.replace(/<script[\s\S]*?<\/script>/, '').includes(tokenConvite));
+  await simularCard(cardConvite, '16-card-convite');
 
   await rafa.locator('#campanha-convite-novo').click();
   await confirmar(rafa, 'Gerar link novo');
   await rafa.waitForFunction(antigo => document.getElementById('campanha-convite-link').value !== antigo, link, { timeout: 10000 });
   const linkNovo = await rafa.locator('#campanha-convite-link').inputValue();
-  conferir('Gerar link novo troca o link', linkNovo !== link && /#\/convite\/[0-9a-f]{48}$/.test(linkNovo));
-  await sem.goto(link);
+  conferir('Gerar link novo troca o link', linkNovo !== link && /\/c\/[0-9A-Za-z]{10}$/.test(linkNovo), linkNovo);
+  await abrirLinkCurto(sem, link);
   await sem.waitForSelector('#campanha-estado:not([hidden])');
   conferir('o link antigo mostra "Este convite não existe mais"', (await sem.locator('#campanha-estado').innerText()).includes('Este convite não existe mais'));
   await foto(sem, '14-convite-antigo');

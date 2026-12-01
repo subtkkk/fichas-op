@@ -203,6 +203,32 @@ window.OP = window.OP || {};
   }
 
   /**
+   * O que se lê de uma ficha para mostrar num cartão (Arquivo e campanhas): nome, classe, vitais, retrato…
+   * temaId: tema do cartão (o do Arquivo vem das preferências; sem ele, o padrão).
+   */
+  function resumoDeFicha(ficha, temaId) {
+    const derivados = OP.calc.calcularTudo(ficha);
+    const ident = ficha.identificacao;
+    const identidade = derivados.identidade;
+    const retrato = ficha.biografia && OP.calc.retratoValido(ficha.biografia.retrato) ? ficha.biografia.retrato : '';
+    return {
+      nome: nomeExibido(ident.nome),
+      nomeVazio: String(ident.nome || '').trim() === '',
+      monograma: monograma(ident.nome),
+      classeId: ident.classe,
+      classeTexto: resumoClasseNex(ident.classe, ident.nex, ident.estagio, nivelDaRegra(ficha)),
+      nivel: derivados.nex.nivel, // estágio, ou o NEX da progressão (o do nível, com a regra NEX e Experiência)
+      tema: dadosTema(temaId),
+      jogador: String(ident.jogador || '').trim(),
+      origem: identidade.origem ? identidade.origem.nome : (ident.origem === 'outra' ? String(ident.origemTexto || '').trim() : ''),
+      trilha: identidade.trilha ? identidade.trilha.nome : (ident.trilha === 'outra' ? String(ident.trilhaTexto || '').trim() : ''),
+      retrato: retrato,
+      vitais: vitais(derivados, OP.calc.semSanidade(ficha)),
+      defesa: derivados.defesa ? derivados.defesa.total : null
+    };
+  }
+
+  /**
    * Resumo de uma linha do índice. A ficha aberta vem da memória (mais
    * recente); as outras, do armazenamento. corrompida: não deu para ler.
    */
@@ -230,22 +256,9 @@ window.OP = window.OP || {};
       corrompida: !ficha
     };
     if (!ficha) return base;
-
-    const derivados = OP.calc.calcularTudo(ficha);
-    const ident = ficha.identificacao;
-    const identidade = derivados.identidade;
-    base.nome = nomeExibido(ident.nome);
-    base.nomeVazio = String(ident.nome || '').trim() === '';
-    base.monograma = monograma(ident.nome);
-    base.classeId = ident.classe;
-    base.classeTexto = resumoClasseNex(ident.classe, ident.nex, ident.estagio, nivelDaRegra(ficha));
-    base.nivel = derivados.nex.nivel; // estágio, ou o NEX da progressão (o do nível, com a regra NEX e Experiência)
-    base.jogador = String(ident.jogador || '').trim();
-    base.origem = identidade.origem ? identidade.origem.nome : (ident.origem === 'outra' ? String(ident.origemTexto || '').trim() : '');
-    base.trilha = identidade.trilha ? identidade.trilha.nome : (ident.trilha === 'outra' ? String(ident.trilhaTexto || '').trim() : '');
-    base.vitais = vitais(derivados, OP.calc.semSanidade(ficha));
-    base.defesa = derivados.defesa ? derivados.defesa.total : null;
-    return base;
+    const dados = resumoDeFicha(ficha, OP.prefs.tema(linha.id));
+    delete dados.retrato; // o Arquivo continua igual: sem retrato no cartão
+    return Object.assign(base, dados);
   }
 
   /** Resumos de todas as fichas do índice, na ordem do arquivo. */
@@ -1151,6 +1164,14 @@ window.OP = window.OP || {};
     atualizarListas: atualizarListas,
     // Usados pelo dossiê da ficha (js/ui-dossie.js)
     monograma: monograma,
-    codigoRegistro: codigoRegistro
+    codigoRegistro: codigoRegistro,
+    // Peças reutilizadas pelas campanhas (js/ui-campanhas.js)
+    pecas: {
+      resumoDeFicha: resumoDeFicha,
+      criarVitais: criarVitais,
+      criarMonograma: criarMonograma,
+      criarTempo: criarTempo,
+      nomeExibido: nomeExibido
+    }
   };
 })(window.OP);

@@ -72,6 +72,7 @@ window.OP = window.OP || {};
     OP.uiNex.montar();         // painel Alterações de NEX (regra NEX e Experiência)
     OP.nuvem.montar();         // fichas na conta (sincronia) e link de compartilhamento
     OP.uiNuvem.montar();       // telas da nuvem: Compartilhar, Conta e a faixa da ficha de link
+    OP.campanhas.montar();     // campanhas: dados (só com o Worker e a conta)
     OP.state.aoMudar(aoMudarFicha);
     const corrigiu = redesenhar(OP.state.ficha);
     // Se a ficha salva tinha valores fora dos limites, já grava a versão corrigida.

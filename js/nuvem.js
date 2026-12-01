@@ -646,6 +646,7 @@ window.OP = window.OP || {};
     aoMudar: aoMudar,
     atualizar: atualizar,
     sincronizar: sincronizar,
+    garantirNaNuvem: garantirNaNuvem,
     definirAtivo: definirAtivo,
     lerLink: lerLink,
     definirLink: definirLink,

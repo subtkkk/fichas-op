@@ -14,8 +14,9 @@ window.OP = window.OP || {};
   'use strict';
 
   const refs = {};
-  const estado = { disponivel: false, conectado: false, usuario: null, admin: false, acessos: [], nuvem: false };
+  const estado = { disponivel: false, carregado: false, conectado: false, usuario: null, admin: false, acessos: [], nuvem: false, campanhas: false };
   const memoria = {};
+  const ouvintes = [];
 
   function podeUsarApi() {
     return location.protocol === 'http:' || location.protocol === 'https:';
@@ -79,7 +80,25 @@ window.OP = window.OP || {};
     refs.livro.textContent = texto;
   }
 
+  /** fn() a cada vez que a conta é lida (carregar) ou encerrada (sair): as campanhas se redesenham por aqui. */
+  function aoMudar(funcao) {
+    ouvintes.push(funcao);
+  }
+
+  function avisarMudanca() {
+    ouvintes.forEach(function (funcao) { funcao(); });
+  }
+
   async function carregar() {
+    try {
+      await lerConta();
+    } finally {
+      estado.carregado = true; // vale também sem API (arquivo aberto direto) ou sem rede
+      avisarMudanca();
+    }
+  }
+
+  async function lerConta() {
     if (!podeUsarApi()) return;
     try {
       const r = await pedir('/api/eu');
@@ -90,6 +109,7 @@ window.OP = window.OP || {};
       estado.admin = !!r.dados.admin;
       estado.acessos = r.dados.acessos || [];
       estado.nuvem = r.dados.nuvem === true; // as fichas na conta dependem das tabelas novas do banco
+      estado.campanhas = r.dados.campanhas === true; // idem para as campanhas
     } catch (erro) {
       estado.disponivel = false; // sem API: a ficha segue normal
     }
@@ -143,11 +163,13 @@ window.OP = window.OP || {};
     estado.admin = false;
     estado.acessos = [];
     estado.nuvem = false;
+    estado.campanhas = false;
     Object.keys(memoria).forEach(function (k) { delete memoria[k]; });
     mostrarAviso('');
     desenhar();
     recarregarLivro();
     if (OP.nuvem) OP.nuvem.atualizar();
+    avisarMudanca();
   }
 
   /** Conteúdo protegido de um escopo; só em memória. Resolve com a lista de itens, ou rejeita com a mensagem do servidor. */
@@ -161,9 +183,22 @@ window.OP = window.OP || {};
 
   const CHAVE_VOLTA = 'op_voltar';
 
+  // Endereços para onde o login pode devolver a pessoa (a mesma lista de OP.campanhas.rotaDeVolta, se o módulo existir)
+  const ROTAS_DE_VOLTA = [
+    /^#\/compartilhada\/[0-9a-f]{48}$/,
+    /^#\/campanhas$/,
+    /^#\/campanha\/[0-9a-f]{32}(\/ficha\/[1-9][0-9]{0,11})?$/,
+    /^#\/convite\/[0-9a-f]{48}$/
+  ];
+
+  function rotaDeVolta(hash) {
+    if (OP.campanhas && OP.campanhas.rotaDeVolta) return OP.campanhas.rotaDeVolta(hash);
+    return ROTAS_DE_VOLTA.some(function (regra) { return regra.test(hash || ''); });
+  }
+
   function lembrarOndeEstava() {
     try {
-      if (/^#\/compartilhada\/[0-9a-f]{48}$/.test(location.hash)) sessionStorage.setItem(CHAVE_VOLTA, location.hash);
+      if (rotaDeVolta(location.hash)) sessionStorage.setItem(CHAVE_VOLTA, location.hash);
     } catch (erro) { /* sem sessionStorage: volta para a Central */ }
   }
 
@@ -171,10 +206,16 @@ window.OP = window.OP || {};
     try {
       const volta = sessionStorage.getItem(CHAVE_VOLTA);
       sessionStorage.removeItem(CHAVE_VOLTA);
-      return /^#\/compartilhada\/[0-9a-f]{48}$/.test(volta || '') ? volta : '';
+      return rotaDeVolta(volta) ? volta : '';
     } catch (erro) {
       return '';
     }
+  }
+
+  /** Vai para o login com o Discord e, na volta, devolve a pessoa a esta mesma tela (op_voltar). */
+  function entrar() {
+    lembrarOndeEstava();
+    location.href = '/api/auth/discord';
   }
 
   function abrir() {
@@ -221,5 +262,5 @@ window.OP = window.OP || {};
     });
   }
 
-  OP.conta = { montar: montar, estado: estado, conteudo: conteudo, recarregar: carregar, pedir: pedir, abrir: abrir };
+  OP.conta = { montar: montar, estado: estado, conteudo: conteudo, recarregar: carregar, pedir: pedir, abrir: abrir, aoMudar: aoMudar, entrar: entrar };
 })(window.OP);

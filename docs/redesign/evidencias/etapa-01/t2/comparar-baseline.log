@@ -1,0 +1,8 @@
+# Comparação: t2 contra baseline
+Capturas comuns 233 | só na baseline 66 | só na etapa 136 | tolerâncias: posição 4 px, tamanho 8 px | diferenças 631
+Testes: baseline 652/0 falhas | etapa 652/0 falhas
+
+| campo | diferenças | telas |
+|---|---|---|
+| secao posição > 4px | 214 | 82 |
+| textosPequenos.elementos | 197 | 197 |

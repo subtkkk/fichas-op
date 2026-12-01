@@ -1,0 +1,27 @@
+VEREDITO: REFAZER
+TENTATIVA: 2 de 3
+DEFEITOS:
+1. [maior] docs/redesign/evidencias/etapa-01/t2/efeitos-previstos.md, item 14 (lista dos grupos flex-wrap que mudaram de linha) | evidência: a lista não está completa. A frase "Nenhum outro grupo flex-wrap mudou de linha em 1280 nem em 1440" é falsa. Fiz minha própria varredura: CSS de 0f6e901 contra o atual, 4 fixtures x 7 páginas + Central + Arquivo, 1280x800 e 1440x900, contando linhas de todo contêiner flex ou grid visível. Ela acha as 3 mudanças listadas (Condições em nova, combatente, especialista e ocultista; `.identidade__habilidade` no especialista; `.habilidade__textos` no ocultista) e mais uma que falta: `#lista-fichas > li.cartao-agente > .cartao-agente__rodape` no Arquivo a 1440, nos 4 cartões, passa de 1 linha para 2. Os botões Duplicar, Exportar e Excluir saem do lado da data "Atualizada…" e descem para uma linha própria, alinhados à esquerda. Compare arquivo__1440x900__escuro.png da baseline com o da t2: o rodapé fica em y≈687 numa linha na baseline, e na t2 a data fica em y≈673 com os botões em y≈706. No mesmo cartão, o rótulo "ORIGEM · TRILHA" quebra em duas linhas na t2 (y 526/542), e na baseline cabia numa linha (y 545). Nenhuma das duas mudanças aparece no arquivo. Elas já existiam na t1 (t1/arquivo__1440x900__escuro.png). A causa provável da omissão é que a varredura só comparou elementos que tinham flex-wrap nos dois lados. O `flex-wrap` que o item 12 põe como "rede de segurança" nos rodapés dos cartões não existia na baseline e por isso ficou de fora da comparação. A 1280 não há outras mudanças de linha (minha varredura deu 0). | correção esperada: no item 14, acrescentar o rodapé do cartão-agente no Arquivo e a quebra do rótulo "ORIGEM · TRILHA", cada um com onde, de qual largura para cima e a causa. Como alternativa, impedir as duas mudanças para que o rodapé e o rótulo voltem a caber numa linha a 1440, como na baseline. Corrigir também a frase sobre o método da varredura, para incluir os elementos que ganharam flex-wrap nesta etapa.
+
+Os outros defeitos da t1 estão resolvidos:
+- Defeito 1, partes (a) e (b): conferidas. O topoPct e o y do #dialogo-regras se explicam pela rolagem do documento por baixo do diálogo. A comparação com a t1 mostra o valor oscilando nos dois sentidos (320 e 390 vão a 0, 430 vai a 12,1), e na comparação com a baseline o topoPct do regras-opcionais não aparece mais. O CLS de modal-confirmar@768 foi medido de novo por mim, 3 vezes com cada CSS: baseline 0,0244 / 0,0244 / 0,0453 e atual 0,0238 / 0,0241 / 0,0241. A origem é o rodapé do site e a navegação da ficha em t≈200 ms, a mesma nos dois CSS, então não vem do CSS. Os outros CLS acima de 0,02 a 768 ou já estavam na baseline (central-fichas caiu de 0,063 para 0,039) ou não mudaram. O reflow de Condições está listado de forma correta, e os PNG de ficha-nova-combate e ficha-combatente-combate a 1440 batem com o que o arquivo descreve.
+- Defeito 2: o frontmatter (display clamp(40px,5vw,72px), headline clamp(36px,4vw,56px), title 30px), a Hierarchy (nome do agente clamp(28px,3vw,40px), siglas em 24px = `--t-titulo-bloco`) e a Regra da Divisória (30px `--t-titulo`) estão alinhados com css/style.css:409-413. Não sobrou nenhum 98px, 66px, 62px, 31px ou "30 a 42".
+- Defeito 3: `var(--filete)` tem 5 usos (css:5000, 5870, 6087, 9464 e o anterior). Os `inset 2px` que sobram (7778 `--cor-aco`, 9468 `--pe`) têm outra cor e estão na exceção "fio".
+- Defeito 4: o atraso de `acender` virou `var(--dur-3)` (css:2895), não resta nenhum `calc(0 *` (viraram `0` no fallback de `env()`), e a regra dos múltiplos acima de 64 px e do 1 px está registrada no DESIGN.md (Espaçamento).
+- Defeito 5: `outline-offset: 2px` no alto contraste (css:11137). Medi de novo: 4px solid rgb(255,216,77), offset 2px.
+- Defeito 6: `.recurso__atual { min-height: 44px }` (css:5539). Alvos <44 voltaram a 121 e 123, iguais à baseline. No celular o min-height de 44 já existia (css:11530), então não muda o layout ali.
+- Defeito 7: `.ds-carimbo` em 12px (.impeccable/design.json:964).
+- Defeito 8: os tokens continuam documentados. Nada a fazer.
+
+REGRESSÕES:
+- Dados: ok. Nenhum diff em js/, index.html nem nos módulos de dados entre ce553ae e HEAD. ida-e-volta.json dá 0 diferenças. O CSS que mudou desde a t1 não toca em armazenamento.
+- Funções: ok. Rodei `OP.runTests()` de novo: 652/652, 0 falhas, sem pageerror. Impressão com 0 diferenças contra a baseline (impressao.json).
+- Literais: ok. Rodei `contar-literais` de novo: 0 fora dos tokens em todas as categorias. As exceções (raio "organica" 1, sombra "fio" 10) estão na lista fechada. Cor: 265 dentro de tokens, igual à t1.
+- Foco: ok. Outline nos 3 temas, medido por mim: escuro 3px #e3c58a, claro 3px #7a5a14, contraste 4px #ffd84d, offset 2px.
+- Contraste: ok. color-contrast 0 nas 369 capturas.
+- Overflow: ok. 0 em 369 capturas, e scrollWidth 390 nas minhas medições.
+- Identidade: ok. É o mesmo Dossiê nos PNG de combate, habilidades e Arquivo a 1440.
+- Escopo de arquivos: ok. Fora de docs/redesign só mudaram css/style.css, DESIGN.md e .impeccable/design.json desde a t1, e a árvore de trabalho está limpa.
+- Uma mudança de movimento documentada, que não conta como defeito: os atrasos de `.dado` passaram de 40/80/120/160 ms para 120/240/360/480 ms, com o quinto dado terminando em cerca de 760 ms. Está no item 8 de efeitos-previstos.md e segue a B.7 (múltiplos de token).
+
+ALERTA DE PARADA: nenhum.

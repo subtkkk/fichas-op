@@ -1,0 +1,180 @@
+{
+ "meta": {
+  "base": "http://127.0.0.1:8765/",
+  "geradoEm": "2026-12-01T01:37 UTC",
+  "camposVolateisIgnorados": [
+   "exportadoEm"
+  ],
+  "versaoModelo": 14
+ },
+ "fixtures": [
+  {
+   "fixture": "nova",
+   "idOriginal": "fx-nova",
+   "idReimportado": "fx-nova",
+   "importacao": {
+    "ok": true,
+    "ids": [
+     "fx-nova"
+    ],
+    "avisos": 0
+   },
+   "hash1": "b670646669a16edf",
+   "hash2": "b670646669a16edf",
+   "identico": true,
+   "diferencas": [],
+   "bytes1": 6987
+  },
+  {
+   "fixture": "combatente",
+   "idOriginal": "fx-combatente",
+   "idReimportado": "fx-combatente",
+   "importacao": {
+    "ok": true,
+    "ids": [
+     "fx-combatente"
+    ],
+    "avisos": 0
+   },
+   "hash1": "dcfd8523288d5612",
+   "hash2": "dcfd8523288d5612",
+   "identico": true,
+   "diferencas": [],
+   "bytes1": 12954
+  },
+  {
+   "fixture": "especialista",
+   "idOriginal": "fx-especialista",
+   "idReimportado": "fx-especialista",
+   "importacao": {
+    "ok": true,
+    "ids": [
+     "fx-especialista"
+    ],
+    "avisos": 0
+   },
+   "hash1": "8bec69f9b2d341eb",
+   "hash2": "8bec69f9b2d341eb",
+   "identico": true,
+   "diferencas": [],
+   "bytes1": 11074
+  },
+  {
+   "fixture": "ocultista",
+   "idOriginal": "fx-ocultista",
+   "idReimportado": "fx-ocultista",
+   "importacao": {
+    "ok": true,
+    "ids": [
+     "fx-ocultista"
+    ],
+    "avisos": 0
+   },
+   "hash1": "984805ded8f96b2a",
+   "hash2": "984805ded8f96b2a",
+   "identico": true,
+   "diferencas": [],
+   "bytes1": 13521
+  }
+ ],
+ "backup": {
+  "fixture": "op-backup",
+  "formato": "op-backup",
+  "fichas": 4,
+  "importacao": {
+   "ok": true,
+   "ids": [
+    "fx-combatente",
+    "fx-ocultista",
+    "fx-especialista",
+    "fx-nova"
+   ],
+   "quantidade": 4
+  },
+  "hash1": "859f43f4c04eba62",
+  "hash2": "859f43f4c04eba62",
+  "identico": true,
+  "mesmaOrdem": true,
+  "diferencas": [],
+  "bytes1": 45830
+ },
+ "aparencia": {
+  "roteiro": [
+   "aparencia-tema=claro",
+   "aparencia-fonte=g",
+   "aparencia-movimento=nao",
+   "aparencia-som=sim",
+   "aparencia-tema=contraste",
+   "aparencia-tema=escuro",
+   "aparencia-fonte=m",
+   "definirTema/definirFonte {\"temaFicha\":\"sangue\",\"fonte\":\"SaH\",\"okTema\":true,\"okFonte\":true}"
+  ],
+  "localStorage": [
+   "op_f_fx-combatente",
+   "op_f_fx-especialista",
+   "op_f_fx-nova",
+   "op_f_fx-ocultista",
+   "op_idx_v2",
+   "op_prefs"
+  ],
+  "opPrefsChaves": [
+   "fontes",
+   "incluirDiarioNaImpressao",
+   "movimento",
+   "som",
+   "tamanhoFonte",
+   "tema",
+   "temas"
+  ],
+  "opPrefsCaminhos": [
+   "fontes",
+   "fontes.AS-01",
+   "fontes.AS-02",
+   "fontes.AS-03",
+   "fontes.AS-04",
+   "fontes.AS-05",
+   "fontes.AS-06",
+   "fontes.AS-07",
+   "fontes.AS-09",
+   "fontes.SaH",
+   "fontes.livro",
+   "incluirDiarioNaImpressao",
+   "movimento",
+   "som",
+   "tamanhoFonte",
+   "tema",
+   "temas",
+   "temas.fx-combatente"
+  ],
+  "opPrefsValores": {
+   "fontes": {
+    "livro": true,
+    "SaH": false,
+    "AS-01": true,
+    "AS-02": true,
+    "AS-03": true,
+    "AS-04": true,
+    "AS-05": true,
+    "AS-06": true,
+    "AS-07": true,
+    "AS-09": true
+   },
+   "temas": {
+    "fx-combatente": "sangue"
+   },
+   "tema": "escuro",
+   "tamanhoFonte": "m",
+   "movimento": "nao",
+   "som": "sim",
+   "incluirDiarioNaImpressao": false
+  },
+  "raiz": {
+   "tema": "escuro",
+   "fonte": "m",
+   "movimento": "nao"
+  }
+ },
+ "resumo": {
+  "todosIdenticos": true
+ }
+}

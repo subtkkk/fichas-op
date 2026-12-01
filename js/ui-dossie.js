@@ -9,6 +9,8 @@
      botões −/+ desligados enquanto não há classe (o máximo é desconhecido)
      e a janela de ajuste (−5…+5, dano/cura de N e desfazer o último);
    - índice: rola até a seção e marca a seção visível (aria-current);
+   - Ações da ficha (etapa 02): o menu do computador e o diálogo do celular com as
+     ferramentas da ficha, mais o botão "Verificações (n)" (handlers que já existiam);
    - tema: data-elemento na ficha e no painel de rolagens. SÓ APARÊNCIA: não
      muda afinidade, regras nem nenhum valor da ficha. A escolha fica nas
      preferências do navegador (OP.prefs), por ficha. O seletor está no
@@ -130,7 +132,7 @@ window.OP = window.OP || {};
     refs.seloIcone.setAttribute('href', '#ic-' + tema.id);
     refs.temaIcone.setAttribute('href', '#ic-' + tema.id);
     definirTexto(refs.temaNome, tema.nome);
-    refs.botaoTema.setAttribute('aria-label', 'Tema da ficha: ' + tema.nome + '. Abrir a aparência para trocar');
+    refs.botaoTema.setAttribute('aria-label', 'Tema ' + tema.nome + '. Abrir a aparência da ficha para trocar');
     refs.opcoesTema.querySelectorAll('input[name="tema-ficha"]').forEach(function (radio) {
       radio.checked = radio.value === tema.id;
     });
@@ -196,12 +198,22 @@ window.OP = window.OP || {};
         if (abrir.disabled === definido) abrir.disabled = !definido;
         const textoNivel = { zero: ' (zerado)', critico: ' (crítico)', baixo: ' (baixo)' }[nivel] || '';
         const rotulo = definido
-          ? 'Ajustar ' + recurso.sigla + ': ' + textoNumero(estado.atual) + ' de ' + textoNumero(estado.max) + textoNivel
+          ? recurso.sigla + ' ' + textoNumero(estado.atual) + '/' + textoNumero(estado.max) + ', ajustar' + textoNivel
           : recurso.sigla + ': escolha uma classe para calcular';
         if (abrir.getAttribute('aria-label') !== rotulo) abrir.setAttribute('aria-label', rotulo);
       }
     });
     refs.hudSemClasse.hidden = !semClasse;
+    // Morrendo: estado e contador no PV do trilho, no lugar da barra (A.5; só no computador, pelo CSS)
+    const morrendo = derivados.condicoes && derivados.condicoes.morrendo;
+    const pvVital = refs.vitais.pv;
+    const hudMorrendo = document.getElementById('hud-morrendo');
+    if (pvVital && hudMorrendo) {
+      const ativo = Boolean(morrendo && morrendo.morrendo);
+      if (hudMorrendo.hidden === ativo) hudMorrendo.hidden = !ativo;
+      if (pvVital.getAttribute('data-morrendo') !== (ativo ? 'sim' : 'nao')) pvVital.setAttribute('data-morrendo', ativo ? 'sim' : 'nao');
+      if (ativo) definirTexto(document.getElementById('hud-morrendo-n'), morrendo.turnos + '/' + morrendo.limite);
+    }
     refs.hudTurno.classList.toggle('vital__turno--alerta', Boolean(derivados.conjuracao && derivados.conjuracao.passouLimite));
     desenharReacoes(derivados.defesa);
   }
@@ -233,7 +245,7 @@ window.OP = window.OP || {};
     const nome = String(ficha.identificacao.nome || '').trim();
     definirTexto(refs.monograma, OP.uiFichas.monograma(nome));
     definirTexto(refs.codigo, OP.uiFichas.codigoRegistro(ficha.id));
-    definirTexto(refs.tituloTela, nome ? 'Ficha de ' + nome : 'Ficha de agente sem nome');
+    definirTexto(refs.tituloTela, nome || 'Agente sem nome'); // H1 da ficha: o nome do agente (B.2 regra 2)
     refs.campoNome.classList.toggle('campo__destaque--vazio', !nome);
     // Celular/tablet: "Marina Duarte · Combatente · NEX 35%" no topo (a faixa do agente só existe no computador)
     const classe = OP.data.classes[ficha.identificacao.classe];
@@ -243,7 +255,12 @@ window.OP = window.OP || {};
         ? 'Nível ' + OP.calc.nivelDaFicha(ficha) + ' · NEX ' + OP.calc.numero(ficha.identificacao.nex) + '%'
         : 'NEX ' + OP.calc.numero(ficha.identificacao.nex) + '%');
     if (refs.avisoClasse) refs.avisoClasse.hidden = Boolean(classe);
-    definirTexto(refs.trilhoAgente, [nome || 'Sem nome', classe ? classe.nome : 'escolha a classe', nivel].join(' · '));
+    // Linha de identidade: monograma · nome · "Classe · NEX n%"
+    refs.trilhoMono.setAttribute('data-mono', OP.uiFichas.monograma(nome)); // desenhado por CSS: fora do texto visível que o nome acessível precisa conter (P-12)
+    definirTexto(refs.trilhoNome, nome || 'Sem nome');
+    definirTexto(refs.trilhoSub, [classe ? classe.nome : 'escolha a classe', nivel].join(' · '));
+    // O nome acessível começa pelo texto visível (A.7, P-12)
+    refs.trilhoAgente.setAttribute('aria-label', (nome || 'Sem nome') + ' · ' + refs.trilhoSub.textContent + ', abrir Agente');
     // Outra ficha: o primeiro valor dela não é uma variação
     if (ficha.id !== idDesenhado) Object.keys(ultimoValor).forEach(function (id) { delete ultimoValor[id]; });
     desenharVitais(derivados);
@@ -312,6 +329,8 @@ window.OP = window.OP || {};
     });
     refs.vitalQuantia.value = '';
     definirTexto(refs.vitalMensagem, '');
+    // Novo turno acompanha todo contador "PE no turno" (A.5): na folha do PE
+    if (refs.vitalNovoTurno) refs.vitalNovoTurno.hidden = id !== 'pe';
     // Abre primeiro: desenharFolhaVital só desenha com a folha aberta (senão ela abriria com "— / —")
     if (!refs.dialogoVital.open) refs.dialogoVital.showModal();
     desenharFolhaVital();
@@ -438,6 +457,7 @@ window.OP = window.OP || {};
     refs.vitalPassos = Array.prototype.slice.call(refs.dialogoVital.querySelectorAll('[data-vital-delta]'));
     refs.vitalEstado = document.getElementById('vital-estado');
     refs.vitalMassivo = document.getElementById('vital-massivo');
+    refs.vitalNovoTurno = document.getElementById('vital-novo-turno');
 
     document.querySelectorAll('[data-abrir-vital]').forEach(function (botao) {
       botao.addEventListener('click', function () { abrirFolhaVital(botao.getAttribute('data-abrir-vital')); });
@@ -497,6 +517,235 @@ window.OP = window.OP || {};
   }
 
   /* ------------------------------------------------------------------------
+     Ações da ficha (A.5, B.9.6): as ferramentas raras da ficha numa lista só.
+     Computador (≥1024 px): menu sob o botão (APG Menu Button). Abaixo disso:
+     a mesma lista num <dialog> (a 04b a transforma em gaveta). Os itens são os
+     botões que já existiam (mesmos ids e handlers) ou chamam os handlers atuais.
+     ------------------------------------------------------------------------ */
+
+  const MENU = { aberto: false, consulta: null };
+
+  function menuEmUso() {
+    return MENU.consulta ? MENU.consulta.matches : window.innerWidth >= 1024;
+  }
+
+  function itensDoMenu() {
+    return Array.prototype.filter.call(refs.listaAcoes.querySelectorAll('.acoes-ficha__item'), function (item) {
+      return !item.hidden && !item.closest('[hidden]');
+    });
+  }
+
+  function textoRegras() {
+    const ligadas = (document.body.getAttribute('data-sem-sanidade') === 'sim' ? 1 : 0) + (document.body.getAttribute('data-nex-nivel') === 'sim' ? 1 : 0);
+    return ligadas ? ligadas + (ligadas === 1 ? ' ligada' : ' ligadas') : 'nenhuma ligada';
+  }
+
+  /** Itens que mudam com a ficha: o que só vale para fichas próprias ou do link, e o estado de cada ferramenta. */
+  function atualizarAcoes() {
+    const externa = Boolean(OP.fichas.ehExterna && OP.fichas.ehExterna());
+    refs.listaAcoes.querySelectorAll('[data-so-propria]').forEach(function (item) { item.hidden = externa; });
+    refs.listaAcoes.querySelectorAll('[data-so-externa]').forEach(function (item) { item.hidden = !externa; });
+    definirTexto(document.getElementById('acoes-estado-regras'), textoRegras());
+    definirTexto(document.getElementById('acoes-estado-tema'), refs.temaNome ? refs.temaNome.textContent : '');
+    const n = refs.verificacoesN ? refs.verificacoesN.textContent : '0';
+    definirTexto(document.getElementById('acoes-estado-verificacoes'), n === '0' ? 'nenhuma' : n);
+  }
+
+  function fecharMenu(devolverFoco) {
+    if (!MENU.aberto) return;
+    MENU.aberto = false;
+    refs.menuAcoes.hidden = true;
+    refs.botaoAcoes.setAttribute('aria-expanded', 'false');
+    refs.menuAcoes.removeAttribute('aria-activedescendant');
+    // A lista volta ao diálogo e perde os papéis do menu
+    refs.corpoAcoes.appendChild(refs.listaAcoes);
+    refs.listaAcoes.querySelectorAll('.acoes-ficha__item').forEach(function (item) {
+      item.removeAttribute('role');
+      item.removeAttribute('tabindex');
+    });
+    if (devolverFoco) refs.botaoAcoes.focus();
+  }
+
+  /** O menu fica solto na tela (position: fixed), logo abaixo do botão e dentro da janela. */
+  function posicionarMenu() {
+    const caixa = refs.botaoAcoes.getBoundingClientRect();
+    const menu = refs.menuAcoes;
+    const largura = menu.offsetWidth;
+    const esquerda = Math.max(8, Math.min(caixa.left, window.innerWidth - largura - 8));
+    menu.style.left = esquerda + 'px';
+    menu.style.top = Math.round(caixa.bottom + 4) + 'px';
+    menu.style.maxHeight = Math.max(160, window.innerHeight - caixa.bottom - 16) + 'px';
+  }
+
+  function abrirMenu(foco) {
+    atualizarAcoes();
+    MENU.aberto = true;
+    refs.menuAcoes.appendChild(refs.listaAcoes);
+    refs.menuAcoes.hidden = false;
+    posicionarMenu();
+    refs.botaoAcoes.setAttribute('aria-expanded', 'true');
+    const itens = itensDoMenu();
+    itens.forEach(function (item) {
+      item.setAttribute('role', 'menuitem');
+      item.tabIndex = -1;
+    });
+    const alvo = foco === 'ultimo' ? itens[itens.length - 1] : itens[0];
+    if (alvo) alvo.focus();
+  }
+
+  function abrirAcoes() {
+    if (MENU.aberto) {
+      fecharMenu(true);
+      return;
+    }
+    if (menuEmUso()) {
+      abrirMenu('primeiro');
+      return;
+    }
+    atualizarAcoes();
+    if (OP.ui.abrirDialogo) OP.ui.abrirDialogo(refs.dialogoAcoes, refs.botaoAcoes);
+  }
+
+  /** Fecha o menu ou o diálogo; fn roda depois, com o foco já de volta ao botão. */
+  function fecharAcoesE(fn) {
+    if (MENU.aberto) {
+      fecharMenu(true);
+      if (fn) fn();
+    } else if (refs.dialogoAcoes.open) {
+      if (fn) refs.dialogoAcoes.addEventListener('close', fn, { once: true });
+      refs.dialogoAcoes.close();
+    } else if (fn) {
+      fn();
+    }
+  }
+
+  function aoClicarAcoes(evento) {
+    const item = evento.target.closest('.acoes-ficha__item');
+    if (!item) return;
+    const acao = item.getAttribute('data-acao-ficha');
+    if (!acao) {
+      // Botão que já existia (Fontes, Compartilhar, Exportar, Baixar .md, Imprimir): o handler é o de sempre
+      fecharAcoesE(null);
+      return;
+    }
+    const tabela = {
+      regras: function () { refs.botaoRegras.click(); },
+      tema: function () { if (OP.uiAparencia) OP.uiAparencia.abrirAparencia(refs.botaoAcoes, 'seletor-tema'); },
+      termos: function () { if (OP.uiPaginas) OP.uiPaginas.irParaSecao('secao-termos', { abrir: true, realce: true }); },
+      verificacoes: function () { if (OP.uiPaginas) OP.uiPaginas.irParaSecao('verificacoes', { abrir: true, realce: true, verificacoes: true }); },
+      duplicar: function () { OP.uiFichas.duplicarFicha(OP.fichas.idAtual()); },
+      excluir: function () { OP.uiFichas.excluirFicha(OP.fichas.idAtual()); },
+      copia: function () { document.getElementById('faixa-compartilhada-copia').click(); },
+      sair: function () { document.getElementById('faixa-compartilhada-sair').click(); }
+    };
+    if (tabela[acao]) fecharAcoesE(tabela[acao]);
+  }
+
+  function aoTeclarMenu(evento) {
+    const itens = itensDoMenu();
+    const indice = itens.indexOf(document.activeElement);
+    let destino = null;
+    if (evento.key === 'ArrowDown') destino = itens[(indice + 1) % itens.length];
+    else if (evento.key === 'ArrowUp') destino = itens[(indice - 1 + itens.length) % itens.length];
+    else if (evento.key === 'Home') destino = itens[0];
+    else if (evento.key === 'End') destino = itens[itens.length - 1];
+    else if (evento.key === 'Escape') {
+      evento.preventDefault();
+      fecharMenu(true);
+      return;
+    } else if (evento.key === 'Tab') {
+      fecharMenu(true); // o foco volta ao botão e o Tab (sem preventDefault) segue dali para o próximo controle
+      return;
+    } else if (evento.key.length === 1 && /\S/.test(evento.key)) {
+      // Digitar a inicial vai ao próximo item que começa com ela
+      const letra = evento.key.toLowerCase();
+      const depois = itens.slice(indice + 1).concat(itens.slice(0, indice + 1));
+      destino = depois.filter(function (item) { return item.textContent.trim().toLowerCase().indexOf(letra) === 0; })[0] || null;
+    } else {
+      return;
+    }
+    evento.preventDefault();
+    if (destino) destino.focus();
+  }
+
+  /** Leva os botões Verificações e Ações da ficha (os mesmos nós) para a linha de identidade em ≤ 1023 px e de volta no computador. */
+  function posicionarFerramentas() {
+    const linha = document.getElementById('linha-identidade-acoes');
+    const grupo = document.querySelector('.identificacao__ferramentas');
+    const ancora = refs.botaoAcoes ? refs.botaoAcoes.closest('.acoes-ficha__ancora') : null;
+    if (!linha || !grupo || !ancora || !refs.botaoVerificacoes) return;
+    const computador = menuEmUso();
+    const destino = computador ? grupo : linha;
+    if (refs.botaoVerificacoes.parentNode !== destino) destino.appendChild(refs.botaoVerificacoes);
+    if (ancora.parentNode !== destino) destino.appendChild(ancora);
+    refs.botaoAcoes.setAttribute('aria-haspopup', computador ? 'menu' : 'dialog');
+    refs.botaoAcoes.setAttribute('aria-controls', computador ? 'menu-acoes-ficha' : 'dialogo-acoes-ficha');
+  }
+
+  function montarAcoes() {
+    refs.botaoAcoes = document.getElementById('botao-acoes-ficha');
+    refs.menuAcoes = document.getElementById('menu-acoes-ficha');
+    refs.dialogoAcoes = document.getElementById('dialogo-acoes-ficha');
+    refs.listaAcoes = document.getElementById('acoes-ficha-lista');
+    refs.botaoRegras = document.getElementById('botao-regras-opcionais');
+    refs.botaoVerificacoes = document.getElementById('botao-verificacoes');
+    refs.verificacoesN = document.getElementById('botao-verificacoes-n');
+    if (!refs.botaoAcoes || !refs.menuAcoes || !refs.dialogoAcoes || !refs.listaAcoes) return;
+    refs.corpoAcoes = refs.listaAcoes.parentNode;
+    // O menu sai da faixa do agente (que corta o que passa da borda) e fica no fim da ficha
+    if (refs.vista) refs.vista.appendChild(refs.menuAcoes);
+    window.addEventListener('resize', function () { if (MENU.aberto) posicionarMenu(); });
+    window.addEventListener('scroll', function () { if (MENU.aberto) posicionarMenu(); }, { passive: true, capture: true });
+    MENU.consulta = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+
+    refs.botaoAcoes.addEventListener('click', abrirAcoes);
+    refs.botaoAcoes.addEventListener('keydown', function (evento) {
+      if (evento.key !== 'ArrowDown' && evento.key !== 'ArrowUp') return;
+      if (!menuEmUso()) return;
+      evento.preventDefault();
+      if (!MENU.aberto) abrirMenu(evento.key === 'ArrowUp' ? 'ultimo' : 'primeiro');
+    });
+    // Fase de captura: o menu fecha (e o foco volta ao botão) antes do handler de cada botão abrir o que for
+    refs.listaAcoes.addEventListener('click', aoClicarAcoes, true);
+    refs.menuAcoes.addEventListener('keydown', aoTeclarMenu);
+    refs.dialogoAcoes.addEventListener('click', function (evento) {
+      if (evento.target.closest('[data-fechar-dialogo]') || evento.target === refs.dialogoAcoes) refs.dialogoAcoes.close();
+    });
+    // Tocar ou clicar fora do menu fecha; o foco do Tab que sai do menu também
+    document.addEventListener('click', function (evento) {
+      if (MENU.aberto && !refs.menuAcoes.contains(evento.target) && !refs.botaoAcoes.contains(evento.target)) fecharMenu(false);
+    });
+    document.addEventListener('focusin', function (evento) {
+      if (MENU.aberto && !refs.menuAcoes.contains(evento.target) && !refs.botaoAcoes.contains(evento.target)) fecharMenu(false);
+    });
+    // Verificações e Ações da ficha moram na linha de identidade em ≤ 1023 px e na faixa do agente no computador (A.5);
+    // abaixo de 1024 o botão abre um diálogo (gaveta), não um menu
+    posicionarFerramentas();
+    // Mudou de largura com o menu aberto: fecha (a apresentação troca)
+    if (MENU.consulta) {
+      const aoMudar = function () { fecharMenu(false); posicionarFerramentas(); };
+      if (MENU.consulta.addEventListener) MENU.consulta.addEventListener('change', aoMudar);
+      else if (MENU.consulta.addListener) MENU.consulta.addListener(aoMudar);
+    }
+    // Trocar de tela ou de ficha: o menu não fica aberto para trás
+    if (OP.uiApp) OP.uiApp.aoTrocarVista(function () { fecharMenu(false); });
+
+    // Verificações (n): a contagem acompanha a do painel (js/ui-verificacoes.js); o clique abre o painel
+    const contagem = document.getElementById('verificacoes-contagem');
+    if (contagem && refs.verificacoesN) {
+      const copiar = function () { definirTexto(refs.verificacoesN, contagem.textContent || '0'); };
+      copiar();
+      if ('MutationObserver' in window) new MutationObserver(copiar).observe(contagem, { childList: true, characterData: true, subtree: true });
+    }
+    if (refs.botaoVerificacoes) {
+      refs.botaoVerificacoes.addEventListener('click', function () {
+        if (OP.uiPaginas) OP.uiPaginas.irParaSecao('verificacoes', { abrir: true, realce: true, verificacoes: true });
+      });
+    }
+  }
+
+
+  /* ------------------------------------------------------------------------
      Montagem
      ------------------------------------------------------------------------ */
 
@@ -515,7 +764,10 @@ window.OP = window.OP || {};
     refs.seloIcone = document.getElementById('dossie-selo-icone');
     refs.tituloTela = document.getElementById('ficha-titulo');
     refs.campoNome = document.getElementById('campo-nome');
-    refs.trilhoAgente = document.getElementById('trilho-agente-texto');
+    refs.trilhoAgente = document.getElementById('trilho-agente');
+    refs.trilhoMono = document.getElementById('trilho-agente-mono');
+    refs.trilhoNome = document.getElementById('trilho-agente-nome');
+    refs.trilhoSub = document.getElementById('trilho-agente-sub');
     refs.avisoClasse = document.getElementById('aviso-classe');
     refs.hudSemClasse = document.getElementById('hud-sem-classe');
     refs.hudTurno = document.getElementById('hud-turno');
@@ -526,6 +778,7 @@ window.OP = window.OP || {};
 
     montarSeletorTema();
     montarFolhaVital();
+    montarAcoes();
 
     // O indicador do tema abre o diálogo Aparência, onde o tema da ficha é escolhido
     refs.botaoTema.addEventListener('click', function () {

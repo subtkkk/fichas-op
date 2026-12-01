@@ -2,12 +2,17 @@
    js/ui-paginas.js — a ficha em páginas (OP.uiPaginas)
    --------------------------------------------------------------------------
    A ficha não é mais uma rolagem contínua.
-   - Computador (a partir de 1280 px): três zonas sempre à vista (info do agente,
-     atributos + vitais + testes, perícias) e, à direita, abas com as outras
-     páginas (Combate, Habilidades, Rituais, Inventário, Biografia, Agente e
-     Rolagens).
-   - Celular e tablet: uma página por vez. O rodapé tem as setas e o botão-índice
-     (abre a folha com todas as páginas); deslizar para os lados também troca.
+   - Computador (a partir de 1024 px; C.2): 1024–1279 duas colunas (Resumo | abas com
+     Perícias, Combate, Habilidades, Rituais, Inventário, Biografia, Agente e Rolagens);
+     1280–1599 três (Resumo | Perícias | abas sem Perícias); a partir de 1600 quatro
+     (Rolagens vira coluna e sai das abas).
+   - Celular e tablet (≤ 1023 px; etapa 04): uma página por vez, trocada pela faixa de abas presa
+     (Resumo … Agente), por [ e ], pelas teclas 1–8 e, opcionalmente, deslizando. Rolagens (9) é
+     uma gaveta (o mesmo nó #pagina-rolagens, levado para #dialogo-rolagens enquanto está aberta).
+     O Ir para fica na navegação inferior. Não há mais pager nem dock.
+   - Ir para (etapa 02): diálogo #dialogo-paginas com busca. Reúne páginas, seções,
+     perícias e ações da ficha, dados e destinos do site; abre por Ctrl K, "/" e
+     pelos botões da barra e do rodapé. APG Combobox com listbox.
    Quais elementos aparecem em cada página vem do atributo data-pagina no HTML;
    data-fixa marca o que fica sempre visível no computador; o que não está na página atual recebe data-oculta. Textos fixos, sem
    dados da ficha (só o número de condições ativas, como número).
@@ -30,14 +35,45 @@ window.OP = window.OP || {};
     { id: 'rolagens', nome: 'Rolagens', nota: 'Dados, fórmulas e histórico', aba: true }
   ];
 
-  const LARGURA_COMPUTADOR = 1280; // px
+  const LARGURA_COMPUTADOR = 1024; // px
+  const LARGURA_TRES_COLUNAS = 1280; // px: a partir daqui Perícias é coluna (e não aba)
+  const LARGURA_QUATRO_COLUNAS = 1600; // px: a partir daqui Rolagens é coluna (e não aba)
   const refs = {};
   const estado = { desktop: 'combate', mobile: 'resumo', condicoes: 0, anterior: null };
   const posicoes = { ficha: null, rolagem: {} }; // rolagem de cada página (celular), por ficha
   let consulta = null;
+  let consultaTres = null;
+  let consultaQuatro = null;
 
   function emComputador() {
     return consulta ? consulta.matches : window.innerWidth >= LARGURA_COMPUTADOR;
+  }
+
+  /** Celular e tablet: as páginas da faixa de abas (Rolagens é gaveta); no computador, as que têm aba. */
+  function paginasDaFaixa() {
+    return emComputador() ? PAGINAS.filter(temAba) : PAGINAS.filter(function (p) { return p.id !== 'rolagens'; });
+  }
+
+  function larguraDe(consultaLargura, minimo) {
+    return consultaLargura ? consultaLargura.matches : window.innerWidth >= minimo;
+  }
+
+  /** No computador, a página tem aba? Perícias vira coluna a partir de 1280 e Rolagens a partir de 1600; Resumo nunca tem aba. */
+  function temAba(pagina) {
+    if (!pagina) return false;
+    // Perícias só é aba em 1024–1279 (duas colunas); nas outras larguras é coluna (computador) ou página (celular)
+    if (pagina.id === 'pericias') return !larguraDe(consultaTres, LARGURA_TRES_COLUNAS);
+    if (!pagina.aba) return false;
+    if (pagina.id === 'rolagens') return !larguraDe(consultaQuatro, LARGURA_QUATRO_COLUNAS);
+    return true;
+  }
+
+  /** O elemento fica sempre à vista no computador (data-fixa; Rolagens também, a partir de 1600). */
+  function ehFixa(elemento) {
+    const id = elemento.getAttribute('data-pagina');
+    if (id === 'rolagens') return !temAba(paginaPorId('rolagens'));
+    if (id === 'pericias') return !temAba(paginaPorId('pericias')) && elemento.hasAttribute('data-fixa');
+    return elemento.hasAttribute('data-fixa');
   }
 
   function paginaPorId(id) {
@@ -45,7 +81,9 @@ window.OP = window.OP || {};
   }
 
   function atual() {
-    return emComputador() ? estado.desktop : estado.mobile;
+    if (!emComputador()) return estado.mobile;
+    const pagina = paginaPorId(estado.desktop);
+    return pagina && temAba(pagina) ? estado.desktop : 'combate';
   }
 
   function reduzMovimento() {
@@ -65,8 +103,11 @@ window.OP = window.OP || {};
   }
 
   function montarAbas() {
-    PAGINAS.filter(function (p) { return p.aba; }).forEach(function (pagina) {
+    PAGINAS.forEach(function (pagina) {
+      const numero = PAGINAS.indexOf(pagina) + 1;
       const aba = criar('button', 'aba-pagina');
+      aba.setAttribute('aria-keyshortcuts', String(numero));
+      aba.title = pagina.nome + ' · tecla ' + numero;
       aba.type = 'button';
       aba.id = 'aba-' + pagina.id;
       aba.setAttribute('role', 'tab');
@@ -77,25 +118,6 @@ window.OP = window.OP || {};
       selo.hidden = true;
       aba.appendChild(selo);
       refs.abas.appendChild(aba);
-    });
-  }
-
-  function montarIndice() {
-    PAGINAS.forEach(function (pagina, indice) {
-      const item = criar('li', 'paginas-indice__item');
-      const botao = criar('button', 'paginas-indice__botao');
-      botao.type = 'button';
-      botao.setAttribute('data-ir-pagina', pagina.id);
-      botao.appendChild(criar('span', 'paginas-indice__num', String(indice + 1).padStart(2, '0')));
-      const texto = criar('span', 'paginas-indice__texto');
-      texto.appendChild(criar('strong', '', pagina.nome));
-      texto.appendChild(criar('small', '', pagina.nota));
-      botao.appendChild(texto);
-      const selo = criar('span', 'paginas-indice__selo');
-      selo.hidden = true;
-      botao.appendChild(selo);
-      item.appendChild(botao);
-      refs.indice.appendChild(item);
     });
   }
 
@@ -112,19 +134,23 @@ window.OP = window.OP || {};
     // "Voltar" na página Rolagens: de onde a pessoa veio (por "Detalhes", por exemplo)
     if (refs.voltar) {
       const origem = estado.anterior && estado.anterior !== 'rolagens' ? paginaPorId(estado.anterior) : null;
-      refs.voltar.hidden = !(id === 'rolagens' && origem);
+      refs.voltar.hidden = !(computador && id === 'rolagens' && origem);
       if (origem) refs.voltar.textContent = '‹ Voltar a ' + origem.nome;
     }
 
     Array.prototype.forEach.call(refs.ficha.querySelectorAll('[data-pagina]'), function (elemento) {
-      const fixa = elemento.hasAttribute('data-fixa');
-      const visivel = (computador && fixa) || elemento.getAttribute('data-pagina') === id;
+      const fixa = ehFixa(elemento);
+      const dono = elemento.getAttribute('data-pagina');
+      // No celular Rolagens é gaveta: só aparece enquanto ela está aberta (o nó mora no diálogo)
+      const visivel = (computador && fixa) || (dono === 'rolagens' && !computador ? Boolean(refs.gaveta && refs.gaveta.open) : dono === id);
       // data-oculta (e não hidden): o CSS de impressão mostra tudo, sem depender de JavaScript
       elemento.toggleAttribute('data-oculta', !visivel);
     });
 
     // Abas (computador)
     Array.prototype.forEach.call(refs.abas.querySelectorAll('[role="tab"]'), function (aba) {
+      const paginaDaAba = paginaPorId(aba.getAttribute('data-ir-pagina'));
+      aba.hidden = computador ? !temAba(paginaDaAba) : paginaDaAba.id === 'rolagens';
       const marcada = aba.getAttribute('data-ir-pagina') === id;
       aba.setAttribute('aria-selected', String(marcada));
       aba.tabIndex = marcada ? 0 : -1;
@@ -135,36 +161,27 @@ window.OP = window.OP || {};
       if (texto) selo.setAttribute('aria-label', texto + ' condições ativas');
     });
     // Se as abas não couberem, a marcada é trazida para a vista
+    refs.abas.toggleAttribute('data-rola', refs.abas.scrollWidth > refs.abas.clientWidth + 2); // sombra de continuação na borda (P-32)
     const marcada = refs.abas.querySelector('[aria-selected="true"]');
-    if (marcada && refs.abas.scrollWidth > refs.abas.clientWidth + 2) {
-      const esquerda = marcada.offsetLeft;
-      const direita = esquerda + marcada.offsetWidth;
-      if (esquerda < refs.abas.scrollLeft) refs.abas.scrollLeft = Math.max(0, esquerda - 8);
-      else if (direita > refs.abas.scrollLeft + refs.abas.clientWidth) refs.abas.scrollLeft = direita - refs.abas.clientWidth + 8;
-    }
+    if (marcada && refs.abas.scrollWidth > refs.abas.clientWidth + 2) trazerAbaParaAVista(marcada);
+    marcarBordasDasAbas();
+  }
 
-    // Folha do índice e rodapé (celular)
-    const posicao = PAGINAS.findIndex(function (p) { return p.id === id; });
-    Array.prototype.forEach.call(refs.indice.querySelectorAll('[data-ir-pagina]'), function (botao) {
-      const eleito = botao.getAttribute('data-ir-pagina') === id;
-      if (eleito) botao.setAttribute('aria-current', 'page');
-      else botao.removeAttribute('aria-current');
-      const selo = botao.querySelector('.paginas-indice__selo');
-      const texto = textoSelo(paginaPorId(botao.getAttribute('data-ir-pagina')));
-      if (selo.textContent !== texto) selo.textContent = texto;
-      selo.hidden = !texto;
-    });
-    const pagina = paginaPorId(id);
-    if (refs.dockNome.textContent !== pagina.nome) refs.dockNome.textContent = pagina.nome;
-    const contador = (posicao + 1) + '/' + PAGINAS.length;
-    if (refs.dockContador.textContent !== contador) refs.dockContador.textContent = contador;
-    refs.dockIndice.setAttribute('aria-label', 'Índice da ficha: página ' + pagina.nome + ', ' + (posicao + 1) + ' de ' + PAGINAS.length);
-    refs.dockSetas.forEach(function (seta) {
-      const delta = Number(seta.getAttribute('data-pagina-delta'));
-      const destino = posicao + delta;
-      seta.disabled = destino < 0 || destino >= PAGINAS.length;
-      if (!seta.disabled) seta.setAttribute('aria-label', (delta < 0 ? 'Página anterior: ' : 'Próxima página: ') + PAGINAS[destino].nome);
-    });
+  /** Continuação (B.9.10): marca se a faixa está no começo ou no fim, para a sombra aparecer só no lado com conteúdo escondido. */
+  function marcarBordasDasAbas() {
+    const faixa = refs.abas;
+    const maximo = faixa.scrollWidth - faixa.clientWidth;
+    faixa.toggleAttribute('data-inicio', faixa.scrollLeft <= 2);
+    faixa.toggleAttribute('data-fim', faixa.scrollLeft >= maximo - 2);
+  }
+
+  /** A aba marcada fica sempre dentro da faixa (rolagem horizontal da própria faixa, sem rolar a página). */
+  function trazerAbaParaAVista(aba) {
+    const faixa = refs.abas.getBoundingClientRect();
+    const caixa = aba.getBoundingClientRect();
+    if (!faixa.width || !caixa.width) return;
+    if (caixa.left < faixa.left + 8) refs.abas.scrollLeft += caixa.left - faixa.left - 8;
+    else if (caixa.right > faixa.right - 8) refs.abas.scrollLeft += caixa.right - faixa.right + 8;
   }
 
   function focarPagina(id) {
@@ -201,6 +218,11 @@ window.OP = window.OP || {};
     const pagina = paginaPorId(id);
     if (!pagina) return;
     const computador = emComputador();
+    // Celular e tablet: Rolagens é a gaveta (a página atual não muda)
+    if (id === 'rolagens' && !computador) {
+      abrirGavetaRolagens(o.origem);
+      return;
+    }
     // As páginas com aba valem nos dois tamanhos (quem redimensiona a janela leva a página junto);
     // Resumo e Perícias só existem como página no celular
     const antes = atual();
@@ -208,15 +230,11 @@ window.OP = window.OP || {};
       estado.anterior = antes;
       if (!computador) guardarRolagem(antes);
     }
-    if (pagina.aba) {
-      estado.desktop = id;
-      estado.mobile = id;
-    } else {
-      estado.mobile = id;
-    }
+    if (temAba(pagina)) estado.desktop = id;
+    estado.mobile = id;
     aplicar();
     if (o.rolar !== false && !computador) window.scrollTo({ top: antes !== id ? rolagemGuardada(id) : 0, behavior: 'auto' });
-    if (o.foco && !(computador && !pagina.aba)) focarPagina(id);
+    if (o.foco && !(computador && !temAba(pagina))) focarPagina(id);
     if (o.anunciar !== false && OP.uiApp && OP.uiApp.anunciar) OP.uiApp.anunciar('Página ' + pagina.nome + '.');
   }
 
@@ -231,20 +249,47 @@ window.OP = window.OP || {};
     return elemento;
   }
 
-  /** Vai até uma seção (ou elemento): troca de página se precisar, rola e põe o foco no título. */
-  function irParaSecao(alvo) {
-    const elemento = mostrarPaginaDe(alvo);
+  /** Realce de 600 ms no bloco de destino (nenhum em movimento reduzido). */
+  function realcar(bloco) {
+    if (!bloco || reduzMovimento()) return;
+    bloco.classList.remove('destino-realce');
+    void bloco.offsetWidth; // reinicia a animação se já estava realçado
+    bloco.classList.add('destino-realce');
+    window.setTimeout(function () { bloco.classList.remove('destino-realce'); }, 600);
+  }
+
+  /** Quem recebe o foco numa seção: o resumo de um <details>, o título (h2/h3) ou o próprio controle. */
+  function focoDeSecao(elemento) {
+    if (elemento.tagName === 'DETAILS') return elemento.querySelector('summary');
+    if (/^(H[1-6]|BUTTON|SUMMARY|A)$/.test(elemento.tagName)) return elemento;
+    return elemento.querySelector('.secao__titulo, .rolagens__subtitulo, .subtitulo, summary') || elemento;
+  }
+
+  /**
+   * Vai até uma seção (ou elemento): troca de página se precisar, rola e põe o foco no título.
+   * opcoes: { realce: realça por 600 ms, abrir: abre o <details>, verificacoes: avisa se não há nenhuma }.
+   */
+  function irParaSecao(alvo, opcoes) {
+    const o = opcoes || {};
+    const elemento = typeof alvo === 'string' ? document.getElementById(alvo) : alvo;
     if (!elemento) return;
+    if (o.verificacoes && elemento.hidden) {
+      if (OP.uiApp) OP.uiApp.aviso('ok', 'Nenhuma verificação: a ficha não tem avisos agora.');
+      return;
+    }
+    mostrarPaginaDe(elemento);
+    if (o.abrir && elemento.tagName === 'DETAILS') elemento.open = true;
     elemento.scrollIntoView({ behavior: reduzMovimento() ? 'auto' : 'smooth', block: 'start' });
-    const titulo = elemento.querySelector ? elemento.querySelector('.secao__titulo') : null;
-    if (titulo) {
-      if (!titulo.hasAttribute('tabindex')) titulo.setAttribute('tabindex', '-1');
+    const foco = focoDeSecao(elemento);
+    if (foco) {
+      if (!foco.hasAttribute('tabindex') && !/^(BUTTON|SUMMARY|A|INPUT|SELECT|TEXTAREA)$/.test(foco.tagName)) foco.setAttribute('tabindex', '-1');
       try {
-        titulo.focus({ preventScroll: true });
+        foco.focus({ preventScroll: true });
       } catch (erro) {
-        titulo.focus();
+        foco.focus();
       }
     }
+    if (o.realce) realcar(elemento.closest('.secao, details, .bio__lista, .bio__diario, .livro-preparados, .rolagens__historico, .inv-patente, .inv-carga') || elemento);
   }
 
   function visivel(id) {
@@ -253,9 +298,46 @@ window.OP = window.OP || {};
   }
 
   function mudarPor(delta) {
-    const posicao = PAGINAS.findIndex(function (p) { return p.id === atual(); });
-    const destino = PAGINAS[posicao + delta];
+    const lista = paginasDaFaixa();
+    const posicao = lista.findIndex(function (p) { return p.id === atual(); });
+    const destino = lista[posicao + delta];
     if (destino) ir(destino.id, { foco: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     Gaveta Rolagens (≤ 1023 px): o nó #pagina-rolagens é levado para o diálogo enquanto ele está aberto
+     e volta ao seu lugar em #paginas ao fechar (um só DOM, sem cópia)
+     ------------------------------------------------------------------------ */
+
+  function abrirGavetaRolagens(origem) {
+    const no = document.getElementById('pagina-rolagens');
+    const lugar = document.getElementById('rolagens-gaveta-lugar');
+    if (!refs.gaveta || !no || !lugar || refs.gaveta.open) return;
+    if (document.querySelector('dialog[open]')) return;
+    refs.gavetaMarca = document.createComment('pagina-rolagens');
+    no.parentNode.insertBefore(refs.gavetaMarca, no);
+    lugar.appendChild(no);
+    no.removeAttribute('data-oculta');
+    const quem = origem || document.activeElement;
+    if (!OP.ui.abrirDialogo || !OP.ui.abrirDialogo(refs.gaveta, quem)) {
+      devolverRolagens();
+      return;
+    }
+    refs.gaveta.setAttribute('data-aberta', 'sim');
+    if (refs.navRolagens) refs.navRolagens.setAttribute('aria-expanded', 'true');
+    if (OP.uiApp && OP.uiApp.anunciar) OP.uiApp.anunciar('Rolagens.');
+  }
+
+  function devolverRolagens() {
+    const no = document.getElementById('pagina-rolagens');
+    if (no && refs.gavetaMarca && refs.gavetaMarca.parentNode) {
+      refs.gavetaMarca.parentNode.insertBefore(no, refs.gavetaMarca);
+      refs.gavetaMarca.parentNode.removeChild(refs.gavetaMarca);
+    }
+    refs.gavetaMarca = null;
+    if (refs.gaveta) refs.gaveta.removeAttribute('data-aberta');
+    if (refs.navRolagens) refs.navRolagens.setAttribute('aria-expanded', 'false');
+    aplicar();
   }
 
   /* ------------------------------------------------------------------------
@@ -265,7 +347,7 @@ window.OP = window.OP || {};
   function aoTeclarNasAbas(evento) {
     const teclas = { ArrowRight: 1, ArrowLeft: -1, Home: 'inicio', End: 'fim' };
     if (!(evento.key in teclas)) return;
-    const abas = Array.prototype.slice.call(refs.abas.querySelectorAll('[role="tab"]'));
+    const abas = Array.prototype.slice.call(refs.abas.querySelectorAll('[role="tab"]')).filter(function (aba) { return !aba.hidden; });
     const indice = abas.indexOf(document.activeElement);
     if (indice === -1) return;
     evento.preventDefault();
@@ -333,11 +415,13 @@ window.OP = window.OP || {};
       const botao = refs.ficha.querySelector('[data-abrir-vital="pv"]');
       focar(botao);
     } else if (destino === 'pericias') {
-      if (!computador) ir('pericias', { anunciar: false, rolar: false });
+      if (!computador || temAba(paginaPorId('pericias'))) ir('pericias', { anunciar: false, rolar: false });
       focar(document.getElementById('busca-pericias'));
+    } else if (destino === 'rolagens') {
+      if (temAba(paginaPorId('rolagens')) || !computador) ir('rolagens', { anunciar: false, rolar: false });
+      focarPagina('rolagens');
     } else if (destino === 'abas') {
-      if (computador) focar(refs.abas.querySelector('[aria-selected="true"]'));
-      else focar(refs.dockIndice);
+      focar(refs.abas.querySelector('[aria-selected="true"]'));
     } else if (destino === 'pagina') {
       focarPagina(atual());
     }
@@ -351,16 +435,16 @@ window.OP = window.OP || {};
     if (/^[1-9]$/.test(evento.key)) {
       // A numeração é a do índice (1 Resumo … 9 Rolagens), igual no computador e no celular
       const pagina = PAGINAS[Number(evento.key) - 1];
-      if (pagina && emComputador() && !pagina.aba) {
-        // Resumo e Perícias já estão à vista no computador: o foco vai para lá
+      if (pagina && emComputador() && !temAba(pagina)) {
+        // Página que é coluna (Resumo; Perícias a partir de 1280; Rolagens a partir de 1600): o foco vai para a coluna
         evento.preventDefault();
-        pular(pagina.id === 'resumo' ? 'vitais' : 'pericias');
+        pular(pagina.id === 'resumo' ? 'vitais' : pagina.id);
         return;
       }
       if (pagina) id = pagina.id;
     } else if (evento.key === '[' || evento.key === ']') {
       evento.preventDefault();
-      const lista = emComputador() ? PAGINAS.filter(function (p) { return p.aba; }) : PAGINAS;
+      const lista = paginasDaFaixa();
       const posicao = lista.findIndex(function (p) { return p.id === atual(); });
       const destino = lista[posicao + (evento.key === ']' ? 1 : -1)];
       if (destino) ir(destino.id, { foco: true });
@@ -371,26 +455,394 @@ window.OP = window.OP || {};
     ir(id, { foco: true });
   }
 
+  /* ------------------------------------------------------------------------
+     Ir para (A.6): busca de destinos e ações. Padrão APG Combobox com listbox:
+     o foco fica no campo, ↑ ↓ movem a opção ativa (aria-activedescendant),
+     Enter escolhe, Esc limpa e depois fecha. A busca ignora acento e caixa e
+     também casa os sinônimos fixos de cada entrada. O que a pessoa digitou na
+     ficha (nomes de ataques, itens, rituais) não entra no índice.
+     ------------------------------------------------------------------------ */
+
+  const GRUPOS_IR_PARA = ['Páginas da ficha', 'Seções da ficha', 'Perícias', 'Ações da ficha', 'Dados', 'Dossiê'];
+  const busca = { itens: [], visiveis: [], ativo: -1, origem: null, temporizador: null };
+
+  // Seções da ficha (A.6): id do elemento onde rolar e pôr o foco. O que está escondido na ficha atual não entra.
+  const SECOES = [
+    { nome: 'Cena', id: 'secao-cena' },
+    { nome: 'Ataques', id: 'secao-ataques' },
+    { nome: 'Condições e estados', id: 'secao-condicoes', sin: 'condicao estado morrendo' },
+    { nome: 'Cálculo da defesa', id: 'secao-defesa', sin: 'esquiva bloqueio resistencia rd' },
+    { nome: 'Efeitos automáticos', id: 'secao-livro' },
+    { nome: 'Patente e crédito', id: 'inv-patente-abrir', sin: 'patente pp prestigio' },
+    { nome: 'Capacidade de carga', id: 'inv-carga-abrir', sin: 'peso espaco' },
+    { nome: 'Aliados', id: 'bio-aliados-titulo' },
+    { nome: 'Rivais', id: 'bio-rivais-titulo' },
+    { nome: 'Diário', id: 'bio-diario-titulo' },
+    { nome: 'Origem, classe e trilha', id: 'secao-identidade' },
+    { nome: 'Progressão da classe', id: 'progressao', abrir: true },
+    { nome: 'Alterações de NEX', id: 'secao-alteracoes' },
+    { nome: 'Recursos', id: 'secao-recursos', sin: 'vida dano cura pv sanidade san esforco pe' },
+    { nome: 'Termos da ficha', id: 'secao-termos', abrir: true },
+    { nome: 'Verificações', id: 'verificacoes', abrir: true, sempre: true },
+    { nome: 'Poderes para o próximo teste', id: 'livro-preparados' },
+    { nome: 'Histórico de rolagens', id: 'rolagens-historico-titulo', sin: 'historico' }
+  ];
+
+  function normalizar(texto) {
+    return String(texto || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function oculto(elemento) {
+    return !elemento || Boolean(elemento.closest('[hidden]'));
+  }
+
+  /** Aparelho de toque puro (sem mouse): o teclado virtual não deve abrir sozinho. */
+  function toqueGrosso() {
+    return Boolean(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+  }
+
+  /** Escolha de uma página: no computador, Resumo e Perícias já estão à vista e só recebem o foco. */
+  function irPaginaEscolhida(id) {
+    const pagina = paginaPorId(id);
+    if (!pagina) return;
+    if (emComputador() && !temAba(pagina)) {
+      pular(id === 'resumo' ? 'vitais' : id);
+      return;
+    }
+    ir(id, { foco: false });
+    window.setTimeout(function () { focarPagina(id); }, 0);
+  }
+
+  /** Aciona um controle que já existe: o handler é o de sempre. */
+  function acionar(id) {
+    const botao = document.getElementById(id);
+    if (botao) botao.click();
+  }
+
+  function acionarNoCombate(id) {
+    ir('combate', { rolar: false, anunciar: false });
+    acionar(id);
+  }
+
+  function nomeDaPaginaDe(elemento) {
+    const dono = elemento && elemento.closest('[data-pagina]');
+    const pagina = dono ? paginaPorId(dono.getAttribute('data-pagina')) : null;
+    return pagina ? pagina.nome : '';
+  }
+
+  /** Perícia: abre Perícias e leva o foco ao botão de rolar, sem rolar o dado. */
+  function irParaPericia(id) {
+    const linha = refs.ficha.querySelector('[data-pericia="' + id + '"]');
+    const botao = linha ? linha.querySelector('[data-rolar-pericia]') : null;
+    if (!botao) return;
+    mostrarPaginaDe(botao);
+    botao.scrollIntoView({ behavior: reduzMovimento() ? 'auto' : 'smooth', block: 'center' });
+    try {
+      botao.focus({ preventScroll: true });
+    } catch (erro) {
+      botao.focus();
+    }
+    realcar(linha);
+  }
+
+  function criarItem(grupo, nome, extra) {
+    return Object.assign({ grupo: grupo, nome: nome, nota: '', sin: '', tecla: '', acao: null }, extra);
+  }
+
+  /** O índice desta abertura: depende da tela (a ficha só existe na ficha) e da ficha (regras ligadas, Worker, link). */
+  function montarItens() {
+    const itens = [];
+    const naFicha = document.body.dataset.vista === 'ficha';
+    const externa = naFicha && OP.fichas && OP.fichas.ehExterna && OP.fichas.ehExterna();
+    if (naFicha) {
+      PAGINAS.forEach(function (pagina, indice) {
+        const selo = textoSelo(pagina);
+        itens.push(criarItem('Páginas da ficha', pagina.nome, {
+          nota: pagina.nota + (selo ? ' · ' + selo + (selo === '1' ? ' condição' : ' condições') : ''),
+          tecla: String(indice + 1),
+          paginaId: pagina.id,
+          sin: pagina.id === 'resumo' ? 'vida dano cura pv sanidade san esforco pe vitais defesa testes'
+            : pagina.id === 'rolagens' ? 'dados dado historico formula' : '',
+          acao: function () { irPaginaEscolhida(pagina.id); }
+        }));
+      });
+      SECOES.forEach(function (secao) {
+        const elemento = document.getElementById(secao.id);
+        if (!elemento || (!secao.sempre && oculto(elemento))) return;
+        itens.push(criarItem('Seções da ficha', secao.nome, {
+          nota: nomeDaPaginaDe(elemento),
+          sin: secao.sin || '',
+          acao: function () { irParaSecao(elemento, { realce: true, abrir: secao.abrir, verificacoes: secao.id === 'verificacoes' }); }
+        }));
+      });
+      (OP.data && OP.data.pericias ? OP.data.pericias : []).forEach(function (pericia) {
+        itens.push(criarItem('Perícias', pericia.nome, { acao: function () { irParaPericia(pericia.id); } }));
+      });
+
+      const acoes = [
+        ['Descansar', { sin: 'dormir descanso', acao: function () { acionarNoCombate('botao-descansar'); } }],
+        ['Passar rodada', { acao: function () { acionarNoCombate('cond-passar-rodada'); } }],
+        ['Fim da cena', { acao: function () { acionarNoCombate('cond-fim-cena'); } }],
+        ['Novo turno', { sin: 'pe no turno limite', acao: function () { acionarNoCombate('cena-novo-turno'); } }],
+        ['Editar atributos', { sin: 'modo livre livre', acao: function () { if (!emComputador()) ir('resumo', { rolar: false, anunciar: false }); acionar('botao-editar-atributos'); } }],
+        ['Editar perícias', { sin: 'modo livre livre', acao: function () { if (!emComputador()) ir('pericias', { rolar: false, anunciar: false }); acionar('botao-editar-pericias'); } }],
+        ['Regras opcionais', { acao: function () { acionar('botao-regras-opcionais'); } }],
+        ['Tema da ficha', { sin: 'tema cor', acao: function () { acionar('dossie-tema'); } }],
+        ['Fontes', { sin: 'livros fonte', acao: function () { acionar('botao-fontes'); } }],
+        ['Termos da ficha', { sin: 'glossario', acao: function () { irParaSecao(document.getElementById('secao-termos'), { realce: true, abrir: true }); } }],
+        ['Compartilhar ficha', { sin: 'link', acao: function () { acionar('botao-compartilhar'); } }],
+        ['Exportar ficha (.json)', { sin: 'salvar copia levar', acao: function () { acionar('botao-exportar-ficha'); } }],
+        ['Baixar .md', { sin: 'markdown', acao: function () { acionar('botao-exportar-md'); } }],
+        ['Imprimir / PDF', { sin: 'pdf papel', acao: function () { acionar('botao-imprimir'); } }]
+      ];
+      if (externa) {
+        acoes.push(['Salvar uma cópia', { sin: 'copia', acao: function () { acionar('faixa-compartilhada-copia'); } }]);
+        acoes.push(['Sair', { sin: 'fechar compartilhada', acao: function () { acionar('faixa-compartilhada-sair'); } }]);
+      } else {
+        acoes.push(['Duplicar ficha', { sin: 'copia', acao: function () { OP.uiFichas.duplicarFicha(OP.fichas.idAtual()); } }]);
+        acoes.push(['Excluir ficha', { sin: 'apagar', acao: function () { OP.uiFichas.excluirFicha(OP.fichas.idAtual()); } }]);
+      }
+      acoes.forEach(function (a) { itens.push(criarItem('Ações da ficha', a[0], a[1])); });
+    }
+
+    itens.push(criarItem('Dados', 'Nova ficha', { acao: function () { OP.uiFichas.novaFicha(); } }));
+    itens.push(criarItem('Dados', 'Importar .json', { sin: 'arquivo', acao: function () { OP.uiFichas.escolherArquivo(); } }));
+    itens.push(criarItem('Dados', 'Backup de todas', { sin: 'salvar copia levar exportar', acao: function () { OP.uiFichas.baixarBackup(); } }));
+
+    itens.push(criarItem('Dossiê', 'Central', { acao: function () { OP.uiApp.irPara('central'); } }));
+    itens.push(criarItem('Dossiê', 'Arquivo', { sin: 'fichas agentes', acao: function () { OP.uiApp.irPara('arquivo'); } }));
+    itens.push(criarItem('Dossiê', 'Aparência', { sin: 'tema cor fonte tamanho', acao: function () { OP.uiAparencia.abrirAparencia(busca.origem); } }));
+    const conta = document.getElementById('botao-conta');
+    if (conta && !conta.hidden) itens.push(criarItem('Dossiê', 'Conta', { sin: 'admin administracao entrar', acao: function () { conta.click(); } }));
+    itens.push(criarItem('Dossiê', 'Sobre', { sin: 'versao', acao: function () { acionar('botao-sobre'); } }));
+    itens.push(criarItem('Dossiê', 'Ajuda de teclado', { tecla: '?', sin: 'atalho atalhos tecla', acao: function () { OP.uiAparencia.abrirAjuda(busca.origem); } }));
+
+    itens.forEach(function (item, i) {
+      item.indice = i;
+      item.chave = normalizar(item.nome);
+      item.chaveSin = normalizar(item.sin);
+    });
+    return itens;
+  }
+
+  /** Nota de relevância (menor é melhor): nome igual à busca, nome no começo, começo de palavra do nome ou do sinônimo, meio do nome ou do sinônimo; -1 se não casa. */
+  function pontuar(item, termos) {
+    const nome = ' ' + item.chave;
+    const sin = ' ' + item.chaveSin;
+    if (item.chave === termos.join(' ')) return 0;
+    let total = 0;
+    for (let i = 0; i < termos.length; i++) {
+      const termo = termos[i];
+      let pontos;
+      if (item.chave.indexOf(termo) === 0) pontos = 1;
+      else if (nome.indexOf(' ' + termo) !== -1) pontos = 2;
+      else if (sin.indexOf(' ' + termo) !== -1) pontos = 3;
+      else return -1; // só começo de palavra: "vida" não acha Furtividade
+      total += pontos;
+    }
+    return total;
+  }
+
+  function filtrar(consulta) {
+    const termos = normalizar(consulta).split(' ').filter(Boolean);
+    if (!termos.length) {
+      return GRUPOS_IR_PARA.reduce(function (acc, grupo) {
+        return acc.concat(busca.itens.filter(function (item) { return item.grupo === grupo; }));
+      }, []);
+    }
+    // Frase inteira ("modo livre") também conta como um termo: casa o nome ou o sinônimo na ordem escrita
+    const frase = termos.join(' ');
+    return busca.itens
+      .map(function (item) {
+        let nota = pontuar(item, termos);
+        if (termos.length > 1 && (item.chave.indexOf(frase) !== -1 || item.chaveSin.indexOf(frase) !== -1)) nota = Math.min(nota < 0 ? 99 : nota, 4);
+        return { item: item, nota: nota };
+      })
+      .filter(function (r) { return r.nota >= 0; })
+      .sort(function (a, b) { return a.nota - b.nota || a.item.indice - b.item.indice; })
+      .map(function (r) { return r.item; });
+  }
+
+  function desenharLista(consulta) {
+    const comBusca = Boolean(normalizar(consulta));
+    busca.visiveis = filtrar(consulta);
+    const lista = refs.irLista;
+    lista.textContent = '';
+    refs.irVazio.hidden = busca.visiveis.length > 0;
+    lista.hidden = busca.visiveis.length === 0;
+    const mostrarTecla = !toqueGrosso();
+    let grupoAtual = null;
+    let caixa = null;
+    busca.visiveis.forEach(function (item, posicao) {
+      // Sem busca: um grupo por cabeçalho (A.6). Com busca: uma lista só, por relevância, e o grupo vai à direita
+      if (!caixa || (!comBusca && item.grupo !== grupoAtual)) {
+        grupoAtual = item.grupo;
+        caixa = criar('div', 'ir-para__grupo');
+        caixa.setAttribute('role', 'group');
+        if (comBusca) {
+          caixa.setAttribute('aria-label', 'Resultados');
+        } else {
+          const titulo = criar('p', 'ir-para__grupo-titulo', item.grupo);
+          titulo.id = 'ir-para-grupo-' + GRUPOS_IR_PARA.indexOf(item.grupo);
+          caixa.setAttribute('aria-labelledby', titulo.id);
+          caixa.appendChild(titulo);
+        }
+        lista.appendChild(caixa);
+      }
+      const opcao = criar('div', 'ir-para__opcao');
+      opcao.id = 'ir-para-op-' + posicao;
+      opcao.setAttribute('role', 'option');
+      opcao.setAttribute('aria-selected', 'false');
+      opcao.setAttribute('data-posicao', String(posicao));
+      if (item.paginaId) opcao.setAttribute('data-ir-pagina', item.paginaId);
+      const texto = criar('span', 'ir-para__texto');
+      texto.appendChild(criar('span', 'ir-para__nome', item.nome));
+      if (item.nota) texto.appendChild(criar('small', 'ir-para__nota', item.nota));
+      opcao.appendChild(texto);
+      const lado = criar('span', 'ir-para__lado');
+      if (comBusca) lado.appendChild(criar('span', 'ir-para__grupo-tag', item.grupo));
+      if (item.tecla && mostrarTecla) lado.appendChild(criar('kbd', 'ir-para__tecla', item.tecla));
+      if (item.tecla) opcao.setAttribute('aria-keyshortcuts', item.tecla);
+      opcao.appendChild(lado);
+      caixa.appendChild(opcao);
+    });
+    definirAtivo(busca.visiveis.length ? 0 : -1, false);
+  }
+
+  function definirAtivo(posicao, rolar) {
+    busca.ativo = posicao;
+    Array.prototype.forEach.call(refs.irLista.querySelectorAll('[role="option"]'), function (opcao) {
+      const eleita = Number(opcao.getAttribute('data-posicao')) === posicao;
+      opcao.setAttribute('aria-selected', eleita ? 'true' : 'false');
+      if (eleita) {
+        refs.irCampo.setAttribute('aria-activedescendant', opcao.id);
+        if (rolar) opcao.scrollIntoView({ block: 'nearest' });
+      }
+    });
+    if (posicao < 0) refs.irCampo.removeAttribute('aria-activedescendant');
+  }
+
+  /** O texto da contagem (B.9.12): na hora ao abrir; 500 ms depois da última tecla ao digitar. */
+  function escreverContagem(adiar) {
+    window.clearTimeout(busca.temporizador);
+    const escrever = function () {
+      const n = busca.visiveis.length;
+      const total = busca.itens.length;
+      const texto = !n ? 'Nenhum destino com esse nome' : n === total ? total + ' destinos' : n + ' de ' + total + ' destinos';
+      if (refs.irContagem.textContent !== texto) refs.irContagem.textContent = texto;
+    };
+    if (adiar) busca.temporizador = window.setTimeout(escrever, 500);
+    else escrever();
+  }
+
+  function aoDigitarIrPara() {
+    desenharLista(refs.irCampo.value);
+    escreverContagem(true);
+  }
+
+  /** Fecha o Ir para e, depois que o foco voltou a quem abriu, executa a entrada (o handler é o de sempre). */
+  function escolherIrPara(posicao) {
+    const item = busca.visiveis[posicao];
+    if (!item || !item.acao) return;
+    refs.dialogo.addEventListener('close', function () { item.acao(); }, { once: true });
+    refs.dialogo.close();
+  }
+
+  function aoTeclarIrPara(evento) {
+    const n = busca.visiveis.length;
+    if (evento.key === 'ArrowDown' || evento.key === 'ArrowUp') {
+      evento.preventDefault();
+      if (n) definirAtivo((busca.ativo + (evento.key === 'ArrowDown' ? 1 : -1) + n) % n, true);
+    } else if (evento.key === 'Enter') {
+      evento.preventDefault();
+      if (busca.ativo >= 0) escolherIrPara(busca.ativo);
+    } else if (evento.key === 'Escape' && refs.irCampo.value) {
+      // Esc limpa a busca; só o segundo fecha o diálogo
+      evento.preventDefault();
+      limparBuscaIrPara();
+    }
+  }
+
+  function limparBuscaIrPara() {
+    refs.irCampo.value = '';
+    desenharLista('');
+    escreverContagem(false);
+    refs.irCampo.focus();
+  }
+
+  /**
+   * Abre o Ir para. quemAbriu: quem recebe o foco ao fechar (padrão: o foco atual).
+   * opcoes.teclado: aberto por tecla (Ctrl K, "/"): a busca recebe o foco mesmo num aparelho de toque.
+   */
+  function abrirIrPara(quemAbriu, opcoes) {
+    if (!refs.dialogo || !refs.irCampo) return false;
+    if (refs.dialogo.open) {
+      refs.irCampo.focus();
+      return true;
+    }
+    if (document.querySelector('dialog[open]')) return false;
+    busca.origem = quemAbriu || document.activeElement;
+    busca.itens = montarItens();
+    refs.irCampo.value = '';
+    desenharLista('');
+    escreverContagem(false);
+    if (!OP.ui.abrirDialogo || !OP.ui.abrirDialogo(refs.dialogo, busca.origem)) return false;
+    refs.irLista.scrollTop = 0;
+    // No toque o teclado virtual não abre sozinho; com mouse e teclado físico a busca já recebe o foco
+    if ((opcoes && opcoes.teclado) || !toqueGrosso()) refs.irCampo.focus();
+    return true;
+  }
+
+  function montarIrPara() {
+    refs.irCampo = document.getElementById('ir-para-campo');
+    refs.irLista = document.getElementById('ir-para-lista');
+    refs.irVazio = document.getElementById('ir-para-vazio');
+    refs.irContagem = document.getElementById('ir-para-contagem');
+    if (!refs.dialogo || !refs.irCampo || !refs.irLista) return;
+    refs.irCampo.addEventListener('input', aoDigitarIrPara);
+    refs.irCampo.addEventListener('keydown', aoTeclarIrPara);
+    refs.irLista.addEventListener('click', function (evento) {
+      const opcao = evento.target.closest('[role="option"]');
+      if (opcao) escolherIrPara(Number(opcao.getAttribute('data-posicao')));
+    });
+    refs.irLista.addEventListener('mousemove', function (evento) {
+      const opcao = evento.target.closest('[role="option"]');
+      const posicao = opcao ? Number(opcao.getAttribute('data-posicao')) : -1;
+      if (posicao >= 0 && posicao !== busca.ativo) definirAtivo(posicao, false);
+    });
+    document.getElementById('ir-para-limpar').addEventListener('click', limparBuscaIrPara);
+    // Esc com texto na busca (o navegador pode pedir o cancelamento antes da tecla): só limpa
+    refs.dialogo.addEventListener('cancel', function (evento) {
+      if (refs.irCampo.value) {
+        evento.preventDefault();
+        limparBuscaIrPara();
+      }
+    });
+    refs.dialogo.addEventListener('close', function () { window.clearTimeout(busca.temporizador); });
+    const barra = document.getElementById('botao-ir-para');
+    if (barra) barra.addEventListener('click', function () { abrirIrPara(barra); });
+    const base = document.getElementById('nav-base-ir-para');
+    if (base) base.addEventListener('click', function () { abrirIrPara(base); });
+  }
+
   function montar() {
     refs.ficha = document.getElementById('ficha');
     refs.abas = document.getElementById('abas-paginas');
     refs.paginas = document.getElementById('paginas');
-    refs.indice = document.getElementById('paginas-indice');
     refs.dialogo = document.getElementById('dialogo-paginas');
-    refs.dockIndice = document.getElementById('dock-indice');
-    refs.dockNome = document.getElementById('dock-nome');
-    refs.dockContador = document.getElementById('dock-contador');
-    refs.dockSetas = Array.prototype.slice.call(document.querySelectorAll('[data-pagina-delta]'));
-    if (!refs.ficha || !refs.abas || !refs.indice) return;
+    refs.gaveta = document.getElementById('dialogo-rolagens');
+    refs.navRolagens = document.getElementById('nav-base-rolagens');
+    if (!refs.ficha || !refs.abas) return;
 
     montarAbas();
-    montarIndice();
 
     refs.abas.addEventListener('click', function (evento) {
       const aba = evento.target.closest('[data-ir-pagina]');
       if (aba) ir(aba.getAttribute('data-ir-pagina'), { anunciar: false });
     });
     refs.abas.addEventListener('keydown', aoTeclarNasAbas);
+    refs.abas.addEventListener('scroll', marcarBordasDasAbas, { passive: true });
+    window.addEventListener('resize', marcarBordasDasAbas);
     refs.voltar = document.getElementById('rolagens-voltar');
     if (refs.voltar) refs.voltar.addEventListener('click', function () { if (estado.anterior) ir(estado.anterior, { foco: false }); });
     const avisoClasse = document.getElementById('aviso-classe');
@@ -402,32 +854,40 @@ window.OP = window.OP || {};
     });
     const trilhoAgente = document.getElementById('trilho-agente');
     if (trilhoAgente) trilhoAgente.addEventListener('click', function () { ir('agente', { foco: true }); });
-    refs.dockSetas.forEach(function (seta) {
-      seta.addEventListener('click', function () { mudarPor(Number(seta.getAttribute('data-pagina-delta'))); });
-    });
-    refs.dockIndice.addEventListener('click', function () {
-      if (OP.ui.abrirDialogo) OP.ui.abrirDialogo(refs.dialogo, refs.dockIndice);
-    });
-    refs.indice.addEventListener('click', function (evento) {
-      const botao = evento.target.closest('[data-ir-pagina]');
-      if (!botao) return;
-      const id = botao.getAttribute('data-ir-pagina');
-      refs.dialogo.close();
-      ir(id, { foco: false });
-      // o foco volta ao botão-índice ao fechar a folha; depois disso vai para a página
-      window.setTimeout(function () { focarPagina(id); }, 0);
-    });
+    if (refs.navRolagens) refs.navRolagens.addEventListener('click', function () { ir('rolagens', { origem: refs.navRolagens }); });
+    if (refs.gaveta) {
+      // O evento "close" é assíncrono: fechar por código devolve o nó na hora (o Esc e o fundo passam pelo evento)
+      const fecharGaveta = refs.gaveta.close.bind(refs.gaveta);
+      refs.gaveta.close = function (retorno) {
+        fecharGaveta(retorno);
+        devolverRolagens();
+      };
+      refs.gaveta.addEventListener('close', devolverRolagens);
+      refs.gaveta.addEventListener('click', function (evento) {
+        if (evento.target === refs.gaveta || evento.target.closest('[data-fechar-dialogo]')) refs.gaveta.close();
+      });
+    }
     refs.dialogo.addEventListener('click', function (evento) {
       if (evento.target.closest('[data-fechar-dialogo]') || evento.target === refs.dialogo) refs.dialogo.close();
     });
 
     consulta = window.matchMedia ? window.matchMedia('(min-width: ' + LARGURA_COMPUTADOR + 'px)') : null;
     if (consulta) {
-      const aoMudar = function () { aplicar(); };
+      const aoMudar = function () {
+        if (consulta.matches && refs.gaveta && refs.gaveta.open) refs.gaveta.close(); // virou computador: a gaveta dá lugar à aba/coluna
+        aplicar();
+      };
       if (consulta.addEventListener) consulta.addEventListener('change', aoMudar);
       else if (consulta.addListener) consulta.addListener(aoMudar);
+      consultaTres = window.matchMedia('(min-width: ' + LARGURA_TRES_COLUNAS + 'px)');
+      consultaQuatro = window.matchMedia('(min-width: ' + LARGURA_QUATRO_COLUNAS + 'px)');
+      [consultaTres, consultaQuatro].forEach(function (c) {
+        if (c.addEventListener) c.addEventListener('change', aoMudar);
+        else if (c.addListener) c.addListener(aoMudar);
+      });
     }
 
+    montarIrPara();
     ligarGesto();
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-pular]'), function (link) {
@@ -454,10 +914,15 @@ window.OP = window.OP || {};
     });
 
     // Indício de "tem mais embaixo": as zonas que rolam por dentro ganham um esmaecido no pé
-    const rolantes = [refs.ficha.querySelector('.zona--esq'), refs.ficha.querySelector('.zona--per'), refs.paginas].filter(Boolean);
+    // (a partir de 1600 px as páginas rolam cada uma por dentro, porque Rolagens vira coluna; as demais ficam como estavam)
+    const rolantes = [refs.ficha.querySelector('.zona--esq'), refs.ficha.querySelector('.zona--per'), refs.paginas]
+      .concat(Array.prototype.slice.call(refs.ficha.querySelectorAll('.pagina-painel'))).filter(Boolean);
     function marcarRolagem(elemento) {
       const mais = elemento.scrollTop + elemento.clientHeight < elemento.scrollHeight - 6;
       if (elemento.getAttribute('data-mais') !== String(mais)) elemento.setAttribute('data-mais', String(mais));
+      // Mais conteúdo acima (sombra de continuação no topo, P-32)
+      const acima = elemento.scrollTop > 6;
+      if (elemento.hasAttribute('data-acima') !== acima) elemento.toggleAttribute('data-acima', acima);
     }
     rolantes.forEach(function (elemento) {
       elemento.addEventListener('scroll', function () { marcarRolagem(elemento); }, { passive: true });
@@ -496,6 +961,7 @@ window.OP = window.OP || {};
     montar: montar,
     ir: ir,
     irParaSecao: irParaSecao,
+    abrirIrPara: abrirIrPara,
     mostrarPaginaDe: mostrarPaginaDe,
     visivel: visivel,
     atual: atual,

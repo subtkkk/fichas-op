@@ -862,6 +862,17 @@ window.OP = window.OP || {};
           '</div>' +
         '</div>' +
         '<p class="item__mods-impresso" data-mods-impresso></p>' +
+        // Equipar e bônus: o que o item dá enquanto equipado (vestimentas, braçadeiras...); a lista é montada em js/ui-itens.js
+        '<div class="item__bonus">' +
+          '<p class="item__mods-titulo"><span>Quando equipado</span>' +
+            '<span class="item__mods-ajuda">RD, Defesa ou bônus em perícia que o item dá enquanto está equipado. Os números são os seus.</span></p>' +
+          '<label class="caixa item__bonus-equipar"><input type="checkbox" data-campo="' + caminho + '.equipada" data-tipo="booleano">' +
+            '<span>Equipado</span></label>' +
+          '<ul class="item__mods-lista" data-lista-bonus aria-label="Bônus do item equipado"></ul>' +
+          '<div class="item__melhorias-acoes">' +
+            '<button type="button" class="botao botao--pequeno botao--fantasma" data-bonus-adicionar>+ Bônus</button>' +
+          '</div>' +
+        '</div>' +
       '</div>';
   }
 
@@ -1039,10 +1050,10 @@ window.OP = window.OP || {};
   function desenharModoCartao(cartao, botao, modo, nome, tipo) {
     if (cartao.dataset.modo !== modo) cartao.dataset.modo = modo;
     const editando = modo === 'edicao';
-    const texto = editando ? (tipo === 'ritual' ? 'Concluir edição' : 'Recolher') : 'Editar';
+    const texto = editando ? 'Concluir' : 'Editar';
     if (botao.textContent !== texto) botao.textContent = texto;
     if (botao.getAttribute('aria-expanded') !== String(editando)) botao.setAttribute('aria-expanded', String(editando));
-    const rotulo = (editando ? 'Recolher ' : 'Editar ') + tipo + (String(nome || '').trim() ? ' ' + String(nome).trim() : '');
+    const rotulo = (editando ? 'Concluir ' : 'Editar ') + tipo + (String(nome || '').trim() ? ' ' + String(nome).trim() : '');
     if (botao.getAttribute('aria-label') !== rotulo) botao.setAttribute('aria-label', rotulo);
   }
 
@@ -1314,6 +1325,7 @@ window.OP = window.OP || {};
     'inventario.itens': { removido: 'Item removido', semNome: 'item sem nome' },
     'inventario.itens.melhorias': { removido: 'Melhoria removida', semNome: 'melhoria sem nome' },
     'inventario.itens.modCategoria': { removido: 'Modificador de categoria removido', semNome: 'modificador de categoria', campoNome: 'fonte' },
+    'inventario.itens.bonus': { removido: 'Bônus do item removido', semNome: 'bônus do item' },
     'habilidades': { removido: 'Habilidade removida', semNome: 'habilidade sem nome' },
     'rituais': { removido: 'Ritual removido', semNome: 'ritual sem nome' },
     'condicoes.ativas': { removido: 'Condição removida', semNome: 'condição', chave: 'uid' },
@@ -1322,14 +1334,16 @@ window.OP = window.OP || {};
     'biografia.diario': { removido: 'Entrada do diário removida', semNome: 'entrada sem título', campoNome: 'titulo' }
   };
 
-  // Só a ÚLTIMA remoção pode ser desfeita (guardada em memória, não vai para a ficha).
-  let ultimaRemocao = null;
+  // Remoções ainda desfazíveis (guardadas em memória, não vão para a ficha): cada aviso
+  // com "Desfazer" reverte a sua própria remoção até o fim do prazo do aviso.
+  const remocoesDesfaziveis = new Set();
 
   /**
    * Tira um elemento de uma lista da ficha e mostra um aviso com "Desfazer"
    * por 10 s (o texto digitado pelo jogador não se perde num toque errado).
-   * Desfazer devolve o elemento à mesma posição, se a mesma ficha ainda
-   * estiver aberta e se nenhuma remoção mais nova aconteceu.
+   * Desfazer devolve o elemento à mesma posição (antes do primeiro dos que o seguiam
+   * que ainda estiver na lista), se a mesma ficha ainda estiver aberta. Cada aviso
+   * desfaz a sua remoção, mesmo com outras remoções feitas depois.
    * nomeAviso (opcional): nome a mostrar no aviso, quando o elemento não tem "nome".
    */
   function removerComDesfazer(caminho, id, nomeAviso) {
@@ -1343,22 +1357,29 @@ window.OP = window.OP || {};
     const removido = lista[posicao];
     const idFicha = OP.fichas.idAtual();
     const marca = {};
-    ultimaRemocao = marca;
+    const seguintes = lista.slice(posicao + 1).map(function (elemento) { return elemento[chave]; });
+    remocoesDesfaziveis.add(marca);
     OP.state.atualizar(caminho, lista.filter(function (elemento) { return elemento[chave] !== id; }));
 
     const nome = String(nomeAviso || removido[textos.campoNome || 'nome'] || '').trim() || textos.semNome;
     if (!OP.uiApp || typeof OP.uiApp.aviso !== 'function') return;
     OP.uiApp.aviso('ok', textos.removido + ': ' + nome + '.', {
       duracao: 10000,
+      aoFechar: function () { remocoesDesfaziveis.delete(marca); }, // o prazo acabou: nada fica na memória
       acao: {
         rotulo: 'Desfazer',
         fazer: function () {
-          if (ultimaRemocao !== marca || OP.fichas.idAtual() !== idFicha) return;
-          ultimaRemocao = null;
+          if (!remocoesDesfaziveis.has(marca) || OP.fichas.idAtual() !== idFicha) return;
+          remocoesDesfaziveis.delete(marca);
           const atual = OP.state.obter(caminho);
           if (!Array.isArray(atual) || atual.some(function (elemento) { return elemento[chave] === id; })) return;
           const nova = atual.slice();
-          nova.splice(Math.min(posicao, nova.length), 0, removido);
+          let indice = nova.length;
+          for (let i = 0; i < seguintes.length; i++) {
+            const achado = nova.findIndex(function (elemento) { return elemento[chave] === seguintes[i]; });
+            if (achado !== -1) { indice = achado; break; }
+          }
+          nova.splice(indice, 0, removido);
           OP.state.atualizar(caminho, nova);
           OP.uiApp.anunciar('Desfeito: ' + nome + ' voltou.');
         }
@@ -1917,7 +1938,7 @@ window.OP = window.OP || {};
       // Sigla do atributo (botão discreto): destaca quando difere do padrão
       const sigla = siglaAtributo(estado.atributo);
       definirTexto(elementos.atributo, sigla);
-      const dica = 'Atributo de ' + definicao.nome + ': ' + nomeAtributo(estado.atributo) +
+      const dica = sigla + ', atributo de ' + definicao.nome + ': ' + nomeAtributo(estado.atributo) +
         (estado.atributoAlterado ? ' (padrão: ' + siglaAtributo(estado.atributoPadrao) + ')' : '') + '. Trocar atributo';
       if (elementos.atributo.getAttribute('aria-label') !== dica) {
         elementos.atributo.setAttribute('aria-label', dica);
@@ -2133,7 +2154,7 @@ window.OP = window.OP || {};
       const elementos = refs.elementosItens[item.id];
       if (!elementos) return;
       if (elementos.linha.dataset.tipoItem !== item.tipo) elementos.linha.dataset.tipoItem = item.tipo;
-      elementos.linha.classList.toggle('item--equipada', item.tipo === 'protecao' && item.equipada === true);
+      elementos.linha.classList.toggle('item--equipada', item.equipada === true && OP.calc.itemEquipavel(item));
     });
     refs.itensVazio.hidden = ficha.inventario.itens.length > 0;
   }
@@ -3040,7 +3061,7 @@ window.OP = window.OP || {};
       const editando = refs.habilidadesEditando[habilidade.id] === true;
       const modo = editando ? 'edicao' : 'leitura';
       if (el.artigo.dataset.modo !== modo) el.artigo.dataset.modo = modo;
-      const textoEditar = editando ? 'Concluir edição' : 'Editar';
+      const textoEditar = editando ? 'Concluir' : 'Editar';
       if (el.editar.textContent !== textoEditar) el.editar.textContent = textoEditar;
       if (el.editar.getAttribute('aria-expanded') !== String(editando)) el.editar.setAttribute('aria-expanded', String(editando));
       // Habilidade que veio sozinha da origem, da classe ou da trilha: some o "Remover" (ela segue a ficha)

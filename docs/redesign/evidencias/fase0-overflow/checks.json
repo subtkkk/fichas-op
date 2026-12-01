@@ -1,0 +1,5832 @@
+{
+ "meta": {
+  "geradoEm": "2026-11-29 01:04 UTC",
+  "base": "http://127.0.0.1:8765/",
+  "preset": null,
+  "chromium": "158.0.8127.36",
+  "playwright": "1.63.0",
+  "axe": null,
+  "duracaoS": 7,
+  "notas": [
+   "Chromium apenas (sem Firefox/WebKit)",
+   "Sem Worker local: botão Conta oculto, conteúdo protegido do livro e compartilhamento indisponíveis",
+   "LCP/CLS aproximados (PerformanceObserver, rede local, sem throttling)",
+   "Alvos<44/<24 contam elementos interativos visíveis, inclusive links dentro de texto"
+  ]
+ },
+ "testes": null,
+ "capturas": [
+  {
+   "tela": "ficha-combatente-agente",
+   "tipo": "principal",
+   "viewport": "320x568",
+   "tema": "escuro",
+   "arquivo": "ficha-combatente-agente__320x568__escuro.png",
+   "aberto": true,
+   "nota": null,
+   "janela": {
+    "innerWidth": 500,
+    "innerHeight": 888,
+    "dpr": 1,
+    "docScrollWidth": 500,
+    "docScrollHeight": 3498
+   },
+   "escopo": "body",
+   "vista": "ficha",
+   "overflow": {
+    "estoura": true,
+    "scrollWidth": 500,
+    "innerWidth": 500,
+    "larguraPedida": 320,
+    "excesso": 180,
+    "culpados": [
+     {
+      "el": "div.dossie__acoes",
+      "esquerda": 16,
+      "direita": 500,
+      "largura": 484
+     },
+     {
+      "el": "button#botao-exportar-md",
+      "esquerda": 249,
+      "direita": 359,
+      "largura": 110
+     },
+     {
+      "el": "button#botao-imprimir",
+      "esquerda": 365,
+      "direita": 500,
+      "largura": 135
+     },
+     {
+      "el": "svg",
+      "esquerda": 375,
+      "direita": 391,
+      "largura": 16
+     },
+     {
+      "el": "button#dock-indice",
+      "esquerda": 74,
+      "direita": 426,
+      "largura": 352
+     },
+     {
+      "el": "button.dock__seta[data-pagina-delta=\"1\"]",
+      "esquerda": 436,
+      "direita": 488,
+      "largura": 52
+     },
+     {
+      "el": "svg",
+      "esquerda": 453,
+      "direita": 471,
+      "largura": 18
+     }
+    ]
+   },
+   "alvos": {
+    "total": 67,
+    "menor44": 7,
+    "menor24": 7,
+    "exemplos44": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AniquiladorComand"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —LutaPontaria"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —FortitudeReflexos"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.versat\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— Nenhuma —AniquiladorComand"
+     }
+    ],
+    "exemplos24": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AniquiladorComand"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —LutaPontaria"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —FortitudeReflexos"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.versat\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— Nenhuma —AniquiladorComand"
+     }
+    ]
+   },
+   "textosPequenos": {
+    "elementos": 21,
+    "distribuicao": {
+     "11": 21
+    },
+    "exemplos": [
+     {
+      "el": "span#nav-contagem",
+      "px": 11,
+      "texto": "4"
+     },
+     {
+      "el": "button#botao-regras-opcionais",
+      "px": 11,
+      "texto": "regras opcionais"
+     },
+     {
+      "el": "span.dossie__carimbo",
+      "px": 11,
+      "texto": "Confidencial"
+     },
+     {
+      "el": "span.dossie__registro",
+      "px": 11,
+      "texto": "Registro"
+     },
+     {
+      "el": "span#dossie-codigo",
+      "px": 11,
+      "texto": "FXCO-MBAT"
+     },
+     {
+      "el": "span#painel-origem-titulo",
+      "px": 11,
+      "texto": "Origem"
+     },
+     {
+      "el": "span#painel-classe-titulo",
+      "px": 11,
+      "texto": "Classe"
+     },
+     {
+      "el": "span#painel-trilha-titulo",
+      "px": 11,
+      "texto": "Trilha"
+     }
+    ]
+   },
+   "titulos": [
+    {
+     "nivel": 1,
+     "texto": "Dossiê, fichas de Ordem Paranormal RPG",
+     "fontePx": 29,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Central de Operações",
+     "fontePx": 44,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Continuar de onde parou",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Marcos Valente",
+     "fontePx": 32,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Atualizadas recentemente",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Situação do arquivo",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Arquivo de agentes",
+     "fontePx": 40,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Fichas salvas neste navegador",
+     "fontePx": 17,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ficha de Marcos Valente",
+     "fontePx": 21.7,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Identificação",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Atributos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Vitais",
+     "fontePx": 12,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e testes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Perícias",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ataques",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Condições e estados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condições ativas",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Efeitos ativos",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condição personalizada",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e derivados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Reações",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "RD · redução de dano",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Habilidades e poderes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Efeitos automáticos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rituais",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Inventário",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Itens",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Biografia",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Aliados",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Rivais",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Diário",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Origem, classe e trilha",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Alterações de NEX",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Energia: efeito da cena",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Ganhando NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Progressão de NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Recursos",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rolagens",
+     "fontePx": 21,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Poderes para o próximo teste",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Histórico",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    }
+   ],
+   "fixos": {
+    "elementos": [
+     {
+      "el": "div#atmosfera",
+      "pos": "fixed",
+      "top": 0,
+      "bottom": 888,
+      "altura": 888,
+      "largura": 500,
+      "pctAltura": 100
+     },
+     {
+      "el": "aside#trilho-vitais",
+      "pos": "sticky",
+      "top": 57,
+      "bottom": 171,
+      "altura": 114,
+      "largura": 320,
+      "pctAltura": 12.8
+     },
+     {
+      "el": "section#resultado-rapido",
+      "pos": "sticky",
+      "top": 171,
+      "bottom": 223,
+      "altura": 52,
+      "largura": 320,
+      "pctAltura": 5.9
+     },
+     {
+      "el": "nav#dock-paginas",
+      "pos": "fixed",
+      "top": 823,
+      "bottom": 888,
+      "altura": 65,
+      "largura": 500,
+      "pctAltura": 7.3
+     }
+    ],
+    "topoPx": 0,
+    "topoPct": 0,
+    "rodapePx": 65,
+    "rodapePct": 7.3
+   },
+   "lcpMs": 152,
+   "lcpElemento": "em",
+   "cls": 0,
+   "foco": [
+    {
+     "n": 1,
+     "el": "a.pular",
+     "rotulo": "Ir para o conteúdo",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 2,
+     "el": "a.marca",
+     "rotulo": "Dossiê, central de operações",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 3,
+     "el": "a.nav-global__item",
+     "rotulo": "Central",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 4,
+     "el": "a.nav-global__item",
+     "rotulo": "Arquivo 4",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 5,
+     "el": "a#nav-ficha",
+     "rotulo": "Ficha Marcos Valente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 6,
+     "el": "button#botao-aparencia",
+     "rotulo": "Aparência",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 7,
+     "el": "button#botao-sobre",
+     "rotulo": "Sobre",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 8,
+     "el": "a.pular",
+     "rotulo": "Ir para os vitais",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 9,
+     "el": "a.pular",
+     "rotulo": "Ir para as perícias",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 10,
+     "el": "a.pular",
+     "rotulo": "Ir para as páginas",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 11,
+     "el": "a.pular",
+     "rotulo": "Ir para a página aberta",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 12,
+     "el": "button#botao-regras-opcionais",
+     "rotulo": "regras opcionais",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 13,
+     "el": "input#campo-nome",
+     "rotulo": "Nome do agente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 14,
+     "el": "input#campo-jogador",
+     "rotulo": "Quem joga",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 15,
+     "el": "button.seletor",
+     "rotulo": "Origem: Caçador de Recompensas",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 16,
+     "el": "button.seletor",
+     "rotulo": "Classe: Combatente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 17,
+     "el": "button.seletor",
+     "rotulo": "Trilha: Tropa de Choque",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 18,
+     "el": "button.seletor",
+     "rotulo": "NEX: 40%",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 19,
+     "el": "button#trilho-agente",
+     "rotulo": "Abrir a página Agente (nome, c",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 20,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar PV: 31 de 72 (baixo)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 21,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar PE: 9 de 24 (baixo)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 22,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar SAN: 22 de 33",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 23,
+     "el": "summary.verificacoes__resumo",
+     "rotulo": "Verificações (2)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 24,
+     "el": "button#dossie-tema",
+     "rotulo": "Tema da ficha: Neutro. Abrir a",
+     "visivelNaTela": true,
+     "contorno": "2px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 25,
+     "el": "button#botao-compartilhar",
+     "rotulo": "Compartilhar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    }
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "consoleTotal": 1,
+   "requisicoesFalhas": [
+    {
+     "url": "/api/eu",
+     "status": 404
+    }
+   ],
+   "requisicoesFalhasTotal": 1
+  },
+  {
+   "tela": "ficha-nova-agente",
+   "tipo": "principal",
+   "viewport": "320x568",
+   "tema": "escuro",
+   "arquivo": "ficha-nova-agente__320x568__escuro.png",
+   "aberto": true,
+   "nota": null,
+   "janela": {
+    "innerWidth": 500,
+    "innerHeight": 888,
+    "dpr": 1,
+    "docScrollWidth": 500,
+    "docScrollHeight": 2457
+   },
+   "escopo": "body",
+   "vista": "ficha",
+   "overflow": {
+    "estoura": true,
+    "scrollWidth": 500,
+    "innerWidth": 500,
+    "larguraPedida": 320,
+    "excesso": 180,
+    "culpados": [
+     {
+      "el": "div.dossie__acoes",
+      "esquerda": 16,
+      "direita": 500,
+      "largura": 484
+     },
+     {
+      "el": "button#botao-exportar-md",
+      "esquerda": 249,
+      "direita": 359,
+      "largura": 110
+     },
+     {
+      "el": "button#botao-imprimir",
+      "esquerda": 365,
+      "direita": 500,
+      "largura": 135
+     },
+     {
+      "el": "svg",
+      "esquerda": 375,
+      "direita": 391,
+      "largura": 16
+     },
+     {
+      "el": "button#dock-indice",
+      "esquerda": 74,
+      "direita": 426,
+      "largura": 352
+     },
+     {
+      "el": "button.dock__seta[data-pagina-delta=\"1\"]",
+      "esquerda": 436,
+      "direita": 488,
+      "largura": 52
+     },
+     {
+      "el": "svg",
+      "esquerda": 453,
+      "direita": 471,
+      "largura": 18
+     }
+    ]
+   },
+   "alvos": {
+    "total": 56,
+    "menor44": 4,
+    "menor24": 4,
+    "exemplos44": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha a classe —Outra (t"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     }
+    ],
+    "exemplos24": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha a classe —Outra (t"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     }
+    ]
+   },
+   "textosPequenos": {
+    "elementos": 13,
+    "distribuicao": {
+     "11": 13
+    },
+    "exemplos": [
+     {
+      "el": "span#nav-contagem",
+      "px": 11,
+      "texto": "4"
+     },
+     {
+      "el": "button#botao-regras-opcionais",
+      "px": 11,
+      "texto": "regras opcionais"
+     },
+     {
+      "el": "span.dossie__carimbo",
+      "px": 11,
+      "texto": "Confidencial"
+     },
+     {
+      "el": "span.dossie__registro",
+      "px": 11,
+      "texto": "Registro"
+     },
+     {
+      "el": "span#dossie-codigo",
+      "px": 11,
+      "texto": "FXNO-VA"
+     },
+     {
+      "el": "span#painel-origem-titulo",
+      "px": 11,
+      "texto": "Origem"
+     },
+     {
+      "el": "span#painel-classe-titulo",
+      "px": 11,
+      "texto": "Classe"
+     },
+     {
+      "el": "span#painel-trilha-titulo",
+      "px": 11,
+      "texto": "Trilha"
+     }
+    ]
+   },
+   "titulos": [
+    {
+     "nivel": 1,
+     "texto": "Dossiê, fichas de Ordem Paranormal RPG",
+     "fontePx": 29,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Central de Operações",
+     "fontePx": 44,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Continuar de onde parou",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Sem nome",
+     "fontePx": 32,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Atualizadas recentemente",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Situação do arquivo",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Arquivo de agentes",
+     "fontePx": 40,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Fichas salvas neste navegador",
+     "fontePx": 17,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ficha de agente sem nome",
+     "fontePx": 21.7,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Identificação",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Atributos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Vitais",
+     "fontePx": 12,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e testes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Perícias",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ataques",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Condições e estados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condições ativas",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Efeitos ativos",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condição personalizada",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e derivados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Reações",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "RD · redução de dano",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Habilidades e poderes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Efeitos automáticos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rituais",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Inventário",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Itens",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Biografia",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Aliados",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Rivais",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Diário",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Origem, classe e trilha",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Alterações de NEX",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Energia: efeito da cena",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Ganhando NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Progressão de NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Recursos",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rolagens",
+     "fontePx": 21,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Poderes para o próximo teste",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Histórico",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    }
+   ],
+   "fixos": {
+    "elementos": [
+     {
+      "el": "div#atmosfera",
+      "pos": "fixed",
+      "top": 0,
+      "bottom": 888,
+      "altura": 888,
+      "largura": 500,
+      "pctAltura": 100
+     },
+     {
+      "el": "aside#trilho-vitais",
+      "pos": "sticky",
+      "top": 57,
+      "bottom": 171,
+      "altura": 114,
+      "largura": 320,
+      "pctAltura": 12.8
+     },
+     {
+      "el": "section#resultado-rapido",
+      "pos": "sticky",
+      "top": 171,
+      "bottom": 223,
+      "altura": 52,
+      "largura": 320,
+      "pctAltura": 5.9
+     },
+     {
+      "el": "nav#dock-paginas",
+      "pos": "fixed",
+      "top": 823,
+      "bottom": 888,
+      "altura": 65,
+      "largura": 500,
+      "pctAltura": 7.3
+     }
+    ],
+    "topoPx": 0,
+    "topoPct": 0,
+    "rodapePx": 65,
+    "rodapePct": 7.3
+   },
+   "lcpMs": 160,
+   "lcpElemento": "em",
+   "cls": 0,
+   "foco": [
+    {
+     "n": 1,
+     "el": "a.pular",
+     "rotulo": "Ir para o conteúdo",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 2,
+     "el": "a.marca",
+     "rotulo": "Dossiê, central de operações",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 3,
+     "el": "a.nav-global__item",
+     "rotulo": "Central",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 4,
+     "el": "a.nav-global__item",
+     "rotulo": "Arquivo 4",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 5,
+     "el": "a#nav-ficha",
+     "rotulo": "Ficha Sem nome",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 6,
+     "el": "button#botao-aparencia",
+     "rotulo": "Aparência",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 7,
+     "el": "button#botao-sobre",
+     "rotulo": "Sobre",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 8,
+     "el": "a.pular",
+     "rotulo": "Ir para os vitais",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 9,
+     "el": "a.pular",
+     "rotulo": "Ir para as perícias",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 10,
+     "el": "a.pular",
+     "rotulo": "Ir para as páginas",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 11,
+     "el": "a.pular",
+     "rotulo": "Ir para a página aberta",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 12,
+     "el": "button#botao-regras-opcionais",
+     "rotulo": "regras opcionais",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 13,
+     "el": "input#campo-nome",
+     "rotulo": "Nome do agente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 14,
+     "el": "input#campo-jogador",
+     "rotulo": "Quem joga",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 15,
+     "el": "button.seletor",
+     "rotulo": "Origem: — Escolha —",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 16,
+     "el": "button.seletor",
+     "rotulo": "Classe: — Escolha —",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 17,
+     "el": "button.seletor",
+     "rotulo": "NEX: 5%",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 18,
+     "el": "button#trilho-agente",
+     "rotulo": "Abrir a página Agente (nome, c",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 19,
+     "el": "button#dossie-tema",
+     "rotulo": "Tema da ficha: Neutro. Abrir a",
+     "visivelNaTela": true,
+     "contorno": "2px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 20,
+     "el": "button#botao-compartilhar",
+     "rotulo": "Compartilhar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 21,
+     "el": "button#botao-exportar-ficha",
+     "rotulo": "Exportar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 22,
+     "el": "button#botao-exportar-md",
+     "rotulo": "Baixar .md",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 23,
+     "el": "button#botao-imprimir",
+     "rotulo": "Imprimir / PDF",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 24,
+     "el": "button#botao-fontes",
+     "rotulo": "Fontes",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 25,
+     "el": "summary",
+     "rotulo": "Progressão da classe",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    }
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "consoleTotal": 1,
+   "requisicoesFalhas": [
+    {
+     "url": "/api/eu",
+     "status": 404
+    }
+   ],
+   "requisicoesFalhasTotal": 1
+  },
+  {
+   "tela": "ficha-combatente-agente",
+   "tipo": "principal",
+   "viewport": "360x740",
+   "tema": "escuro",
+   "arquivo": "ficha-combatente-agente__360x740__escuro.png",
+   "aberto": true,
+   "nota": null,
+   "janela": {
+    "innerWidth": 500,
+    "innerHeight": 1028,
+    "dpr": 1,
+    "docScrollWidth": 500,
+    "docScrollHeight": 3367
+   },
+   "escopo": "body",
+   "vista": "ficha",
+   "overflow": {
+    "estoura": true,
+    "scrollWidth": 500,
+    "innerWidth": 500,
+    "larguraPedida": 360,
+    "excesso": 140,
+    "culpados": [
+     {
+      "el": "div.dossie__acoes",
+      "esquerda": 16,
+      "direita": 500,
+      "largura": 484
+     },
+     {
+      "el": "button#botao-imprimir",
+      "esquerda": 365,
+      "direita": 500,
+      "largura": 135
+     },
+     {
+      "el": "svg",
+      "esquerda": 375,
+      "direita": 391,
+      "largura": 16
+     },
+     {
+      "el": "button#dock-indice",
+      "esquerda": 74,
+      "direita": 426,
+      "largura": 352
+     },
+     {
+      "el": "button.dock__seta[data-pagina-delta=\"1\"]",
+      "esquerda": 436,
+      "direita": 488,
+      "largura": 52
+     },
+     {
+      "el": "svg",
+      "esquerda": 453,
+      "direita": 471,
+      "largura": 18
+     }
+    ]
+   },
+   "alvos": {
+    "total": 67,
+    "menor44": 7,
+    "menor24": 7,
+    "exemplos44": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AniquiladorComand"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —LutaPontaria"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —FortitudeReflexos"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.versat\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— Nenhuma —AniquiladorComand"
+     }
+    ],
+    "exemplos24": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AniquiladorComand"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —LutaPontaria"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —FortitudeReflexos"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.versat\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— Nenhuma —AniquiladorComand"
+     }
+    ]
+   },
+   "textosPequenos": {
+    "elementos": 21,
+    "distribuicao": {
+     "11": 21
+    },
+    "exemplos": [
+     {
+      "el": "span#nav-contagem",
+      "px": 11,
+      "texto": "4"
+     },
+     {
+      "el": "button#botao-regras-opcionais",
+      "px": 11,
+      "texto": "regras opcionais"
+     },
+     {
+      "el": "span.dossie__carimbo",
+      "px": 11,
+      "texto": "Confidencial"
+     },
+     {
+      "el": "span.dossie__registro",
+      "px": 11,
+      "texto": "Registro"
+     },
+     {
+      "el": "span#dossie-codigo",
+      "px": 11,
+      "texto": "FXCO-MBAT"
+     },
+     {
+      "el": "span#painel-origem-titulo",
+      "px": 11,
+      "texto": "Origem"
+     },
+     {
+      "el": "span#painel-classe-titulo",
+      "px": 11,
+      "texto": "Classe"
+     },
+     {
+      "el": "span#painel-trilha-titulo",
+      "px": 11,
+      "texto": "Trilha"
+     }
+    ]
+   },
+   "titulos": [
+    {
+     "nivel": 1,
+     "texto": "Dossiê, fichas de Ordem Paranormal RPG",
+     "fontePx": 29,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Central de Operações",
+     "fontePx": 44,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Continuar de onde parou",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Marcos Valente",
+     "fontePx": 32,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Atualizadas recentemente",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Situação do arquivo",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Arquivo de agentes",
+     "fontePx": 40,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Fichas salvas neste navegador",
+     "fontePx": 17,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ficha de Marcos Valente",
+     "fontePx": 21.7,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Identificação",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Atributos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Vitais",
+     "fontePx": 12,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e testes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Perícias",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ataques",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Condições e estados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condições ativas",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Efeitos ativos",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condição personalizada",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e derivados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Reações",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "RD · redução de dano",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Habilidades e poderes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Efeitos automáticos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rituais",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Inventário",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Itens",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Biografia",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Aliados",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Rivais",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Diário",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Origem, classe e trilha",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Alterações de NEX",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Energia: efeito da cena",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Ganhando NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Progressão de NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Recursos",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rolagens",
+     "fontePx": 21,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Poderes para o próximo teste",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Histórico",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    }
+   ],
+   "fixos": {
+    "elementos": [
+     {
+      "el": "div#atmosfera",
+      "pos": "fixed",
+      "top": 0,
+      "bottom": 1028,
+      "altura": 1028,
+      "largura": 500,
+      "pctAltura": 100
+     },
+     {
+      "el": "aside#trilho-vitais",
+      "pos": "sticky",
+      "top": 57,
+      "bottom": 171,
+      "altura": 114,
+      "largura": 360,
+      "pctAltura": 11.1
+     },
+     {
+      "el": "section#resultado-rapido",
+      "pos": "sticky",
+      "top": 171,
+      "bottom": 223,
+      "altura": 52,
+      "largura": 360,
+      "pctAltura": 5.1
+     },
+     {
+      "el": "nav#dock-paginas",
+      "pos": "fixed",
+      "top": 963,
+      "bottom": 1028,
+      "altura": 65,
+      "largura": 500,
+      "pctAltura": 6.3
+     }
+    ],
+    "topoPx": 0,
+    "topoPct": 0,
+    "rodapePx": 65,
+    "rodapePct": 6.3
+   },
+   "lcpMs": 172,
+   "lcpElemento": "em",
+   "cls": 0,
+   "foco": [
+    {
+     "n": 1,
+     "el": "a.pular",
+     "rotulo": "Ir para o conteúdo",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 2,
+     "el": "a.marca",
+     "rotulo": "Dossiê, central de operações",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 3,
+     "el": "a.nav-global__item",
+     "rotulo": "Central",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 4,
+     "el": "a.nav-global__item",
+     "rotulo": "Arquivo 4",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 5,
+     "el": "a#nav-ficha",
+     "rotulo": "Ficha Marcos Valente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 6,
+     "el": "button#botao-aparencia",
+     "rotulo": "Aparência",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 7,
+     "el": "button#botao-sobre",
+     "rotulo": "Sobre",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 8,
+     "el": "a.pular",
+     "rotulo": "Ir para os vitais",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 9,
+     "el": "a.pular",
+     "rotulo": "Ir para as perícias",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 10,
+     "el": "a.pular",
+     "rotulo": "Ir para as páginas",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 11,
+     "el": "a.pular",
+     "rotulo": "Ir para a página aberta",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 12,
+     "el": "button#botao-regras-opcionais",
+     "rotulo": "regras opcionais",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 13,
+     "el": "input#campo-nome",
+     "rotulo": "Nome do agente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 14,
+     "el": "input#campo-jogador",
+     "rotulo": "Quem joga",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 15,
+     "el": "button.seletor",
+     "rotulo": "Origem: Caçador de Recompensas",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 16,
+     "el": "button.seletor",
+     "rotulo": "Classe: Combatente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 17,
+     "el": "button.seletor",
+     "rotulo": "Trilha: Tropa de Choque",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 18,
+     "el": "button.seletor",
+     "rotulo": "NEX: 40%",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 19,
+     "el": "button#trilho-agente",
+     "rotulo": "Abrir a página Agente (nome, c",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 20,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar PV: 31 de 72 (baixo)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 21,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar PE: 9 de 24 (baixo)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 22,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar SAN: 22 de 33",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 23,
+     "el": "summary.verificacoes__resumo",
+     "rotulo": "Verificações (2)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 24,
+     "el": "button#dossie-tema",
+     "rotulo": "Tema da ficha: Neutro. Abrir a",
+     "visivelNaTela": true,
+     "contorno": "2px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 25,
+     "el": "button#botao-compartilhar",
+     "rotulo": "Compartilhar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    }
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "consoleTotal": 1,
+   "requisicoesFalhas": [
+    {
+     "url": "/api/eu",
+     "status": 404
+    }
+   ],
+   "requisicoesFalhasTotal": 1
+  },
+  {
+   "tela": "ficha-nova-agente",
+   "tipo": "principal",
+   "viewport": "360x740",
+   "tema": "escuro",
+   "arquivo": "ficha-nova-agente__360x740__escuro.png",
+   "aberto": true,
+   "nota": null,
+   "janela": {
+    "innerWidth": 500,
+    "innerHeight": 1028,
+    "dpr": 1,
+    "docScrollWidth": 500,
+    "docScrollHeight": 2409
+   },
+   "escopo": "body",
+   "vista": "ficha",
+   "overflow": {
+    "estoura": true,
+    "scrollWidth": 500,
+    "innerWidth": 500,
+    "larguraPedida": 360,
+    "excesso": 140,
+    "culpados": [
+     {
+      "el": "div.dossie__acoes",
+      "esquerda": 16,
+      "direita": 500,
+      "largura": 484
+     },
+     {
+      "el": "button#botao-imprimir",
+      "esquerda": 365,
+      "direita": 500,
+      "largura": 135
+     },
+     {
+      "el": "svg",
+      "esquerda": 375,
+      "direita": 391,
+      "largura": 16
+     },
+     {
+      "el": "button#dock-indice",
+      "esquerda": 74,
+      "direita": 426,
+      "largura": 352
+     },
+     {
+      "el": "button.dock__seta[data-pagina-delta=\"1\"]",
+      "esquerda": 436,
+      "direita": 488,
+      "largura": 52
+     },
+     {
+      "el": "svg",
+      "esquerda": 453,
+      "direita": 471,
+      "largura": 18
+     }
+    ]
+   },
+   "alvos": {
+    "total": 56,
+    "menor44": 4,
+    "menor24": 4,
+    "exemplos44": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha a classe —Outra (t"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     }
+    ],
+    "exemplos24": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha a classe —Outra (t"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     }
+    ]
+   },
+   "textosPequenos": {
+    "elementos": 13,
+    "distribuicao": {
+     "11": 13
+    },
+    "exemplos": [
+     {
+      "el": "span#nav-contagem",
+      "px": 11,
+      "texto": "4"
+     },
+     {
+      "el": "button#botao-regras-opcionais",
+      "px": 11,
+      "texto": "regras opcionais"
+     },
+     {
+      "el": "span.dossie__carimbo",
+      "px": 11,
+      "texto": "Confidencial"
+     },
+     {
+      "el": "span.dossie__registro",
+      "px": 11,
+      "texto": "Registro"
+     },
+     {
+      "el": "span#dossie-codigo",
+      "px": 11,
+      "texto": "FXNO-VA"
+     },
+     {
+      "el": "span#painel-origem-titulo",
+      "px": 11,
+      "texto": "Origem"
+     },
+     {
+      "el": "span#painel-classe-titulo",
+      "px": 11,
+      "texto": "Classe"
+     },
+     {
+      "el": "span#painel-trilha-titulo",
+      "px": 11,
+      "texto": "Trilha"
+     }
+    ]
+   },
+   "titulos": [
+    {
+     "nivel": 1,
+     "texto": "Dossiê, fichas de Ordem Paranormal RPG",
+     "fontePx": 29,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Central de Operações",
+     "fontePx": 44,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Continuar de onde parou",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Sem nome",
+     "fontePx": 32,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Atualizadas recentemente",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Situação do arquivo",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Arquivo de agentes",
+     "fontePx": 40,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Fichas salvas neste navegador",
+     "fontePx": 17,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ficha de agente sem nome",
+     "fontePx": 21.7,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Identificação",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Atributos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Vitais",
+     "fontePx": 12,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e testes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Perícias",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ataques",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Condições e estados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condições ativas",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Efeitos ativos",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condição personalizada",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e derivados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Reações",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "RD · redução de dano",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Habilidades e poderes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Efeitos automáticos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rituais",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Inventário",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Itens",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Biografia",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Aliados",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Rivais",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Diário",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Origem, classe e trilha",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Alterações de NEX",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Energia: efeito da cena",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Ganhando NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Progressão de NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Recursos",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rolagens",
+     "fontePx": 21,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Poderes para o próximo teste",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Histórico",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    }
+   ],
+   "fixos": {
+    "elementos": [
+     {
+      "el": "div#atmosfera",
+      "pos": "fixed",
+      "top": 0,
+      "bottom": 1028,
+      "altura": 1028,
+      "largura": 500,
+      "pctAltura": 100
+     },
+     {
+      "el": "aside#trilho-vitais",
+      "pos": "sticky",
+      "top": 57,
+      "bottom": 171,
+      "altura": 114,
+      "largura": 360,
+      "pctAltura": 11.1
+     },
+     {
+      "el": "section#resultado-rapido",
+      "pos": "sticky",
+      "top": 171,
+      "bottom": 223,
+      "altura": 52,
+      "largura": 360,
+      "pctAltura": 5.1
+     },
+     {
+      "el": "nav#dock-paginas",
+      "pos": "fixed",
+      "top": 963,
+      "bottom": 1028,
+      "altura": 65,
+      "largura": 500,
+      "pctAltura": 6.3
+     }
+    ],
+    "topoPx": 0,
+    "topoPct": 0,
+    "rodapePx": 65,
+    "rodapePct": 6.3
+   },
+   "lcpMs": 200,
+   "lcpElemento": "em",
+   "cls": 0,
+   "foco": [
+    {
+     "n": 1,
+     "el": "a.pular",
+     "rotulo": "Ir para o conteúdo",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 2,
+     "el": "a.marca",
+     "rotulo": "Dossiê, central de operações",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 3,
+     "el": "a.nav-global__item",
+     "rotulo": "Central",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 4,
+     "el": "a.nav-global__item",
+     "rotulo": "Arquivo 4",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 5,
+     "el": "a#nav-ficha",
+     "rotulo": "Ficha Sem nome",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 6,
+     "el": "button#botao-aparencia",
+     "rotulo": "Aparência",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 7,
+     "el": "button#botao-sobre",
+     "rotulo": "Sobre",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 8,
+     "el": "a.pular",
+     "rotulo": "Ir para os vitais",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 9,
+     "el": "a.pular",
+     "rotulo": "Ir para as perícias",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 10,
+     "el": "a.pular",
+     "rotulo": "Ir para as páginas",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 11,
+     "el": "a.pular",
+     "rotulo": "Ir para a página aberta",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 12,
+     "el": "button#botao-regras-opcionais",
+     "rotulo": "regras opcionais",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 13,
+     "el": "input#campo-nome",
+     "rotulo": "Nome do agente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 14,
+     "el": "input#campo-jogador",
+     "rotulo": "Quem joga",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 15,
+     "el": "button.seletor",
+     "rotulo": "Origem: — Escolha —",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 16,
+     "el": "button.seletor",
+     "rotulo": "Classe: — Escolha —",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 17,
+     "el": "button.seletor",
+     "rotulo": "NEX: 5%",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 18,
+     "el": "button#trilho-agente",
+     "rotulo": "Abrir a página Agente (nome, c",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 19,
+     "el": "button#dossie-tema",
+     "rotulo": "Tema da ficha: Neutro. Abrir a",
+     "visivelNaTela": true,
+     "contorno": "2px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 20,
+     "el": "button#botao-compartilhar",
+     "rotulo": "Compartilhar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 21,
+     "el": "button#botao-exportar-ficha",
+     "rotulo": "Exportar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 22,
+     "el": "button#botao-exportar-md",
+     "rotulo": "Baixar .md",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 23,
+     "el": "button#botao-imprimir",
+     "rotulo": "Imprimir / PDF",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 24,
+     "el": "button#botao-fontes",
+     "rotulo": "Fontes",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 25,
+     "el": "summary",
+     "rotulo": "Progressão da classe",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    }
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "consoleTotal": 1,
+   "requisicoesFalhas": [
+    {
+     "url": "/api/eu",
+     "status": 404
+    }
+   ],
+   "requisicoesFalhasTotal": 1
+  },
+  {
+   "tela": "ficha-combatente-agente",
+   "tipo": "principal",
+   "viewport": "390x844",
+   "tema": "escuro",
+   "arquivo": "ficha-combatente-agente__390x844__escuro.png",
+   "aberto": true,
+   "nota": null,
+   "janela": {
+    "innerWidth": 501,
+    "innerHeight": 1083,
+    "dpr": 1,
+    "docScrollWidth": 501,
+    "docScrollHeight": 3304
+   },
+   "escopo": "body",
+   "vista": "ficha",
+   "overflow": {
+    "estoura": true,
+    "scrollWidth": 501,
+    "innerWidth": 501,
+    "larguraPedida": 390,
+    "excesso": 111,
+    "culpados": [
+     {
+      "el": "div.dossie__acoes",
+      "esquerda": 16,
+      "direita": 500,
+      "largura": 484
+     },
+     {
+      "el": "button#botao-imprimir",
+      "esquerda": 365,
+      "direita": 500,
+      "largura": 135
+     },
+     {
+      "el": "svg",
+      "esquerda": 375,
+      "direita": 391,
+      "largura": 16
+     },
+     {
+      "el": "button#dock-indice",
+      "esquerda": 74,
+      "direita": 427,
+      "largura": 353
+     },
+     {
+      "el": "button.dock__seta[data-pagina-delta=\"1\"]",
+      "esquerda": 437,
+      "direita": 489,
+      "largura": 52
+     },
+     {
+      "el": "svg",
+      "esquerda": 454,
+      "direita": 472,
+      "largura": 18
+     }
+    ]
+   },
+   "alvos": {
+    "total": 67,
+    "menor44": 7,
+    "menor24": 7,
+    "exemplos44": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AniquiladorComand"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —LutaPontaria"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —FortitudeReflexos"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.versat\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— Nenhuma —AniquiladorComand"
+     }
+    ],
+    "exemplos24": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AniquiladorComand"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —LutaPontaria"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —FortitudeReflexos"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.versat\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— Nenhuma —AniquiladorComand"
+     }
+    ]
+   },
+   "textosPequenos": {
+    "elementos": 21,
+    "distribuicao": {
+     "11": 21
+    },
+    "exemplos": [
+     {
+      "el": "span#nav-contagem",
+      "px": 11,
+      "texto": "4"
+     },
+     {
+      "el": "button#botao-regras-opcionais",
+      "px": 11,
+      "texto": "regras opcionais"
+     },
+     {
+      "el": "span.dossie__carimbo",
+      "px": 11,
+      "texto": "Confidencial"
+     },
+     {
+      "el": "span.dossie__registro",
+      "px": 11,
+      "texto": "Registro"
+     },
+     {
+      "el": "span#dossie-codigo",
+      "px": 11,
+      "texto": "FXCO-MBAT"
+     },
+     {
+      "el": "span#painel-origem-titulo",
+      "px": 11,
+      "texto": "Origem"
+     },
+     {
+      "el": "span#painel-classe-titulo",
+      "px": 11,
+      "texto": "Classe"
+     },
+     {
+      "el": "span#painel-trilha-titulo",
+      "px": 11,
+      "texto": "Trilha"
+     }
+    ]
+   },
+   "titulos": [
+    {
+     "nivel": 1,
+     "texto": "Dossiê, fichas de Ordem Paranormal RPG",
+     "fontePx": 29,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Central de Operações",
+     "fontePx": 50,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Continuar de onde parou",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Marcos Valente",
+     "fontePx": 32,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Atualizadas recentemente",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Situação do arquivo",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Arquivo de agentes",
+     "fontePx": 40,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Fichas salvas neste navegador",
+     "fontePx": 17,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ficha de Marcos Valente",
+     "fontePx": 21.7,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Identificação",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Atributos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Vitais",
+     "fontePx": 12,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e testes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Perícias",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ataques",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Condições e estados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condições ativas",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Efeitos ativos",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condição personalizada",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e derivados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Reações",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "RD · redução de dano",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Habilidades e poderes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Efeitos automáticos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rituais",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Inventário",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Itens",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Biografia",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Aliados",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Rivais",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Diário",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Origem, classe e trilha",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Alterações de NEX",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Energia: efeito da cena",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Ganhando NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Progressão de NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Recursos",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rolagens",
+     "fontePx": 21,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Poderes para o próximo teste",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Histórico",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    }
+   ],
+   "fixos": {
+    "elementos": [
+     {
+      "el": "div#atmosfera",
+      "pos": "fixed",
+      "top": 0,
+      "bottom": 1083,
+      "altura": 1083,
+      "largura": 501,
+      "pctAltura": 100
+     },
+     {
+      "el": "aside#trilho-vitais",
+      "pos": "sticky",
+      "top": 57,
+      "bottom": 171,
+      "altura": 114,
+      "largura": 390,
+      "pctAltura": 10.5
+     },
+     {
+      "el": "section#resultado-rapido",
+      "pos": "sticky",
+      "top": 171,
+      "bottom": 223,
+      "altura": 52,
+      "largura": 390,
+      "pctAltura": 4.8
+     },
+     {
+      "el": "nav#dock-paginas",
+      "pos": "fixed",
+      "top": 1018,
+      "bottom": 1083,
+      "altura": 65,
+      "largura": 501,
+      "pctAltura": 6
+     }
+    ],
+    "topoPx": 0,
+    "topoPct": 0,
+    "rodapePx": 65,
+    "rodapePct": 6
+   },
+   "lcpMs": 256,
+   "lcpElemento": "em",
+   "cls": 0,
+   "foco": [
+    {
+     "n": 1,
+     "el": "a.pular",
+     "rotulo": "Ir para o conteúdo",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 2,
+     "el": "a.marca",
+     "rotulo": "Dossiê, central de operações",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 3,
+     "el": "a.nav-global__item",
+     "rotulo": "Central",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 4,
+     "el": "a.nav-global__item",
+     "rotulo": "Arquivo 4",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 5,
+     "el": "a#nav-ficha",
+     "rotulo": "Ficha Marcos Valente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 6,
+     "el": "button#botao-aparencia",
+     "rotulo": "Aparência",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 7,
+     "el": "button#botao-sobre",
+     "rotulo": "Sobre",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 8,
+     "el": "a.pular",
+     "rotulo": "Ir para os vitais",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 9,
+     "el": "a.pular",
+     "rotulo": "Ir para as perícias",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 10,
+     "el": "a.pular",
+     "rotulo": "Ir para as páginas",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 11,
+     "el": "a.pular",
+     "rotulo": "Ir para a página aberta",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 12,
+     "el": "button#botao-regras-opcionais",
+     "rotulo": "regras opcionais",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 13,
+     "el": "input#campo-nome",
+     "rotulo": "Nome do agente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 14,
+     "el": "input#campo-jogador",
+     "rotulo": "Quem joga",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 15,
+     "el": "button.seletor",
+     "rotulo": "Origem: Caçador de Recompensas",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 16,
+     "el": "button.seletor",
+     "rotulo": "Classe: Combatente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 17,
+     "el": "button.seletor",
+     "rotulo": "Trilha: Tropa de Choque",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 18,
+     "el": "button.seletor",
+     "rotulo": "NEX: 40%",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 19,
+     "el": "button#trilho-agente",
+     "rotulo": "Abrir a página Agente (nome, c",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 20,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar PV: 31 de 72 (baixo)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 21,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar PE: 9 de 24 (baixo)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 22,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar SAN: 22 de 33",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 23,
+     "el": "summary.verificacoes__resumo",
+     "rotulo": "Verificações (2)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 24,
+     "el": "button#dossie-tema",
+     "rotulo": "Tema da ficha: Neutro. Abrir a",
+     "visivelNaTela": true,
+     "contorno": "2px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 25,
+     "el": "button#botao-compartilhar",
+     "rotulo": "Compartilhar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    }
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "consoleTotal": 1,
+   "requisicoesFalhas": [
+    {
+     "url": "/api/eu",
+     "status": 404
+    }
+   ],
+   "requisicoesFalhasTotal": 1
+  },
+  {
+   "tela": "ficha-nova-agente",
+   "tipo": "principal",
+   "viewport": "390x844",
+   "tema": "escuro",
+   "arquivo": "ficha-nova-agente__390x844__escuro.png",
+   "aberto": true,
+   "nota": null,
+   "janela": {
+    "innerWidth": 501,
+    "innerHeight": 1083,
+    "dpr": 1,
+    "docScrollWidth": 501,
+    "docScrollHeight": 2409
+   },
+   "escopo": "body",
+   "vista": "ficha",
+   "overflow": {
+    "estoura": true,
+    "scrollWidth": 501,
+    "innerWidth": 501,
+    "larguraPedida": 390,
+    "excesso": 111,
+    "culpados": [
+     {
+      "el": "div.dossie__acoes",
+      "esquerda": 16,
+      "direita": 500,
+      "largura": 484
+     },
+     {
+      "el": "button#botao-imprimir",
+      "esquerda": 365,
+      "direita": 500,
+      "largura": 135
+     },
+     {
+      "el": "svg",
+      "esquerda": 375,
+      "direita": 391,
+      "largura": 16
+     },
+     {
+      "el": "button#dock-indice",
+      "esquerda": 74,
+      "direita": 427,
+      "largura": 353
+     },
+     {
+      "el": "button.dock__seta[data-pagina-delta=\"1\"]",
+      "esquerda": 437,
+      "direita": 489,
+      "largura": 52
+     },
+     {
+      "el": "svg",
+      "esquerda": 454,
+      "direita": 472,
+      "largura": 18
+     }
+    ]
+   },
+   "alvos": {
+    "total": 56,
+    "menor44": 4,
+    "menor24": 4,
+    "exemplos44": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha a classe —Outra (t"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     }
+    ],
+    "exemplos24": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha a classe —Outra (t"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     }
+    ]
+   },
+   "textosPequenos": {
+    "elementos": 13,
+    "distribuicao": {
+     "11": 13
+    },
+    "exemplos": [
+     {
+      "el": "span#nav-contagem",
+      "px": 11,
+      "texto": "4"
+     },
+     {
+      "el": "button#botao-regras-opcionais",
+      "px": 11,
+      "texto": "regras opcionais"
+     },
+     {
+      "el": "span.dossie__carimbo",
+      "px": 11,
+      "texto": "Confidencial"
+     },
+     {
+      "el": "span.dossie__registro",
+      "px": 11,
+      "texto": "Registro"
+     },
+     {
+      "el": "span#dossie-codigo",
+      "px": 11,
+      "texto": "FXNO-VA"
+     },
+     {
+      "el": "span#painel-origem-titulo",
+      "px": 11,
+      "texto": "Origem"
+     },
+     {
+      "el": "span#painel-classe-titulo",
+      "px": 11,
+      "texto": "Classe"
+     },
+     {
+      "el": "span#painel-trilha-titulo",
+      "px": 11,
+      "texto": "Trilha"
+     }
+    ]
+   },
+   "titulos": [
+    {
+     "nivel": 1,
+     "texto": "Dossiê, fichas de Ordem Paranormal RPG",
+     "fontePx": 29,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Central de Operações",
+     "fontePx": 50,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Continuar de onde parou",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Sem nome",
+     "fontePx": 32,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Atualizadas recentemente",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Situação do arquivo",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Arquivo de agentes",
+     "fontePx": 40,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Fichas salvas neste navegador",
+     "fontePx": 17,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ficha de agente sem nome",
+     "fontePx": 21.7,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Identificação",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Atributos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Vitais",
+     "fontePx": 12,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e testes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Perícias",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ataques",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Condições e estados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condições ativas",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Efeitos ativos",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condição personalizada",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e derivados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Reações",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "RD · redução de dano",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Habilidades e poderes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Efeitos automáticos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rituais",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Inventário",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Itens",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Biografia",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Aliados",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Rivais",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Diário",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Origem, classe e trilha",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Alterações de NEX",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Energia: efeito da cena",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Ganhando NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Progressão de NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Recursos",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rolagens",
+     "fontePx": 21,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Poderes para o próximo teste",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Histórico",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    }
+   ],
+   "fixos": {
+    "elementos": [
+     {
+      "el": "div#atmosfera",
+      "pos": "fixed",
+      "top": 0,
+      "bottom": 1083,
+      "altura": 1083,
+      "largura": 501,
+      "pctAltura": 100
+     },
+     {
+      "el": "aside#trilho-vitais",
+      "pos": "sticky",
+      "top": 57,
+      "bottom": 171,
+      "altura": 114,
+      "largura": 390,
+      "pctAltura": 10.5
+     },
+     {
+      "el": "section#resultado-rapido",
+      "pos": "sticky",
+      "top": 171,
+      "bottom": 223,
+      "altura": 52,
+      "largura": 390,
+      "pctAltura": 4.8
+     },
+     {
+      "el": "nav#dock-paginas",
+      "pos": "fixed",
+      "top": 1018,
+      "bottom": 1083,
+      "altura": 65,
+      "largura": 501,
+      "pctAltura": 6
+     }
+    ],
+    "topoPx": 0,
+    "topoPct": 0,
+    "rodapePx": 65,
+    "rodapePct": 6
+   },
+   "lcpMs": 176,
+   "lcpElemento": "em",
+   "cls": 0,
+   "foco": [
+    {
+     "n": 1,
+     "el": "a.pular",
+     "rotulo": "Ir para o conteúdo",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 2,
+     "el": "a.marca",
+     "rotulo": "Dossiê, central de operações",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 3,
+     "el": "a.nav-global__item",
+     "rotulo": "Central",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 4,
+     "el": "a.nav-global__item",
+     "rotulo": "Arquivo 4",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 5,
+     "el": "a#nav-ficha",
+     "rotulo": "Ficha Sem nome",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 6,
+     "el": "button#botao-aparencia",
+     "rotulo": "Aparência",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 7,
+     "el": "button#botao-sobre",
+     "rotulo": "Sobre",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 8,
+     "el": "a.pular",
+     "rotulo": "Ir para os vitais",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 9,
+     "el": "a.pular",
+     "rotulo": "Ir para as perícias",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 10,
+     "el": "a.pular",
+     "rotulo": "Ir para as páginas",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 11,
+     "el": "a.pular",
+     "rotulo": "Ir para a página aberta",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 12,
+     "el": "button#botao-regras-opcionais",
+     "rotulo": "regras opcionais",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 13,
+     "el": "input#campo-nome",
+     "rotulo": "Nome do agente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 14,
+     "el": "input#campo-jogador",
+     "rotulo": "Quem joga",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 15,
+     "el": "button.seletor",
+     "rotulo": "Origem: — Escolha —",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 16,
+     "el": "button.seletor",
+     "rotulo": "Classe: — Escolha —",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 17,
+     "el": "button.seletor",
+     "rotulo": "NEX: 5%",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 18,
+     "el": "button#trilho-agente",
+     "rotulo": "Abrir a página Agente (nome, c",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 19,
+     "el": "button#dossie-tema",
+     "rotulo": "Tema da ficha: Neutro. Abrir a",
+     "visivelNaTela": true,
+     "contorno": "2px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 20,
+     "el": "button#botao-compartilhar",
+     "rotulo": "Compartilhar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 21,
+     "el": "button#botao-exportar-ficha",
+     "rotulo": "Exportar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 22,
+     "el": "button#botao-exportar-md",
+     "rotulo": "Baixar .md",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 23,
+     "el": "button#botao-imprimir",
+     "rotulo": "Imprimir / PDF",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 24,
+     "el": "button#botao-fontes",
+     "rotulo": "Fontes",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 25,
+     "el": "summary",
+     "rotulo": "Progressão da classe",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    }
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "consoleTotal": 1,
+   "requisicoesFalhas": [
+    {
+     "url": "/api/eu",
+     "status": 404
+    }
+   ],
+   "requisicoesFalhasTotal": 1
+  },
+  {
+   "tela": "ficha-combatente-agente",
+   "tipo": "principal",
+   "viewport": "430x932",
+   "tema": "escuro",
+   "arquivo": "ficha-combatente-agente__430x932__escuro.png",
+   "aberto": true,
+   "nota": null,
+   "janela": {
+    "innerWidth": 500,
+    "innerHeight": 1084,
+    "dpr": 1,
+    "docScrollWidth": 500,
+    "docScrollHeight": 3284
+   },
+   "escopo": "body",
+   "vista": "ficha",
+   "overflow": {
+    "estoura": true,
+    "scrollWidth": 500,
+    "innerWidth": 500,
+    "larguraPedida": 430,
+    "excesso": 70,
+    "culpados": [
+     {
+      "el": "div.dossie__acoes",
+      "esquerda": 16,
+      "direita": 500,
+      "largura": 484
+     },
+     {
+      "el": "button#botao-imprimir",
+      "esquerda": 365,
+      "direita": 500,
+      "largura": 135
+     },
+     {
+      "el": "button.dock__seta[data-pagina-delta=\"1\"]",
+      "esquerda": 436,
+      "direita": 488,
+      "largura": 52
+     },
+     {
+      "el": "svg",
+      "esquerda": 453,
+      "direita": 471,
+      "largura": 18
+     }
+    ]
+   },
+   "alvos": {
+    "total": 67,
+    "menor44": 7,
+    "menor24": 7,
+    "exemplos44": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AniquiladorComand"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —LutaPontaria"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —FortitudeReflexos"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.versat\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— Nenhuma —AniquiladorComand"
+     }
+    ],
+    "exemplos24": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AniquiladorComand"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —LutaPontaria"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.escolh\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— escolha —FortitudeReflexos"
+     },
+     {
+      "el": "select.controle.seletor-nativo[data-campo=\"identificacao.versat\"]",
+      "w": 1,
+      "h": 44,
+      "rot": "— Nenhuma —AniquiladorComand"
+     }
+    ]
+   },
+   "textosPequenos": {
+    "elementos": 21,
+    "distribuicao": {
+     "11": 21
+    },
+    "exemplos": [
+     {
+      "el": "span#nav-contagem",
+      "px": 11,
+      "texto": "4"
+     },
+     {
+      "el": "button#botao-regras-opcionais",
+      "px": 11,
+      "texto": "regras opcionais"
+     },
+     {
+      "el": "span.dossie__carimbo",
+      "px": 11,
+      "texto": "Confidencial"
+     },
+     {
+      "el": "span.dossie__registro",
+      "px": 11,
+      "texto": "Registro"
+     },
+     {
+      "el": "span#dossie-codigo",
+      "px": 11,
+      "texto": "FXCO-MBAT"
+     },
+     {
+      "el": "span#painel-origem-titulo",
+      "px": 11,
+      "texto": "Origem"
+     },
+     {
+      "el": "span#painel-classe-titulo",
+      "px": 11,
+      "texto": "Classe"
+     },
+     {
+      "el": "span#painel-trilha-titulo",
+      "px": 11,
+      "texto": "Trilha"
+     }
+    ]
+   },
+   "titulos": [
+    {
+     "nivel": 1,
+     "texto": "Dossiê, fichas de Ordem Paranormal RPG",
+     "fontePx": 29,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Central de Operações",
+     "fontePx": 50,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Continuar de onde parou",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Marcos Valente",
+     "fontePx": 32,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Atualizadas recentemente",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Situação do arquivo",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Arquivo de agentes",
+     "fontePx": 40,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Fichas salvas neste navegador",
+     "fontePx": 17,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ficha de Marcos Valente",
+     "fontePx": 21.7,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Identificação",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Atributos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Vitais",
+     "fontePx": 12,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e testes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Perícias",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ataques",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Condições e estados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condições ativas",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Efeitos ativos",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condição personalizada",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e derivados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Reações",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "RD · redução de dano",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Habilidades e poderes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Efeitos automáticos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rituais",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Inventário",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Itens",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Biografia",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Aliados",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Rivais",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Diário",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Origem, classe e trilha",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Alterações de NEX",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Energia: efeito da cena",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Ganhando NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Progressão de NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Recursos",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rolagens",
+     "fontePx": 21,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Poderes para o próximo teste",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Histórico",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    }
+   ],
+   "fixos": {
+    "elementos": [
+     {
+      "el": "div#atmosfera",
+      "pos": "fixed",
+      "top": 0,
+      "bottom": 1084,
+      "altura": 1084,
+      "largura": 500,
+      "pctAltura": 100
+     },
+     {
+      "el": "aside#trilho-vitais",
+      "pos": "sticky",
+      "top": 57,
+      "bottom": 171,
+      "altura": 114,
+      "largura": 430,
+      "pctAltura": 10.5
+     },
+     {
+      "el": "section#resultado-rapido",
+      "pos": "sticky",
+      "top": 171,
+      "bottom": 223,
+      "altura": 52,
+      "largura": 430,
+      "pctAltura": 4.8
+     },
+     {
+      "el": "nav#dock-paginas",
+      "pos": "fixed",
+      "top": 1019,
+      "bottom": 1084,
+      "altura": 65,
+      "largura": 500,
+      "pctAltura": 6
+     }
+    ],
+    "topoPx": 0,
+    "topoPct": 0,
+    "rodapePx": 65,
+    "rodapePct": 6
+   },
+   "lcpMs": 216,
+   "lcpElemento": "em",
+   "cls": 0,
+   "foco": [
+    {
+     "n": 1,
+     "el": "a.pular",
+     "rotulo": "Ir para o conteúdo",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 2,
+     "el": "a.marca",
+     "rotulo": "Dossiê, central de operações",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 3,
+     "el": "a.nav-global__item",
+     "rotulo": "Central",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 4,
+     "el": "a.nav-global__item",
+     "rotulo": "Arquivo 4",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 5,
+     "el": "a#nav-ficha",
+     "rotulo": "Ficha Marcos Valente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 6,
+     "el": "button#botao-aparencia",
+     "rotulo": "Aparência",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 7,
+     "el": "button#botao-sobre",
+     "rotulo": "Sobre",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 8,
+     "el": "a.pular",
+     "rotulo": "Ir para os vitais",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 9,
+     "el": "a.pular",
+     "rotulo": "Ir para as perícias",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 10,
+     "el": "a.pular",
+     "rotulo": "Ir para as páginas",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 11,
+     "el": "a.pular",
+     "rotulo": "Ir para a página aberta",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 12,
+     "el": "button#botao-regras-opcionais",
+     "rotulo": "regras opcionais",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 13,
+     "el": "input#campo-nome",
+     "rotulo": "Nome do agente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 14,
+     "el": "input#campo-jogador",
+     "rotulo": "Quem joga",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 15,
+     "el": "button.seletor",
+     "rotulo": "Origem: Caçador de Recompensas",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 16,
+     "el": "button.seletor",
+     "rotulo": "Classe: Combatente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 17,
+     "el": "button.seletor",
+     "rotulo": "Trilha: Tropa de Choque",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 18,
+     "el": "button.seletor",
+     "rotulo": "NEX: 40%",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 19,
+     "el": "button#trilho-agente",
+     "rotulo": "Abrir a página Agente (nome, c",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 20,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar PV: 31 de 72 (baixo)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 21,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar PE: 9 de 24 (baixo)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 22,
+     "el": "button.vital__topo",
+     "rotulo": "Ajustar SAN: 22 de 33",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 23,
+     "el": "summary.verificacoes__resumo",
+     "rotulo": "Verificações (2)",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 24,
+     "el": "button#dossie-tema",
+     "rotulo": "Tema da ficha: Neutro. Abrir a",
+     "visivelNaTela": true,
+     "contorno": "2px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 25,
+     "el": "button#botao-compartilhar",
+     "rotulo": "Compartilhar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    }
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "consoleTotal": 1,
+   "requisicoesFalhas": [
+    {
+     "url": "/api/eu",
+     "status": 404
+    }
+   ],
+   "requisicoesFalhasTotal": 1
+  },
+  {
+   "tela": "ficha-nova-agente",
+   "tipo": "principal",
+   "viewport": "430x932",
+   "tema": "escuro",
+   "arquivo": "ficha-nova-agente__430x932__escuro.png",
+   "aberto": true,
+   "nota": null,
+   "janela": {
+    "innerWidth": 500,
+    "innerHeight": 1084,
+    "dpr": 1,
+    "docScrollWidth": 500,
+    "docScrollHeight": 2409
+   },
+   "escopo": "body",
+   "vista": "ficha",
+   "overflow": {
+    "estoura": true,
+    "scrollWidth": 500,
+    "innerWidth": 500,
+    "larguraPedida": 430,
+    "excesso": 70,
+    "culpados": [
+     {
+      "el": "div.dossie__acoes",
+      "esquerda": 16,
+      "direita": 500,
+      "largura": 484
+     },
+     {
+      "el": "button#botao-imprimir",
+      "esquerda": 365,
+      "direita": 500,
+      "largura": 135
+     },
+     {
+      "el": "button.dock__seta[data-pagina-delta=\"1\"]",
+      "esquerda": 436,
+      "direita": 488,
+      "largura": 52
+     },
+     {
+      "el": "svg",
+      "esquerda": 453,
+      "direita": 471,
+      "largura": 18
+     }
+    ]
+   },
+   "alvos": {
+    "total": 56,
+    "menor44": 4,
+    "menor24": 4,
+    "exemplos44": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha a classe —Outra (t"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     }
+    ],
+    "exemplos24": [
+     {
+      "el": "select#campo-origem",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —AcadêmicoAgente d"
+     },
+     {
+      "el": "select#campo-classe",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha —CombatenteEspecia"
+     },
+     {
+      "el": "select#campo-trilha",
+      "w": 1,
+      "h": 44,
+      "rot": "— Escolha a classe —Outra (t"
+     },
+     {
+      "el": "select#campo-nex",
+      "w": 1,
+      "h": 44,
+      "rot": "5%10%15%20%25%30%35%40%45%50"
+     }
+    ]
+   },
+   "textosPequenos": {
+    "elementos": 13,
+    "distribuicao": {
+     "11": 13
+    },
+    "exemplos": [
+     {
+      "el": "span#nav-contagem",
+      "px": 11,
+      "texto": "4"
+     },
+     {
+      "el": "button#botao-regras-opcionais",
+      "px": 11,
+      "texto": "regras opcionais"
+     },
+     {
+      "el": "span.dossie__carimbo",
+      "px": 11,
+      "texto": "Confidencial"
+     },
+     {
+      "el": "span.dossie__registro",
+      "px": 11,
+      "texto": "Registro"
+     },
+     {
+      "el": "span#dossie-codigo",
+      "px": 11,
+      "texto": "FXNO-VA"
+     },
+     {
+      "el": "span#painel-origem-titulo",
+      "px": 11,
+      "texto": "Origem"
+     },
+     {
+      "el": "span#painel-classe-titulo",
+      "px": 11,
+      "texto": "Classe"
+     },
+     {
+      "el": "span#painel-trilha-titulo",
+      "px": 11,
+      "texto": "Trilha"
+     }
+    ]
+   },
+   "titulos": [
+    {
+     "nivel": 1,
+     "texto": "Dossiê, fichas de Ordem Paranormal RPG",
+     "fontePx": 29,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Central de Operações",
+     "fontePx": 50,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Continuar de onde parou",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Sem nome",
+     "fontePx": 32,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Atualizadas recentemente",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Situação do arquivo",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Arquivo de agentes",
+     "fontePx": 40,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Fichas salvas neste navegador",
+     "fontePx": 17,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ficha de agente sem nome",
+     "fontePx": 21.7,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Identificação",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Atributos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Vitais",
+     "fontePx": 12,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e testes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Perícias",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Ataques",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Condições e estados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condições ativas",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Efeitos ativos",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Condição personalizada",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Defesa e derivados",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Reações",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "RD · redução de dano",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Habilidades e poderes",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Efeitos automáticos",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rituais",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Inventário",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Itens",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Biografia",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Aliados",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Rivais",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Diário",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Origem, classe e trilha",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Alterações de NEX",
+     "fontePx": 24,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Energia: efeito da cena",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Ganhando NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 3,
+     "texto": "Progressão de NEX",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Recursos",
+     "fontePx": 24,
+     "visivel": true,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Rolagens",
+     "fontePx": 21,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Poderes para o próximo teste",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    },
+    {
+     "nivel": 2,
+     "texto": "Histórico",
+     "fontePx": 11,
+     "visivel": false,
+     "emDialogo": false
+    }
+   ],
+   "fixos": {
+    "elementos": [
+     {
+      "el": "div#atmosfera",
+      "pos": "fixed",
+      "top": 0,
+      "bottom": 1084,
+      "altura": 1084,
+      "largura": 500,
+      "pctAltura": 100
+     },
+     {
+      "el": "aside#trilho-vitais",
+      "pos": "sticky",
+      "top": 57,
+      "bottom": 171,
+      "altura": 114,
+      "largura": 430,
+      "pctAltura": 10.5
+     },
+     {
+      "el": "section#resultado-rapido",
+      "pos": "sticky",
+      "top": 171,
+      "bottom": 223,
+      "altura": 52,
+      "largura": 430,
+      "pctAltura": 4.8
+     },
+     {
+      "el": "nav#dock-paginas",
+      "pos": "fixed",
+      "top": 1019,
+      "bottom": 1084,
+      "altura": 65,
+      "largura": 500,
+      "pctAltura": 6
+     }
+    ],
+    "topoPx": 0,
+    "topoPct": 0,
+    "rodapePx": 65,
+    "rodapePct": 6
+   },
+   "lcpMs": 172,
+   "lcpElemento": "em",
+   "cls": 0,
+   "foco": [
+    {
+     "n": 1,
+     "el": "a.pular",
+     "rotulo": "Ir para o conteúdo",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 2,
+     "el": "a.marca",
+     "rotulo": "Dossiê, central de operações",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 3,
+     "el": "a.nav-global__item",
+     "rotulo": "Central",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 4,
+     "el": "a.nav-global__item",
+     "rotulo": "Arquivo 4",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 5,
+     "el": "a#nav-ficha",
+     "rotulo": "Ficha Sem nome",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 6,
+     "el": "button#botao-aparencia",
+     "rotulo": "Aparência",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 7,
+     "el": "button#botao-sobre",
+     "rotulo": "Sobre",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 8,
+     "el": "a.pular",
+     "rotulo": "Ir para os vitais",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 9,
+     "el": "a.pular",
+     "rotulo": "Ir para as perícias",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 10,
+     "el": "a.pular",
+     "rotulo": "Ir para as páginas",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 11,
+     "el": "a.pular",
+     "rotulo": "Ir para a página aberta",
+     "visivelNaTela": false,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 12,
+     "el": "button#botao-regras-opcionais",
+     "rotulo": "regras opcionais",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 13,
+     "el": "input#campo-nome",
+     "rotulo": "Nome do agente",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 14,
+     "el": "input#campo-jogador",
+     "rotulo": "Quem joga",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 15,
+     "el": "button.seletor",
+     "rotulo": "Origem: — Escolha —",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 16,
+     "el": "button.seletor",
+     "rotulo": "Classe: — Escolha —",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 17,
+     "el": "button.seletor",
+     "rotulo": "NEX: 5%",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 18,
+     "el": "button#trilho-agente",
+     "rotulo": "Abrir a página Agente (nome, c",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 19,
+     "el": "button#dossie-tema",
+     "rotulo": "Tema da ficha: Neutro. Abrir a",
+     "visivelNaTela": true,
+     "contorno": "2px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 20,
+     "el": "button#botao-compartilhar",
+     "rotulo": "Compartilhar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 21,
+     "el": "button#botao-exportar-ficha",
+     "rotulo": "Exportar",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 22,
+     "el": "button#botao-exportar-md",
+     "rotulo": "Baixar .md",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 23,
+     "el": "button#botao-imprimir",
+     "rotulo": "Imprimir / PDF",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "sim"
+    },
+    {
+     "n": 24,
+     "el": "button#botao-fontes",
+     "rotulo": "Fontes",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    },
+    {
+     "n": 25,
+     "el": "summary",
+     "rotulo": "Progressão da classe",
+     "visivelNaTela": true,
+     "contorno": "3px solid",
+     "sombra": "não"
+    }
+   ],
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "consoleTotal": 1,
+   "requisicoesFalhas": [
+    {
+     "url": "/api/eu",
+     "status": 404
+    }
+   ],
+   "requisicoesFalhasTotal": 1
+  }
+ ]
+}

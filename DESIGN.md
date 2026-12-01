@@ -41,41 +41,41 @@ colors:
 typography:
   display:
     fontFamily: "Cormorant Garamond, Cormorant, Georgia, Times New Roman, serif"
-    fontSize: "clamp(52px, 6.6vw, 98px)"
+    fontSize: "clamp(40px, 5vw, 72px)"
     fontWeight: 500
     lineHeight: 0.9
   headline:
     fontFamily: "Cormorant Garamond, Cormorant, Georgia, Times New Roman, serif"
-    fontSize: "clamp(40px, 4.8vw, 66px)"
+    fontSize: "clamp(36px, 4vw, 56px)"
     fontWeight: 500
     lineHeight: 0.95
   title:
     fontFamily: "Cormorant Garamond, Cormorant, Georgia, Times New Roman, serif"
-    fontSize: "31px"
+    fontSize: "30px"
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "0.005em"
   body:
     fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "14.5px"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.5
     fontFeature: "\"kern\", \"liga\""
   control:
     fontFamily: "IBM Plex Sans, system-ui, sans-serif"
-    fontSize: "13.5px"
+    fontSize: "14px"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "0.01em"
   label:
     fontFamily: "IBM Plex Mono, ui-monospace, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "11px"
+    fontSize: "12px"
     fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: "0.2em"
+    letterSpacing: "0.08em"
   numeral:
     fontFamily: "IBM Plex Mono, ui-monospace, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "14px"
+    fontSize: "16px"
     fontWeight: 600
     lineHeight: 1
 rounded:
@@ -84,10 +84,15 @@ rounded:
   raio-3: "10px"
   raio-4: "16px"
   pilula: "999px"
+  circulo: "50%"
 spacing:
+  e0-5: "2px"
   e1: "4px"
+  e1-5: "6px"
   e2: "8px"
+  e2-5: "10px"
   e3: "12px"
+  e3-5: "14px"
   e4: "16px"
   e5: "20px"
   e6: "24px"
@@ -249,34 +254,65 @@ Os tokens acima descrevem o tema **Escuro**, que continua sendo o padrão de ide
 **Character:** uma serifa editorial de alto contraste para o que tem nome (agentes, seções, títulos), contra uma sans técnica e uma mono de máquina de escrever para o que é dado. O par lê como um dossiê datilografado com capa impressa.
 
 ### Hierarchy
-- **Display** (500, `clamp(52px, 6.6vw, 98px)`, 0.9): o título da Central. Uma ocorrência por tela; o itálico da mesma família destaca uma palavra.
-- **Headline** (500, `clamp(40px, 4.8vw, 66px)`, 0.95): o título do Arquivo. O nome do agente na capa do dossiê usa a mesma voz em 600, `clamp(38px, 4.4vw, 62px)`.
-- **Title** (600, 31px, 1.05): títulos de seção da ficha, sempre precedidos pela etiqueta numerada da seção. Siglas de atributo e de recurso usam a mesma família em 26 a 27px.
-- **Body** (400, 14.5px, 1.55): textos, descrições e campos (14px nos controles).
-- **Control** (600, 13.5px): rótulos de botões e da navegação.
-- **Label** (600, 11px, tracking 0.2em, caixa alta): rótulos de bloco, sobretítulos, códigos de registro, carimbos e selos. 11px é o piso de todo texto funcional; o tracking vai de 0.06em a 0.26em conforme o espaço.
-- **Numeral** (mono 600, 14px): valores numéricos editáveis e leituras de instrumento.
+- **Display** (500, `clamp(40px, 5vw, 72px)`, 0.9): o título da Central. Uma ocorrência por tela; o itálico da mesma família destaca uma palavra.
+- **Headline** (500, `clamp(36px, 4vw, 56px)`, 0.95): o título do Arquivo. O nome do agente na capa do dossiê usa a mesma voz em 600, `clamp(28px, 3vw, 40px)`.
+- **Title** (600, 30px, 1.05): títulos de seção da ficha, sempre precedidos pela etiqueta numerada da seção. Siglas de atributo e de recurso usam a mesma família em 24px.
+- **Body** (400, 15px, 1.5): textos, descrições e listas. Campos (`input`, `select`, `textarea`) ficam em 16px em todas as larguras, para o iOS não aplicar zoom.
+- **Control** (600, 14px): rótulos de botões, abas e navegação.
+- **Label** (600, 12px, tracking 0.08em, caixa alta): rótulos de bloco, sobretítulos, códigos de registro, carimbos e selos. 12px é o piso de todo texto funcional (vale também no tamanho "Pequeno", raiz de 14px); o tracking vai de 0.02em a no máximo 0.12em conforme o espaço.
+- **Numeral** (mono 600, 16px, `tabular-nums`): totais de perícia e de teste, valores numéricos editáveis e leituras de instrumento.
+
+### Escala tipográfica (tokens `--t-*`)
+Piso: todo token de texto usa `max(12px, …rem)`. Os 45 tamanhos soltos que o CSS tinha viraram 16 tokens; nenhum `font-size` literal fica fora do bloco de tokens.
+
+| Token | Valor | Papel |
+|---|---|---|
+| `--t-rotulo`, `--t-micro`, `--t-rotulo-nav` | `max(12px, 0.75rem)` | rótulo mono em caixa alta; metadado em sans; rótulo da navegação inferior |
+| `--t-pequeno` | `max(12px, 0.8125rem)` (13) | apoio, descrições curtas, fórmulas |
+| `--t-corpo` | 0.9375rem (15) | corpo e listas |
+| `--t-controle` | 0.875rem (14) | botões, abas, navegação |
+| `--t-campo` | `max(16px, 1rem)` | todo input, select e textarea |
+| `--t-medio`, `--t-numeral` | 1rem (16) | valor em linha; totais e valores editáveis (mono, `tabular-nums`) |
+| `--t-vital` | 1.25rem (20) | PV/PE/SAN na faixa do celular (1.75rem no trilho e na gaveta, na etapa 04) |
+| `--t-grande` | 1.25rem (20) | título de cartão |
+| `--t-titulo-bloco` | 1.5rem (24) | H2 de zona (desktop) e de página (celular) |
+| `--t-titulo` | 1.875rem (30) | H2 de seção em página larga |
+| `--t-nome` | `clamp(1.75rem, 3vw, 2.5rem)` | nome do agente (H1 da ficha) |
+| `--t-tela` | `clamp(2.25rem, 4vw, 3.5rem)` | H1 do Arquivo |
+| `--t-display` | `clamp(2.5rem, 5vw, 4.5rem)` | H1 da Central |
+
+`--tr-rotulo` (0.08em) é o tracking de rótulo; `--lh-corpo` 1,5 e `--lh-justo` 1,1 são as alturas de linha. A semântica dos títulos (H1, H2, H3) é da etapa 07.
 
 ### Named Rules
 **A Regra das Três Vozes.** Serifa para o que tem nome, sans para ler e agir, mono para rotular e contar. Não trocar de voz dentro de um mesmo papel.
 
-**A Regra do Rótulo de Arquivo.** Rótulo é sempre mono, caixa alta e espaçado, em `papel-3`, e nunca menor que 11px. Se precisa de destaque, ganha cor de acento, não tamanho.
+**A Regra do Rótulo de Arquivo.** Rótulo é sempre mono, caixa alta e espaçado (no máximo 0.12em), em `papel-3`, e nunca menor que 12px. Se precisa de destaque, ganha cor de acento, não tamanho.
 
-**A Regra da Divisória.** Cada seção da ficha abre com a etiqueta de pasta numerada (o mesmo número do índice) e o título na voz da capa, de 30 a 42px conforme a largura da ficha. Há mais ar acima do título do que abaixo.
+**A Regra da Divisória.** Cada seção da ficha abre com a etiqueta de pasta numerada (o mesmo número do índice) e o título na voz da capa, em 30px (`--t-titulo`) nas páginas largas. Há mais ar acima do título do que abaixo.
 
 ## Layout
 
 A casca do app tem largura máxima de 1440px, com margem lateral de 32px (24px abaixo de 1200px e 16px no celular). O espaçamento segue a base 4 (`e1` a `e16`).
 
-**Ficha no computador (≥ 1280px):** a ficha ocupa a tela inteira abaixo da barra global, sem rolagem da página; cada zona rola por dentro quando precisa. Grade de três colunas (`0,9fr · 1fr · 1,35fr`, no mínimo 300 · 330 · 400px) e duas linhas: a faixa do agente (identificação) cobre as duas primeiras colunas; embaixo, a coluna de **atributos + vitais + defesa/deslocamento/PE por turno + testes** e a coluna de **perícias**; a coluna da direita é um cartão com a barra de abas no alto e a página escolhida embaixo (Combate, Habilidades, Rituais, Inventário, Biografia, Agente, Rolagens). Os cartões das zonas usam o mesmo vidro e a borda `linha-2`; o título de seção cai para 21px e some a etiqueta numerada (o papel é que guarda o editorial). Na mesa, o mostrador dos atributos encolhe (290px; 256px em telas com menos de 840px de altura) para os vitais caberem logo abaixo.
+**Ficha no computador (≥ 1024px; etapa 03):** a ficha ocupa `100dvh` menos a barra (56px) e a faixa de avisos (36px; 44px com `pointer: coarse`), sem rolagem da página; cada coluna rola por dentro, com esmaecido de continuação no topo e no pé. Largura máxima 1760px, centralizada (Central e Arquivo seguem em 1440px). A grade muda por faixa: **1024–1279** duas colunas (`minmax(320px, .9fr) minmax(0, 1.6fr)`: A = Resumo; B = Último resultado + abas Perícias, Combate, Habilidades, Rituais, Inventário, Biografia, Agente e Rolagens); **1280–1599** três (`300 · 330 · 400px`, `0,9 · 1 · 1,35fr`: A Resumo, B Perícias, C Último resultado + abas sem Perícias); **≥ 1600** quatro (`320 · 340 · 440 · 320px`: Rolagens vira a coluna D, com o Último resultado no topo, e sai das abas). A faixa do agente (identificação) cobre A e B; as ferramentas da ficha (Regras opcionais, Verificações, Ações da ficha) ficam à direita dela em coluna e, em faixas estreitas (< 790px, ou < 860px com a regra NEX e Experiência), descem para uma terceira linha; origem, classe e trilha nunca cortam o texto. Na coluna A os vitais têm −/+ de 32px (44px com toque), "PE no turno 0/8" tem **Novo turno** ao lado, o PV mostra "Morrendo n/3" no lugar da barra e, sem classe, a chamada "Escolha uma classe para calcular os vitais" ocupa o lugar dos vitais. Na coluna de Perícias o título, a busca, os filtros e o Editar ficam presos no topo da zona (`--z-preso-local`). Os cartões das zonas usam o mesmo vidro e a borda `linha-2`; o título de seção cai para 21px e some a etiqueta numerada (o papel é que guarda o editorial). Na mesa, o mostrador dos atributos encolhe (290px; 256px em telas com menos de 840px de altura) para os vitais caberem logo abaixo.
 
-**Até 1279px (tablet e celular):** uma página por vez. O rodapé (`dock`) tem as setas anterior/próxima e o botão-índice (nome da página + contador `n/9`); a folha do índice sobe de baixo com um cartão por página (número, nome, uma linha de descrição e o número de condições ativas em Combate). Deslizar mais de 90px para os lados, com o gesto claramente horizontal, troca de página; campos, diálogos e listas que rolam para o lado não disparam o gesto. A faixa de vitais fica presa no topo em todas as páginas (`--topo-fixo` soma a barra e a faixa). Avisos curtos (resultado de rolagem) ficam acima do rodapé.
+**Faixa de avisos (≥ 1024px):** superfície sólida `--tinta-2`, fio `linha-2` no alto, presa no pé da janela (`#faixa-avisos`, `--faixa-avisos-altura`: 36px, 44px com toque), sem vidro. O status de salvamento em texto ("Salvo às 12:00") fica à esquerda em repouso, em todas as telas; os avisos ocupam o resto da faixa, um por vez (um aviso com ação só é substituído por outro com ação; o coberto espera a vez). Nenhum aviso aparece fora dela. No celular e no tablet (≤ 1023px; etapa 04) a faixa é fixa, de 44px, logo acima da navegação inferior (em paisagem baixa, no pé do conteúdo, do trilho lateral até a área segura da direita) e tem o mesmo desenho: o status em duas linhas à direita e, na ficha, depois da primeira rolagem, o Último resultado (o mesmo nó `#resultado-rapido`, levado para a faixa por `js/ui-app.js`) com o botão **Histórico**, que abre a gaveta Rolagens. Um aviso por vez ocupa a faixa inteira (o resultado sai com `hidden`); o Desfazer de cada remoção continua disponível ("Desfazer (n)" com mais de um) até o fim do prazo. Ação e Fechar do aviso têm 44px.
 
-**Até 719px (celular):** a barra global tem 56px e, na ficha, rola junto com a página; quem fica preso é a faixa de vitais, e cada vital da faixa é um botão que abre a gaveta de ajuste. Cada perícia é uma linha de 50px (nome com a sigla do atributo embaixo, grau, outros, total, rolar); a edição (grau, outros, Concedida) mora na janela do lápis. Até 380px, os ícones da navegação somem e o título da Central cai para 44px.
+**Central e Arquivo (≥ 1024px):** a Central tem o herói em duas colunas (bússola de 280px) e "Situação do arquivo" como rodapé de uma linha com Backup de todas e Fontes; o Arquivo tem os cartões em 2 colunas (1024–1279) ou 3 (≥ 1280) e as ações Abrir, Duplicar, Exportar e Excluir sempre visíveis e rotuladas, numa linha só no pé do cartão ("Abrir" é o link do nome estendido sobre o cartão, desenhado como botão).
+
+**Até 1023px (tablet e celular; etapa 04):** uma página por vez. **Navegação inferior** (`#nav-base`, fixa, 56px + área segura, superfície sólida `tinta-2`): Central · Arquivo (com contagem) · Ficha · Rolagens (com o selo do último total; a forma do selo muda no crítico e na falha) · Ir para, ícone de 20px sobre rótulo de 12px; Ficha e Rolagens somem sem ficha. Em paisagem baixa (altura ≤ 500) vira **trilho lateral** de 72px. A barra superior só mostra a marca (Central e Arquivo) e rola; na ficha, a **linha de identidade** (monograma, nome, "Classe · NEX n%", Verificações e Ações da ficha) rola com a página. O **cabeçalho preso** tem no máximo duas camadas: vitais PV · PE · SAN (botão do valor, que abre a gaveta, e − / + de 44px com 8px entre eles; forma compacta de uma linha de 52px, sem − / +, com altura visível menor que 592 ou largura menor que 360; − / + ao lado do valor no tablet e em paisagem; Morrendo no lugar da barra do PV) e a **faixa de abas** de 44px (Resumo … Agente, rolável, com a ativa sempre na vista). O pager "n/9", as setas e o `dock` saíram: a troca é pelas abas, por `[` e `]`, pelas teclas 1–8 e, opcionalmente, deslizando mais de 90px. A base (faixa de avisos + navegação + área segura) é o `scroll-padding-bottom`; o cabeçalho é o `scroll-padding-top`. Com o teclado virtual aberto num campo da página (`html[data-teclado="aberto"]`, por `visualViewport`), a base sai e o cabeçalho solta as duas camadas; `--vv-altura` e `--vv-topo` limitam só as gavetas e telas cheias.
+
+**Até 719px (celular):** cada perícia é uma linha de 50px (nome com a sigla do atributo embaixo, grau, outros, total, rolar); a edição (grau, outros, Concedida) mora na janela do lápis. Até 380px o título da Central cai para 44px.
+
+**Diálogos (≤ 767px de largura ou ≤ 500 de altura):** gaveta inferior (até 90% da altura, cantos de cima `--raio-4`, alça de 36×4px) para ajuste de vital, confirmar, Defesa/Esquiva/Bloqueio, RD, patente, carga, Descansar, Ações da ficha e **Rolagens** (o mesmo nó `#pagina-rolagens`, levado para `#dialogo-rolagens` enquanto está aberta); tela cheia (100dvh) para Ir para, editores, Escolher, Regras opcionais, Fontes, Aparência, Sobre, Conta, Compartilhar e Ajuda de teclado. Cabeçalho (título e Fechar de 44px, canto superior direito) e rodapé de ações presos; o corpo rola. No tablet (768–1023) são janelas centradas, exceto Ações da ficha e Rolagens, que seguem gavetas.
 
 ### Navigation
-- **Barra global:** vidro fumê preso no topo (60px; 56px no celular), com o selo e o nome "Dossiê". Itens em sans 600 de 13.5px, `papel-3` em repouso. O item ativo ganha `papel`, fundo branco de 5,5% e borda `linha-1`. O contador do Arquivo é uma pílula.
-- **Páginas da ficha:** no computador, abas no alto do cartão da direita (a marcada ganha fundo de acento e sublinhado; se não couberem, rolam e a marcada é trazida para a vista; setas, Home e End trocam de aba). No celular, o rodapé com setas e botão-índice, e a folha do índice.
+- **Barra global:** vidro fumê preso no topo (60px; 56px no celular), com o selo e o nome "Dossiê". Itens em sans 600 de 13.5px, `papel-3` em repouso. O item ativo ganha `papel`, fundo branco de 5,5% e borda `linha-1`. O contador do Arquivo é uma pílula. À direita: **Ir para** (lupa, texto e a dica `Ctrl K` no computador; só o ícone no celular), o status de salvamento, Aparência e Sobre.
+- **Páginas da ficha:** no computador, abas no alto do cartão da direita (a marcada ganha fundo de acento e sublinhado; se não couberem, rolam e a marcada é trazida para a vista; setas, Home e End trocam de aba). Cada aba tem `aria-keyshortcuts` e a dica com o número da página (`1`–`9`). No celular e no tablet, a faixa de abas presa (camada 2 do cabeçalho), com Resumo e sem Rolagens (gaveta).
+- **Ir para:** diálogo `dialogo--ir-para` (`#dialogo-paginas`) com um campo de busca (`type="search"`, APG Combobox com listbox: `role="combobox"`, `aria-activedescendant`, ↑ ↓ movem, Enter escolhe, Esc limpa e depois fecha). Sem busca, a lista vem em grupos: Páginas da ficha, Seções da ficha, Perícias, Ações da ficha, Dados e Dossiê (fora da ficha só os dois últimos). Com busca, uma lista por relevância, com o grupo à direita; a busca ignora acento e caixa e casa também os sinônimos fixos ("pdf", "papel", "vida", "dormir", "modo livre", "admin"…). Cada entrada mostra a tecla de atalho à direita no computador. Escolher uma página troca de página; uma seção troca de página, rola, põe o foco no título e o realça por 600 ms (sem realce em movimento reduzido); uma perícia abre Perícias e põe o foco no botão de rolar, sem rolar o dado; uma ação executa o handler que já existe. A contagem ("12 de 76 destinos") é um `role="status"` que se atualiza 500 ms depois da última tecla. Abaixo de 1024px sobe de baixo como gaveta; no computador é uma janela no alto.
+- **Ações da ficha:** botão ao lado de "Regras opcionais" e "Verificações (n)" na identificação. Reúne Regras opcionais, Tema da ficha, Fontes, Termos da ficha, Verificações, Compartilhar ficha, Exportar ficha (.json), Baixar .md, Imprimir / PDF, Duplicar ficha e Excluir ficha (na ficha de um link: Salvar uma cópia e Sair). A partir de 1024px é um menu sob o botão (APG Menu Button: `aria-haspopup="menu"`, `aria-expanded`, ↑ ↓ Home End, Esc devolve o foco ao botão); abaixo disso, a mesma lista num diálogo (`dialogo--acoes`). Os itens são os botões que já existiam ou chamam os mesmos handlers.
+- **Cena:** primeira seção de Combate (`#secao-cena`): Descansar, Passar rodada, Fim da cena e Novo turno, em linha (`role="group" aria-label="Cena"`). Não vai ao papel. O Novo turno também fica no cabeçalho de Rituais e na gaveta do PE. A ordem de Combate é Cena, Ataques, Condições e estados, Cálculo da defesa.
+- **Atalhos (Ajuda de teclado):** `Ctrl K` / `⌘ K` abre o Ir para em qualquer tela, inclusive em campos; `/` vai à busca do Arquivo ou, na ficha, abre o Ir para; `?` abre a Ajuda; `1`–`9` trocam de página; `[` e `]` vão à aba anterior e à próxima; `←` `→` `Home` `End` andam entre as abas; `↑` `↓` `Enter` movem e escolhem nas listas; `Esc` fecha e devolve o foco a quem abriu.
 - **Abas:** segmentos de 30px; a ativa ganha fundo de acento e texto em tinta.
 
 ### Trilho de vitais (signature)
@@ -298,7 +334,7 @@ Presa no topo da página Inventário (no computador gruda no topo do cartão; no
 Cada item é um cartão recolhível (`data-modo="resumo"`, `data-aberto="sim|nao"`): seta que gira, nome, natureza em mono e as etiquetas (categoria atual, espaços, quantidade, "equipada", "aviso"); a categoria que mudou por melhoria ou modificador ganha a cor do acento. Aberto é só leitura: uma linha de dados (categoria com a conta "base I + 1 das melhorias − 1 de modificadores", espaços, Defesa, penalidade, kit), o texto do livro, a descrição, as melhorias (classe, nome, "categoria +1", efeito) e os modificadores de categoria (valor em mono com sinal e a fonte), com a quantidade (− e +) e, nas proteções, "Equipar". "Editar" (o mesmo botão de contorno dos ataques) vira "Concluir" e troca a leitura pelo formulário (`data-modo="edicao"`, contorno de acento): campos, natureza, melhorias e "Modificar categoria" (valor com − e +, fonte em texto livre e remover). Item sem nome nasce em edição. No papel a leitura some e o formulário sai completo; os modificadores saem como uma linha de texto.
 
 ### Regras opcionais
-Um texto mono de 11px, apagado (`papel-3`, 70% de opacidade), no canto superior direito da faixa do agente: "regras opcionais" (com "· 1 ligada" em acento quando há regra ligada). Abre um diálogo `dialogo--regras` com uma linha por regra (caixa de seleção, nome e fonte), a tabela dos números e duas listas curtas: o que a ficha faz e o que fica por conta da mesa. A regra "Jogando sem Sanidade" esconde a SAN (`body[data-sem-sanidade="sim"]`) e troca PE por PD nos textos.
+Um botão pequeno ("Regras opcionais", padrão `.botao--pequeno`) na identificação, ao lado de "Verificações (n)" e "Ações da ficha" (no computador, o grupo fica no canto superior direito da faixa do agente), com "· 1 ligada" em acento quando há regra ligada. Abre um diálogo `dialogo--regras` com uma linha por regra (caixa de seleção, nome e fonte), a tabela dos números e duas listas curtas: o que a ficha faz e o que fica por conta da mesa. A regra "Jogando sem Sanidade" esconde a SAN (`body[data-sem-sanidade="sim"]`) e troca PE por PD nos textos.
 
 ### Alterações de NEX
 Seção da página Agente (antes dos recursos), só com a regra "NEX e Experiência" ligada, desenhada como o bloco "Progressão da classe": um `<details>` fechado, de consulta ("remissivo"), cujo resumo diz quantas alterações estão em vigor, a próxima (NEX e elemento) e as escolhas pendentes (em `aviso`). Aberto, de cima para baixo: o resumo de nível e NEX; as escolhas (elemento, perícias com −5, atributo do PE), cada uma só quando a alteração foi alcançada; o bloco da Energia (sorteio do 1d6, efeito e ações); e os cartões das alterações, cada um um `<details>` com o texto do livro por inteiro (narrativa em itálico, regra em texto normal) e uma caixa "O que a ficha aplica". Cartão ativo: borda de acento e "ativa"; cartão ainda não alcançado: esmaecido e fechado. Perícias e testes afetados ganham o selo "alt." (mesmo desenho do selo "cond."). O NEX (exposição) não mora no bloco: com a regra ligada, a faixa do agente mostra o nível e, ao lado dele, o NEX com os botões − e + (célula `campo--nex`; no cartão estreito do celular os dois dividem uma linha própria).
@@ -307,7 +343,44 @@ Seção da página Agente (antes dos recursos), só com a regra "NEX e Experiên
 Glossário recolhido logo depois da capa: o título em rótulo mono com uma seta desenhada em CSS, e a lista em duas colunas com o termo em acento e a explicação em `papel-2`.
 
 ### Capa do dossiê (signature)
-A identificação do agente: faixa com carimbo, código de registro, indicador do tema da ficha (botão que abre a Aparência, onde o tema é escolhido), exportar e imprimir. Depois, o monograma no selo e o nome em serifa grande. É a única tela onde o carimbo aparece.
+A identificação do agente: faixa com carimbo, código de registro, indicador do tema da ficha (botão que abre a Aparência, onde o tema é escolhido). Compartilhar, exportar e imprimir moram em Ações da ficha. Depois, o monograma no selo e o nome em serifa grande. É a única tela onde o carimbo aparece.
+
+### Dica de botão de ícone, títulos e alvos (etapa 05)
+- **Dica** (`data-dica`, só no computador, ponteiro fino): aparece à esquerda do botão (nunca sobre o selo dos atributos), 400 ms depois do hover e na hora no foco por teclado; fica enquanto o ponteiro estiver sobre o botão ou sobre ela; Esc a esconde sem mover o foco (`data-dica-oculta`, volta ao sair e entrar de novo). Repete o nome acessível, por isso nenhuma informação mora só nela.
+- **Títulos:** um só `<h1>` por tela (Central, Arquivo, nome do agente na ficha, este escondido visualmente), os blocos em `<h2>` e os subblocos em `<h3>`, sem pular nível.
+- **Nome acessível** começa pelo texto visível (ex.: "PV 31 /72, ajustar"; "AGI, atributo de Acrobacia…"); o monograma do agente é desenhado por CSS e fica fora do texto visível.
+- **Alvos:** o rótulo de uma caixa de marcação, os links em seta e a carga do inventário têm no mínimo 24 px de altura (WCAG 2.5.8); no toque, 44 px onde a spec pede.
+- **Fechar no fundo:** `abrirDialogo` fecha o diálogo com um toque no fundo (o gesto começa e termina fora da caixa); `data-fundo="manter"` desliga (Conta, com senha).
+
+### Cortes (breakpoints)
+Variáveis CSS não entram em `@media`: os cortes são constantes documentadas, repetidas em um só lugar no JS (`LARGURA_COMPUTADOR` em `js/ui-paginas.js`; `js/ui-seletor.js:24`). Alvo do redesign (as consultas atuais do CSS mudam nas etapas 02 a 05):
+
+| Nome | Consulta |
+|---|---|
+| estreito | `(max-width: 359px)` |
+| celular | `(max-width: 767px)` |
+| compacto (retrato baixo) | `(max-width: 767px) and (orientation: portrait) and (max-height: 591px)` |
+| baixo (paisagem) | `(max-width: 1023px) and (orientation: landscape) and (max-height: 500px)` |
+| baixo compacto | `(max-width: 1023px) and (orientation: landscape) and (max-height: 367px)` |
+| tablet | `(min-width: 768px) and (max-width: 1023px)` |
+| desktop | `(min-width: 1024px)` |
+| desktop largo | `(min-width: 1280px)` |
+| amplo | `(min-width: 1600px)` |
+| toque / hover | `(pointer: coarse)` / `(hover: hover)` |
+
+## Espaçamento, raio, elevação, camadas e movimento
+
+**Espaçamento.** Base 4: `--e0-5` (2), `--e1` (4), `--e1-5` (6), `--e2` (8, espaço mínimo entre alvos de toque), `--e2-5` (10), `--e3` (12), `--e3-5` (14), `--e4` (16), `--e5` (20), `--e6` (24), `--e8` (32), `--e10` (40), `--e12` (48), `--e16` (64). Papéis: `--gutter`, `--pad-controle` (`0 --e3-5`; pequeno `0 --e2-5`), `--pad-cartao` (`--e4`), `--gap-alvos` (`--e2`), `--gap-grupo` (`--e3`), `--gap-secao` (`--e8`). Valor literal em `px` só para bordas e fios de 1 a 2px e tamanhos de ícone; o resto arredonda para o token mais próximo (empate vai para o menor). Meio passo (`calc(var(--e0-5) * -0.5)`) é o 1px exato; deslocamentos e tamanhos acima de 64px (que não têm token) são múltiplos exatos de `--e1`, escritos `calc(N * var(--e1))`. O zero é sempre `0`.
+
+**Raio.** `--raio-1` 3px (campos, selos, chips, barras), `--raio-2` 6px (botões, abas, navegação), `--raio-3` 10px (cartões, painéis, janelas; teto), `--raio-4` 16px (só os cantos de cima da gaveta inferior), `--raio-pilula` 999px (contadores, interruptores, medidores), `--raio-circulo` 50% (monograma, selo redondo, ponto de status), `--raio-reto` 0. A forma orgânica decorativa do tema Sangue fica como literal.
+
+**Sombras e foco.** `--sombra-1` (assentada: painéis e recursos), `--sombra-2` (destacada: cartão de agente, cartão sob o cursor), `--sombra-3` (flutuante: janelas, menus, avisos), `--sombra-gaveta` (`0 -18px 44px -18px`), `--filete` (`inset 2px 0 0` em `--acento`: filete lateral de testes e ataques, assinatura), `--anel-selecao` (`0 0 0 1px` em `--acento-linha`: item escolhido, nunca foco), `--sombra-continua` (degradê de `--tinta-superficie` no topo e no pé de zona que rola). Brilho em volta de marcador e de barra não existe mais: o estado vem do texto e da cor. **Foco** é sempre `outline: var(--foco-largura) solid var(--cor-foco)` com `outline-offset: 2px` (3px, 4px no alto contraste), nunca `box-shadow`, para valer em `forced-colors`. `--cor-foco`: `#e3c58a` no escuro, `#7a5a14` no claro, `#ffd84d` no alto contraste.
+
+**Camadas.** `--z-abaixo` −1 · `--z-elevado` 1 · `--z-preso-local` 10 (sticky dentro de zona) · `--z-cabecalho` 30 (faixa de vitais, trilho) · `--z-barra` 40 · `--z-faixa` 50 · `--z-aviso` 70 · `--z-painel` 90 (painel de lista, balões). Diálogos de `showModal()` ficam na camada superior do navegador e não usam z-index.
+
+**Movimento.** `--dur-1` 120ms (cor, borda, fundo, foco) · `--dur-2` 200ms (entradas pequenas, troca de aba) · `--dur-3` 280ms (gaveta e janela entrando, barras de medida, resultado de rolagem; teto de 300ms) · `--dur-saida` 160ms (saídas) · `--dur-4` 600ms (só troca de tema e da luz da atmosfera) · `--dur-atmosfera` (1,1 a 2,6s: fundos animados e destaques longos). Curvas: `--curva` (estados), `--curva-saida` (entradas), `--curva-recolher` (saídas). Só `transform` e `opacity` se movem. `--dur-corte` (1ms) e `--dur-zero` servem ao corte de movimento reduzido. **Movimento reduzido** (`prefers-reduced-motion` ou `data-movimento="nao"`): nada se desloca nem escala; troca de aba, tela, gaveta, janela, aviso e resultado de rolagem fazem só um fade de `--dur-1` (`reducao-fade`), os enfeites (carimbo, pulso, giro) não rodam, a atmosfera fica parada e a `view-transition` é desligada.
+
+**Estados.** `--superficie-elevada` (gaveta, janela, menu, cartão interno), `--estado-selecionado` (acento 14%), `--estado-hover` (texto 6%), `--estado-pressionado` (texto 10%), `--opacidade-desabilitado` 0.45 (só controles).
 
 ## Do's and Don'ts
 
@@ -326,4 +399,4 @@ A identificação do agente: faixa com carimbo, código de registro, indicador d
 - **Don't** usar raio maior que 10px em cartões nem a pílula fora de medidores, contadores e interruptores.
 - **Don't** usar branco puro para texto; o tom mais claro é `papel`.
 - **Don't** fazer um controle brilhar em repouso; o brilho parado é só de leitura de instrumento e identidade.
-- **Don't** usar um rótulo menor que 11px.
+- **Don't** usar texto menor que 12px nem tracking acima de 0.12em; campo menor que 16px.

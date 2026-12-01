@@ -1,0 +1,3187 @@
+{
+ "baseline": "/home/user/fichas-op/docs/redesign/evidencias/etapa-02/t1",
+ "etapa": "/home/user/fichas-op/docs/redesign/evidencias/etapa-03/t1/claro-contraste",
+ "tolerancias": {
+  "posicaoPx": 4,
+  "tamanhoPx": 8
+ },
+ "capturasComuns": 28,
+ "soNaBaseline": [
+  "central-vazia@360x740/escuro",
+  "central-fichas@360x740/escuro",
+  "arquivo@360x740/escuro",
+  "ficha-combatente-resumo@360x740/escuro",
+  "ficha-combatente-pericias@360x740/escuro",
+  "ficha-combatente-combate@360x740/escuro",
+  "ficha-combatente-habilidades@360x740/escuro",
+  "ficha-combatente-rituais@360x740/escuro",
+  "ficha-combatente-inventario@360x740/escuro",
+  "ficha-combatente-biografia@360x740/escuro",
+  "ficha-combatente-agente@360x740/escuro",
+  "ficha-combatente-rolagens@360x740/escuro",
+  "ficha-ocultista-resumo@360x740/escuro",
+  "ficha-ocultista-rituais@360x740/escuro",
+  "ficha-especialista-resumo@360x740/escuro",
+  "ficha-especialista-inventario@360x740/escuro",
+  "ficha-nova-combate@360x740/escuro",
+  "ficha-nova-resumo@360x740/escuro",
+  "ficha-nova-agente@360x740/escuro",
+  "modal-editar-atributos@360x740/escuro",
+  "modal-editar-pericias@360x740/escuro",
+  "modal-vital-pv@360x740/escuro",
+  "modal-vital-san@360x740/escuro",
+  "modal-defesa@360x740/escuro",
+  "modal-esquiva@360x740/escuro",
+  "modal-bloqueio@360x740/escuro",
+  "modal-rd@360x740/escuro",
+  "modal-regras-opcionais@360x740/escuro",
+  "modal-menu-acoes-ficha@360x740/escuro",
+  "modal-ir-para@360x740/escuro",
+  "modal-ir-para-busca-pdf@360x740/escuro",
+  "ficha-combatente-combate-cena@360x740/escuro",
+  "modal-descansar@360x740/escuro",
+  "modal-patente@360x740/escuro",
+  "modal-carga@360x740/escuro",
+  "modal-tema-ficha@360x740/escuro",
+  "modal-compartilhar@360x740/escuro",
+  "modal-fontes-ficha@360x740/escuro",
+  "modal-seletor@360x740/escuro",
+  "modal-sobre@360x740/escuro",
+  "modal-aparencia@360x740/escuro",
+  "modal-conta@360x740/escuro",
+  "modal-ajuda-teclado@360x740/escuro",
+  "modal-fontes@360x740/escuro",
+  "modal-confirmar@360x740/escuro",
+  "modal-indice@360x740/escuro",
+  "toast-ok@360x740/escuro",
+  "toast-erro@360x740/escuro",
+  "rolagem-dado@360x740/escuro",
+  "central-vazia@390x844/escuro",
+  "central-fichas@390x844/escuro",
+  "arquivo@390x844/escuro",
+  "ficha-combatente-resumo@390x844/escuro",
+  "ficha-combatente-pericias@390x844/escuro",
+  "ficha-combatente-combate@390x844/escuro",
+  "ficha-combatente-habilidades@390x844/escuro",
+  "ficha-combatente-rituais@390x844/escuro",
+  "ficha-combatente-inventario@390x844/escuro",
+  "ficha-combatente-biografia@390x844/escuro",
+  "ficha-combatente-agente@390x844/escuro",
+  "ficha-combatente-rolagens@390x844/escuro",
+  "ficha-ocultista-resumo@390x844/escuro",
+  "ficha-ocultista-rituais@390x844/escuro",
+  "ficha-especialista-resumo@390x844/escuro",
+  "ficha-especialista-inventario@390x844/escuro",
+  "ficha-nova-combate@390x844/escuro",
+  "ficha-nova-resumo@390x844/escuro",
+  "ficha-nova-agente@390x844/escuro",
+  "modal-editar-atributos@390x844/escuro",
+  "modal-editar-pericias@390x844/escuro",
+  "modal-vital-pv@390x844/escuro",
+  "modal-vital-san@390x844/escuro",
+  "modal-defesa@390x844/escuro",
+  "modal-esquiva@390x844/escuro",
+  "modal-bloqueio@390x844/escuro",
+  "modal-rd@390x844/escuro",
+  "modal-regras-opcionais@390x844/escuro",
+  "modal-menu-acoes-ficha@390x844/escuro",
+  "modal-ir-para@390x844/escuro",
+  "modal-ir-para-busca-pdf@390x844/escuro",
+  "ficha-combatente-combate-cena@390x844/escuro",
+  "modal-descansar@390x844/escuro",
+  "modal-patente@390x844/escuro",
+  "modal-carga@390x844/escuro",
+  "modal-tema-ficha@390x844/escuro",
+  "modal-compartilhar@390x844/escuro",
+  "modal-fontes-ficha@390x844/escuro",
+  "modal-seletor@390x844/escuro",
+  "modal-sobre@390x844/escuro",
+  "modal-aparencia@390x844/escuro",
+  "modal-conta@390x844/escuro",
+  "modal-ajuda-teclado@390x844/escuro",
+  "modal-fontes@390x844/escuro",
+  "modal-confirmar@390x844/escuro",
+  "modal-indice@390x844/escuro",
+  "toast-ok@390x844/escuro",
+  "toast-erro@390x844/escuro",
+  "rolagem-dado@390x844/escuro",
+  "central-vazia@768x1024/escuro",
+  "central-fichas@768x1024/escuro",
+  "arquivo@768x1024/escuro",
+  "ficha-combatente-resumo@768x1024/escuro",
+  "ficha-combatente-pericias@768x1024/escuro",
+  "ficha-combatente-combate@768x1024/escuro",
+  "ficha-combatente-habilidades@768x1024/escuro",
+  "ficha-combatente-rituais@768x1024/escuro",
+  "ficha-combatente-inventario@768x1024/escuro",
+  "ficha-combatente-biografia@768x1024/escuro",
+  "ficha-combatente-agente@768x1024/escuro",
+  "ficha-combatente-rolagens@768x1024/escuro",
+  "ficha-ocultista-resumo@768x1024/escuro",
+  "ficha-ocultista-rituais@768x1024/escuro",
+  "ficha-especialista-resumo@768x1024/escuro",
+  "ficha-especialista-inventario@768x1024/escuro",
+  "ficha-nova-combate@768x1024/escuro",
+  "ficha-nova-resumo@768x1024/escuro",
+  "ficha-nova-agente@768x1024/escuro",
+  "modal-editar-atributos@768x1024/escuro",
+  "modal-editar-pericias@768x1024/escuro",
+  "modal-vital-pv@768x1024/escuro",
+  "modal-vital-san@768x1024/escuro",
+  "modal-defesa@768x1024/escuro",
+  "modal-esquiva@768x1024/escuro",
+  "modal-bloqueio@768x1024/escuro",
+  "modal-rd@768x1024/escuro",
+  "modal-regras-opcionais@768x1024/escuro",
+  "modal-menu-acoes-ficha@768x1024/escuro",
+  "modal-ir-para@768x1024/escuro",
+  "modal-ir-para-busca-pdf@768x1024/escuro",
+  "ficha-combatente-combate-cena@768x1024/escuro",
+  "modal-descansar@768x1024/escuro",
+  "modal-patente@768x1024/escuro",
+  "modal-carga@768x1024/escuro",
+  "modal-tema-ficha@768x1024/escuro",
+  "modal-compartilhar@768x1024/escuro",
+  "modal-fontes-ficha@768x1024/escuro",
+  "modal-seletor@768x1024/escuro",
+  "modal-sobre@768x1024/escuro",
+  "modal-aparencia@768x1024/escuro",
+  "modal-conta@768x1024/escuro",
+  "modal-ajuda-teclado@768x1024/escuro",
+  "modal-fontes@768x1024/escuro",
+  "modal-confirmar@768x1024/escuro",
+  "modal-indice@768x1024/escuro",
+  "toast-ok@768x1024/escuro",
+  "toast-erro@768x1024/escuro",
+  "rolagem-dado@768x1024/escuro",
+  "central-vazia@1280x800/escuro",
+  "central-fichas@1280x800/escuro",
+  "arquivo@1280x800/escuro",
+  "ficha-combatente-combate@1280x800/escuro",
+  "ficha-combatente-habilidades@1280x800/escuro",
+  "ficha-combatente-rituais@1280x800/escuro",
+  "ficha-combatente-inventario@1280x800/escuro",
+  "ficha-combatente-biografia@1280x800/escuro",
+  "ficha-combatente-agente@1280x800/escuro",
+  "ficha-combatente-rolagens@1280x800/escuro",
+  "ficha-ocultista-rituais@1280x800/escuro",
+  "ficha-especialista-inventario@1280x800/escuro",
+  "ficha-nova-combate@1280x800/escuro",
+  "ficha-nova-agente@1280x800/escuro",
+  "modal-editar-atributos@1280x800/escuro",
+  "modal-editar-pericias@1280x800/escuro",
+  "modal-vital-pv@1280x800/escuro",
+  "modal-vital-san@1280x800/escuro",
+  "modal-defesa@1280x800/escuro",
+  "modal-esquiva@1280x800/escuro",
+  "modal-bloqueio@1280x800/escuro",
+  "modal-rd@1280x800/escuro",
+  "modal-regras-opcionais@1280x800/escuro",
+  "modal-menu-acoes-ficha@1280x800/escuro",
+  "modal-ir-para@1280x800/escuro",
+  "modal-ir-para-busca-pdf@1280x800/escuro",
+  "ficha-combatente-combate-cena@1280x800/escuro",
+  "modal-descansar@1280x800/escuro",
+  "modal-patente@1280x800/escuro",
+  "modal-carga@1280x800/escuro",
+  "modal-tema-ficha@1280x800/escuro",
+  "modal-compartilhar@1280x800/escuro",
+  "modal-fontes-ficha@1280x800/escuro",
+  "modal-seletor@1280x800/escuro",
+  "modal-sobre@1280x800/escuro",
+  "modal-aparencia@1280x800/escuro",
+  "modal-conta@1280x800/escuro",
+  "modal-ajuda-teclado@1280x800/escuro",
+  "modal-fontes@1280x800/escuro",
+  "modal-confirmar@1280x800/escuro",
+  "toast-ok@1280x800/escuro",
+  "toast-erro@1280x800/escuro",
+  "rolagem-dado@1280x800/escuro",
+  "central-vazia@1440x900/escuro",
+  "central-fichas@1440x900/escuro",
+  "arquivo@1440x900/escuro",
+  "ficha-combatente-combate@1440x900/escuro",
+  "ficha-combatente-habilidades@1440x900/escuro",
+  "ficha-combatente-rituais@1440x900/escuro",
+  "ficha-combatente-inventario@1440x900/escuro",
+  "ficha-combatente-biografia@1440x900/escuro",
+  "ficha-combatente-agente@1440x900/escuro",
+  "ficha-combatente-rolagens@1440x900/escuro",
+  "ficha-ocultista-rituais@1440x900/escuro",
+  "ficha-especialista-inventario@1440x900/escuro",
+  "ficha-nova-combate@1440x900/escuro",
+  "ficha-nova-agente@1440x900/escuro",
+  "modal-editar-atributos@1440x900/escuro",
+  "modal-editar-pericias@1440x900/escuro",
+  "modal-vital-pv@1440x900/escuro",
+  "modal-vital-san@1440x900/escuro",
+  "modal-defesa@1440x900/escuro",
+  "modal-esquiva@1440x900/escuro",
+  "modal-bloqueio@1440x900/escuro",
+  "modal-rd@1440x900/escuro",
+  "modal-regras-opcionais@1440x900/escuro",
+  "modal-menu-acoes-ficha@1440x900/escuro",
+  "modal-ir-para@1440x900/escuro",
+  "modal-ir-para-busca-pdf@1440x900/escuro",
+  "ficha-combatente-combate-cena@1440x900/escuro",
+  "modal-descansar@1440x900/escuro",
+  "modal-patente@1440x900/escuro",
+  "modal-carga@1440x900/escuro",
+  "modal-tema-ficha@1440x900/escuro",
+  "modal-compartilhar@1440x900/escuro",
+  "modal-fontes-ficha@1440x900/escuro",
+  "modal-seletor@1440x900/escuro",
+  "modal-sobre@1440x900/escuro",
+  "modal-aparencia@1440x900/escuro",
+  "modal-conta@1440x900/escuro",
+  "modal-ajuda-teclado@1440x900/escuro",
+  "modal-fontes@1440x900/escuro",
+  "modal-confirmar@1440x900/escuro",
+  "toast-ok@1440x900/escuro",
+  "toast-erro@1440x900/escuro",
+  "rolagem-dado@1440x900/escuro",
+  "central-vazia@320x568/escuro",
+  "central-fichas@320x568/escuro",
+  "arquivo@320x568/escuro",
+  "ficha-combatente-resumo@320x568/escuro",
+  "ficha-combatente-pericias@320x568/escuro",
+  "ficha-combatente-combate@320x568/escuro",
+  "ficha-combatente-habilidades@320x568/escuro",
+  "ficha-combatente-rituais@320x568/escuro",
+  "ficha-combatente-inventario@320x568/escuro",
+  "ficha-combatente-biografia@320x568/escuro",
+  "ficha-combatente-agente@320x568/escuro",
+  "ficha-combatente-rolagens@320x568/escuro",
+  "ficha-ocultista-resumo@320x568/escuro",
+  "ficha-ocultista-rituais@320x568/escuro",
+  "ficha-especialista-resumo@320x568/escuro",
+  "ficha-especialista-inventario@320x568/escuro",
+  "ficha-nova-combate@320x568/escuro",
+  "ficha-nova-resumo@320x568/escuro",
+  "ficha-nova-agente@320x568/escuro",
+  "central-vazia@430x932/escuro",
+  "central-fichas@430x932/escuro",
+  "arquivo@430x932/escuro",
+  "ficha-combatente-resumo@430x932/escuro",
+  "ficha-combatente-pericias@430x932/escuro",
+  "ficha-combatente-combate@430x932/escuro",
+  "ficha-combatente-habilidades@430x932/escuro",
+  "ficha-combatente-rituais@430x932/escuro",
+  "ficha-combatente-inventario@430x932/escuro",
+  "ficha-combatente-biografia@430x932/escuro",
+  "ficha-combatente-agente@430x932/escuro",
+  "ficha-combatente-rolagens@430x932/escuro",
+  "ficha-ocultista-resumo@430x932/escuro",
+  "ficha-ocultista-rituais@430x932/escuro",
+  "ficha-especialista-resumo@430x932/escuro",
+  "ficha-especialista-inventario@430x932/escuro",
+  "ficha-nova-combate@430x932/escuro",
+  "ficha-nova-resumo@430x932/escuro",
+  "ficha-nova-agente@430x932/escuro",
+  "central-vazia@390x844/claro",
+  "central-fichas@390x844/claro",
+  "arquivo@390x844/claro",
+  "ficha-combatente-resumo@390x844/claro",
+  "ficha-combatente-pericias@390x844/claro",
+  "ficha-combatente-combate@390x844/claro",
+  "ficha-combatente-habilidades@390x844/claro",
+  "ficha-combatente-rituais@390x844/claro",
+  "ficha-combatente-inventario@390x844/claro",
+  "ficha-combatente-biografia@390x844/claro",
+  "ficha-combatente-agente@390x844/claro",
+  "ficha-combatente-rolagens@390x844/claro",
+  "ficha-ocultista-resumo@390x844/claro",
+  "ficha-ocultista-rituais@390x844/claro",
+  "ficha-especialista-resumo@390x844/claro",
+  "ficha-especialista-inventario@390x844/claro",
+  "ficha-nova-combate@390x844/claro",
+  "ficha-nova-resumo@390x844/claro",
+  "ficha-nova-agente@390x844/claro",
+  "central-vazia@390x844/contraste",
+  "central-fichas@390x844/contraste",
+  "arquivo@390x844/contraste",
+  "ficha-combatente-resumo@390x844/contraste",
+  "ficha-combatente-pericias@390x844/contraste",
+  "ficha-combatente-combate@390x844/contraste",
+  "ficha-combatente-habilidades@390x844/contraste",
+  "ficha-combatente-rituais@390x844/contraste",
+  "ficha-combatente-inventario@390x844/contraste",
+  "ficha-combatente-biografia@390x844/contraste",
+  "ficha-combatente-agente@390x844/contraste",
+  "ficha-combatente-rolagens@390x844/contraste",
+  "ficha-ocultista-resumo@390x844/contraste",
+  "ficha-ocultista-rituais@390x844/contraste",
+  "ficha-especialista-resumo@390x844/contraste",
+  "ficha-especialista-inventario@390x844/contraste",
+  "ficha-nova-combate@390x844/contraste",
+  "ficha-nova-resumo@390x844/contraste",
+  "ficha-nova-agente@390x844/contraste"
+ ],
+ "soNaEtapa": [],
+ "campoAusenteEmUmLado": {},
+ "totalDiferencas": 470,
+ "resumo": {
+  "fixos.topoPct": {
+   "diferencas": 28,
+   "telas": 28
+  },
+  "fixos.rodapePct": {
+   "diferencas": 28,
+   "telas": 28
+  },
+  "alvos.menor44": {
+   "diferencas": 22,
+   "telas": 22
+  },
+  "axe.graves": {
+   "diferencas": 22,
+   "telas": 22
+  },
+  "secao posição > 4px": {
+   "diferencas": 212,
+   "telas": 22
+  },
+  "secao tamanho > 8px": {
+   "diferencas": 110,
+   "telas": 22
+  },
+  "secao removida": {
+   "diferencas": 22,
+   "telas": 22
+  },
+  "secao nova": {
+   "diferencas": 24,
+   "telas": 22
+  },
+  "total": {
+   "diferencas": 1,
+   "telas": 1
+  },
+  "aprovados": {
+   "diferencas": 1,
+   "telas": 1
+  }
+ },
+ "diferencas": [
+  {
+   "chave": "central-vazia@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "central-vazia@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "central-fichas@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "central-fichas@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "arquivo@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "arquivo@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 122,
+   "depois": 123
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-cena",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-ataques",
+   "antes": "865,302",
+   "depois": "859,281"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-condicoes",
+   "antes": "865,773",
+   "depois": "859,752"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-defesa",
+   "antes": "865,1609",
+   "depois": "859,1588"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-combate",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 111,
+   "depois": 112
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-habilidades",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-habilidades",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 106,
+   "depois": 107
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-rituais",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-rituais",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 103,
+   "depois": 104
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (36 nós)",
+   "depois": "label-content-name-mismatch (22 nós)"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-inventario",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-inventario",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 105,
+   "depois": 106
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-biografia",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-biografia",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 118,
+   "depois": 119
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (33 nós)",
+   "depois": "label-content-name-mismatch (19 nós)"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identidade",
+   "antes": "865,399",
+   "depois": "859,378"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-recursos",
+   "antes": "865,1639",
+   "depois": "859,1618"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-agente",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 111,
+   "depois": 112
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-rolagens",
+   "antes": "849,123",
+   "depois": "843,110"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-rolagens~9"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 114,
+   "depois": 115
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-rituais",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-rituais",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 103,
+   "depois": 104
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (36 nós)",
+   "depois": "label-content-name-mismatch (22 nós)"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,648",
+   "depois": "32,626"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-inventario",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-inventario",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 104,
+   "depois": 95
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (29 nós)",
+   "depois": "label-content-name-mismatch (14 nós)"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,664",
+   "depois": "32,477"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1216",
+   "depois": "416x1299"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-cena",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-ataques",
+   "antes": "865,302",
+   "depois": "859,281"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-condicoes",
+   "antes": "865,497",
+   "depois": "859,476"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-defesa",
+   "antes": "865,796",
+   "depois": "859,775"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-combate",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 116,
+   "depois": 107
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (30 nós)",
+   "depois": "label-content-name-mismatch (15 nós)"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,664",
+   "depois": "32,477"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1216",
+   "depois": "416x1299"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-identidade",
+   "antes": "865,329",
+   "depois": "859,308"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #secao-recursos",
+   "antes": "865,747",
+   "depois": "859,726"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao posição > 4px: #pagina-agente",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/claro",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "central-vazia@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "central-vazia@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "central-fichas@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "central-fichas@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "arquivo@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "arquivo@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 122,
+   "depois": 123
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-cena",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-ataques",
+   "antes": "865,302",
+   "depois": "859,281"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-condicoes",
+   "antes": "865,773",
+   "depois": "859,752"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-defesa",
+   "antes": "865,1609",
+   "depois": "859,1588"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-combate",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-combate@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 111,
+   "depois": 112
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-habilidades",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-habilidades",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-habilidades@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 106,
+   "depois": 107
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-rituais",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-rituais",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-rituais@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 103,
+   "depois": 104
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (36 nós)",
+   "depois": "label-content-name-mismatch (22 nós)"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-inventario",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-inventario",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-inventario@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 105,
+   "depois": 106
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-biografia",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-biografia",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-biografia@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 118,
+   "depois": 119
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (33 nós)",
+   "depois": "label-content-name-mismatch (19 nós)"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identidade",
+   "antes": "865,399",
+   "depois": "859,378"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-recursos",
+   "antes": "865,1639",
+   "depois": "859,1618"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-agente",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-combatente-agente@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 111,
+   "depois": 112
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-rolagens",
+   "antes": "849,123",
+   "depois": "843,110"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-combatente-rolagens@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-rolagens~9"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 114,
+   "depois": 115
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (32 nós)",
+   "depois": "label-content-name-mismatch (18 nós)"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,637",
+   "depois": "32,615"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-rituais",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-rituais",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-ocultista-rituais@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 103,
+   "depois": 104
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (36 nós)",
+   "depois": "label-content-name-mismatch (22 nós)"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,648",
+   "depois": "32,626"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1141",
+   "depois": "416x1222"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-inventario",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-inventario",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-especialista-inventario@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 104,
+   "depois": 95
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (29 nós)",
+   "depois": "label-content-name-mismatch (14 nós)"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,664",
+   "depois": "32,477"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1216",
+   "depois": "416x1299"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-cena",
+   "antes": "865,204",
+   "depois": "859,183"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-ataques",
+   "antes": "865,302",
+   "depois": "859,281"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-condicoes",
+   "antes": "865,497",
+   "depois": "859,476"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-defesa",
+   "antes": "865,796",
+   "depois": "859,775"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-combate",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-nova-combate@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "alvos.menor44",
+   "antes": 116,
+   "depois": 107
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (30 nós)",
+   "depois": "label-content-name-mismatch (15 nós)"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identificacao",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-identificacao",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-atributos",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-testes",
+   "antes": "32,664",
+   "depois": "32,477"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-pericias",
+   "antes": "420,263",
+   "depois": "418,207"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: #secao-pericias",
+   "antes": "413x1216",
+   "depois": "416x1299"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-identidade",
+   "antes": "865,329",
+   "depois": "859,308"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #secao-recursos",
+   "antes": "865,747",
+   "depois": "859,726"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Identificação]",
+   "antes": "32,75",
+   "depois": "32,65"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Identificação]",
+   "antes": "802x173",
+   "depois": "803x133"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Atributos]",
+   "antes": "32,262",
+   "depois": "32,206"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Atributos]",
+   "antes": "373x608",
+   "depois": "377x634"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao removida",
+   "antes": ".zona[Perícias]",
+   "depois": "-"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: .zona[Cena]",
+   "antes": "848,75",
+   "depois": "843,65"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao tamanho > 8px: .zona[Cena]",
+   "antes": "560x795",
+   "depois": "565x775"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao posição > 4px: #pagina-agente",
+   "antes": "849,200",
+   "depois": "843,179"
+  },
+  {
+   "chave": "ficha-nova-agente@1440x900/contraste",
+   "campo": "secao nova",
+   "antes": "-",
+   "depois": "#pagina-pericias"
+  },
+  {
+   "chave": "testes",
+   "campo": "total",
+   "antes": 652,
+   "depois": 653
+  },
+  {
+   "chave": "testes",
+   "campo": "aprovados",
+   "antes": 652,
+   "depois": 653
+  }
+ ]
+}

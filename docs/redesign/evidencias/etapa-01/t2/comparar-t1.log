@@ -1,0 +1,8 @@
+# Comparação: t2 contra t1
+Capturas comuns 369 | só na baseline 0 | só na etapa 0 | tolerâncias: posição 4 px, tamanho 8 px | diferenças 9
+Testes: baseline 652/0 falhas | etapa 652/0 falhas
+
+| campo | diferenças | telas |
+|---|---|---|
+| fixos.topoPct | 3 | 3 |
+| secao posição > 4px | 3 | 3 |

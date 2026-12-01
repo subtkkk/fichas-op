@@ -1,0 +1,191 @@
+{
+ "arquivo": "css/style.css",
+ "linhasLidas": 16061,
+ "totais": {
+  "espaco": {
+   "fora": 0,
+   "excecoes": 0,
+   "excecoesPorMotivo": {},
+   "dentroDeTokens": 0,
+   "arquivoInteiro": 0
+  },
+  "fonte": {
+   "fora": 0,
+   "excecoes": 0,
+   "excecoesPorMotivo": {},
+   "dentroDeTokens": 4,
+   "arquivoInteiro": 4
+  },
+  "raio": {
+   "fora": 0,
+   "excecoes": 1,
+   "excecoesPorMotivo": {
+    "organica": 1
+   },
+   "dentroDeTokens": 0,
+   "arquivoInteiro": 1
+  },
+  "sombra": {
+   "fora": 0,
+   "excecoes": 14,
+   "excecoesPorMotivo": {
+    "fio": 14
+   },
+   "dentroDeTokens": 0,
+   "arquivoInteiro": 14
+  },
+  "camada": {
+   "fora": 0,
+   "excecoes": 0,
+   "excecoesPorMotivo": {},
+   "dentroDeTokens": 0,
+   "arquivoInteiro": 0
+  },
+  "duracao": {
+   "fora": 0,
+   "excecoes": 0,
+   "excecoesPorMotivo": {},
+   "dentroDeTokens": 0,
+   "arquivoInteiro": 0
+  },
+  "cor": {
+   "fora": 0,
+   "excecoes": 0,
+   "excecoesPorMotivo": {},
+   "dentroDeTokens": 265,
+   "arquivoInteiro": 265
+  }
+ },
+ "detalheFora": {
+  "espaco": {},
+  "fonte": {},
+  "raio": {},
+  "sombra": {},
+  "camada": {},
+  "duracao": {},
+  "cor": {}
+ },
+ "lista": {
+  "espaco": [],
+  "espaco__excecoes": [],
+  "fonte": [],
+  "fonte__excecoes": [],
+  "raio": [],
+  "raio__excecoes": [
+   {
+    "local": "css/style.css:8934",
+    "motivo": "organica",
+    "prop": "border-radius",
+    "valor": "46% 54% 60% 40% / 52% 40% 60% 48%",
+    "seletor": "[data-elemento=\"sangue\"] .ficha__conteudo .secao--dossie::after"
+   }
+  ],
+  "sombra": [],
+  "sombra__excecoes": [
+   {
+    "local": "css/style.css:1335",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "0 1px 0 color-mix(in srgb, var(--cor-texto) 3%, transparent)",
+    "seletor": ".controle, .campo input, .campo select, .campo .seletor, .busca input"
+   },
+   {
+    "local": "css/style.css:4363",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "inset 0 0 0 1px color-mix(in srgb, var(--carimbo) 15%, transparent)",
+    "seletor": ".dossie__carimbo"
+   },
+   {
+    "local": "css/style.css:4650",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "0 1px 0 0 var(--acento)",
+    "seletor": ".secao--dossie .campo--nome .campo__destaque:focus"
+   },
+   {
+    "local": "css/style.css:5000",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "inset 2px 0 0 var(--acento)",
+    "seletor": ".progressao__linha--atual th"
+   },
+   {
+    "local": "css/style.css:5123",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "var(--sombra-2), 0 0 0 1px var(--aviso-borda)",
+    "seletor": ".atributo--alerta"
+   },
+   {
+    "local": "css/style.css:5869",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "inset 2px 0 0 var(--acento)",
+    "seletor": ".teste--treinado"
+   },
+   {
+    "local": "css/style.css:6086",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "inset 2px 0 0 var(--acento)",
+    "seletor": ".pericia--treinada > .pericia__nome"
+   },
+   {
+    "local": "css/style.css:6179",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "0 1px 0 color-mix(in srgb, var(--cor-realce) 30%, transparent) inset",
+    "seletor": ".tabela-pericias .pericia--treinada .botao-icone--rolar"
+   },
+   {
+    "local": "css/style.css:7777",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "inset 2px 0 0 var(--cor-aco)",
+    "seletor": ".item--equipada"
+   },
+   {
+    "local": "css/style.css:9463",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "inset 2px 0 0 var(--acento)",
+    "seletor": ".historico__item--critico"
+   },
+   {
+    "local": "css/style.css:9467",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "inset 2px 0 0 var(--pe)",
+    "seletor": ".historico__item--evento"
+   },
+   {
+    "local": "css/style.css:9512",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "var(--sombra-3), 0 0 0 1px color-mix(in srgb, var(--cor-sombra) 50%, transparent)",
+    "seletor": ".dialogo"
+   },
+   {
+    "local": "css/style.css:9846",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "var(--sombra-3), 0 0 0 1px color-mix(in srgb, var(--cor-sombra) 50%, transparent)",
+    "seletor": ".seletor-painel"
+   },
+   {
+    "local": "css/style.css:13434",
+    "motivo": "fio",
+    "prop": "box-shadow",
+    "valor": "0 0 0 2px var(--acento-linha)",
+    "seletor": "from"
+   }
+  ],
+  "camada": [],
+  "camada__excecoes": [],
+  "duracao": [],
+  "duracao__excecoes": [],
+  "cor": [],
+  "cor__excecoes": []
+ }
+}

@@ -1,0 +1,870 @@
+{
+ "geradoEm": "2026-11-29T04:06:10.850Z",
+ "nota": "modal #dialogo-regras aberto por teclado (foco no #botao-regras-opcionais, Enter); Tab x5; estilo computado do elemento focado",
+ "resultados": [
+  {
+   "tema": "escuro",
+   "viewport": "390x844",
+   "passos": [
+    {
+     "n": 0,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-sem-sanidade",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 58,
+      "y": 177,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 1,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-nex-nivel",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 58,
+      "y": 412,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 2,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "summary",
+     "id": "",
+     "classe": "",
+     "texto": "Texto do livro: NEX & Experiência",
+     "focusVisible": true,
+     "rect": {
+      "x": 54,
+      "y": 673,
+      "w": 282,
+      "h": 44
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 3,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "button",
+     "id": "",
+     "classe": "botao botao--primario",
+     "texto": "Pronto",
+     "focusVisible": true,
+     "rect": {
+      "x": 39,
+      "y": 755,
+      "w": 312,
+      "h": 44
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "color(srgb 1 1 1 / 0.035) 0px 1px 0px 0px inset, color(srgb 0 0 0 / 0.45) 0px 1px 2px 0px"
+     }
+    },
+    {
+     "n": 4,
+     "dialogoAberto": true,
+     "dentroDoDialogo": false,
+     "tag": "body",
+     "id": "",
+     "classe": "",
+     "texto": "Ir para o conteúdo\n\n  \n  \n    \n    \n    \n    \n    \n    \n    ",
+     "focusVisible": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 3369
+     },
+     "estilo": {
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(236, 230, 218)",
+      "outlineOffset": "0px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 5,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "dialog",
+     "id": "dialogo-regras",
+     "classe": "dialogo dialogo--regras",
+     "texto": "Regras opcionais\n        \n          \n        \n      \n      V",
+     "focusVisible": true,
+     "rect": {
+      "x": 18,
+      "y": 24,
+      "w": 354,
+      "h": 796
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "color(srgb 0 0 0 / 0.85) 0px 30px 70px -24px, color(srgb 1 1 1 / 0.05) 0px 1px 0px 0px inset, color(srgb 0 0 0 / 0.5) 0px 0px 0px 1px"
+     }
+    }
+   ]
+  },
+  {
+   "tema": "escuro",
+   "viewport": "1440x900",
+   "passos": [
+    {
+     "n": 0,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-sem-sanidade",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 480,
+      "y": 149,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 1,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-nex-nivel",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 480,
+      "y": 737,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 2,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "summary",
+     "id": "",
+     "classe": "",
+     "texto": "Texto do livro: NEX & Experiência",
+     "focusVisible": true,
+     "rect": {
+      "x": 476,
+      "y": 737,
+      "w": 488,
+      "h": 44
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 3,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "button",
+     "id": "",
+     "classe": "botao botao--primario",
+     "texto": "Pronto",
+     "focusVisible": true,
+     "rect": {
+      "x": 905,
+      "y": 819,
+      "w": 74,
+      "h": 36
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "color(srgb 1 1 1 / 0.035) 0px 1px 0px 0px inset, color(srgb 0 0 0 / 0.45) 0px 1px 2px 0px"
+     }
+    },
+    {
+     "n": 4,
+     "dialogoAberto": true,
+     "dentroDoDialogo": false,
+     "tag": "body",
+     "id": "",
+     "classe": "",
+     "texto": "Ir para o conteúdo\n\n  \n  \n    \n    \n    \n    \n    \n    \n    ",
+     "focusVisible": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+     },
+     "estilo": {
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(236, 230, 218)",
+      "outlineOffset": "0px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 5,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "dialog",
+     "id": "dialogo-regras",
+     "classe": "dialogo dialogo--regras",
+     "texto": "Regras opcionais\n        \n          \n        \n      \n      V",
+     "focusVisible": true,
+     "rect": {
+      "x": 440,
+      "y": 24,
+      "w": 560,
+      "h": 852
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(227, 197, 138)",
+      "outlineOffset": "2px",
+      "boxShadow": "color(srgb 0 0 0 / 0.85) 0px 30px 70px -24px, color(srgb 1 1 1 / 0.05) 0px 1px 0px 0px inset, color(srgb 0 0 0 / 0.5) 0px 0px 0px 1px"
+     }
+    }
+   ]
+  },
+  {
+   "tema": "claro",
+   "viewport": "390x844",
+   "passos": [
+    {
+     "n": 0,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-sem-sanidade",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 58,
+      "y": 177,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 1,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-nex-nivel",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 58,
+      "y": 412,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 2,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "summary",
+     "id": "",
+     "classe": "",
+     "texto": "Texto do livro: NEX & Experiência",
+     "focusVisible": true,
+     "rect": {
+      "x": 54,
+      "y": 673,
+      "w": 282,
+      "h": 44
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 3,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "button",
+     "id": "",
+     "classe": "botao botao--primario",
+     "texto": "Pronto",
+     "focusVisible": true,
+     "rect": {
+      "x": 39,
+      "y": 755,
+      "w": 312,
+      "h": 44
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "color(srgb 1 1 1 / 0.035) 0px 1px 0px 0px inset, color(srgb 0.227451 0.2 0.14902 / 0.45) 0px 1px 2px 0px"
+     }
+    },
+    {
+     "n": 4,
+     "dialogoAberto": true,
+     "dentroDoDialogo": false,
+     "tag": "body",
+     "id": "",
+     "classe": "",
+     "texto": "Ir para o conteúdo\n\n  \n  \n    \n    \n    \n    \n    \n    \n    ",
+     "focusVisible": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 3369
+     },
+     "estilo": {
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(28, 26, 21)",
+      "outlineOffset": "0px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 5,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "dialog",
+     "id": "dialogo-regras",
+     "classe": "dialogo dialogo--regras",
+     "texto": "Regras opcionais\n        \n          \n        \n      \n      V",
+     "focusVisible": true,
+     "rect": {
+      "x": 18,
+      "y": 24,
+      "w": 354,
+      "h": 796
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "color(srgb 0.227451 0.2 0.14902 / 0.85) 0px 30px 70px -24px, color(srgb 1 1 1 / 0.05) 0px 1px 0px 0px inset, color(srgb 0.227451 0.2 0.14902 / 0.5) 0px 0px 0px 1px"
+     }
+    }
+   ]
+  },
+  {
+   "tema": "claro",
+   "viewport": "1440x900",
+   "passos": [
+    {
+     "n": 0,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-sem-sanidade",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 480,
+      "y": 149,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 1,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-nex-nivel",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 480,
+      "y": 737,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 2,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "summary",
+     "id": "",
+     "classe": "",
+     "texto": "Texto do livro: NEX & Experiência",
+     "focusVisible": true,
+     "rect": {
+      "x": 476,
+      "y": 737,
+      "w": 488,
+      "h": 44
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 3,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "button",
+     "id": "",
+     "classe": "botao botao--primario",
+     "texto": "Pronto",
+     "focusVisible": true,
+     "rect": {
+      "x": 905,
+      "y": 819,
+      "w": 74,
+      "h": 36
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "color(srgb 1 1 1 / 0.035) 0px 1px 0px 0px inset, color(srgb 0.227451 0.2 0.14902 / 0.45) 0px 1px 2px 0px"
+     }
+    },
+    {
+     "n": 4,
+     "dialogoAberto": true,
+     "dentroDoDialogo": false,
+     "tag": "body",
+     "id": "",
+     "classe": "",
+     "texto": "Ir para o conteúdo\n\n  \n  \n    \n    \n    \n    \n    \n    \n    ",
+     "focusVisible": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+     },
+     "estilo": {
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(28, 26, 21)",
+      "outlineOffset": "0px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 5,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "dialog",
+     "id": "dialogo-regras",
+     "classe": "dialogo dialogo--regras",
+     "texto": "Regras opcionais\n        \n          \n        \n      \n      V",
+     "focusVisible": true,
+     "rect": {
+      "x": 440,
+      "y": 24,
+      "w": 560,
+      "h": 852
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(122, 90, 20)",
+      "outlineOffset": "2px",
+      "boxShadow": "color(srgb 0.227451 0.2 0.14902 / 0.85) 0px 30px 70px -24px, color(srgb 1 1 1 / 0.05) 0px 1px 0px 0px inset, color(srgb 0.227451 0.2 0.14902 / 0.5) 0px 0px 0px 1px"
+     }
+    }
+   ]
+  },
+  {
+   "tema": "contraste",
+   "viewport": "390x844",
+   "passos": [
+    {
+     "n": 0,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-sem-sanidade",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 58,
+      "y": 177,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 1,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-nex-nivel",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 58,
+      "y": 412,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 2,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "summary",
+     "id": "",
+     "classe": "",
+     "texto": "Texto do livro: NEX & Experiência",
+     "focusVisible": true,
+     "rect": {
+      "x": 54,
+      "y": 673,
+      "w": 282,
+      "h": 44
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 3,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "button",
+     "id": "",
+     "classe": "botao botao--primario",
+     "texto": "Pronto",
+     "focusVisible": true,
+     "rect": {
+      "x": 39,
+      "y": 755,
+      "w": 312,
+      "h": 44
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 4,
+     "dialogoAberto": true,
+     "dentroDoDialogo": false,
+     "tag": "body",
+     "id": "",
+     "classe": "",
+     "texto": "Ir para o conteúdo\n\n  \n  \n    \n    \n    \n    \n    \n    \n    ",
+     "focusVisible": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 3369
+     },
+     "estilo": {
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineOffset": "0px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 5,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "dialog",
+     "id": "dialogo-regras",
+     "classe": "dialogo dialogo--regras",
+     "texto": "Regras opcionais\n        \n          \n        \n      \n      V",
+     "focusVisible": true,
+     "rect": {
+      "x": 18,
+      "y": 24,
+      "w": 354,
+      "h": 796
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    }
+   ]
+  },
+  {
+   "tema": "contraste",
+   "viewport": "1440x900",
+   "passos": [
+    {
+     "n": 0,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-sem-sanidade",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 480,
+      "y": 149,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 1,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "input",
+     "id": "regra-nex-nivel",
+     "classe": "",
+     "texto": "",
+     "focusVisible": true,
+     "rect": {
+      "x": 480,
+      "y": 737,
+      "w": 20,
+      "h": 20
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 2,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "summary",
+     "id": "",
+     "classe": "",
+     "texto": "Texto do livro: NEX & Experiência",
+     "focusVisible": true,
+     "rect": {
+      "x": 476,
+      "y": 737,
+      "w": 488,
+      "h": 44
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 3,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "button",
+     "id": "",
+     "classe": "botao botao--primario",
+     "texto": "Pronto",
+     "focusVisible": true,
+     "rect": {
+      "x": 903,
+      "y": 819,
+      "w": 76,
+      "h": 36
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 4,
+     "dialogoAberto": true,
+     "dentroDoDialogo": false,
+     "tag": "body",
+     "id": "",
+     "classe": "",
+     "texto": "Ir para o conteúdo\n\n  \n  \n    \n    \n    \n    \n    \n    \n    ",
+     "focusVisible": false,
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+     },
+     "estilo": {
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineOffset": "0px",
+      "boxShadow": "none"
+     }
+    },
+    {
+     "n": 5,
+     "dialogoAberto": true,
+     "dentroDoDialogo": true,
+     "tag": "dialog",
+     "id": "dialogo-regras",
+     "classe": "dialogo dialogo--regras",
+     "texto": "Regras opcionais\n        \n          \n        \n      \n      V",
+     "focusVisible": true,
+     "rect": {
+      "x": 440,
+      "y": 24,
+      "w": 560,
+      "h": 852
+     },
+     "estilo": {
+      "outlineStyle": "solid",
+      "outlineWidth": "4px",
+      "outlineColor": "rgb(255, 216, 77)",
+      "outlineOffset": "2px",
+      "boxShadow": "none"
+     }
+    }
+   ]
+  }
+ ]
+}

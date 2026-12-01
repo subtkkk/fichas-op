@@ -1,0 +1,87 @@
+{
+ "baseline": "/home/user/fichas-op/docs/redesign/evidencias/etapa-01/t1",
+ "etapa": "/home/user/fichas-op/docs/redesign/evidencias/etapa-01/t2",
+ "tolerancias": {
+  "posicaoPx": 4,
+  "tamanhoPx": 8
+ },
+ "capturasComuns": 369,
+ "soNaBaseline": [],
+ "soNaEtapa": [],
+ "campoAusenteEmUmLado": {},
+ "totalDiferencas": 9,
+ "resumo": {
+  "alvos.menor44": {
+   "diferencas": 2,
+   "telas": 2
+  },
+  "fixos.topoPct": {
+   "diferencas": 3,
+   "telas": 3
+  },
+  "secao posição > 4px": {
+   "diferencas": 3,
+   "telas": 3
+  },
+  "lcpMs mediana": {
+   "diferencas": 1,
+   "telas": 1
+  }
+ },
+ "diferencas": [
+  {
+   "chave": "ficha-combatente-agente@1280x800/escuro",
+   "campo": "alvos.menor44",
+   "antes": 124,
+   "depois": 121
+  },
+  {
+   "chave": "ficha-nova-agente@1280x800/escuro",
+   "campo": "alvos.menor44",
+   "antes": 126,
+   "depois": 123
+  },
+  {
+   "chave": "modal-regras-opcionais@320x568/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 20.1,
+   "depois": 0
+  },
+  {
+   "chave": "modal-regras-opcionais@320x568/escuro",
+   "campo": "secao posição > 4px: #dialogo-regras",
+   "antes": "18,110",
+   "depois": "18,24"
+  },
+  {
+   "chave": "modal-regras-opcionais@390x844/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 13.4,
+   "depois": 0
+  },
+  {
+   "chave": "modal-regras-opcionais@390x844/escuro",
+   "campo": "secao posição > 4px: #dialogo-regras",
+   "antes": "18,110",
+   "depois": "18,24"
+  },
+  {
+   "chave": "modal-regras-opcionais@430x932/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 0,
+   "depois": 12.1
+  },
+  {
+   "chave": "modal-regras-opcionais@430x932/escuro",
+   "campo": "secao posição > 4px: #dialogo-regras",
+   "antes": "18,24",
+   "depois": "18,110"
+  },
+  {
+   "chave": "agregado@430x932",
+   "campo": "lcpMs mediana",
+   "antes": 440,
+   "depois": 824
+  }
+ ]
+}

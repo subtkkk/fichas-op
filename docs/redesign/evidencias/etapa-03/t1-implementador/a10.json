@@ -1,0 +1,5393 @@
+{
+ "meta": {
+  "geradoEm": "2026-12-01 01:26 UTC",
+  "base": "http://127.0.0.1:8765/",
+  "etapa": "03 (desktop)",
+  "chromium": "158.0.8127.36",
+  "duracaoS": 122,
+  "viewports": {
+   "desktop": "1440x900",
+   "celular": "390x844"
+  },
+  "criterio": "Toques = cliques (desktop) ou toques (celular) até o alvo ficar visível, habilitado, dentro da janela e sem nada por cima, a partir da ficha da fixture combatente na página padrão (desktop: Combate; celular: Resumo no topo) ou da Central quando a rota diz origem=central. tecla = tecla pressionada (0 toques, contada à parte). buscarIrPara = 2 toques (abrir + escolher). +r = rolagem (explícita ou automática: o alvo está no documento mas fora da janela).",
+  "comFuturas": false
+ },
+ "etapa": {
+  "rotulo": "03 (desktop)",
+  "funcoes": {
+   "jogo-1": [
+    "d"
+   ],
+   "jogo-5": [
+    "d"
+   ],
+   "jogo-6": [
+    "d"
+   ],
+   "jogo-11": [
+    "d"
+   ],
+   "jogo-12": [
+    "d"
+   ],
+   "jogo-15": [
+    "d"
+   ],
+   "jogo-16": [
+    "d"
+   ],
+   "jogo-17": [
+    "d"
+   ],
+   "jogo-18": [
+    "d"
+   ],
+   "jogo-19": [
+    "d"
+   ],
+   "jogo-20": [
+    "d"
+   ],
+   "jogo-23": [
+    "d"
+   ],
+   "jogo-24": [
+    "d"
+   ],
+   "prep-2": [
+    "d"
+   ],
+   "prep-3": [
+    "d"
+   ],
+   "prep-13": [
+    "d"
+   ],
+   "prep-14": [
+    "d"
+   ],
+   "prep-19": [
+    "d"
+   ]
+  },
+  "todas": false,
+  "textoDoPlano": "Jogo 1, 5, 6, 11, 12, 15–20, 23 (status de salvamento na faixa de avisos do desktop), 24; Preparação 2, 3, 13, 14, 19"
+ },
+ "resumo": {
+  "alcancadas": 121,
+  "total": 132,
+  "naoAlcancadas": 11,
+  "foraDaMeta": 0,
+  "piorQueHoje": 6,
+  "ok": 114,
+  "divergentes": 11,
+  "divergentesSoR": 14,
+  "semReferencia": 1,
+  "linha": "etapa 03 (desktop): 121/132 alcançadas; ok 114; fora da meta 0; pior que hoje 6; não alcançadas 11; toques diferentes de \"Hoje D/M\" 11; só a rolagem (+r) difere 14"
+ },
+ "funcoes": [
+  {
+   "id": "jogo-1",
+   "nome": "Ajustar PV/PE/SAN ±1",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": "Celular: alvo é o +1 da gaveta do vital (hoje); futuro: −/+ na faixa presa.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-2",
+   "nome": "Dano/Cura por quantia, ±5, Desfazer",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-3",
+   "nome": "Rolar atributo",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-4",
+   "nome": "Rolar Iniciativa e resistências",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": true,
+     "txt": "0+r"
+    }
+   },
+   "notaAlvo": "Alvo = Vontade (a resistência mais distante no Resumo do celular); Iniciativa e Fortitude ficam antes.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 1,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "direta=0+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-5",
+   "nome": "Rolar perícia",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    }
+   },
+   "notaAlvo": "Alvo = primeira perícia da lista; as seguintes exigem rolagem.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "setas",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "setas",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "setas=1",
+     "indice=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "jogo-6",
+   "nome": "Buscar perícia, Só treinadas, Legenda, agrupar",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "Ir para",
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "setas",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "setas",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "setas=1",
+     "indice=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "Ir para",
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-7",
+   "nome": "Rolar ataque, dano, Crítico",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=2",
+     "setas=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-8",
+   "nome": "Condições e estados",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": true,
+     "txt": "0+r"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "notaAlvo": "Alvo = Adicionar condição (fim da página Combate).",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 1,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "direta=0+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 1,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "indice=2+r",
+     "setas=2+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-9",
+   "nome": "Descansar",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0",
+     "Cena=0",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=2",
+     "setas=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "Cena (Combate)",
+      "alvo": null,
+      "nota": "aba Combate presa + Cena (04a)"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "jogo-10",
+   "nome": "Passar rodada, Fim da cena",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0",
+     "Cena=0",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=2",
+     "setas=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "jogo-11",
+   "nome": "Novo turno",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "notaAlvo": "Botão no fim da página Rituais.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Cena",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Cena",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Cena=0",
+     "aba=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Gaveta do PE",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Gaveta do PE",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Gaveta do PE=1",
+     "indice=2",
+     "Ir para=2",
+     "setas=4"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-12",
+   "nome": "Morrendo (turnos)",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": true,
+     "txt": "0+r"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "notaAlvo": "Controles só aparecem com PV 0: fixture combatente com recursos.pv.atual = 0 (estado pré-ajustado, não conta toque).",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 1,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "direta=0+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 1,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "indice=2+r",
+     "setas=2+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-13",
+   "nome": "Conjurar ritual",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": "A fixture combatente não tem ritual liberado: alvo = filtro da página Rituais.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=2",
+     "setas=4"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-14",
+   "nome": "Usar habilidade",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=2",
+     "setas=3"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-15",
+   "nome": "Último resultado",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-16",
+   "nome": "Histórico e detalhes",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1",
+     "rolar + Detalhes=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "rolar + Detalhes",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "rolar + Detalhes",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "rolar + Detalhes=1",
+     "indice=2+r",
+     "setas=8"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-17",
+   "nome": "Dado livre e fórmula",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 1,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "indice=2+r",
+     "setas=8"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "jogo-18",
+   "nome": "Modificadores e Poderes para o próximo teste",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 1,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "indice=2+r",
+     "setas=8"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "jogo-19",
+   "nome": "Ver cálculo de Defesa/Esquiva/Bloqueio",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0 escondida"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-20",
+   "nome": "RD por tipo",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0 escondida"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-21",
+   "nome": "Quantidade de consumível (− +)",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    },
+    "m": {
+     "t": 3,
+     "r": false,
+     "txt": "3"
+    }
+   },
+   "notaAlvo": "Alvo = + da quantidade no cartão aberto do primeiro item.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 3,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 3,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=3",
+     "setas=6"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 3
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-22",
+   "nome": "Abrir a ficha",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "notaAlvo": "Começa na Central (A.10: 'ou da Central').",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Central › item Ficha da barra",
+    "origemDaRota": "central",
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [
+     "Central › item Ficha da barra (da Central)=0",
+     "Central › Continuar (da Central)=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Central › item Ficha da barra",
+    "origemDaRota": "central",
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [
+     "Central › item Ficha da barra (da Central)=0",
+     "Central › Continuar (da Central)=0+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-23",
+   "nome": "Status de salvamento",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0 só cor"
+    }
+   },
+   "notaAlvo": "Celular: css/style.css:13198-13200 esconde #status-salvamento (display:none, max-width 900px) quando o estado não é falha nem pendente; a A.10 e a auditoria dão 0 ('só cor').",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "elemento oculto por css/style.css:13198-13200 (max-width: 900px) fora de falha/pendente | Celular: css/style.css:13198-13200 esconde #status-salvamento (display:none, max-width 900px) quando o estado não é falha nem pendente; a A.10 e a auditoria dão 0 ('só cor').",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "jogo-24",
+   "nome": "Troca de página",
+   "frequencia": "jogo",
+   "metaToques": 1,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": "Celular: a seta do dock já está na tela (0); a A.10 conta o índice (1).",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "abas",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "abas",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "abas=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 1
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "seta Próxima (visível no dock)",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "seta Próxima (visível no dock)",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "seta Próxima (visível no dock)=0",
+     "índice (entrada da folha)=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-1",
+   "nome": "Nova ficha",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Central",
+    "origemDaRota": "central",
+    "melhorDaFicha": {
+     "rota": "da ficha: Central",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Central (da Central)=0",
+     "da ficha: Central=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Central",
+    "origemDaRota": "central",
+    "melhorDaFicha": {
+     "rota": "da ficha: Central",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Central (da Central)=0",
+     "da ficha: Central=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-2",
+   "nome": "Identificação (nome, Jogador)",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 2
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "trilho",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "trilho",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "trilho=1",
+     "indice=2+r",
+     "setas=7"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-3",
+   "nome": "Origem, classe e trilha",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 2
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "trilho",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "trilho",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "trilho=1",
+     "indice=2+r",
+     "setas=7"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-4",
+   "nome": "Editar atributos, modo livre",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "Ir para",
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "Ir para",
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-5",
+   "nome": "Editar perícias",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "Ir para",
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "setas",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "setas",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "setas=1",
+     "indice=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "Ir para",
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-6",
+   "nome": "Adicionar e editar ataque",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": true,
+     "txt": "0+r"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 1,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "indice=2+r",
+     "setas=2+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "prep-7",
+   "nome": "Adicionar, filtrar e buscar habilidade",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 1,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "indice=2+r",
+     "setas=3+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "prep-8",
+   "nome": "Escolher do livro",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": "O botão 'Escolher do livro…' só aparece com o conteúdo protegido (Worker).",
+   "desktop": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "aba",
+      "motivo": "existe mas não está visível: #livro-add-poder",
+      "passosFeitos": [
+       "clicar #aba-habilidades"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "nenhuma rota funciona hoje: aba (existe mas não está visível: #livro-add-poder) | O botão 'Escolher do livro…' só aparece com o conteúdo protegido (Worker).",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "indice",
+      "motivo": "existe mas não está visível: #livro-add-poder",
+      "passosFeitos": [
+       "clicar #dock-indice",
+       "clicar [data-ir-pagina=\"habilidades\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "setas",
+      "motivo": "existe mas não está visível: #livro-add-poder",
+      "passosFeitos": [
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "nenhuma rota funciona hoje: indice (existe mas não está visível: #livro-add-poder); setas (existe mas não está visível: #livro-add-poder) | O botão 'Escolher do livro…' só aparece com o conteúdo protegido (Worker).",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-9",
+   "nome": "Efeitos automáticos",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": "#secao-livro fica oculta sem conteúdo protegido (Worker).",
+   "desktop": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "aba",
+      "motivo": "existe mas não está visível: #secao-livro",
+      "passosFeitos": [
+       "clicar #aba-habilidades"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "nenhuma rota funciona hoje: aba (existe mas não está visível: #secao-livro) | #secao-livro fica oculta sem conteúdo protegido (Worker).",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "indice",
+      "motivo": "existe mas não está visível: #secao-livro",
+      "passosFeitos": [
+       "clicar #dock-indice",
+       "clicar [data-ir-pagina=\"habilidades\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "setas",
+      "motivo": "existe mas não está visível: #secao-livro",
+      "passosFeitos": [
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "nenhuma rota funciona hoje: indice (existe mas não está visível: #secao-livro); setas (existe mas não está visível: #secao-livro) | #secao-livro fica oculta sem conteúdo protegido (Worker).",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-10",
+   "nome": "Rituais: adicionar, filtrar, DT, afinidade",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": true,
+     "txt": "2+r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 1,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "indice=2+r",
+     "setas=4+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-11",
+   "nome": "Item: adicionar, editar, melhorias, categoria, Quando equipado",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    },
+    "m": {
+     "t": 3,
+     "r": false,
+     "txt": "3"
+    }
+   },
+   "notaAlvo": "Alvo = '+ Melhoria própria' dentro do cartão em edição.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 3,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 3,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=3",
+     "setas=6"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 3
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-12",
+   "nome": "Equipar e desequipar",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    },
+    "m": {
+     "t": 3,
+     "r": false,
+     "txt": "3"
+    }
+   },
+   "notaAlvo": "Alvo = Equipar no cartão aberto do Colete balístico (o Fuzil não é equipável pelo cartão).",
+   "desktop": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 3,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 3,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=3",
+     "setas=6"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 3
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-13",
+   "nome": "Patente e crédito",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2 escondida"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 2
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=2",
+     "setas=5"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-14",
+   "nome": "Capacidade de carga",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2 escondida"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 2
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "indice=2",
+     "setas=5"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-15",
+   "nome": "Biografia",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "aba=1+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 1,
+    "teclas": 0,
+    "rota": "indice",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "indice",
+     "toques": 2,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "indice=2+r",
+     "setas=6+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "faixa de abas presa",
+      "alvo": null,
+      "nota": "faixa de abas presa do celular (04a): 1 toque; seletores a completar"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "prep-16",
+   "nome": "Recursos",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "aba=1+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "Ir para",
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "trilho",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "trilho",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "trilho=1+r",
+     "indice=2+r",
+     "setas=7+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [
+     {
+      "nome": "Ir para",
+      "alvo": null,
+      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+     }
+    ],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-17",
+   "nome": "Progressão da classe e trilha",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "aba=1+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "trilho",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "trilho",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "trilho=1+r",
+     "indice=2+r",
+     "setas=7+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-18",
+   "nome": "Alterações de NEX",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1+r"
+    }
+   },
+   "notaAlvo": "A seção só existe com a regra 'NEX e Experiência' ligada: fixture combatente com config.nexENivel = true (estado pré-ajustado, não conta toque). Alvo = o resumo do bloco recolhido (como em Progressão); os campos dentro custam +1.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "aba=1+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "trilho",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "trilho",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "trilho=1+r",
+     "indice=2+r",
+     "setas=7+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-19",
+   "nome": "NEX −/+",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": "Controle da regra 'NEX e Experiência': fixture combatente com config.nexENivel = true (estado pré-ajustado, não conta toque).",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "meta",
+     "toques": 2
+    },
+    "naEtapa": true,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "trilho",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "trilho",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "trilho=1",
+     "indice=2+r",
+     "setas=7"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-20",
+   "nome": "Verificações",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1 escondida"
+    }
+   },
+   "notaAlvo": "Só aparece quando há avisos.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1",
+     "Botão Verificações (n)=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Botão Verificações (n)",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Botão Verificações (n)",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Botão Verificações (n)=1",
+     "trilho=1+r",
+     "Ir para=2",
+     "indice=2+r",
+     "setas=7+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "prep-21",
+   "nome": "Buscar, filtrar e ordenar fichas",
+   "frequencia": "prep",
+   "metaToques": 2,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-1",
+   "nome": "Regras opcionais",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=0",
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "trilho",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "trilho",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "trilho=1",
+     "Ir para=2",
+     "indice=2+r",
+     "Ações da ficha=3",
+     "setas=7"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-2",
+   "nome": "Tema da ficha",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "aba=1",
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "trilho",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "trilho",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "trilho=1+r",
+     "Ir para=2",
+     "indice=2+r",
+     "Ações da ficha=3",
+     "setas=7+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "rara-3",
+   "nome": "Fontes",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 1,
+    "teclas": 0,
+    "rota": "Central (rodapé)",
+    "origemDaRota": "central",
+    "melhorDaFicha": {
+     "rota": "Ações da ficha",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Central (rodapé) (da Central)=0+r",
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "aba",
+      "motivo": "existe mas não está visível: #botao-fontes",
+      "passosFeitos": [
+       "clicar #aba-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 1,
+    "teclas": 0,
+    "rota": "Central (rodapé)",
+    "origemDaRota": "central",
+    "melhorDaFicha": {
+     "rota": "Ir para",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Central (rodapé) (da Central)=0+r",
+     "Ir para=2",
+     "Ações da ficha=3"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "indice",
+      "motivo": "existe mas não está visível: #botao-fontes",
+      "passosFeitos": [
+       "clicar #dock-indice",
+       "clicar [data-ir-pagina=\"agente\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "setas",
+      "motivo": "existe mas não está visível: #botao-fontes",
+      "passosFeitos": [
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "trilho",
+      "motivo": "existe mas não está visível: #botao-fontes",
+      "passosFeitos": [
+       "clicar #trilho-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-4",
+   "nome": "Termos da ficha",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "aba",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "aba",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "aba=1+r",
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "trilho",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "trilho",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "trilho=1+r",
+     "Ir para=2",
+     "indice=2+r",
+     "Ações da ficha=3",
+     "setas=7+r"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-5",
+   "nome": "Exportar ficha (.json)",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Arquivo › cartão",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Arquivo › cartão",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Arquivo › cartão=1",
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "aba",
+      "motivo": "existe mas não está visível: #botao-exportar-ficha",
+      "passosFeitos": [
+       "clicar #aba-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "Arquivo › cartão",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Arquivo › cartão",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "Arquivo › cartão=1+r",
+     "Ir para=2",
+     "Ações da ficha=3"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "indice",
+      "motivo": "existe mas não está visível: #botao-exportar-ficha",
+      "passosFeitos": [
+       "clicar #dock-indice",
+       "clicar [data-ir-pagina=\"agente\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "setas",
+      "motivo": "existe mas não está visível: #botao-exportar-ficha",
+      "passosFeitos": [
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "trilho",
+      "motivo": "existe mas não está visível: #botao-exportar-ficha",
+      "passosFeitos": [
+       "clicar #trilho-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-6",
+   "nome": "Baixar .md",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Ações da ficha",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Ações da ficha",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "aba",
+      "motivo": "existe mas não está visível: #botao-exportar-md",
+      "passosFeitos": [
+       "clicar #aba-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "pior-que-hoje",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Ir para",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Ir para",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Ir para=2",
+     "Ações da ficha=3"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "indice",
+      "motivo": "existe mas não está visível: #botao-exportar-md",
+      "passosFeitos": [
+       "clicar #dock-indice",
+       "clicar [data-ir-pagina=\"agente\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "setas",
+      "motivo": "existe mas não está visível: #botao-exportar-md",
+      "passosFeitos": [
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "trilho",
+      "motivo": "existe mas não está visível: #botao-exportar-md",
+      "passosFeitos": [
+       "clicar #trilho-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "pior-que-hoje",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-7",
+   "nome": "Imprimir / PDF",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Ações da ficha",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Ações da ficha",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "aba",
+      "motivo": "existe mas não está visível: #botao-imprimir",
+      "passosFeitos": [
+       "clicar #aba-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "pior-que-hoje",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Ir para",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Ir para",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Ir para=2",
+     "Ações da ficha=3+r"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "indice",
+      "motivo": "existe mas não está visível: #botao-imprimir",
+      "passosFeitos": [
+       "clicar #dock-indice",
+       "clicar [data-ir-pagina=\"agente\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "setas",
+      "motivo": "existe mas não está visível: #botao-imprimir",
+      "passosFeitos": [
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "trilho",
+      "motivo": "existe mas não está visível: #botao-imprimir",
+      "passosFeitos": [
+       "clicar #trilho-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "pior-que-hoje",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-8",
+   "nome": "Compartilhar ficha",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": true,
+     "txt": "1 +r"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Ações da ficha",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Ações da ficha",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "aba",
+      "motivo": "existe mas não está visível: #botao-compartilhar",
+      "passosFeitos": [
+       "clicar #aba-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "pior-que-hoje",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Ir para",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "Ir para",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Ir para=2",
+     "Ações da ficha=3"
+    ],
+    "rotasQuebradas": [
+     {
+      "nome": "indice",
+      "motivo": "existe mas não está visível: #botao-compartilhar",
+      "passosFeitos": [
+       "clicar #dock-indice",
+       "clicar [data-ir-pagina=\"agente\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "setas",
+      "motivo": "existe mas não está visível: #botao-compartilhar",
+      "passosFeitos": [
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]",
+       "clicar [data-pagina-delta=\"1\"]"
+      ],
+      "futura": false
+     },
+     {
+      "nome": "trilho",
+      "motivo": "existe mas não está visível: #botao-compartilhar",
+      "passosFeitos": [
+       "clicar #trilho-agente"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "pior-que-hoje",
+    "divergeDeHoje": true,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-9",
+   "nome": "Duplicar ficha",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1 (na ficha, voltar ao topo)"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1",
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "direta=1+r",
+     "Ir para=2",
+     "Ações da ficha=3"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "rara-10",
+   "nome": "Excluir ficha e Desfazer",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1",
+     "Ações da ficha=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 1,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 1
+    },
+    "rotasQueFuncionam": [
+     "direta=1+r",
+     "Ir para=2",
+     "Ações da ficha=3"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   }
+  },
+  {
+   "id": "rara-11",
+   "nome": "Importar .json (botão e arrastar)",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Central",
+    "origemDaRota": "central",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Central (da Central)=0",
+     "direta=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "Central",
+    "origemDaRota": "central",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Central (da Central)=0",
+     "direta=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-12",
+   "nome": "Backup de todas",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": true,
+     "txt": "0 +r (y≈1650)"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 1,
+    "teclas": 0,
+    "rota": "Central",
+    "origemDaRota": "central",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Central (da Central)=0+r",
+     "direta=1",
+     "Sobre › Backup=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": true
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 1,
+    "teclas": 0,
+    "rota": "Central",
+    "origemDaRota": "central",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "Central (da Central)=0+r",
+     "direta=1",
+     "Sobre › Backup=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-13",
+   "nome": "Aparência",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1 (só ícone; some na ficha)"
+    }
+   },
+   "notaAlvo": "Alvo = opção de tema dentro do diálogo Aparência.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-14",
+   "nome": "Sobre",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": "Alvo = a versão exibida no diálogo Sobre.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-15",
+   "nome": "Ajuda de teclado",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "atalho `?` ou 2 (Sobre)"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": "Desktop: a tecla ? abre (0 toques, 1 tecla); sem teclado, Sobre › Ajuda (2).",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 1,
+    "rota": "tecla ?",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "tecla ?",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "tecla ?=0+tecla",
+     "direta=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-16",
+   "nome": "Atalhos 1–9, [ ] , /, Ctrl K",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "atalho"
+    },
+    "m": {
+     "t": null,
+     "r": false,
+     "txt": "— (sem teclado físico; a Ajuda abre por Sobre, 2)"
+    }
+   },
+   "notaAlvo": "Os atalhos só são listados no diálogo de Ajuda; alvo = título dele.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 1,
+    "rota": "tecla ?",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "tecla ?",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "tecla ?=0+tecla",
+     "direta=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 2,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 2,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=2",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": null
+    },
+    "naEtapa": false,
+    "status": "sem-referencia",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-17",
+   "nome": "Modo livre",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": null,
+   "desktop": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 1,
+    "r": 0,
+    "teclas": 0,
+    "rota": "direta",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "direta",
+     "toques": 1,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "direta=1",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-18",
+   "nome": "Conta",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    },
+    "m": {
+     "t": 1,
+     "r": false,
+     "txt": "1"
+    }
+   },
+   "notaAlvo": "Botão oculto sem o Worker.",
+   "desktop": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "Ir para",
+      "motivo": "existe mas não está visível: #conta-titulo",
+      "passosFeitos": [
+       "buscarIrPara conta"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "o botão #botao-conta fica oculto sem Worker (js/conta.js); servidor local estático não tem /api | Botão oculto sem o Worker.",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "Ir para",
+      "motivo": "existe mas não está visível: #conta-titulo",
+      "passosFeitos": [
+       "buscarIrPara conta"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "idem desktop | Botão oculto sem o Worker.",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 1
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-19",
+   "nome": "Admin",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    },
+    "m": {
+     "t": 2,
+     "r": false,
+     "txt": "2"
+    }
+   },
+   "notaAlvo": "Link dentro do diálogo Conta, oculto sem Worker.",
+   "desktop": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "Ir para",
+      "motivo": "existe mas não está visível: #conta-titulo",
+      "passosFeitos": [
+       "buscarIrPara admin"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "depende da Conta (oculta sem Worker) | Link dentro do diálogo Conta, oculto sem Worker.",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "Ir para",
+      "motivo": "existe mas não está visível: #conta-titulo",
+      "passosFeitos": [
+       "buscarIrPara admin"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "idem desktop | Link dentro do diálogo Conta, oculto sem Worker.",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 2
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-20",
+   "nome": "Ficha compartilhada: entrar, salvar cópia, sair",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "notaAlvo": "Só no modo compartilhado (#/compartilhada/<token>), que exige Worker.",
+   "desktop": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "Ir para",
+      "motivo": "existe mas não está visível: #faixa-compartilhada",
+      "passosFeitos": [
+       "buscarIrPara salvar cópia"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "rota de compartilhamento exige Worker (/api); não há como semear no servidor estático | Só no modo compartilhado (#/compartilhada/<token>), que exige Worker.",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": false,
+    "toques": null,
+    "r": null,
+    "teclas": null,
+    "rota": null,
+    "origemDaRota": null,
+    "melhorDaFicha": null,
+    "rotasQueFuncionam": [],
+    "rotasQuebradas": [
+     {
+      "nome": "Ir para",
+      "motivo": "existe mas não está visível: #faixa-compartilhada",
+      "passosFeitos": [
+       "buscarIrPara salvar cópia"
+      ],
+      "futura": false
+     }
+    ],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": "idem desktop | Só no modo compartilhado (#/compartilhada/<token>), que exige Worker.",
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "nao-alcancada",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  },
+  {
+   "id": "rara-21",
+   "nome": "Falha ao salvar → Backup de todas; outra aba → Recarregar",
+   "frequencia": "rara",
+   "metaToques": 3,
+   "hoje": {
+    "d": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    },
+    "m": {
+     "t": 0,
+     "r": false,
+     "txt": "0"
+    }
+   },
+   "notaAlvo": "Falha de gravação simulada por js (Storage.setItem lança) e uma edição do nome que dispara o salvamento; o passo js não conta toque.",
+   "desktop": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "falha simulada",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "falha simulada",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "falha simulada=0",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   },
+   "celular": {
+    "alcancada": true,
+    "toques": 0,
+    "r": 0,
+    "teclas": 0,
+    "rota": "falha simulada",
+    "origemDaRota": "ficha",
+    "melhorDaFicha": {
+     "rota": "falha simulada",
+     "toques": 0,
+     "r": 0
+    },
+    "rotasQueFuncionam": [
+     "falha simulada=0",
+     "Ir para=2"
+    ],
+    "rotasQuebradas": [],
+    "rotasFuturasPendentes": [],
+    "motivoNaoAlcancada": null,
+    "referencia": {
+     "tipo": "hoje",
+     "toques": 0
+    },
+    "naEtapa": false,
+    "status": "ok",
+    "divergeDeHoje": false,
+    "divergeSoNaRolagem": false
+   }
+  }
+ ]
+}

@@ -679,7 +679,7 @@ window.OP = window.OP || {};
       { nome: 'E10 · Toda perícia tem a sigla do atributo como botão com rótulo', obtido: function () {
         return OP.data.pericias.filter(function (p) {
           const b = document.querySelector('[data-pericia="' + p.id + '"] .atributo-sigla');
-          return !b || !b.textContent || !/^Atributo de /.test(b.getAttribute('aria-label') || '');
+          return !b || !b.textContent || (b.getAttribute('aria-label') || '').indexOf(b.textContent + ', atributo de ') !== 0;
         }).length;
       }, esperado: 0 },
       { nome: 'E10 · Sigla → painel → outro atributo → "Voltar ao padrão" (e o painel fecha)', obtido: function () {
@@ -839,10 +839,10 @@ window.OP = window.OP || {};
       }, esperado: true },
 
       // --- Ficha em páginas ---
-      { nome: 'E11 · 9 páginas; 7 com aba (Resumo e Perícias só existem no celular)', obtido: function () {
+      { nome: 'E11 · 9 páginas; 7 com aba no computador (Perícias é aba só em 1024–1279 e Resumo nunca); as 9 abas existem no DOM e o celular mostra Resumo a Agente (Rolagens é gaveta)', obtido: function () {
         const p = OP.uiPaginas.paginas;
         return p.length + '/' + p.filter(function (x) { return x.aba; }).length + '/' + document.querySelectorAll('#abas-paginas [role="tab"]').length;
-      }, esperado: '9/7/7' },
+      }, esperado: '9/7/9' },
       { nome: 'E11 · Cada aba aponta para um painel que existe (tabpanel com rótulo)', obtido: function () {
         return Array.prototype.filter.call(document.querySelectorAll('#abas-paginas [role="tab"]'), function (aba) {
           const painel = document.getElementById(aba.getAttribute('aria-controls'));
@@ -858,7 +858,9 @@ window.OP = window.OP || {};
         const antes = OP.uiPaginas.atual();
         try {
           OP.uiPaginas.ir('rituais', { rolar: false, anunciar: false });
-          const ocultas = OP.uiPaginas.paginas.filter(function (p) { return p.aba; }).map(function (p) {
+          // A partir de 1600 px Rolagens é coluna (sempre à vista) e não conta como página trocada pelas abas
+          const quatroColunas = window.matchMedia('(min-width: 1600px)').matches;
+          const ocultas = OP.uiPaginas.paginas.filter(function (p) { return p.aba && !(quatroColunas && p.id === 'rolagens'); }).map(function (p) {
             return document.getElementById('pagina-' + p.id).hasAttribute('data-oculta');
           });
           return [OP.uiPaginas.atual(), ocultas.filter(function (o) { return !o; }).length, document.getElementById('aba-rituais').getAttribute('aria-selected')].join('/');
@@ -876,13 +878,37 @@ window.OP = window.OP || {};
           OP.uiPaginas.ir(antes, { rolar: false, anunciar: false });
         }
       }, esperado: 'inventario' },
-      { nome: 'E11 · Dock: setas e botão-índice com rótulo; a folha do índice lista as 9 páginas', obtido: function () {
-        const setas = document.querySelectorAll('[data-pagina-delta]');
-        const rotulos = Array.prototype.every.call(setas, function (b) { return /pagina/i.test((b.getAttribute('aria-label') || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')); });
-        return setas.length + '/' + rotulos + '/' + document.querySelectorAll('#paginas-indice [data-ir-pagina]').length + '/' + /^Índice da ficha/.test(document.getElementById('dock-indice').getAttribute('aria-label'));
-      }, esperado: '2/true/9/true' },
+      { nome: 'E11 · Ir para: o botão da navegação inferior se chama Ir para e abre a busca por ele e por Ctrl K, com os grupos da tela; as abas trocam de página e o pager e o dock saíram', obtido: function () {
+        const botao = document.getElementById('nav-base-ir-para');
+        const dialogo = document.getElementById('dialogo-paginas');
+        const abas = document.querySelectorAll('#abas-paginas [role="tab"]').length;
+        const semDock = !document.getElementById('dock-indice') && document.querySelectorAll('[data-pagina-delta]').length === 0;
+        const rotulo = botao.querySelector('.nav-base__rotulo').textContent === 'Ir para' && botao.getAttribute('aria-haspopup') === 'dialog';
+        botao.click();
+        const pelaBase = dialogo.open;
+        const campo = document.getElementById('ir-para-campo');
+        const combobox = campo.getAttribute('role') === 'combobox' && campo.type === 'search';
+        const grupos = dialogo.querySelectorAll('.ir-para__grupo-titulo').length;
+        dialogo.close();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true }));
+        const peloAtalho = dialogo.open;
+        dialogo.close();
+        const esperadoGrupos = document.body.dataset.vista === 'ficha' ? 6 : 2;
+        return abas + '/' + semDock + '/' + rotulo + '/' + pelaBase + '/' + peloAtalho + '/' + combobox + '/' + (grupos === esperadoGrupos);
+      }, esperado: '9/true/true/true/true/true/true' },
+      { nome: 'E11 · Ir para abre visível na tela atual (Central, Arquivo ou ficha): o diálogo tem tamanho e o campo recebe o foco', obtido: function () {
+        const dialogo = document.getElementById('dialogo-paginas');
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true }));
+        const r = dialogo.getBoundingClientRect();
+        const visivel = dialogo.open && r.width > 0 && r.height > 0;
+        const foco = document.activeElement === document.getElementById('ir-para-campo');
+        if (dialogo.open) dialogo.close();
+        return visivel + '/' + foco;
+      }, esperado: 'true/true' },
 
-      { nome: 'E10 · Existe um único <h1>', obtido: function () { return document.querySelectorAll('h1').length; }, esperado: 1 },
+      { nome: 'E10 · Cada tela tem um único <h1> (o da tela à vista)', obtido: function () {
+        return Array.prototype.filter.call(document.querySelectorAll('h1'), function (h) { return h.getClientRects().length > 0; }).length;
+      }, esperado: 1 },
       { nome: 'E10 · Títulos h2 e h3 sem pular nível', obtido: function () { return OP.ui.auditarTitulos().map(function (t) { return t.de + '→' + t.para; }).join(','); }, esperado: '' },
       { nome: 'E10 · Landmarks: header, nav, main, aside e footer existem', obtido: function () {
         return ['header', 'nav', 'main', 'aside', 'footer'].filter(function (tag) { return !document.querySelector(tag); }).join(',');
@@ -938,19 +964,28 @@ window.OP = window.OP || {};
           OP.uiPaginas.ir(antes, { rolar: false, anunciar: false, foco: false });
         }
       }, esperado: 'BUTTON|agente' },
-      { nome: 'E14 · Rolagens: "Voltar" aparece com a página de origem e leva de volta a ela', obtido: function () {
+      { nome: 'E14 · Rolagens: "Voltar" aparece com a página de origem e leva de volta a ela (em ≤ 1023 px Rolagens é a gaveta, o mesmo nó, e a página atual não muda)', obtido: function () {
         const antes = OP.uiPaginas.atual();
         const botao = document.getElementById('rolagens-voltar');
+        const gaveta = document.getElementById('dialogo-rolagens');
+        const pequena = window.matchMedia('(max-width: 1023px)').matches;
         try {
           OP.uiPaginas.ir('inventario', { rolar: false, anunciar: false });
           OP.uiPaginas.ir('rolagens', { rolar: false, anunciar: false });
+          if (pequena) {
+            const naGaveta = gaveta.open && gaveta.contains(document.getElementById('pagina-rolagens')) && document.querySelectorAll('#pagina-rolagens').length === 1;
+            gaveta.close();
+            const devolvido = !gaveta.contains(document.getElementById('pagina-rolagens')) && document.getElementById('paginas').contains(document.getElementById('pagina-rolagens'));
+            return (naGaveta && devolvido ? 'gaveta' : 'falhou') + '|' + OP.uiPaginas.atual();
+          }
           const visivel = !botao.hidden && /Inventário/.test(botao.textContent);
           botao.click();
           return visivel + '|' + OP.uiPaginas.atual();
         } finally {
+          if (gaveta.open) gaveta.close();
           OP.uiPaginas.ir(antes, { rolar: false, anunciar: false, foco: false });
         }
-      }, esperado: 'true|inventario' },
+      }, esperado: window.matchMedia('(max-width: 1023px)').matches ? 'gaveta|inventario' : (window.matchMedia('(min-width: 1600px)').matches ? 'false|inventario' : 'true|inventario') }, // a partir de 1600 px Rolagens é coluna: não há "Voltar"
       { nome: 'E14 · O aviso "Escolha a classe" só aparece enquanto a ficha não tem classe', obtido: function () {
         const aviso = document.getElementById('aviso-classe');
         const semClasse = !OP.data.classes[OP.state.ficha.identificacao.classe];
@@ -1298,6 +1333,24 @@ window.OP = window.OP || {};
         if (window.innerWidth > 480) return 'pulado: abra com a janela estreita';
         return OP.ui.auditarLayout().map(function (e) { return OP.ui.descrever(e); }).join(',');
       }, esperado: window.innerWidth > 480 ? 'pulado: abra com a janela estreita' : '' },
+
+      { nome: 'E10 · Duas remoções seguidas: cada Desfazer devolve o seu item, na ordem original', obtido: function () {
+        const antes = OP.state.obter('biografia.aliados');
+        try {
+          OP.state.atualizar('biografia.aliados', [OP.state.novaPessoa({ nome: 'Ana' }), OP.state.novaPessoa({ nome: 'Bia' }), OP.state.novaPessoa({ nome: 'Caio' })]);
+          const lista = OP.state.obter('biografia.aliados');
+          OP.ui.removerDeLista('biografia.aliados', lista[0].id);
+          OP.ui.removerDeLista('biografia.aliados', lista[1].id);
+          const botoes = Array.prototype.filter.call(document.querySelectorAll('.aviso-app:not([data-saindo="sim"]) .aviso-app__acao'), function (b) { return b.textContent.indexOf('Desfazer') === 0; });
+          const depoisDeRemover = OP.state.obter('biografia.aliados').map(function (p) { return p.nome; }).join(',');
+          // o Desfazer da primeira remoção (Ana) primeiro, depois o da segunda (Bia)
+          if (botoes.length >= 2) { botoes[0].click(); botoes[1].click(); }
+          const final = OP.state.obter('biografia.aliados').map(function (p) { return p.nome; }).join(',');
+          return [botoes.length >= 2, depoisDeRemover, final].join('|');
+        } finally {
+          OP.state.atualizar('biografia.aliados', antes);
+        }
+      }, esperado: 'true|Caio|Ana,Bia,Caio' },
 
       { nome: 'E10 · Ficha de teste exportada e importada mantém condições e biografia', obtido: function () {
         const f = OP.state.completarPadroes(fichaValida());

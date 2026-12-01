@@ -21,7 +21,7 @@ window.OP = window.OP || {};
   'use strict';
 
   const MINIMO_BUSCA = 10;            // listas com mais opções que isso ganham busca
-  const CONSULTA_GAVETA = '(max-width: 719px)';
+  const CONSULTA_GAVETA = '(max-width: 767px)'; // celular (B.8)
   const ALTURA_MAXIMA = 360;          // px do painel no desktop
   const LARGURA_MINIMA = 260;         // px do painel no desktop (títulos de livro cabem numa linha)
   const TEMPO_DIGITACAO = 700;        // ms para juntar letras na busca por digitação

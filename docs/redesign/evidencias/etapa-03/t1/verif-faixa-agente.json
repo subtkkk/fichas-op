@@ -1,0 +1,177 @@
+{
+ "faixaAgente_1024": {
+  "botao-regras-opcionais": {
+   "y": 77,
+   "x": 842,
+   "w": 133,
+   "h": 32
+  },
+  "botao-verificacoes": {
+   "y": 115,
+   "x": 842,
+   "w": 133,
+   "h": 32
+  },
+  "botao-acoes-ficha": {
+   "y": 153,
+   "x": 842,
+   "w": 133,
+   "h": 32
+  },
+  "campo-nome": {
+   "y": 99,
+   "x": 125,
+   "w": 278,
+   "h": 29
+  },
+  "campo-jogador": {
+   "y": 96,
+   "x": 415,
+   "w": 174,
+   "h": 32
+  },
+  "campo-nex": {
+   "y": 87,
+   "x": 599,
+   "w": 1,
+   "h": 1
+  },
+  "titulo-identificacao": {
+   "y": 124,
+   "x": 32,
+   "w": 1,
+   "h": 1
+  },
+  "secaoIdentificacao": {
+   "y": 65,
+   "h": 133
+  },
+  "ancestrosAcoes": [
+   "#botao-acoes-ficha.botao.botao--pequeno",
+   ".acoes-ficha__ancora",
+   ".identificacao__ferramentas",
+   "#secao-identificacao.secao.secao--dossie",
+   ".zona.zona--info.ficha__conteudo",
+   "#ficha.ficha-layout",
+   "#vista-ficha.vista.vista--ficha",
+   "#conteudo.app-principal",
+   "#app-rolagem.app-rolagem"
+  ]
+ },
+ "faixaAgente_1440": {
+  "botao-regras-opcionais": {
+   "y": 77,
+   "x": 685,
+   "w": 133,
+   "h": 32
+  },
+  "botao-verificacoes": {
+   "y": 115,
+   "x": 685,
+   "w": 133,
+   "h": 32
+  },
+  "botao-acoes-ficha": {
+   "y": 153,
+   "x": 685,
+   "w": 133,
+   "h": 32
+  },
+  "campo-nome": {
+   "y": 99,
+   "x": 125,
+   "w": 213,
+   "h": 29
+  },
+  "campo-jogador": {
+   "y": 96,
+   "x": 350,
+   "w": 133,
+   "h": 32
+  },
+  "campo-nex": {
+   "y": 87,
+   "x": 495,
+   "w": 1,
+   "h": 1
+  },
+  "titulo-identificacao": {
+   "y": 124,
+   "x": 32,
+   "w": 1,
+   "h": 1
+  },
+  "secaoIdentificacao": {
+   "y": 65,
+   "h": 133
+  },
+  "ancestrosAcoes": [
+   "#botao-acoes-ficha.botao.botao--pequeno",
+   ".acoes-ficha__ancora",
+   ".identificacao__ferramentas",
+   "#secao-identificacao.secao.secao--dossie",
+   ".zona.zona--info.ficha__conteudo",
+   "#ficha.ficha-layout",
+   "#vista-ficha.vista.vista--ficha",
+   "#conteudo.app-principal",
+   "#app-rolagem.app-rolagem"
+  ]
+ },
+ "largura2560_central": {
+  "fichaLayout": {
+   "sel": ".ficha-layout",
+   "x": 0,
+   "w": 0
+  },
+  "main": {
+   "sel": "main",
+   "x": 0,
+   "w": 2560
+  },
+  "cartaoAgente": null,
+  "listaAgente": null,
+  "vista": "central"
+ },
+ "largura2560_arquivo": {
+  "fichaLayout": {
+   "sel": ".ficha-layout",
+   "x": 0,
+   "w": 0
+  },
+  "main": {
+   "sel": "main",
+   "x": 0,
+   "w": 2560
+  },
+  "cartaoAgente": {
+   "sel": ".cartao-agente",
+   "x": 592,
+   "w": 448
+  },
+  "listaAgente": null,
+  "vista": "arquivo"
+ },
+ "largura2560_fichafxcombatente": {
+  "fichaLayout": {
+   "sel": ".ficha-layout",
+   "x": 400,
+   "w": 1760
+  },
+  "main": {
+   "sel": "main",
+   "x": 0,
+   "w": 2560
+  },
+  "cartaoAgente": {
+   "sel": ".cartao-agente",
+   "x": 0,
+   "w": 0
+  },
+  "listaAgente": null,
+  "vista": "ficha"
+ },
+ "touch1024": {
+  "coarse": true,
+  "faixa": 44
+ }
+}

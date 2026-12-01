@@ -9,7 +9,7 @@
      montado por js/ui-dossie.js), tamanho do texto, animações e som. Guarda
      em OP.prefs (op_prefs) — NUNCA na ficha — e vale na hora.
    - Diálogo "Sobre": projeto de fã, versões e atalho para o backup.
-   - Tecla "?" (fora de campos de texto) abre a "Ajuda de teclado".
+   - Tecla "?" (fora de campos de texto) abre a "Ajuda de teclado" (texto = tabela A.8 de docs/redesign/02-arquitetura.md).
    - Diálogos: showModal(), título por aria-labelledby, Esc fecha e o foco
      volta ao botão que abriu.
    ========================================================================== */
@@ -60,9 +60,37 @@ window.OP = window.OP || {};
      ------------------------------------------------------------------------ */
 
   /** Abre um <dialog> como modal e devolve o foco a quem abriu quando ele fecha. */
+  // Toque no fundo (fora da caixa) fecha o diálogo: o clique tem de começar e terminar fora dela, para que
+  // arrastar a seleção de um campo até o fundo não feche. data-fundo="manter" desliga (formulário com senha).
+  const comFundo = new WeakSet();
+  function fecharNoFundo(dialogo) {
+    if (comFundo.has(dialogo)) return;
+    comFundo.add(dialogo);
+    let comecouFora = false;
+    const fora = function (evento) {
+      if (evento.target !== dialogo) return false;
+      const caixa = dialogo.getBoundingClientRect();
+      return evento.clientX < caixa.left || evento.clientX > caixa.right || evento.clientY < caixa.top || evento.clientY > caixa.bottom;
+    };
+    dialogo.addEventListener('pointerdown', function (evento) { comecouFora = fora(evento); });
+    dialogo.addEventListener('click', function (evento) {
+      const valia = comecouFora;
+      comecouFora = false;
+      if (valia && fora(evento) && dialogo.getAttribute('data-fundo') !== 'manter') dialogo.close();
+    });
+  }
+
   function abrirDialogo(dialogo, quemAbriu) {
     if (!dialogo || typeof dialogo.showModal !== 'function' || dialogo.open) return false;
-    const origem = quemAbriu || document.activeElement;
+    let origem = quemAbriu || document.activeElement;
+    // Quem abriu pode estar escondido (item de um menu que já fechou, botão de outra página): o foco volta a
+    // "Ações da ficha", se o item era dele, ou ao Ir para
+    if (origem && origem.getClientRects && !origem.getClientRects().length) {
+      const doMenu = origem.closest && origem.closest('.acoes-ficha__lista') ? 'botao-acoes-ficha' : null;
+      origem = [doMenu, 'botao-ir-para', 'nav-base-ir-para'].filter(Boolean).map(function (id) { return document.getElementById(id); })
+        .filter(function (el) { return el && el.getClientRects().length; })[0] || null;
+    }
+    fecharNoFundo(dialogo);
     dialogo.showModal();
     dialogo.addEventListener('close', function devolver() {
       dialogo.removeEventListener('close', devolver);
@@ -225,6 +253,12 @@ window.OP = window.OP || {};
     window.addEventListener('storage', function (evento) {
       if (evento.key === OP.prefs.CHAVE) aplicarAparencia(OP.prefs.aparencia());
     });
+    // Tema automático: a meta theme-color segue o sistema quando ele muda de claro para escuro
+    if (window.matchMedia) {
+      const luz = window.matchMedia('(prefers-color-scheme: light)');
+      const seguir = function () { if (!document.documentElement.hasAttribute('data-tema')) aplicarAparencia(OP.prefs.aparencia()); };
+      if (luz.addEventListener) luz.addEventListener('change', seguir);
+    }
     aplicarAparencia(p);
   }
 

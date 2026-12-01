@@ -1,0 +1,8 @@
+# Comparação: etapa-08 contra baseline
+Capturas comuns 294 | só na baseline 5 | só na etapa 12 | tolerâncias: posição 4 px, tamanho 8 px | diferenças 3955
+Testes: baseline 652/0 falhas | etapa 654/0 falhas
+
+| campo | diferenças | telas |
+|---|---|---|
+| secao posição > 4px | 1022 | 245 |
+| secao tamanho > 8px | 773 | 184 |

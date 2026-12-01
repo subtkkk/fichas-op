@@ -23,7 +23,8 @@ window.OP = window.OP || {};
     arquivo: 'Arquivo de agentes · Dossiê'
   };
   const DURACAO_AVISO = { ok: 4500, aviso: 6500, erro: 8000 };
-  const MAXIMO_AVISOS = 3;
+  const LARGURA_COMPUTADOR = 1024; // px: a partir daqui o Último resultado fica na coluna da ficha; abaixo, na faixa de avisos (B.9.11)
+  const REDUCAO_TECLADO = 150; // px: quanto a altura visível precisa encolher para valer como teclado virtual (C.3)
 
   const refs = {};
   const ouvintes = [];
@@ -170,8 +171,15 @@ window.OP = window.OP || {};
     });
     const semFicha = OP.fichas.ehRascunho();
     const externa = OP.fichas.ehExterna() ? OP.nuvem.estado.externa : null;
+    const hrefFicha = externa ? '#/compartilhada/' + externa.token : semFicha ? '#/ficha' : hashDe('ficha', OP.fichas.idAtual());
     refs.navFicha.hidden = semFicha;
-    refs.navFicha.setAttribute('href', externa ? '#/compartilhada/' + externa.token : semFicha ? '#/ficha' : hashDe('ficha', OP.fichas.idAtual()));
+    refs.navFicha.setAttribute('href', hrefFicha);
+    // Navegação inferior: Ficha e Rolagens somem sem ficha
+    if (refs.baseFicha) {
+      refs.baseFicha.hidden = semFicha;
+      refs.baseFicha.setAttribute('href', hrefFicha);
+    }
+    if (refs.baseRolagens) refs.baseRolagens.hidden = semFicha;
   }
 
   function atualizarTitulo(vista) {
@@ -207,6 +215,7 @@ window.OP = window.OP || {};
     atualizarTitulo(vista);
     if (anterior !== vista || refs.focoPendente) {
       window.scrollTo(0, 0);
+      if (refs.principal) refs.principal.scrollTop = 0; // no computador Central e Arquivo rolam dentro de #app-rolagem
       // Na abertura da página o foco não é tirado do começo do documento: o primeiro Tab vai para "Ir para o conteúdo"
       if (refs.prontos || refs.focoPendente) focarTela(vista);
     }
@@ -266,13 +275,57 @@ window.OP = window.OP || {};
      Avisos rápidos (toasts)
      ------------------------------------------------------------------------ */
 
+  /** Em todas as larguras os avisos moram na faixa de avisos, um por vez (B.9.11). */
+  function emFaixaDeAvisos() {
+    return true;
+  }
+
+  /** O que está na faixa agora: o aviso visível (fora da fila e da saída). */
+  function avisoVisivel() {
+    return refs.avisos ? refs.avisos.querySelector('.aviso-app:not([data-saindo="sim"]):not([data-fila="sim"])') : null;
+  }
+
+  /**
+   * Com um aviso na faixa o Último resultado sai com `hidden` (nenhum controle fica por baixo do aviso, B.9.11 aceite 3);
+   * quando o aviso sai, volta. Um aviso com ação mostra "Desfazer (n)" quando há mais de um com ação (fila).
+   */
+  function sincronizarFaixa() {
+    if (refs.resultado) refs.resultado.hidden = Boolean(avisoVisivel()) && refs.resultado.parentNode === refs.faixa;
+    const comAcao = refs.avisos ? refs.avisos.querySelectorAll('.aviso-app:not([data-saindo="sim"]) .aviso-app__acao') : [];
+    Array.prototype.forEach.call(comAcao, function (botao) {
+      const base = botao.getAttribute('data-rotulo') || botao.textContent;
+      botao.setAttribute('data-rotulo', base);
+      const visivel = !botao.closest('[data-fila="sim"]');
+      const texto = visivel && comAcao.length > 1 ? base + ' (' + comAcao.length + ')' : base;
+      if (botao.textContent !== texto) botao.textContent = texto;
+    });
+  }
+
   function fecharAviso(item) {
     if (!item || item.dataset.saindo === 'sim') return;
     item.dataset.saindo = 'sim';
     clearTimeout(Number(item.dataset.temporizador));
-    const remover = function () { if (item.parentNode) item.parentNode.removeChild(item); };
+    if (typeof item._aoFechar === 'function') item._aoFechar();
+    sincronizarFaixa();
+    const remover = function () {
+      const pai = item.parentNode;
+      if (pai) pai.removeChild(item);
+      mostrarDaFila();
+      sincronizarFaixa();
+    };
     if (reduzMovimento()) remover();
     else setTimeout(remover, 220);
+  }
+
+  /** Faixa do computador: o aviso com ação que foi coberto por outro com ação volta quando o atual sai. */
+  function mostrarDaFila() {
+    if (!refs.avisos || !emFaixaDeAvisos()) return;
+    if (refs.avisos.querySelector('.aviso-app:not([data-saindo="sim"]):not([data-fila="sim"])')) return;
+    const proximo = refs.avisos.querySelector('.aviso-app[data-fila="sim"]:not([data-saindo="sim"])');
+    if (!proximo) return;
+    proximo.removeAttribute('data-fila');
+    clearTimeout(Number(proximo.dataset.temporizador));
+    proximo.dataset.temporizador = String(setTimeout(function () { fecharAviso(proximo); }, 6500));
   }
 
   /**
@@ -283,6 +336,13 @@ window.OP = window.OP || {};
     if (!refs.avisos || !texto) return null;
     const o = opcoes || {};
     const t = DURACAO_AVISO[tipo] ? tipo : 'ok';
+    const comAcao = Boolean(o.acao && typeof o.acao.fazer === 'function');
+    // Faixa do computador (B.9.11): um aviso por vez. Um aviso com ação só é substituído por outro com ação;
+    // o novo sem ação, nesse caso, é só anunciado.
+    if (emFaixaDeAvisos() && !comAcao && refs.avisos.querySelector('.aviso-app:not([data-saindo="sim"]):not([data-fila="sim"]) .aviso-app__acao')) {
+      anunciar(String(texto));
+      return null;
+    }
     const item = document.createElement('div');
     item.className = 'aviso-app aviso-app--' + t;
     item.setAttribute('role', 'status'); // role="alert" fica só para Morrendo, Enlouquecendo e erro de armazenamento
@@ -325,9 +385,20 @@ window.OP = window.OP || {};
     fechar.addEventListener('click', function () { fecharAviso(item); });
     item.appendChild(fechar);
 
+    if (emFaixaDeAvisos()) {
+      // O que está na faixa sai (ou, se tem ação, espera a vez); o novo ocupa a faixa inteira
+      Array.prototype.forEach.call(refs.avisos.querySelectorAll('.aviso-app:not([data-saindo="sim"]):not([data-fila="sim"])'), function (atual) {
+        if (atual.querySelector('.aviso-app__acao') && comAcao) {
+          atual.setAttribute('data-fila', 'sim');
+          clearTimeout(Number(atual.dataset.temporizador));
+        } else {
+          fecharAviso(atual);
+        }
+      });
+    }
+    if (typeof o.aoFechar === 'function') item._aoFechar = o.aoFechar; // ex.: a remoção desfazível acaba junto com o aviso
     refs.avisos.appendChild(item);
-    const itens = refs.avisos.querySelectorAll('.aviso-app:not([data-saindo="sim"])');
-    if (itens.length > MAXIMO_AVISOS) fecharAviso(itens[0]);
+    sincronizarFaixa();
 
     const duracao = Number(o.duracao) > 0 ? Number(o.duracao) : DURACAO_AVISO[t];
     item.dataset.temporizador = String(setTimeout(function () { fecharAviso(item); }, duracao));
@@ -358,10 +429,200 @@ window.OP = window.OP || {};
      Montagem
      ------------------------------------------------------------------------ */
 
+  /**
+   * Status de salvamento em repouso: mora na faixa de avisos em todas as larguras (A.5, B.9.10). O mesmo nó vai da barra
+   * para a faixa, então quem o preenche (js/ui-fichas.js) não muda.
+   */
+  function posicionarStatus() {
+    const status = document.getElementById('status-salvamento');
+    const faixa = document.getElementById('faixa-avisos');
+    if (!status || !faixa) return;
+    if (status.parentNode !== faixa) faixa.insertBefore(status, faixa.firstChild);
+  }
+
+  /**
+   * Último resultado de rolagem (B.9.11): no computador fica na coluna da ficha; em ≤ 1023 px o mesmo nó vai para a faixa de
+   * avisos (com o botão "Histórico", que abre a gaveta Rolagens) e volta quando a janela passa de 1024 px.
+   */
+  function posicionarResultado() {
+    const caixa = refs.resultado;
+    if (!caixa || !refs.faixa) return;
+    const celular = !(refs.consultaComputador && refs.consultaComputador.matches);
+    const botao = document.getElementById('rr-detalhes');
+    if (celular && caixa.parentNode !== refs.faixa) {
+      refs.marcaResultado = document.createComment('resultado-rapido');
+      caixa.parentNode.insertBefore(refs.marcaResultado, caixa);
+      refs.faixa.insertBefore(caixa, refs.faixa.querySelector('.status-salvamento'));
+    } else if (!celular && caixa.parentNode === refs.faixa && refs.marcaResultado && refs.marcaResultado.parentNode) {
+      refs.marcaResultado.parentNode.insertBefore(caixa, refs.marcaResultado);
+      refs.marcaResultado.parentNode.removeChild(refs.marcaResultado);
+      refs.marcaResultado = null;
+      caixa.hidden = false;
+    }
+    if (botao) {
+      const texto = celular ? 'Histórico' : 'Detalhes';
+      if (botao.textContent !== texto) botao.textContent = texto;
+    }
+    sincronizarFaixa();
+  }
+
+  /** Navegação inferior: contagem do Arquivo e selo do último total em Rolagens (B.9.10), com o nome acessível completo. */
+  function montarBase() {
+    refs.baseFicha = document.getElementById('nav-base-ficha');
+    refs.baseRolagens = document.getElementById('nav-base-rolagens');
+    const arquivo = document.getElementById('nav-base-arquivo');
+    const origem = document.getElementById('nav-contagem');
+    const contagem = document.getElementById('nav-base-contagem');
+    if (arquivo && origem && contagem) {
+      const copiar = function () {
+        const n = origem.textContent.trim();
+        if (contagem.textContent !== n) contagem.textContent = n;
+        arquivo.setAttribute('aria-label', n && n !== '0' ? 'Arquivo, ' + n + (n === '1' ? ' ficha' : ' fichas') : 'Arquivo');
+      };
+      copiar();
+      if ('MutationObserver' in window) new MutationObserver(copiar).observe(origem, { childList: true, characterData: true, subtree: true });
+    }
+    const selo = document.getElementById('nav-base-selo');
+    const caixa = refs.resultado;
+    if (selo && caixa && refs.baseRolagens) {
+      const total = document.getElementById('rr-total');
+      const atualizar = function () {
+        const vazio = caixa.getAttribute('data-vazio') !== 'nao';
+        const texto = vazio ? '' : total.textContent.trim();
+        const critico = caixa.getAttribute('data-critico') === 'sim';
+        const falha = caixa.getAttribute('data-falha') === 'sim';
+        selo.hidden = !texto;
+        if (selo.textContent !== texto) selo.textContent = texto;
+        selo.setAttribute('data-estado', critico ? 'critico' : falha ? 'falha' : 'total');
+        refs.baseRolagens.setAttribute('aria-label', texto ? 'Rolagens ' + texto + ', último resultado' + (critico ? ', crítico' : falha ? ', falha' : '') : 'Rolagens');
+        // Uma rolagem nova substitui um aviso sem ação (B.9.11); o com ação espera a vez e o total segue no selo
+        if (!vazio) {
+          const atual = avisoVisivel();
+          if (atual && !atual.querySelector('.aviso-app__acao')) fecharAviso(atual);
+        }
+        sincronizarFaixa();
+      };
+      atualizar();
+      if ('MutationObserver' in window) {
+        new MutationObserver(atualizar).observe(caixa, { attributes: true, attributeFilter: ['data-vazio', 'data-critico', 'data-falha'] });
+        new MutationObserver(atualizar).observe(total, { childList: true, characterData: true, subtree: true });
+      }
+    }
+  }
+
+  /**
+   * Teclado virtual básico (C.3): html[data-teclado="aberto"] enquanto um campo de texto tem foco e a altura visível
+   * (visualViewport) está ≥ 150 px abaixo da referência (a altura visível sem campo focado). Nesse estado o CSS tira a
+   * base (faixa de avisos e navegação) e solta o cabeçalho preso. --vv-altura e --vv-topo seguem a área visível e só
+   * as gavetas e telas cheias as usam.
+   */
+  function montarTeclado() {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const raiz = document.documentElement;
+    const referencia = { altura: vv.height, orientacao: window.innerWidth > window.innerHeight };
+    let quadro = 0;
+    function campoDeTexto(el) {
+      if (!el) return false;
+      if (el.tagName === 'TEXTAREA') return true;
+      return el.tagName === 'INPUT' && /^(text|search|number|email|tel|url|password)$/.test(el.type || 'text');
+    }
+    function atualizar() {
+      quadro = 0;
+      const paisagem = window.innerWidth > window.innerHeight;
+      const foco = campoDeTexto(document.activeElement);
+      if (paisagem !== referencia.orientacao || (!foco && Math.abs(vv.height - referencia.altura) < REDUCAO_TECLADO)) {
+        referencia.orientacao = paisagem;
+        if (!foco) referencia.altura = vv.height;
+      }
+      raiz.style.setProperty('--vv-altura', Math.round(vv.height) + 'px');
+      raiz.style.setProperty('--vv-topo', Math.round(vv.offsetTop) + 'px');
+      const aberto = foco && referencia.altura - vv.height >= REDUCAO_TECLADO;
+      if (aberto !== (raiz.getAttribute('data-teclado') === 'aberto')) {
+        if (aberto) raiz.setAttribute('data-teclado', 'aberto');
+        else raiz.removeAttribute('data-teclado');
+      }
+      if (aberto) trazerCampo();
+    }
+    // O campo focado vem para a vista (a gaveta, a tela cheia ou a página rolam o necessário); de novo logo depois, quando o layout assentou
+    function trazerCampo() {
+      const trazer = function () {
+        const campo = document.activeElement;
+        if (raiz.getAttribute('data-teclado') === 'aberto' && campo && campo.scrollIntoView) campo.scrollIntoView({ block: 'nearest' });
+      };
+      trazer();
+      window.setTimeout(trazer, 120);
+    }
+    function agendar() {
+      if (!quadro) quadro = window.requestAnimationFrame(atualizar);
+    }
+    vv.addEventListener('resize', agendar);
+    vv.addEventListener('scroll', agendar);
+    document.addEventListener('focusin', agendar);
+    document.addEventListener('focusout', function () { window.setTimeout(agendar, 0); });
+    atualizar();
+  }
+
+  /**
+   * Foco não encoberto (WCAG 2.4.11): o navegador pode deixar o controle focado por teclado parcialmente sob o cabeçalho
+   * preso ou sob a base (faixa de avisos + navegação). Se isso acontecer, a rolagem "nearest" (que usa o scroll-padding
+   * igual a essas camadas) o traz para a vista. Só em ≤ 1023 px e fora do teclado virtual (que tem regra própria).
+   */
+  function liberarFoco(evento) {
+    const campo = evento.target;
+    if (!campo || campo.nodeType !== 1 || (refs.consultaComputador && refs.consultaComputador.matches)) return;
+    if (document.documentElement.getAttribute('data-teclado') === 'aberto' || campo.closest('dialog, .trilho, .indice, .nav-base, .faixa-avisos')) return;
+    window.requestAnimationFrame(function () {
+      if (document.activeElement !== campo) return;
+      const r = campo.getBoundingClientRect();
+      if (!r.height) return;
+      const faixa = refs.faixa.getBoundingClientRect();
+      const base = document.getElementById('nav-base').getBoundingClientRect();
+      const baseTopo = base.top > window.innerHeight / 2 ? Math.min(faixa.top, base.top) : faixa.top;
+      const abas = document.querySelector('.indice');
+      const caixa = abas ? abas.getBoundingClientRect() : null;
+      const topo = caixa && caixa.top <= 1 && getComputedStyle(abas).position === 'sticky' ? caixa.bottom : 0;
+      if (r.bottom > baseTopo + 1 || r.top < topo - 1) campo.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  /**
+   * Dica de botão de ícone (B.9.14, WCAG 1.4.13): o CSS a mostra no hover e no foco; aqui o Esc a dispensa sem mover o foco
+   * (data-dica-oculta) e ela volta quando o ponteiro ou o foco saem do botão e entram de novo.
+   */
+  function montarDicas() {
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key !== 'Escape') return;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-dica]:hover, [data-dica]:focus-visible'), function (botao) {
+        botao.setAttribute('data-dica-oculta', '');
+      });
+    });
+    const devolver = function (evento) {
+      const botao = evento.target.closest ? evento.target.closest('[data-dica-oculta]') : null;
+      if (botao && !(evento.relatedTarget && botao.contains(evento.relatedTarget))) botao.removeAttribute('data-dica-oculta');
+    };
+    document.addEventListener('pointerout', devolver);
+    document.addEventListener('focusout', devolver);
+  }
+
   function montar() {
     refs.avisos = document.getElementById('avisos-app');
+    refs.principal = document.getElementById('app-rolagem');
+    refs.faixa = document.getElementById('faixa-avisos');
+    refs.resultado = document.getElementById('resultado-rapido');
+    refs.consultaComputador = window.matchMedia ? window.matchMedia('(min-width: ' + LARGURA_COMPUTADOR + 'px)') : null;
+    posicionarStatus();
+    posicionarResultado();
+    if (refs.consultaComputador) {
+      if (refs.consultaComputador.addEventListener) refs.consultaComputador.addEventListener('change', posicionarResultado);
+      else if (refs.consultaComputador.addListener) refs.consultaComputador.addListener(posicionarResultado);
+    }
+    montarBase();
+    montarTeclado();
+    montarDicas();
+    document.addEventListener('focusin', liberarFoco);
     refs.anunciador = document.getElementById('anunciador');
-    refs.itensNav = Array.prototype.slice.call(document.querySelectorAll('.nav-global__item[data-rota]'));
+    refs.itensNav = Array.prototype.slice.call(document.querySelectorAll('.nav-global__item[data-rota], .nav-base__item[data-rota]'));
     refs.navFicha = document.getElementById('nav-ficha');
 
     window.addEventListener('hashchange', aplicarRota);
@@ -373,16 +634,27 @@ window.OP = window.OP || {};
       }
     });
 
-    // "/" foca a busca do Arquivo (fora de campos de texto)
+    // Atalhos de busca (A.8): Ctrl K / ⌘ K abre o Ir para em qualquer tela, inclusive dentro de campos;
+    // "/" (fora de campos) vai à busca do Arquivo ou, na ficha, abre o Ir para.
     document.addEventListener('keydown', function (evento) {
-      if (evento.key !== '/' || evento.ctrlKey || evento.metaKey || evento.altKey) return;
+      if (evento.defaultPrevented || evento.altKey) return;
       const alvo = evento.target;
       const digitando = alvo && (alvo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName));
-      if (digitando || vistaAtual() !== 'arquivo') return;
-      const busca = document.getElementById('arquivo-busca');
-      if (busca) {
+      if ((evento.ctrlKey || evento.metaKey) && !evento.shiftKey && String(evento.key).toLowerCase() === 'k') {
+        evento.preventDefault(); // o navegador usaria Ctrl K para a própria busca
+        if (OP.uiPaginas) OP.uiPaginas.abrirIrPara(null, { teclado: true });
+        return;
+      }
+      if (evento.key !== '/' || evento.ctrlKey || evento.metaKey || digitando) return;
+      if (vistaAtual() === 'arquivo') {
+        const busca = document.getElementById('arquivo-busca');
+        if (busca) {
+          evento.preventDefault();
+          busca.focus();
+        }
+      } else if (vistaAtual() === 'ficha' && !document.querySelector('dialog[open]') && OP.uiPaginas) {
         evento.preventDefault();
-        busca.focus();
+        OP.uiPaginas.abrirIrPara(null, { teclado: true });
       }
     });
 

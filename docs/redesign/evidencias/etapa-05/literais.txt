@@ -1,0 +1,39 @@
+Literais fora dos blocos de tokens: css/style.css (18342 linhas)
+categoria | fora | exceções (motivo) | em tokens | arquivo inteiro
+espaco | 0 | 0 {} | 0 | 0
+fonte | 0 | 0 {} | 4 | 4
+raio | 0 | 1 {"organica":1} | 0 | 1
+sombra | 0 | 12 {"fio":12} | 0 | 12
+camada | 0 | 0 {} | 0 | 0
+duracao | 0 | 0 {} | 0 | 0
+cor | 0 | 0 {} | 265 | 265
+
+## espaco: 0 fora
+
+## fonte: 0 fora
+
+## raio: 0 fora
+-- exceções de raio
+css/style.css:8932  (organica) border-radius: 46% 54% 60% 40% / 52% 40% 60% 48%
+
+## sombra: 0 fora
+-- exceções de sombra
+css/style.css:1336  (fio) box-shadow: 0 1px 0 color-mix(in srgb, var(--cor-texto) 3%, transparent)
+css/style.css:4366  (fio) box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--carimbo) 15%, transparent)
+css/style.css:4646  (fio) box-shadow: 0 1px 0 0 var(--acento)
+css/style.css:5119  (fio) box-shadow: var(--sombra-2), 0 0 0 1px var(--aviso-borda)
+css/style.css:6176  (fio) box-shadow: 0 1px 0 color-mix(in srgb, var(--cor-realce) 30%, transparent) inset
+css/style.css:7775  (fio) box-shadow: inset 2px 0 0 var(--cor-aco)
+css/style.css:9465  (fio) box-shadow: inset 2px 0 0 var(--pe)
+css/style.css:9510  (fio) box-shadow: var(--sombra-3), 0 0 0 1px color-mix(in srgb, var(--cor-sombra) 50%, transparent)
+css/style.css:9844  (fio) box-shadow: var(--sombra-3), 0 0 0 1px color-mix(in srgb, var(--cor-sombra) 50%, transparent)
+css/style.css:13362  (fio) box-shadow: 0 0 0 2px var(--acento-linha)
+css/style.css:16189  (fio) box-shadow: 0 0 0 2px var(--acento)
+css/style.css:16190  (fio) box-shadow: 0 0 0 2px transparent
+
+## camada: 0 fora
+
+## duracao: 0 fora
+
+## cor: 0 fora
+

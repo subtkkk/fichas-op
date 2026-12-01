@@ -113,6 +113,7 @@ window.OP = window.OP || {};
     const cargaDaRodada = carga;
     avisar();
     const rodada = (carregando = (async function () {
+      await null; // sem escopos não há outro await: sem esta pausa, "rodada" seria lida antes de existir
       const catalogo = catalogoVazio();
       const efeitos = {};
       const lidos = Object.create(null);

@@ -91,7 +91,7 @@ window.OP = window.OP || {};
     ];
     if (c.sobrecarga) linhas.push(linhaCalculo('Sobrecarga', comSinal(-c.sobrecarga), 'carga acima do limite'));
     if (c.condicoes) linhas.push(linhaCalculo('Condições', comSinal(c.condicoes)));
-    if (c.efeitos) linhas.push(linhaCalculo('Poderes e habilidades', comSinal(c.efeitos), 'efeitos automáticos'));
+    if (c.efeitos) linhas.push(linhaCalculo('Poderes, habilidades e itens', comSinal(c.efeitos), 'efeitos automáticos e itens equipados'));
     OP.ui.substituirFilhos(refs.linhasDefesa, linhas);
 
     // Vazio quando é 0 (placeholder "0"); não mexe no campo enquanto a pessoa digita
@@ -119,9 +119,11 @@ window.OP = window.OP || {};
     // Bloqueio
     const b = c.bloqueio;
     const fortitude = nomeReacao('bloqueio');
-    OP.ui.substituirFilhos(refs.linhasBloqueio, b.disponivel ? [
-      linhaCalculo('Bônus de ' + (fortitude.pericia || 'Fortitude'), comSinal(b.reducao), 'grau de treinamento + outros bônus da perícia; nunca abaixo de 0')
-    ] : []);
+    const linhasBloqueio = b.disponivel ? [
+      linhaCalculo('Bônus de ' + (fortitude.pericia || 'Fortitude'), comSinal(b.pericia), 'grau de treinamento + outros bônus da perícia; nunca abaixo de 0')
+    ] : [];
+    if (b.disponivel && b.efeitos) linhasBloqueio.push(linhaCalculo('Poderes e habilidades', comSinal(b.efeitos), 'efeitos automáticos'));
+    OP.ui.substituirFilhos(refs.linhasBloqueio, linhasBloqueio);
     definirTexto(refs.valorBloqueio, b.disponivel ? String(b.reducao) : '—');
     definirAviso(refs.avisoBloqueio, b.disponivel ? '' : 'Indisponível: ' + (fortitude.pericia || 'Fortitude') + ' precisa estar treinada.');
   }
@@ -258,6 +260,11 @@ window.OP = window.OP || {};
     cartao.classList.toggle('rd-cartao--incompleta', !ativo);
   }
 
+  /** "2 — todos os tipos (Braçadeira reforçada (item), automática)": uma RD calculada pela ficha. */
+  function textoAutomatica(rd) {
+    return rd.valor + ' — ' + textoTipos(rd.tipos) + ' (' + rd.nome + ', automática)';
+  }
+
   /** Total por tipo (as RD que cobrem o mesmo tipo se somam) em uma linha. */
   function textoTotais(rd) {
     const ids = OP.data.tiposDano.map(function (t) { return t.id; }).filter(function (id) { return rd.porTipo[id]; });
@@ -280,6 +287,10 @@ window.OP = window.OP || {};
     });
     refs.vazioRd.hidden = lista.length > 0;
     refs.adicionarRd.disabled = lista.length >= MAX_RD;
+    const automaticas = derivados.rd.automaticas || [];
+    definirAviso(refs.automaticasRd, automaticas.length
+      ? 'Calculadas pela ficha (poderes, habilidades e itens equipados; mude na origem): ' + automaticas.map(textoAutomatica).join(' · ') + '.'
+      : '');
     definirAviso(refs.totaisRd, textoTotais(derivados.rd));
     if (focoPendente) {
       const cartao = refs.listaRd.querySelector('[data-rd-id="' + focoPendente + '"] [data-rd-valor]');
@@ -376,17 +387,19 @@ window.OP = window.OP || {};
   /** Lista de RD que valem, na seção da Defesa (e no papel), e a contagem nos vitais. */
   function desenharResumo(derivados) {
     const validas = derivados.rd.lista.filter(function (rd) { return rd.valor > 0 && rd.tipos.length; });
+    const automaticas = derivados.rd.automaticas || [];
     const textos = validas.map(function (rd) {
       return rd.valor + ' — ' + textoTipos(rd.tipos) + (rd.nome ? ' (' + rd.nome + ')' : '');
-    });
+    }).concat(automaticas.map(textoAutomatica));
     const assinatura = textos.join('\n');
     if (assinatura !== assinaturaResumo) {
       assinaturaResumo = assinatura;
       OP.ui.substituirFilhos(refs.resumoLista, textos.map(function (texto) { return criar('li', 'rd-resumo__item', texto); }));
       refs.resumoVazio.hidden = textos.length > 0;
     }
-    const contagem = validas.length ? String(validas.length) : '—';
-    const dica = validas.length ? 'RD: ' + validas.length + (validas.length === 1 ? ' ativa' : ' ativas') + '. Abra para ver ou editar.' : 'RD: redução de dano por tipo de dano. Abra para adicionar.';
+    const quantas = textos.length;
+    const contagem = quantas ? String(quantas) : '—';
+    const dica = quantas ? 'RD: ' + quantas + (quantas === 1 ? ' ativa' : ' ativas') + '. Abra para ver ou editar.' : 'RD: redução de dano por tipo de dano. Abra para adicionar.';
     document.querySelectorAll('[data-rd-contagem]').forEach(function (saida) {
       definirTexto(saida, contagem);
       const celula = saida.closest('div');
@@ -428,10 +441,11 @@ window.OP = window.OP || {};
     refs.vazioRd = document.getElementById('rd-dlg-vazio');
     refs.adicionarRd = document.getElementById('rd-dlg-adicionar');
     refs.totaisRd = document.getElementById('rd-dlg-totais');
+    refs.automaticasRd = document.getElementById('rd-dlg-automaticas');
     refs.desfazerLinha = document.getElementById('rd-dlg-desfazer-linha');
     refs.resumoLista = document.getElementById('rd-resumo-lista');
     refs.resumoVazio = document.getElementById('rd-resumo-vazio');
-    if (!refs.dlgDefesa || !refs.dlgRd || !refs.outros || !refs.listaRd || !refs.resumoLista) return;
+    if (!refs.dlgDefesa || !refs.dlgRd || !refs.outros || !refs.listaRd || !refs.resumoLista || !refs.automaticasRd) return;
 
     document.addEventListener('click', function (evento) {
       const defesa = evento.target.closest('[data-abrir-defesa]');

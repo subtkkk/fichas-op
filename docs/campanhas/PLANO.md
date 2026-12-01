@@ -4,6 +4,8 @@
 
 ---
 
+> **Ajuste do usuário (2026-12-01), substitui o item 7 do resumo, o §6.3 e o 1º item de "Decisões que o usuário pode querer revisar":** no celular e no tablet, **Campanhas entra na navegação inferior**, que fica **Central · Arquivo · Campanhas · Ficha · Rolagens** (Ficha e Rolagens continuam sumindo sem ficha aberta). O **Ir para sai da navegação inferior e vira um botão de lupa no topo da tela** (barra superior / linha de identidade), com nome acessível "Ir para" e alvo de 44 px, em todas as telas do celular e do tablet; o Ctrl K, o `/` e o Ir para do desktop não mudam. Em paisagem baixa, o trilho lateral leva os mesmos 5 itens. A tecla e os testes que procuram o Ir para na navegação inferior passam a procurá-lo no topo.
+
 ## 0. Resumo das decisões
 
 1. **Campanhas dependem do Worker e da conta do Discord.** Sem Worker, a aba some, como o botão Conta. Sem login, a aba e o link de convite mostram o convite para entrar.
@@ -798,7 +800,6 @@ O `README.md` atualiza a contagem esperada de `OP.runTests()` (hoje 654).
 - Busca, filtros ou ordenação diferentes da alfabética na lista e na campanha; arquivar campanha; contagem de campanhas na navegação.
 - Notificações, presença on-line ou "quem está vendo".
 - Qualquer mudança no `.json` exportado, no `VERSAO_MODELO`, no `op_idx_v2`, nos `op_f_<id>`, no `op_prefs` ou no `op_nuvem`.
-- Item de Campanhas na navegação inferior do celular (ver §6.3).
 
 ---
 

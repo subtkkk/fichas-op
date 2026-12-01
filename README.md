@@ -60,6 +60,13 @@ Precisa de um navegador atual (Chrome, Edge, Safari ou Firefox recentes).
 - **Compartilhar** (botão na página Agente): liga um link por ficha. **Só visualizar** (qualquer pessoa abre, sem conta, e nada muda) ou **Visualizar e editar** (quem abrir precisa entrar com o Discord; as mudanças vão para a ficha do dono). Dá para trocar o modo, copiar o link, **gerar um link novo** (o anterior para de funcionar) e desligar. Quem abre vê a ficha só na memória: nada é gravado no navegador dela, e a tela confere a cada 15 s se mudou algo. A faixa no alto tem "Salvar uma cópia" (vira uma ficha da própria pessoa) e "Sair".
 - **Cuidado:** o link dá acesso à ficha inteira (biografia e diário também). O texto do livro continua só para quem tem o código de acesso, mesmo em ficha compartilhada.
 
+
+**Campanhas** (precisa do Worker e do login com o Discord; ver `worker/LEIA-ME.md`)
+- Quem cria uma campanha é o **mestre**: nome, descrição e banner (JPEG reduzido no navegador). A tela da campanha tem o **link de convite** para copiar e **Gerar link novo** (o anterior para de valer; quem já entrou continua).
+- Quem abre o link e entra com o Discord vira **jogador** e cai direto na campanha. Cada jogador usa **Adicionar ficha** para escolher uma das fichas da própria conta (exige "Salvar minhas fichas na conta" ligado). A ficha na campanha é uma **referência à ficha da conta**, não uma cópia: o mestre vê sempre a versão mais recente, com a tela se atualizando a cada 15 s (só com a aba visível).
+- Os cartões mostram nome, retrato, classe e NEX, PV, PE e SAN (ou PD) e "Atualizada há …", em ordem alfabética. O mestre vê todos; o jogador vê o próprio e, se o mestre ligar **"Jogadores veem as fichas uns dos outros"** (desligado no começo), os dos outros também. Clicar abre a ficha **só para ler** (sem "Salvar uma cópia"), com **Voltar à campanha** na faixa, em Ações da ficha e no Ir para; a ficha do próprio jogador abre editável. O mestre e, com a chave, os outros jogadores veem a ficha inteira, biografia e diário inclusive. Como no link de ficha, os máximos de PV, PE e SAN dependem do conteúdo do livro liberado para quem vê.
+- **Tirar da campanha** (o dono da ficha ou o mestre; a ficha continua na conta), **Sair da campanha** (jogador) e **Excluir campanha** (mestre, na janela Editar campanha, sem Desfazer). Excluir a ficha da conta tira a ficha da campanha. No computador "Campanhas" fica na barra; no celular e no tablet, na navegação inferior (e o **Ir para** vira a lupa no topo).
+
 **Rolagens**
 - Página com o resultado de cada teste (todos os d20 e qual valeu), dano, crítico, modificador de dados, bônus extra, DT do alvo, fórmula livre (ex.: `2d6+3`) e histórico. O **último resultado** fica numa faixa com o total grande (no alto da coluna da direita no computador; presa abaixo dos vitais no celular) até a próxima rolagem ou até fechar, com o atalho **Detalhes**. Toda rolagem toca o som de **dados chacoalhando** e o **20 natural** tem um som diferente (um arpejo brilhante). Os sons são sintetizados na hora (Web Audio, sem arquivos) e podem ser desligados em **Aparência → Som das rolagens**.
 
@@ -106,7 +113,7 @@ Os arquivos trazem **só nomes e números**. As descrições de habilidades, rit
 ## Estrutura
 
 ```
-index.html          Página única: Central, Arquivo e Ficha (rotas #/central, #/arquivo, #/ficha/<id>)
+index.html          Página única: Central, Arquivo, Campanhas e Ficha (rotas #/central, #/arquivo, #/campanhas, #/campanha/<id>, #/convite/<token>, #/ficha/<id>)
 css/
   style.css         Tela: design system, temas, componentes e responsivo
   print-base.css    Impressão: layout da ficha no papel
@@ -133,6 +140,8 @@ js/
   ui-defesa.js      Defesa, Esquiva e Bloqueio (cálculo à vista) e a lista de RD por tipo de dano
   nuvem.js          Fichas na conta (sincronia) e link de compartilhamento (sem tela)
   ui-nuvem.js       Telas da nuvem: Compartilhar, Conta e a faixa da ficha de link
+  campanhas.js      Dados das campanhas (pedidos ao servidor, acompanhar a cada 15 s; só em memória)
+  ui-campanhas.js   Telas das campanhas: lista, campanha, convite, janelas Nova/Editar e Adicionar ficha
   ui-itens.js       Cartões dos itens do inventário (cabeçalho que abre e fecha, leitura e edição, melhorias e "Modificar categoria")
   ui-verificacoes.js  Painel de verificações
   ui-aparencia.js   Temas (do site e da ficha), tamanho do texto, animações, Sobre e ajuda de teclado
@@ -144,6 +153,7 @@ js/
   tests-etapa10.js  Verificações da Etapa 10
   tests-itens.js    Verificações das melhorias dos itens (categoria e modificadores de categoria, compatibilidade, avisos, Markdown)
   tests-atmosfera.js  Verificações da simulação dos fundos animados
+  tests-campanhas.js  Verificações das campanhas (rotas, banner, convite, resumo do cartão e telas)
 data/               Dados de jogo (classes, origens, trilhas, perícias, rituais, condições, naturezas e classes de melhoria…) e temas
                     (temas.js = aparência do site; temas-ficha.js = temas elementais por ficha)
 fonts/              Fontes locais (Cormorant Garamond e IBM Plex, licença OFL; Sigilos de Conhecimento, fonte do projeto)
@@ -153,7 +163,7 @@ fonts/              Fontes locais (Cormorant Garamond e IBM Plex, licença OFL; 
 
 - HTML, CSS e JavaScript puro, sem dependências e sem etapa de build: edite e recarregue.
 - Os scripts compartilham o objeto global `OP`. O fluxo é `OP.state.atualizar` → `OP.calc` → `OP.ui.desenhar`. As telas ligam os campos por atributos (`data-campo`, `data-saida`, `data-passo`…).
-- **Testes das fórmulas:** abra o site e rode `OP.runTests()` no console do navegador. O esperado é `{ total: 654, aprovados: 654, falhas: 0 }`. Em janela estreita (até 480 px) o teste de layout também confere a rolagem horizontal. As auditorias ficam em `OP.ui.auditarLayout()`, `auditarContraste(tema)`, `auditarAcessibilidade()`, `auditarTitulos()` e `auditarAlvosToque()`.
+- **Testes das fórmulas:** abra o site e rode `OP.runTests()` no console do navegador. O esperado é `{ total: 668, aprovados: 668, falhas: 0 }`. Em janela estreita (até 480 px) o teste de layout também confere a rolagem horizontal. As auditorias ficam em `OP.ui.auditarLayout()`, `auditarContraste(tema)`, `auditarAcessibilidade()`, `auditarTitulos()` e `auditarAlvosToque()`.
 - **Cores:** o CSS da tela não tem cor fixa fora de variáveis. As paletas (`--cor-*`, em `#rrggbb`) ficam no começo do `css/style.css`: escuro em `:root`, claro em `[data-tema="claro"]` (e no `@media (prefers-color-scheme: light)` do modo Automático) e alto contraste em `[data-tema="contraste"]`. O `css/print.css` mantém fundo branco e texto preto, qualquer que seja o tema.
 - **Compatibilidade:** fichas salvas e arquivos exportados de versões anteriores precisam continuar abrindo. Mudanças no modelo passam pela migração em `js/state.js`.
 
@@ -171,7 +181,7 @@ As fontes Cormorant Garamond e IBM Plex são distribuídas sob a SIL Open Font L
 
 ## Conta e conteúdo protegido (opcional)
 
-Além do site estático, o repositório tem um Worker do Cloudflare (`worker/`, `wrangler.jsonc`): login com o Discord, as fichas na conta e o compartilhamento por link, códigos de acesso de uso único e um conteúdo que só aparece para quem o administrador liberou por alguns dias. O conteúdo fica no banco D1, nunca nos arquivos do site. Sem o Worker (arquivo aberto direto, outro servidor) o botão "Conta" some e a ficha funciona igual. Passo a passo e como testar: `worker/LEIA-ME.md`.
+Além do site estático, o repositório tem um Worker do Cloudflare (`worker/`, `wrangler.jsonc`): login com o Discord, as fichas na conta e o compartilhamento por link, as campanhas (mestre e jogadores), códigos de acesso de uso único e um conteúdo que só aparece para quem o administrador liberou por alguns dias. O conteúdo fica no banco D1, nunca nos arquivos do site. Sem o Worker (arquivo aberto direto, outro servidor) o botão "Conta" some e a ficha funciona igual. Passo a passo, como ativar as campanhas num banco que já existe e como testar (inclusive o servidor local com duas contas): `worker/LEIA-ME.md`; o roteiro de ponta a ponta fica em `docs/campanhas/tools/roteiro.mjs`.
 
 ### O livro na ficha: textos, poderes, rituais e efeitos automáticos
 

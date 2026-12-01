@@ -19167,3 +19167,10 @@ body[data-vista="campanha"] .vista--campanha {
     min-height: var(--cel-alvo);
   }
 }
+
+/* Celular estreito (320 px): cinco rótulos, "Campanhas" inteiro a 12 px. Os itens dividem a largura pelo texto em vez de por igual. */
+@media (max-width: 359px) and (orientation: portrait) {
+  .nav-base__item {
+    flex: 1 1 auto;
+  }
+}

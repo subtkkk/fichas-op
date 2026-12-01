@@ -1,0 +1,946 @@
+[
+ {
+  "scrollW": 320,
+  "innerW": 320,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 379.9,
+    "largura": 288,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 373.9,
+    "largura": 288,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 373.9,
+    "largura": 288,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 349,
+    "largura": 288,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "320x568",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 320,
+  "innerW": 320,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Continuar na ficha",
+    "altura": 434.3,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "RMRafael MouraOcultista · NEX 55%há 2 dias",
+    "altura": 61.6,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "HPHelena PradoEspecialista · NEX 25%há 2 dias",
+    "altura": 77.2,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "?Sem nomeSem classe · NEX 5%há 2 dias",
+    "altura": 61.6,
+    "largura": 288,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "320x568",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 390,
+  "innerW": 390,
+  "grades": {
+   "#lista-fichas": 1
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 379.9,
+    "largura": 358,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 350.3,
+    "largura": 358,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 350.3,
+    "largura": 358,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 325.5,
+    "largura": 358,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "390x844",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 390,
+  "innerW": 390,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Continuar na ficha",
+    "altura": 434.3,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "RMRafael MouraOcultista · NEX 55%há 2 dias",
+    "altura": 61.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "HPHelena PradoEspecialista · NEX 25%há 2 dias",
+    "altura": 61.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "?Sem nomeSem classe · NEX 5%há 2 dias",
+    "altura": 61.6,
+    "largura": 358,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "390x844",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 768,
+  "innerW": 768,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 379.9,
+    "largura": 352,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 379.9,
+    "largura": 352,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 350.3,
+    "largura": 352,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 350.3,
+    "largura": 352,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "768x1024",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 768,
+  "innerW": 768,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Continuar na ficha",
+    "altura": 348,
+    "largura": 720,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "RMRafael MouraOcultista · NEX 55%há 2 dias",
+    "altura": 61.6,
+    "largura": 720,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "HPHelena PradoEspecialista · NEX 25%há 2 dias",
+    "altura": 61.6,
+    "largura": 720,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "?Sem nomeSem classe · NEX 5%há 2 dias",
+    "altura": 61.6,
+    "largura": 720,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": 0,
+  "textosPequenos": 0,
+  "viewport": "768x1024",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1024,
+  "innerW": 1024,
+  "grades": {
+   "#lista-fichas": 2
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 345.3,
+    "largura": 472,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 345.3,
+    "largura": 472,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 339.3,
+    "largura": 472,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 339.3,
+    "largura": 472,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1024x768",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1024,
+  "innerW": 1024,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Continuar na ficha",
+    "altura": 342.7,
+    "largura": 525,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "RMRafael MouraOcultista · NEX 55%há 2 dias",
+    "altura": 61.6,
+    "largura": 403,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "HPHelena PradoEspecialista · NEX 25%há 2 dias",
+    "altura": 61.6,
+    "largura": 403,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "?Sem nomeSem classe · NEX 5%há 2 dias",
+    "altura": 61.6,
+    "largura": 403,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1024x768",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 365.4,
+    "largura": 395,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 365.4,
+    "largura": 395,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 365.4,
+    "largura": 395,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 314.4,
+    "largura": 395,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1280x800",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1280,
+  "innerW": 1280,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Continuar na ficha",
+    "altura": 350.4,
+    "largura": 669,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "RMRafael MouraOcultista · NEX 55%há 2 dias",
+    "altura": 61.6,
+    "largura": 515,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "HPHelena PradoEspecialista · NEX 25%há 2 dias",
+    "altura": 61.6,
+    "largura": 515,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "?Sem nomeSem classe · NEX 5%há 2 dias",
+    "altura": 61.6,
+    "largura": 515,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1280x800",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1440,
+  "innerW": 1440,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 345.3,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 345.3,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 345.3,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 314.4,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1440x900",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1440,
+  "innerW": 1440,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Continuar na ficha",
+    "altura": 352,
+    "largura": 760,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "RMRafael MouraOcultista · NEX 55%há 2 dias",
+    "altura": 61.6,
+    "largura": 584,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "HPHelena PradoEspecialista · NEX 25%há 2 dias",
+    "altura": 61.6,
+    "largura": 584,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "?Sem nomeSem classe · NEX 5%há 2 dias",
+    "altura": 61.6,
+    "largura": 584,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1440x900",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 1920,
+  "innerW": 1920,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 345.3,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 345.3,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 345.3,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 314.4,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1920x1080",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 1920,
+  "innerW": 1920,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Continuar na ficha",
+    "altura": 352,
+    "largura": 760,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "RMRafael MouraOcultista · NEX 55%há 2 dias",
+    "altura": 61.6,
+    "largura": 584,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "HPHelena PradoEspecialista · NEX 25%há 2 dias",
+    "altura": 61.6,
+    "largura": 584,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "?Sem nomeSem classe · NEX 5%há 2 dias",
+    "altura": 61.6,
+    "largura": 584,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "1920x1080",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ },
+ {
+  "scrollW": 2560,
+  "innerW": 2560,
+  "grades": {
+   "#lista-fichas": 3
+  },
+  "cartoes": [
+   {
+    "lista": "lista-fichas",
+    "nome": "Marcos Valente",
+    "altura": 345.3,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Rafael Moura",
+    "altura": 345.3,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Helena Prado",
+    "altura": 345.3,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "lista-fichas",
+    "nome": "Sem nome",
+    "altura": 314.4,
+    "largura": 448,
+    "overflow": true,
+    "acoesNaLinhaDoNome": false,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "2560x1440",
+  "tema": "escuro",
+  "tela": "arquivo",
+  "erros": []
+ },
+ {
+  "scrollW": 2560,
+  "innerW": 2560,
+  "grades": {
+   "#central-recentes": 1
+  },
+  "cartoes": [
+   {
+    "lista": "central-continuar",
+    "nome": "Continuar na ficha",
+    "altura": 352,
+    "largura": 760,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "RMRafael MouraOcultista · NEX 55%há 2 dias",
+    "altura": 61.6,
+    "largura": 584,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "HPHelena PradoEspecialista · NEX 25%há 2 dias",
+    "altura": 61.6,
+    "largura": 584,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   },
+   {
+    "lista": "central-recentes",
+    "nome": "?Sem nomeSem classe · NEX 5%há 2 dias",
+    "altura": 61.6,
+    "largura": 584,
+    "overflow": false,
+    "acoesNaLinhaDoNome": null,
+    "alvo": null,
+    "entre": null,
+    "nomeCortado": false
+   }
+  ],
+  "auditoria": null,
+  "textosPequenos": 0,
+  "viewport": "2560x1440",
+  "tema": "escuro",
+  "tela": "central",
+  "erros": []
+ }
+]

@@ -17,8 +17,9 @@ window.OP = window.OP || {};
   const REF_VALIDA = /^[1-9][0-9]{0,11}$/;
   const BANNER_VALIDO = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
   const LIMITES = { nome: 80, descricao: 2000, banner: 200000 };
+  // Banner com proporção fixa 3:1 (1200 × 400 px): o mesmo formato na lista, na capa e no celular
   const LARGURA_MAX_BANNER = 1200;
-  const ALTURA_MAX_BANNER = 600;
+  const PROPORCAO_BANNER = 3; // largura ÷ altura
   const INTERVALO_ACOMPANHAR = 15000; // ms
   // Endereços para onde o login pode devolver a pessoa (op_voltar)
   const ROTAS_DE_VOLTA = [
@@ -41,12 +42,23 @@ window.OP = window.OP || {};
   }
 
   /** Tamanho final do banner: cabe em 1200×600 e mantém a proporção (nunca amplia). */
+  /**
+   * Recorte e tamanho do banner (proporção fixa 3:1): o centro da imagem com 3:1 (sx, sy, sl, sa)
+   * e o tamanho final (largura, altura), no máximo 1200 × 400 e nunca maior que o recorte.
+   */
   function dimensoesBanner(largura, altura) {
     const l = Number(largura) || 0;
     const a = Number(altura) || 0;
-    if (l <= 0 || a <= 0) return { largura: 0, altura: 0 };
-    const escala = Math.min(1, LARGURA_MAX_BANNER / l, ALTURA_MAX_BANNER / a);
-    return { largura: Math.max(1, Math.round(l * escala)), altura: Math.max(1, Math.round(a * escala)) };
+    if (l <= 0 || a <= 0) return { largura: 0, altura: 0, sx: 0, sy: 0, sl: 0, sa: 0 };
+    let sl = l;
+    let sa = l / PROPORCAO_BANNER;
+    if (sa > a) { sa = a; sl = a * PROPORCAO_BANNER; }
+    const final = Math.min(LARGURA_MAX_BANNER, sl);
+    return {
+      largura: Math.max(PROPORCAO_BANNER, Math.round(final)),
+      altura: Math.max(1, Math.round(final / PROPORCAO_BANNER)),
+      sx: Math.round((l - sl) / 2), sy: Math.round((a - sa) / 2), sl: Math.round(sl), sa: Math.round(sa)
+    };
   }
 
   /** Endereço do convite: o token fica depois do # e não vai para o servidor nem para outros sites. */

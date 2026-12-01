@@ -1,0 +1,986 @@
+{
+ "baseline": "/home/user/fichas-op/docs/redesign/evidencias/baseline",
+ "etapa": "/home/user/fichas-op/docs/cartoes-enxutos/evidencias",
+ "tolerancias": {
+  "posicaoPx": 4,
+  "tamanhoPx": 8
+ },
+ "capturasComuns": 18,
+ "soNaBaseline": [
+  "central-vazia@320x568/escuro",
+  "ficha-combatente-resumo@320x568/escuro",
+  "ficha-combatente-pericias@320x568/escuro",
+  "ficha-combatente-combate@320x568/escuro",
+  "ficha-combatente-habilidades@320x568/escuro",
+  "ficha-combatente-rituais@320x568/escuro",
+  "ficha-combatente-inventario@320x568/escuro",
+  "ficha-combatente-biografia@320x568/escuro",
+  "ficha-combatente-agente@320x568/escuro",
+  "ficha-combatente-rolagens@320x568/escuro",
+  "ficha-ocultista-resumo@320x568/escuro",
+  "ficha-ocultista-rituais@320x568/escuro",
+  "ficha-especialista-resumo@320x568/escuro",
+  "ficha-especialista-inventario@320x568/escuro",
+  "ficha-nova-combate@320x568/escuro",
+  "ficha-nova-resumo@320x568/escuro",
+  "ficha-nova-agente@320x568/escuro",
+  "central-vazia@360x740/escuro",
+  "central-fichas@360x740/escuro",
+  "arquivo@360x740/escuro",
+  "ficha-combatente-resumo@360x740/escuro",
+  "ficha-combatente-pericias@360x740/escuro",
+  "ficha-combatente-combate@360x740/escuro",
+  "ficha-combatente-habilidades@360x740/escuro",
+  "ficha-combatente-rituais@360x740/escuro",
+  "ficha-combatente-inventario@360x740/escuro",
+  "ficha-combatente-biografia@360x740/escuro",
+  "ficha-combatente-agente@360x740/escuro",
+  "ficha-combatente-rolagens@360x740/escuro",
+  "ficha-ocultista-resumo@360x740/escuro",
+  "ficha-ocultista-rituais@360x740/escuro",
+  "ficha-especialista-resumo@360x740/escuro",
+  "ficha-especialista-inventario@360x740/escuro",
+  "ficha-nova-combate@360x740/escuro",
+  "ficha-nova-resumo@360x740/escuro",
+  "ficha-nova-agente@360x740/escuro",
+  "central-vazia@390x844/escuro",
+  "ficha-combatente-resumo@390x844/escuro",
+  "ficha-combatente-pericias@390x844/escuro",
+  "ficha-combatente-combate@390x844/escuro",
+  "ficha-combatente-habilidades@390x844/escuro",
+  "ficha-combatente-rituais@390x844/escuro",
+  "ficha-combatente-inventario@390x844/escuro",
+  "ficha-combatente-biografia@390x844/escuro",
+  "ficha-combatente-agente@390x844/escuro",
+  "ficha-combatente-rolagens@390x844/escuro",
+  "ficha-ocultista-resumo@390x844/escuro",
+  "ficha-ocultista-rituais@390x844/escuro",
+  "ficha-especialista-resumo@390x844/escuro",
+  "ficha-especialista-inventario@390x844/escuro",
+  "ficha-nova-combate@390x844/escuro",
+  "ficha-nova-resumo@390x844/escuro",
+  "ficha-nova-agente@390x844/escuro",
+  "central-vazia@430x932/escuro",
+  "central-fichas@430x932/escuro",
+  "arquivo@430x932/escuro",
+  "ficha-combatente-resumo@430x932/escuro",
+  "ficha-combatente-pericias@430x932/escuro",
+  "ficha-combatente-combate@430x932/escuro",
+  "ficha-combatente-habilidades@430x932/escuro",
+  "ficha-combatente-rituais@430x932/escuro",
+  "ficha-combatente-inventario@430x932/escuro",
+  "ficha-combatente-biografia@430x932/escuro",
+  "ficha-combatente-agente@430x932/escuro",
+  "ficha-combatente-rolagens@430x932/escuro",
+  "ficha-ocultista-resumo@430x932/escuro",
+  "ficha-ocultista-rituais@430x932/escuro",
+  "ficha-especialista-resumo@430x932/escuro",
+  "ficha-especialista-inventario@430x932/escuro",
+  "ficha-nova-combate@430x932/escuro",
+  "ficha-nova-resumo@430x932/escuro",
+  "ficha-nova-agente@430x932/escuro",
+  "central-vazia@844x390/escuro",
+  "central-fichas@844x390/escuro",
+  "arquivo@844x390/escuro",
+  "ficha-combatente-resumo@844x390/escuro",
+  "ficha-combatente-pericias@844x390/escuro",
+  "ficha-combatente-combate@844x390/escuro",
+  "ficha-combatente-habilidades@844x390/escuro",
+  "ficha-combatente-rituais@844x390/escuro",
+  "ficha-combatente-inventario@844x390/escuro",
+  "ficha-combatente-biografia@844x390/escuro",
+  "ficha-combatente-agente@844x390/escuro",
+  "ficha-combatente-rolagens@844x390/escuro",
+  "ficha-ocultista-resumo@844x390/escuro",
+  "ficha-ocultista-rituais@844x390/escuro",
+  "ficha-especialista-resumo@844x390/escuro",
+  "ficha-especialista-inventario@844x390/escuro",
+  "ficha-nova-combate@844x390/escuro",
+  "ficha-nova-resumo@844x390/escuro",
+  "ficha-nova-agente@844x390/escuro",
+  "central-vazia@768x1024/escuro",
+  "ficha-combatente-resumo@768x1024/escuro",
+  "ficha-combatente-pericias@768x1024/escuro",
+  "ficha-combatente-combate@768x1024/escuro",
+  "ficha-combatente-habilidades@768x1024/escuro",
+  "ficha-combatente-rituais@768x1024/escuro",
+  "ficha-combatente-inventario@768x1024/escuro",
+  "ficha-combatente-biografia@768x1024/escuro",
+  "ficha-combatente-agente@768x1024/escuro",
+  "ficha-combatente-rolagens@768x1024/escuro",
+  "ficha-ocultista-resumo@768x1024/escuro",
+  "ficha-ocultista-rituais@768x1024/escuro",
+  "ficha-especialista-resumo@768x1024/escuro",
+  "ficha-especialista-inventario@768x1024/escuro",
+  "ficha-nova-combate@768x1024/escuro",
+  "ficha-nova-resumo@768x1024/escuro",
+  "ficha-nova-agente@768x1024/escuro",
+  "central-vazia@1024x768/escuro",
+  "ficha-combatente-resumo@1024x768/escuro",
+  "ficha-combatente-pericias@1024x768/escuro",
+  "ficha-combatente-combate@1024x768/escuro",
+  "ficha-combatente-habilidades@1024x768/escuro",
+  "ficha-combatente-rituais@1024x768/escuro",
+  "ficha-combatente-inventario@1024x768/escuro",
+  "ficha-combatente-biografia@1024x768/escuro",
+  "ficha-combatente-agente@1024x768/escuro",
+  "ficha-combatente-rolagens@1024x768/escuro",
+  "ficha-ocultista-resumo@1024x768/escuro",
+  "ficha-ocultista-rituais@1024x768/escuro",
+  "ficha-especialista-resumo@1024x768/escuro",
+  "ficha-especialista-inventario@1024x768/escuro",
+  "ficha-nova-combate@1024x768/escuro",
+  "ficha-nova-resumo@1024x768/escuro",
+  "ficha-nova-agente@1024x768/escuro",
+  "central-vazia@1280x800/escuro",
+  "ficha-combatente-combate@1280x800/escuro",
+  "ficha-combatente-habilidades@1280x800/escuro",
+  "ficha-combatente-rituais@1280x800/escuro",
+  "ficha-combatente-inventario@1280x800/escuro",
+  "ficha-combatente-biografia@1280x800/escuro",
+  "ficha-combatente-agente@1280x800/escuro",
+  "ficha-combatente-rolagens@1280x800/escuro",
+  "ficha-ocultista-rituais@1280x800/escuro",
+  "ficha-especialista-inventario@1280x800/escuro",
+  "ficha-nova-combate@1280x800/escuro",
+  "ficha-nova-agente@1280x800/escuro",
+  "central-vazia@1440x900/escuro",
+  "ficha-combatente-combate@1440x900/escuro",
+  "ficha-combatente-habilidades@1440x900/escuro",
+  "ficha-combatente-rituais@1440x900/escuro",
+  "ficha-combatente-inventario@1440x900/escuro",
+  "ficha-combatente-biografia@1440x900/escuro",
+  "ficha-combatente-agente@1440x900/escuro",
+  "ficha-combatente-rolagens@1440x900/escuro",
+  "ficha-ocultista-rituais@1440x900/escuro",
+  "ficha-especialista-inventario@1440x900/escuro",
+  "ficha-nova-combate@1440x900/escuro",
+  "ficha-nova-agente@1440x900/escuro",
+  "central-vazia@1920x1080/escuro",
+  "ficha-combatente-combate@1920x1080/escuro",
+  "ficha-combatente-habilidades@1920x1080/escuro",
+  "ficha-combatente-rituais@1920x1080/escuro",
+  "ficha-combatente-inventario@1920x1080/escuro",
+  "ficha-combatente-biografia@1920x1080/escuro",
+  "ficha-combatente-agente@1920x1080/escuro",
+  "ficha-combatente-rolagens@1920x1080/escuro",
+  "ficha-ocultista-rituais@1920x1080/escuro",
+  "ficha-especialista-inventario@1920x1080/escuro",
+  "ficha-nova-combate@1920x1080/escuro",
+  "ficha-nova-agente@1920x1080/escuro",
+  "central-vazia@2560x1440/escuro",
+  "central-fichas@2560x1440/escuro",
+  "arquivo@2560x1440/escuro",
+  "ficha-combatente-combate@2560x1440/escuro",
+  "ficha-combatente-habilidades@2560x1440/escuro",
+  "ficha-combatente-rituais@2560x1440/escuro",
+  "ficha-combatente-inventario@2560x1440/escuro",
+  "ficha-combatente-biografia@2560x1440/escuro",
+  "ficha-combatente-agente@2560x1440/escuro",
+  "ficha-combatente-rolagens@2560x1440/escuro",
+  "ficha-ocultista-rituais@2560x1440/escuro",
+  "ficha-especialista-inventario@2560x1440/escuro",
+  "ficha-nova-combate@2560x1440/escuro",
+  "ficha-nova-agente@2560x1440/escuro",
+  "central-vazia@390x844/claro",
+  "ficha-combatente-resumo@390x844/claro",
+  "ficha-combatente-pericias@390x844/claro",
+  "ficha-combatente-combate@390x844/claro",
+  "ficha-combatente-habilidades@390x844/claro",
+  "ficha-combatente-rituais@390x844/claro",
+  "ficha-combatente-inventario@390x844/claro",
+  "ficha-combatente-biografia@390x844/claro",
+  "ficha-combatente-agente@390x844/claro",
+  "ficha-combatente-rolagens@390x844/claro",
+  "ficha-ocultista-resumo@390x844/claro",
+  "ficha-ocultista-rituais@390x844/claro",
+  "ficha-especialista-resumo@390x844/claro",
+  "ficha-especialista-inventario@390x844/claro",
+  "ficha-nova-combate@390x844/claro",
+  "ficha-nova-resumo@390x844/claro",
+  "ficha-nova-agente@390x844/claro",
+  "central-vazia@1440x900/claro",
+  "ficha-combatente-combate@1440x900/claro",
+  "ficha-combatente-habilidades@1440x900/claro",
+  "ficha-combatente-rituais@1440x900/claro",
+  "ficha-combatente-inventario@1440x900/claro",
+  "ficha-combatente-biografia@1440x900/claro",
+  "ficha-combatente-agente@1440x900/claro",
+  "ficha-combatente-rolagens@1440x900/claro",
+  "ficha-ocultista-rituais@1440x900/claro",
+  "ficha-especialista-inventario@1440x900/claro",
+  "ficha-nova-combate@1440x900/claro",
+  "ficha-nova-agente@1440x900/claro",
+  "modal-editar-atributos@390x844/escuro",
+  "modal-editar-pericias@390x844/escuro",
+  "modal-vital-pv@390x844/escuro",
+  "modal-vital-san@390x844/escuro",
+  "modal-defesa@390x844/escuro",
+  "modal-esquiva@390x844/escuro",
+  "modal-bloqueio@390x844/escuro",
+  "modal-rd@390x844/escuro",
+  "modal-regras-opcionais@390x844/escuro",
+  "modal-descansar@390x844/escuro",
+  "modal-patente@390x844/escuro",
+  "modal-carga@390x844/escuro",
+  "modal-tema-ficha@390x844/escuro",
+  "modal-compartilhar@390x844/escuro",
+  "modal-fontes-ficha@390x844/escuro",
+  "modal-seletor@390x844/escuro",
+  "modal-sobre@390x844/escuro",
+  "modal-aparencia@390x844/escuro",
+  "modal-conta@390x844/escuro",
+  "modal-ajuda-teclado@390x844/escuro",
+  "modal-fontes@390x844/escuro",
+  "modal-confirmar@390x844/escuro",
+  "modal-indice@390x844/escuro",
+  "toast-ok@390x844/escuro",
+  "toast-erro@390x844/escuro",
+  "rolagem-dado@390x844/escuro",
+  "modal-editar-atributos@768x1024/escuro",
+  "modal-editar-pericias@768x1024/escuro",
+  "modal-vital-pv@768x1024/escuro",
+  "modal-vital-san@768x1024/escuro",
+  "modal-defesa@768x1024/escuro",
+  "modal-esquiva@768x1024/escuro",
+  "modal-bloqueio@768x1024/escuro",
+  "modal-rd@768x1024/escuro",
+  "modal-regras-opcionais@768x1024/escuro",
+  "modal-descansar@768x1024/escuro",
+  "modal-patente@768x1024/escuro",
+  "modal-carga@768x1024/escuro",
+  "modal-tema-ficha@768x1024/escuro",
+  "modal-compartilhar@768x1024/escuro",
+  "modal-fontes-ficha@768x1024/escuro",
+  "modal-seletor@768x1024/escuro",
+  "modal-sobre@768x1024/escuro",
+  "modal-aparencia@768x1024/escuro",
+  "modal-conta@768x1024/escuro",
+  "modal-ajuda-teclado@768x1024/escuro",
+  "modal-fontes@768x1024/escuro",
+  "modal-confirmar@768x1024/escuro",
+  "modal-indice@768x1024/escuro",
+  "toast-ok@768x1024/escuro",
+  "toast-erro@768x1024/escuro",
+  "rolagem-dado@768x1024/escuro",
+  "modal-editar-atributos@1440x900/escuro",
+  "modal-editar-pericias@1440x900/escuro",
+  "modal-vital-pv@1440x900/escuro",
+  "modal-vital-san@1440x900/escuro",
+  "modal-defesa@1440x900/escuro",
+  "modal-esquiva@1440x900/escuro",
+  "modal-bloqueio@1440x900/escuro",
+  "modal-rd@1440x900/escuro",
+  "modal-regras-opcionais@1440x900/escuro",
+  "modal-descansar@1440x900/escuro",
+  "modal-patente@1440x900/escuro",
+  "modal-carga@1440x900/escuro",
+  "modal-tema-ficha@1440x900/escuro",
+  "modal-compartilhar@1440x900/escuro",
+  "modal-fontes-ficha@1440x900/escuro",
+  "modal-seletor@1440x900/escuro",
+  "modal-sobre@1440x900/escuro",
+  "modal-aparencia@1440x900/escuro",
+  "modal-conta@1440x900/escuro",
+  "modal-ajuda-teclado@1440x900/escuro",
+  "modal-fontes@1440x900/escuro",
+  "modal-confirmar@1440x900/escuro",
+  "toast-ok@1440x900/escuro",
+  "toast-erro@1440x900/escuro",
+  "rolagem-dado@1440x900/escuro"
+ ],
+ "soNaEtapa": [
+  "central-fichas@320x568/claro",
+  "arquivo@320x568/claro",
+  "central-fichas@320x568/contraste",
+  "arquivo@320x568/contraste",
+  "central-fichas@390x844/contraste",
+  "arquivo@390x844/contraste",
+  "central-fichas@768x1024/claro",
+  "arquivo@768x1024/claro",
+  "central-fichas@768x1024/contraste",
+  "arquivo@768x1024/contraste",
+  "central-fichas@1024x768/claro",
+  "arquivo@1024x768/claro",
+  "central-fichas@1024x768/contraste",
+  "arquivo@1024x768/contraste",
+  "central-fichas@1280x800/claro",
+  "arquivo@1280x800/claro",
+  "central-fichas@1280x800/contraste",
+  "arquivo@1280x800/contraste",
+  "central-fichas@1440x900/contraste",
+  "arquivo@1440x900/contraste",
+  "central-fichas@1920x1080/claro",
+  "arquivo@1920x1080/claro",
+  "central-fichas@1920x1080/contraste",
+  "arquivo@1920x1080/contraste"
+ ],
+ "campoAusenteEmUmLado": {},
+ "totalDiferencas": 103,
+ "resumo": {
+  "textosPequenos.elementos": {
+   "diferencas": 18,
+   "telas": 18
+  },
+  "fixos.topoPct": {
+   "diferencas": 18,
+   "telas": 18
+  },
+  "fixos.rodapePct": {
+   "diferencas": 18,
+   "telas": 18
+  },
+  "alvos.menor44": {
+   "diferencas": 14,
+   "telas": 14
+  },
+  "alvos.menor24": {
+   "diferencas": 9,
+   "telas": 9
+  },
+  "axe.graves": {
+   "diferencas": 12,
+   "telas": 12
+  },
+  "cls": {
+   "diferencas": 2,
+   "telas": 2
+  },
+  "camposPequenos.elementos": {
+   "diferencas": 5,
+   "telas": 5
+  },
+  "lcpMs mediana": {
+   "diferencas": 5,
+   "telas": 5
+  },
+  "total": {
+   "diferencas": 1,
+   "telas": 1
+  },
+  "aprovados": {
+   "diferencas": 1,
+   "telas": 1
+  }
+ },
+ "diferencas": [
+  {
+   "chave": "central-fichas@320x568/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 23,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@320x568/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 10,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@320x568/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 9.9
+  },
+  {
+   "chave": "arquivo@320x568/escuro",
+   "campo": "alvos.menor44",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@320x568/escuro",
+   "campo": "alvos.menor24",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@320x568/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 33,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@320x568/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 10,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@320x568/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 9.9
+  },
+  {
+   "chave": "central-fichas@390x844/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 23,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@390x844/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@390x844/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 6.6
+  },
+  {
+   "chave": "arquivo@390x844/escuro",
+   "campo": "alvos.menor44",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@390x844/escuro",
+   "campo": "alvos.menor24",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@390x844/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 33,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@390x844/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@390x844/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 6.6
+  },
+  {
+   "chave": "central-fichas@768x1024/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 28,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@768x1024/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 6,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@768x1024/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 5.5
+  },
+  {
+   "chave": "central-fichas@768x1024/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "central-fichas@768x1024/escuro",
+   "campo": "cls",
+   "antes": 0.063,
+   "depois": 0.015
+  },
+  {
+   "chave": "arquivo@768x1024/escuro",
+   "campo": "alvos.menor44",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@768x1024/escuro",
+   "campo": "alvos.menor24",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@768x1024/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 35,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@768x1024/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 6,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@768x1024/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 5.5
+  },
+  {
+   "chave": "arquivo@768x1024/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "arquivo@768x1024/escuro",
+   "campo": "cls",
+   "antes": 0.024,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1024x768/escuro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1024x768/escuro",
+   "campo": "alvos.menor24",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1024x768/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 28,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1024x768/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 7.9,
+   "depois": 7.4
+  },
+  {
+   "chave": "central-fichas@1024x768/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4.7
+  },
+  {
+   "chave": "central-fichas@1024x768/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "arquivo@1024x768/escuro",
+   "campo": "alvos.menor44",
+   "antes": 32,
+   "depois": 28
+  },
+  {
+   "chave": "arquivo@1024x768/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 35,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1024x768/escuro",
+   "campo": "camposPequenos.elementos",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1024x768/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 7.9,
+   "depois": 7.4
+  },
+  {
+   "chave": "arquivo@1024x768/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4.7
+  },
+  {
+   "chave": "arquivo@1024x768/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "central-fichas@1280x800/escuro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1280x800/escuro",
+   "campo": "alvos.menor24",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1280x800/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 28,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1280x800/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 7.6,
+   "depois": 7.1
+  },
+  {
+   "chave": "central-fichas@1280x800/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4.5
+  },
+  {
+   "chave": "central-fichas@1280x800/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "arquivo@1280x800/escuro",
+   "campo": "alvos.menor44",
+   "antes": 32,
+   "depois": 28
+  },
+  {
+   "chave": "arquivo@1280x800/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 35,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1280x800/escuro",
+   "campo": "camposPequenos.elementos",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1280x800/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 7.6,
+   "depois": 7.1
+  },
+  {
+   "chave": "arquivo@1280x800/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4.5
+  },
+  {
+   "chave": "arquivo@1280x800/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "central-fichas@1440x900/escuro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1440x900/escuro",
+   "campo": "alvos.menor24",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1440x900/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 28,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1440x900/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "central-fichas@1440x900/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "central-fichas@1440x900/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "arquivo@1440x900/escuro",
+   "campo": "alvos.menor44",
+   "antes": 32,
+   "depois": 28
+  },
+  {
+   "chave": "arquivo@1440x900/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 35,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1440x900/escuro",
+   "campo": "camposPequenos.elementos",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1440x900/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "arquivo@1440x900/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "arquivo@1440x900/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "central-fichas@1920x1080/escuro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1920x1080/escuro",
+   "campo": "alvos.menor24",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1920x1080/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 28,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1920x1080/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 5.6,
+   "depois": 5.3
+  },
+  {
+   "chave": "central-fichas@1920x1080/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 3.3
+  },
+  {
+   "chave": "central-fichas@1920x1080/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "arquivo@1920x1080/escuro",
+   "campo": "alvos.menor44",
+   "antes": 32,
+   "depois": 28
+  },
+  {
+   "chave": "arquivo@1920x1080/escuro",
+   "campo": "textosPequenos.elementos",
+   "antes": 35,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1920x1080/escuro",
+   "campo": "camposPequenos.elementos",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1920x1080/escuro",
+   "campo": "fixos.topoPct",
+   "antes": 5.6,
+   "depois": 5.3
+  },
+  {
+   "chave": "arquivo@1920x1080/escuro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 3.3
+  },
+  {
+   "chave": "arquivo@1920x1080/escuro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "central-fichas@390x844/claro",
+   "campo": "textosPequenos.elementos",
+   "antes": 23,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@390x844/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@390x844/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 6.6
+  },
+  {
+   "chave": "arquivo@390x844/claro",
+   "campo": "alvos.menor44",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@390x844/claro",
+   "campo": "alvos.menor24",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@390x844/claro",
+   "campo": "textosPequenos.elementos",
+   "antes": 33,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@390x844/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@390x844/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 6.6
+  },
+  {
+   "chave": "central-fichas@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 9,
+   "depois": 8
+  },
+  {
+   "chave": "central-fichas@1440x900/claro",
+   "campo": "alvos.menor24",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1440x900/claro",
+   "campo": "textosPequenos.elementos",
+   "antes": 28,
+   "depois": 0
+  },
+  {
+   "chave": "central-fichas@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "central-fichas@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "central-fichas@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "arquivo@1440x900/claro",
+   "campo": "alvos.menor44",
+   "antes": 32,
+   "depois": 28
+  },
+  {
+   "chave": "arquivo@1440x900/claro",
+   "campo": "textosPequenos.elementos",
+   "antes": 35,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1440x900/claro",
+   "campo": "camposPequenos.elementos",
+   "antes": 1,
+   "depois": 0
+  },
+  {
+   "chave": "arquivo@1440x900/claro",
+   "campo": "fixos.topoPct",
+   "antes": 6.8,
+   "depois": 6.3
+  },
+  {
+   "chave": "arquivo@1440x900/claro",
+   "campo": "fixos.rodapePct",
+   "antes": 0,
+   "depois": 4
+  },
+  {
+   "chave": "arquivo@1440x900/claro",
+   "campo": "axe.graves",
+   "antes": "label-content-name-mismatch (1 nós)",
+   "depois": "- (0 nós)"
+  },
+  {
+   "chave": "agregado@320x568",
+   "campo": "lcpMs mediana",
+   "antes": 152,
+   "depois": 272
+  },
+  {
+   "chave": "agregado@1024x768",
+   "campo": "lcpMs mediana",
+   "antes": 584,
+   "depois": 116
+  },
+  {
+   "chave": "agregado@1280x800",
+   "campo": "lcpMs mediana",
+   "antes": 404,
+   "depois": 244
+  },
+  {
+   "chave": "agregado@1440x900",
+   "campo": "lcpMs mediana",
+   "antes": 408,
+   "depois": 232
+  },
+  {
+   "chave": "agregado@1920x1080",
+   "campo": "lcpMs mediana",
+   "antes": 536,
+   "depois": 336
+  },
+  {
+   "chave": "testes",
+   "campo": "total",
+   "antes": 652,
+   "depois": 678
+  },
+  {
+   "chave": "testes",
+   "campo": "aprovados",
+   "antes": 652,
+   "depois": 678
+  }
+ ]
+}

@@ -30,3 +30,5 @@ Lacunas do `PLANO.md` resolvidas com a opção mais simples e segura.
 - Excluir campanha fica só na janela Editar campanha (passo 6), com a confirmação do §8; a tela da campanha não ganhou um segundo botão.
 - A janela Adicionar ficha sem ficha neste navegador reaproveita `data-acao-app="nova-ficha"`; o botão fecha a janela e o Arquivo cria a ficha.
 - Dívida (revisão): `GET /api/campanhas` manda o banner inteiro de cada campanha; se a lista ficar pesada, criar um endpoint próprio do banner (`/api/campanhas/<id>/banner?v=`).
+- Conta no topo do celular e do tablet (pedido do usuário): botão de ícone de 44 px ao lado da lupa na barra superior (Central, Arquivo, Campanhas), só com o Worker; abre o mesmo diálogo da Conta. Na ficha continua pelo Ir para (a linha de identidade já tem Verificações, Ações e a lupa).
+- Banner com proporção fixa 3:1 (pedido do usuário): o cliente recorta o centro e salva até 1200 × 400; lista, capa (até 960 × 320 no desktop) e prévia em 3:1; a janela informa a proporção e um tamanho de exemplo. Banners já salvos com outra proporção aparecem recortados no centro em 3:1 (object-fit: cover).

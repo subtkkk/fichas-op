@@ -215,7 +215,8 @@ const MEDIR = (opcoes) => {
     totalAlvos++;
     // caixa de marcação/opção: o alvo é o rótulo; botão-leitura de Defesa, Esquiva, Bloqueio e RD: a célula que ele cobre (mesma regra de OP.ui.auditarAlvosToque)
     const alvoEl = (el.type === 'checkbox' || el.type === 'radio') && el.closest('label') ? el.closest('label')
-      : el.classList.contains('derivado__abrir') ? (el.closest('.hud__derivado, .resumo-derivados > div') || el) : el;
+      : el.classList.contains('derivado__abrir') ? (el.closest('.hud__derivado, .resumo-derivados > div') || el)
+      : el.classList.contains('cartao-agente__link') ? (el.closest('.cartao-agente') || el) : el;
     const ra = alvoEl.getBoundingClientRect();
     const w = Math.round(ra.width * 10) / 10, h = Math.round(ra.height * 10) / 10;
     const rot = (el.getAttribute('aria-label') || el.textContent || el.getAttribute('title') || '').trim().replace(/\s+/g, ' ').slice(0, 28);

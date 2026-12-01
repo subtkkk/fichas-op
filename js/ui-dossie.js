@@ -245,7 +245,7 @@ window.OP = window.OP || {};
     const nome = String(ficha.identificacao.nome || '').trim();
     definirTexto(refs.monograma, OP.uiFichas.monograma(nome));
     definirTexto(refs.codigo, OP.uiFichas.codigoRegistro(ficha.id));
-    definirTexto(refs.tituloTela, nome ? 'Ficha de ' + nome : 'Ficha de agente sem nome');
+    definirTexto(refs.tituloTela, nome || 'Agente sem nome'); // H1 da ficha: o nome do agente (B.2 regra 2)
     refs.campoNome.classList.toggle('campo__destaque--vazio', !nome);
     // Celular/tablet: "Marina Duarte · Combatente · NEX 35%" no topo (a faixa do agente só existe no computador)
     const classe = OP.data.classes[ficha.identificacao.classe];

@@ -906,7 +906,9 @@ window.OP = window.OP || {};
         return visivel + '/' + foco;
       }, esperado: 'true/true' },
 
-      { nome: 'E10 · Existe um único <h1>', obtido: function () { return document.querySelectorAll('h1').length; }, esperado: 1 },
+      { nome: 'E10 · Cada tela tem um único <h1> (o da tela à vista)', obtido: function () {
+        return Array.prototype.filter.call(document.querySelectorAll('h1'), function (h) { return h.getClientRects().length > 0; }).length;
+      }, esperado: 1 },
       { nome: 'E10 · Títulos h2 e h3 sem pular nível', obtido: function () { return OP.ui.auditarTitulos().map(function (t) { return t.de + '→' + t.para; }).join(','); }, esperado: '' },
       { nome: 'E10 · Landmarks: header, nav, main, aside e footer existem', obtido: function () {
         return ['header', 'nav', 'main', 'aside', 'footer'].filter(function (tag) { return !document.querySelector(tag); }).join(',');

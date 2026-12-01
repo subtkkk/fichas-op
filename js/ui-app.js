@@ -120,22 +120,24 @@ window.OP = window.OP || {};
     }
   }
 
-  /** Abre a ficha de um link de compartilhamento (assíncrono: vem do servidor). */
-  function abrirCompartilhada(token) {
+  /**
+   * Abre na tela a ficha de outra pessoa (link de compartilhamento ou campanha; assíncrono: vem do servidor).
+   * chave: identifica o que está sendo aberto; abrir(): devolve { ok, erro?, redirecionar? }; falhou: o que fazer se não abriu.
+   */
+  function abrirExterna(chave, abrir, falhou) {
     const atual = OP.nuvem.estado.externa;
-    if (OP.fichas.ehExterna() && atual && atual.token === token) {
+    if (OP.fichas.ehExterna() && atual && atual.chave === chave) {
       mostrarVista('ficha');
       return;
     }
-    refs.abrindoLink = token;
-    if (!document.body.dataset.vista) mostrarVista('central'); // enquanto o link carrega
-    OP.nuvem.abrirLink(token).then(function (r) {
-      if (refs.abrindoLink !== token) return; // a pessoa já foi para outra tela
-      refs.abrindoLink = null;
+    refs.abrindoExterna = chave;
+    if (!document.body.dataset.vista) mostrarVista('central'); // enquanto a ficha carrega
+    abrir().then(function (r) {
+      if (refs.abrindoExterna !== chave) return; // a pessoa já foi para outra tela
+      refs.abrindoExterna = null;
       if (!r.ok) {
         aviso('erro', r.erro);
-        substituirHash('#/central');
-        mostrarVista('central');
+        falhou();
         return;
       }
       if (r.redirecionar) { // é uma ficha da própria pessoa que já está neste navegador
@@ -153,21 +155,26 @@ window.OP = window.OP || {};
     if (!rota) return; // âncora dentro da página: não muda de tela
 
     if (rota.token !== undefined) {
-      abrirCompartilhada(rota.token);
+      abrirExterna(rota.token, function () { return OP.nuvem.abrirLink(rota.token); }, function () {
+        substituirHash('#/central');
+        mostrarVista('central');
+      });
       return;
     }
-    refs.abrindoLink = null;
+    if (rota.campanha && rota.ref) {
+      abrirExterna(rota.campanha + '/' + rota.ref, function () { return OP.nuvem.abrirFichaDeCampanha(rota.campanha, rota.ref); }, function () {
+        substituirHash(hashDe('campanha', rota.campanha));
+        aplicarRota();
+      });
+      return;
+    }
+    refs.abrindoExterna = null;
     if (OP.fichas.ehExterna()) OP.nuvem.sairDoLink(); // saiu da ficha de um link: volta a ficha daqui
 
     if (rota.invalida) {
       aviso('erro', 'Este endereço de campanha não é válido.');
       substituirHash('#/campanhas');
       mostrarVista('campanhas');
-      return;
-    }
-    if (rota.campanha && rota.ref) { // a ficha de uma campanha abre no passo 9; por enquanto, a campanha
-      substituirHash(hashDe('campanha', rota.campanha));
-      aplicarRota();
       return;
     }
     if (rota.vista === 'campanhas' || rota.vista === 'campanha') {
@@ -209,7 +216,7 @@ window.OP = window.OP || {};
     });
     const semFicha = OP.fichas.ehRascunho();
     const externa = OP.fichas.ehExterna() ? OP.nuvem.estado.externa : null;
-    const hrefFicha = externa ? '#/compartilhada/' + externa.token : semFicha ? '#/ficha' : hashDe('ficha', OP.fichas.idAtual());
+    const hrefFicha = externa ? externa.rota : semFicha ? '#/ficha' : hashDe('ficha', OP.fichas.idAtual());
     refs.navFicha.hidden = semFicha;
     refs.navFicha.setAttribute('href', hrefFicha);
     // Navegação inferior: Ficha e Rolagens somem sem ficha

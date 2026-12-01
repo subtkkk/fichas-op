@@ -553,7 +553,7 @@ window.OP = window.OP || {};
   function montarItens() {
     const itens = [];
     const naFicha = document.body.dataset.vista === 'ficha';
-    const externa = naFicha && OP.fichas && OP.fichas.ehExterna && OP.fichas.ehExterna();
+    const externa = naFicha && OP.fichas && OP.fichas.ehExterna && OP.fichas.ehExterna() ? (OP.nuvem.estado.externa || { origem: 'link' }) : null;
     if (naFicha) {
       PAGINAS.forEach(function (pagina, indice) {
         const selo = textoSelo(pagina);
@@ -596,8 +596,12 @@ window.OP = window.OP || {};
         ['Imprimir / PDF', { sin: 'pdf papel', acao: function () { acionar('botao-imprimir'); } }]
       ];
       if (externa) {
-        acoes.push(['Salvar uma cópia', { sin: 'copia', acao: function () { acionar('faixa-compartilhada-copia'); } }]);
-        acoes.push(['Sair', { sin: 'fechar compartilhada', acao: function () { acionar('faixa-compartilhada-sair'); } }]);
+        if (externa.origem === 'campanha') {
+          acoes.push(['Voltar à campanha', { sin: 'sair fechar campanha mesa', acao: function () { acionar('faixa-compartilhada-sair'); } }]);
+        } else {
+          acoes.push(['Salvar uma cópia', { sin: 'copia', acao: function () { acionar('faixa-compartilhada-copia'); } }]);
+          acoes.push(['Sair', { sin: 'fechar compartilhada', acao: function () { acionar('faixa-compartilhada-sair'); } }]);
+        }
       } else {
         acoes.push(['Duplicar ficha', { sin: 'copia', acao: function () { OP.uiFichas.duplicarFicha(OP.fichas.idAtual()); } }]);
         acoes.push(['Excluir ficha', { sin: 'apagar', acao: function () { OP.uiFichas.excluirFicha(OP.fichas.idAtual()); } }]);

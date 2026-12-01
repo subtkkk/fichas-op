@@ -637,9 +637,7 @@ window.OP = window.OP || {};
       if (item.chave.indexOf(termo) === 0) pontos = 1;
       else if (nome.indexOf(' ' + termo) !== -1) pontos = 2;
       else if (sin.indexOf(' ' + termo) !== -1) pontos = 3;
-      else if (nome.indexOf(termo) !== -1) pontos = 4;
-      else if (sin.indexOf(termo) !== -1) pontos = 5;
-      else return -1;
+      else return -1; // só começo de palavra: "vida" não acha Furtividade
       total += pontos;
     }
     return total;

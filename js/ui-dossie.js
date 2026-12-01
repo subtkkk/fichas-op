@@ -198,7 +198,7 @@ window.OP = window.OP || {};
         if (abrir.disabled === definido) abrir.disabled = !definido;
         const textoNivel = { zero: ' (zerado)', critico: ' (crítico)', baixo: ' (baixo)' }[nivel] || '';
         const rotulo = definido
-          ? recurso.sigla + ' ' + textoNumero(estado.atual) + ' /' + textoNumero(estado.max) + ', ajustar' + textoNivel
+          ? recurso.sigla + ' ' + textoNumero(estado.atual) + '/' + textoNumero(estado.max) + ', ajustar' + textoNivel
           : recurso.sigla + ': escolha uma classe para calcular';
         if (abrir.getAttribute('aria-label') !== rotulo) abrir.setAttribute('aria-label', rotulo);
       }

@@ -305,6 +305,7 @@ window.OP = window.OP || {};
     if (!item || item.dataset.saindo === 'sim') return;
     item.dataset.saindo = 'sim';
     clearTimeout(Number(item.dataset.temporizador));
+    if (typeof item._aoFechar === 'function') item._aoFechar();
     sincronizarFaixa();
     const remover = function () {
       const pai = item.parentNode;
@@ -395,6 +396,7 @@ window.OP = window.OP || {};
         }
       });
     }
+    if (typeof o.aoFechar === 'function') item._aoFechar = o.aoFechar; // ex.: a remoção desfazível acaba junto com o aviso
     refs.avisos.appendChild(item);
     sincronizarFaixa();
 

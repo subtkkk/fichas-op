@@ -23,6 +23,7 @@ window.OP = window.OP || {};
   const LIMITE_ARQUIVO = 2 * 1024 * 1024; // 2 MB
   const MAXIMO_RECENTES = 5;
   const refs = {};
+  let avisouFalha = false; // o aviso da falha de gravação entra na faixa uma vez por falha
   // Filtros do Arquivo: só da tela (não são salvos).
   const filtros = { busca: '', classe: 'todas', ordem: 'recentes' };
 
@@ -960,6 +961,7 @@ window.OP = window.OP || {};
     }
     // A faixa fica até uma gravação dar certo (mesmo enquanto digita).
     refs.faixaFalha.hidden = !status.falhou;
+    if (!status.falhou) avisouFalha = false;
     if (status.falhou) {
       // Armazenamento cheio (QuotaExceededError) tem aviso próprio: manda exportar; os dados seguem em memória
       const cota = OP.storage.falhaPorCota();
@@ -969,6 +971,11 @@ window.OP = window.OP || {};
         : 'A ficha continua funcionando, mas as mudanças se perdem ao fechar a página.';
       if (refs.faixaFalhaTitulo.textContent !== titulo) refs.faixaFalhaTitulo.textContent = titulo;
       if (refs.faixaFalhaDetalhe.textContent !== detalhe) refs.faixaFalhaDetalhe.textContent = detalhe;
+      // Na faixa de avisos entram o título e a ação (uma vez por falha); o texto completo fica na faixa do topo (B.9.11)
+      if (!avisouFalha && OP.uiApp && OP.uiApp.aviso) {
+        avisouFalha = true;
+        OP.uiApp.aviso('erro', titulo, { acao: { rotulo: 'Backup de todas', fazer: baixarBackup } });
+      }
     }
   }
 
@@ -978,7 +985,12 @@ window.OP = window.OP || {};
 
   /** Avisa (nunca recarrega sozinho) quando a ficha aberta muda em outra aba. */
   function aoAlterarFora(tipo) {
-    if (tipo === 'ficha') refs.faixaOutraAba.hidden = false;
+    if (tipo === 'ficha') {
+      if (refs.faixaOutraAba.hidden && OP.uiApp && OP.uiApp.aviso) {
+        OP.uiApp.aviso('aviso', 'Esta ficha foi alterada em outra aba.', { acao: { rotulo: 'Recarregar', fazer: recarregar } });
+      }
+      refs.faixaOutraAba.hidden = false;
+    }
     atualizarListas();
     OP.uiApp.atualizarNav();
   }

@@ -1365,6 +1365,7 @@ window.OP = window.OP || {};
     if (!OP.uiApp || typeof OP.uiApp.aviso !== 'function') return;
     OP.uiApp.aviso('ok', textos.removido + ': ' + nome + '.', {
       duracao: 10000,
+      aoFechar: function () { remocoesDesfaziveis.delete(marca); }, // o prazo acabou: nada fica na memória
       acao: {
         rotulo: 'Desfazer',
         fazer: function () {

@@ -17643,6 +17643,11 @@ html[data-teclado="aberto"] {
     margin: 0;
   }
 
+  /* Sem Sanidade (só PV e PD): duas colunas iguais ocupam a largura toda do cabeçalho preso */
+  body[data-sem-sanidade="sim"] .trilho .hud__vitais {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   /* Cada vital: botão do valor (abre a gaveta) com a barra de 3 px dentro, e − / + de 44 px */
   body .trilho .vital,
   body .trilho .vital--pe {

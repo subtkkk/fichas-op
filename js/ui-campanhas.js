@@ -424,70 +424,50 @@ window.OP = window.OP || {};
   }
 
   /** Para onde o cartão leva: a ficha própria que existe neste navegador abre editável; as outras, só para ler. */
-  function destinoDoCartao(f) {
+  function destinoDoCartao(f, campanhaId) {
     if (f.minha && f.ficha_id && OP.fichas.existe(f.ficha_id)) return '#/ficha/' + encodeURIComponent(f.ficha_id);
-    return '#/campanha/' + fx.id + '/ficha/' + f.ref;
+    return '#/campanha/' + campanhaId + '/ficha/' + f.ref;
   }
 
-  function criarCartaoDeFicha(f) {
+  /**
+   * Cartão de uma ficha da campanha (o cartão enxuto de js/ui-fichas.js).
+   * contexto (opcional, para os testes): { campanhaId, papel, guardado }; o padrão é a campanha na tela.
+   */
+  function criarCartaoDeFicha(f, contexto) {
     const pecas = OP.uiFichas.pecas;
-    const E = OP.campanhas.estado;
-    const guardado = E.resumos[String(f.ref)];
-    const resumo = guardado ? guardado.resumo : null;
+    const c = contexto || {};
+    const campanhaId = c.campanhaId !== undefined ? c.campanhaId : fx.id;
+    const papel = c.papel !== undefined ? c.papel : fx.papel;
+    const guardado = c.guardado !== undefined ? c.guardado : OP.campanhas.estado.resumos[String(f.ref)];
     const nome = pecas.nomeExibido(f.nome);
     const dono = f.dono || 'Jogador';
-    const item = criar('li', 'cartao-agente cartao-agente--campanha');
-    item.setAttribute('data-ref', String(f.ref));
-    item.setAttribute('data-atualizado', String(f.atualizado_em || ''));
-
-    const topo = criar('div', 'cartao-agente__topo');
-    topo.appendChild(criar('span', 'cartao-campanha__dono', 'Jogador: ' + dono));
-    if (f.minha) topo.appendChild(criar('span', 'cartao-agente__selo', 'SUA FICHA'));
-    item.appendChild(topo);
-
-    const identidade = criar('div', 'cartao-agente__identidade');
-    if (resumo && resumo.retrato) {
-      const retrato = criar('img', 'retrato-mini');
-      retrato.setAttribute('alt', '');
-      retrato.setAttribute('src', resumo.retrato);
-      identidade.appendChild(retrato);
-    } else if (resumo) {
-      identidade.appendChild(pecas.criarMonograma(resumo, 'cartao-campanha__monograma'));
-    } else {
-      const selo = criar('span', 'monograma cartao-campanha__monograma');
-      selo.setAttribute('aria-hidden', 'true');
-      selo.appendChild(criar('span', 'monograma__letras', OP.uiFichas.monograma(f.nome)));
-      identidade.appendChild(selo);
-    }
-    const textos = criar('div', 'cartao-agente__textos');
-    const titulo = criar('h3', 'cartao-agente__nome');
-    const link = criar('a', 'cartao-agente__link', nome);
-    const destino = destinoDoCartao(f);
+    // Sem resumo (carregando ou ilegível), o cartão usa só o nome e as iniciais
+    const resumo = guardado && guardado.resumo ? guardado.resumo : {
+      nome: nome,
+      nomeVazio: String(f.nome || '').trim() === '',
+      monograma: OP.uiFichas.monograma(f.nome),
+      classeTexto: ''
+    };
+    const destino = destinoDoCartao(f, campanhaId);
     const editavel = destino.indexOf('#/ficha/') === 0;
-    link.setAttribute('href', destino);
-    const classe = resumo ? resumo.classeTexto : '';
-    link.setAttribute('aria-label', nome + (classe ? ' · ' + classe : '') + ', ' +
-      (f.minha ? 'sua ficha, abrir' + (editavel ? '' : ' só para ler') : 'de ' + dono + ', abrir só para ler'));
-    titulo.appendChild(link);
-    textos.appendChild(titulo);
-    textos.appendChild(criar('p', 'cartao-agente__classe', classe));
-    identidade.appendChild(textos);
-    item.appendChild(identidade);
-
-    if (resumo) item.appendChild(pecas.criarVitais(resumo));
-    else item.appendChild(criar('p', 'cartao-campanha__vitais-msg', guardado && guardado.erro ? 'Não foi possível ler esta ficha.' : 'Carregando vitais…'));
-
-    const pe = criar('div', 'cartao-campanha__pe');
-    pe.appendChild(pecas.criarTempo({ atualizadoEm: new Date(Number(f.atualizado_em) * 1000) }));
-    if (f.minha || fx.papel === 'mestre') {
-      const tirar = criar('button', 'botao botao--pequeno botao--fantasma', 'Tirar da campanha');
-      tirar.type = 'button';
-      tirar.setAttribute('data-tirar', String(f.ref));
-      tirar.setAttribute('aria-label', 'Tirar ' + nome + ' da campanha');
-      pe.appendChild(tirar);
-    }
-    item.appendChild(pe);
-    return item;
+    const classe = resumo.classeTexto;
+    const ref = String(f.ref);
+    return pecas.criarCartaoFicha(resumo, {
+      variante: 'campanha',
+      atributos: { 'data-ref': ref },
+      href: destino,
+      rotulo: nome + (classe ? ' · ' + classe : '') + ', ' +
+        (f.minha ? 'sua ficha, abrir' + (editavel ? '' : ' só para ler') : 'de ' + dono + ', abrir só para ler'),
+      selos: f.minha ? [{ texto: 'Sua ficha' }] : [],
+      dono: f.minha ? '' : dono,
+      acoes: f.minha || papel === 'mestre' ? [{
+        icone: 'tirar',
+        rotulo: 'Tirar ' + nome + ' da campanha',
+        dica: 'Tirar da campanha',
+        atributos: { 'data-tirar': ref }
+      }] : [],
+      semVitais: guardado && guardado.erro ? 'Não foi possível ler esta ficha.' : 'Carregando vitais…'
+    });
   }
 
   /** O que o jogador lê sobre a visibilidade; o mestre tem o interruptor. */
@@ -547,15 +527,6 @@ window.OP = window.OP || {};
     return { ref: item.getAttribute('data-ref'), tirar: ativo.hasAttribute('data-tirar') };
   }
 
-  function atualizarTempos() {
-    Array.prototype.forEach.call(refs.grade2.children, function (item) {
-      const antigo = item.querySelector('time');
-      const quando = Number(item.getAttribute('data-atualizado'));
-      if (!antigo || !quando) return;
-      antigo.replaceWith(OP.uiFichas.pecas.criarTempo({ atualizadoEm: new Date(quando * 1000) }));
-    });
-  }
-
   function desenharFichas() {
     const E = OP.campanhas.estado;
     const fichas = E.fichas;
@@ -566,10 +537,7 @@ window.OP = window.OP || {};
         return [f.ref, f.rev, f.nome, f.dono, f.minha, f.ficha_id ? OP.fichas.existe(f.ficha_id) : false, g ? (g.erro ? 'e' : 'r') : 'c'];
       })
     ]);
-    if (assinatura === fx.assinatura && fx.foco === null) {
-      atualizarTempos();
-      return;
-    }
+    if (assinatura === fx.assinatura && fx.foco === null) return;
     fx.assinatura = assinatura;
     const foco = focoDaGrade();
     refs.fichasContagem.textContent = textoFichas(fichas.length);
@@ -1106,5 +1074,5 @@ window.OP = window.OP || {};
     OP.conta.aoMudar(aoContaMudar);
   }
 
-  OP.uiCampanhas = { montar: montar, mostrar: mostrar };
+  OP.uiCampanhas = { montar: montar, mostrar: mostrar, criarCartaoDeFicha: criarCartaoDeFicha };
 })(window.OP);

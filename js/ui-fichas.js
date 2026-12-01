@@ -257,7 +257,6 @@ window.OP = window.OP || {};
     };
     if (!ficha) return base;
     const dados = resumoDeFicha(ficha, OP.prefs.tema(linha.id));
-    delete dados.retrato; // o Arquivo continua igual: sem retrato no cartão
     return Object.assign(base, dados);
   }
 
@@ -274,29 +273,43 @@ window.OP = window.OP || {};
   }
 
   /* ------------------------------------------------------------------------
-     Peças visuais reutilizadas (Central e Arquivo)
+     Peças visuais reutilizadas (Central, Arquivo e campanhas)
      ------------------------------------------------------------------------ */
 
   function criarMonograma(resumo, classeExtra) {
     const selo = criar('span', 'monograma' + (classeExtra ? ' ' + classeExtra : ''));
     selo.setAttribute('aria-hidden', 'true');
     selo.appendChild(criar('span', 'monograma__letras', resumo.monograma));
-    selo.appendChild(icone(resumo.tema.id, 'monograma__elemento'));
+    if (resumo.tema) selo.appendChild(icone(resumo.tema.id, 'monograma__elemento'));
     return selo;
   }
 
-  /** Barras de PV, PE e SAN (somente leitura). */
-  function criarVitais(resumo, classeExtra) {
-    if (!resumo.vitais) {
-      return criar('p', 'mini-vitais mini-vitais--vazio' + (classeExtra ? ' ' + classeExtra : ''), 'Vitais calculados após escolher a classe.');
+  /** Foto do cartão: o retrato da biografia ou, sem ele, o monograma com as iniciais. */
+  function criarFoto(resumo) {
+    if (resumo.retrato && OP.calc.retratoValido(resumo.retrato)) {
+      const foto = criar('img', 'retrato-mini cartao-agente__foto');
+      foto.setAttribute('alt', '');
+      foto.setAttribute('decoding', 'async');
+      foto.setAttribute('src', resumo.retrato);
+      return foto;
     }
-    const lista = criar('dl', 'mini-vitais' + (classeExtra ? ' ' + classeExtra : ''));
+    return criarMonograma(resumo, 'cartao-agente__foto');
+  }
+
+  /**
+   * PV, PE e SAN em uma linha cada (somente leitura).
+   * semVitais: o texto que fica no lugar quando não há vitais.
+   */
+  function criarVitais(resumo, semVitais) {
+    if (!resumo || !resumo.vitais) {
+      return criar('p', 'mini-vitais mini-vitais--vazio', semVitais || 'Vitais calculados após escolher a classe.');
+    }
+    const lista = criar('dl', 'mini-vitais');
     ['pv', 'pe', 'san'].forEach(function (id) {
       const vital = resumo.vitais[id];
       if (!vital) return;
       const zerado = vital.atual === 0 && vital.max > 0;
       const item = criar('div', 'mini-vital mini-vital--' + id + (id === 'pe' && vital.sigla === 'PD' ? ' mini-vital--pd' : '') + (zerado ? ' mini-vital--zero' : ''));
-      item.title = vital.nome + ': ' + vital.atual + ' de ' + vital.max + (zerado ? ' (zerado)' : '');
       item.appendChild(criar('dt', 'mini-vital__sigla', vital.sigla));
       const valor = criar('dd', 'mini-vital__valor');
       valor.appendChild(criar('span', 'mini-vital__atual', vital.atual === null ? '—' : vital.atual));
@@ -314,21 +327,73 @@ window.OP = window.OP || {};
     return lista;
   }
 
-  function criarTempo(resumo, prefixo) {
-    const tempo = criar('time', 'carimbo-tempo');
-    if (resumo.atualizadoEm) {
-      tempo.setAttribute('datetime', resumo.atualizadoEm.toISOString());
-      tempo.title = dataCurta(resumo.atualizadoEm) + ' ' + hora(resumo.atualizadoEm);
-      tempo.textContent = (prefixo || 'Atualizada ') + tempoRelativo(resumo.atualizadoEm);
-    } else {
-      tempo.textContent = 'Sem data de atualização';
-    }
-    return tempo;
+  function definirAtributos(elemento, atributos) {
+    Object.keys(atributos || {}).forEach(function (nome) {
+      elemento.setAttribute(nome, String(atributos[nome]));
+    });
   }
 
-  /** "Acadêmico · Graduado" (o que houver). */
-  function textoOrigemTrilha(resumo) {
-    return [resumo.origem, resumo.trilha].filter(Boolean).join(' · ');
+  /**
+   * Cartão de ficha enxuto (Arquivo, Central e campanha): foto, nome, classe · NEX,
+   * selos e vitais; as ações são ícones sem caixa. O cartão inteiro é o link.
+   * opcoes: { variante, elemento, href, rotulo, atributos, atributosLink, classes,
+   *           selos: [{ texto, erro }], dono, acoes: [{ icone, rotulo, dica, perigo,
+   *           desativado, atributos }], seta, semVitais, tema }
+   */
+  function criarCartaoFicha(resumo, opcoes) {
+    const o = opcoes || {};
+    const item = criar(o.elemento || 'li', 'cartao-agente cartao-agente--' + (o.variante || 'arquivo') + (o.classes ? ' ' + o.classes : ''));
+    if (o.tema && resumo.tema) aplicarCorTema(item, resumo);
+    definirAtributos(item, o.atributos);
+
+    const corpo = criar('div', 'cartao-agente__corpo');
+    corpo.appendChild(criarFoto(resumo));
+
+    const textos = criar('div', 'cartao-agente__textos');
+    const titulo = criar('h3', 'cartao-agente__nome');
+    const link = criar('a', 'cartao-agente__link' + (resumo.nomeVazio ? ' cartao-agente__link--vazio' : ''), resumo.nome);
+    link.setAttribute('href', o.href || '#');
+    if (o.rotulo) link.setAttribute('aria-label', o.rotulo);
+    definirAtributos(link, o.atributosLink);
+    titulo.appendChild(link);
+    textos.appendChild(titulo);
+    const meta = criar('p', 'cartao-agente__meta');
+    if (resumo.classeTexto) meta.appendChild(criar('span', 'cartao-agente__classe', resumo.classeTexto));
+    (o.selos || []).forEach(function (selo) {
+      meta.appendChild(criar('span', 'cartao-agente__selo' + (selo.erro ? ' cartao-agente__selo--erro' : ''), selo.texto));
+    });
+    if (o.dono) {
+      const dono = criar('span', 'cartao-agente__dono');
+      dono.appendChild(icone('conta'));
+      dono.appendChild(criar('span', 'visualmente-oculto', 'Jogador: '));
+      dono.appendChild(document.createTextNode(o.dono));
+      meta.appendChild(dono);
+    }
+    if (meta.firstChild) textos.appendChild(meta);
+    corpo.appendChild(textos);
+
+    corpo.appendChild(criarVitais(resumo, o.semVitais));
+
+    // Depois do link no DOM: os ícones ficam por cima do link estendido
+    if (o.acoes && o.acoes.length) {
+      const acoes = criar('div', 'cartao-agente__acoes');
+      o.acoes.forEach(function (acao) {
+        const botao = criar('button', 'botao-icone cartao-agente__acao' + (acao.perigo ? ' botao-icone--perigo' : ''));
+        botao.type = 'button';
+        botao.setAttribute('aria-label', acao.rotulo);
+        botao.setAttribute('data-dica', acao.dica);
+        definirAtributos(botao, acao.atributos);
+        if (acao.desativado) botao.disabled = true;
+        botao.appendChild(icone(acao.icone));
+        acoes.appendChild(botao);
+      });
+      corpo.appendChild(acoes);
+    }
+    // A seta é decorativa e não é posicionada: o clique nela passa para o link
+    if (o.seta) corpo.appendChild(icone('seta', 'icone-ui cartao-agente__seta'));
+
+    item.appendChild(corpo);
+    return item;
   }
 
   function aplicarCorTema(elemento, resumo) {
@@ -366,72 +431,27 @@ window.OP = window.OP || {};
      Central de operações
      ------------------------------------------------------------------------ */
 
-  /** Cartão grande "continuar": a ficha aberta por último. */
-  function criarDestaque(resumo) {
-    const cartao = criar('article', 'destaque');
-    aplicarCorTema(cartao, resumo);
-    cartao.setAttribute('aria-labelledby', 'destaque-nome');
-
-    const topo = criar('div', 'destaque__topo');
-    topo.appendChild(criar('span', 'destaque__codigo', 'Registro ' + resumo.codigo));
-    const tema = criar('span', 'destaque__tema');
-    tema.appendChild(icone(resumo.tema.id));
-    tema.appendChild(document.createTextNode(resumo.tema.nome));
-    topo.appendChild(tema);
-    cartao.appendChild(topo);
-
-    const identidade = criar('div', 'destaque__identidade');
-    identidade.appendChild(criarMonograma(resumo, 'monograma--grande'));
-    const textos = criar('div', 'destaque__textos');
-    const nome = criar('h3', 'destaque__nome' + (resumo.nomeVazio ? ' destaque__nome--vazio' : ''), resumo.nome);
-    nome.id = 'destaque-nome';
-    textos.appendChild(nome);
-    textos.appendChild(criar('p', 'destaque__classe', resumo.classeTexto));
-    const origem = textoOrigemTrilha(resumo);
-    if (origem) textos.appendChild(criar('p', 'destaque__origem', origem));
-    if (resumo.jogador) textos.appendChild(criar('p', 'destaque__jogador', 'Jogador: ' + resumo.jogador));
-    identidade.appendChild(textos);
-    cartao.appendChild(identidade);
-
-    const painel = criar('div', 'destaque__painel');
-    painel.appendChild(criarVitais(resumo, 'mini-vitais--grande'));
-    if (resumo.vitais && resumo.defesa !== null) {
-      const defesa = criar('p', 'destaque__defesa');
-      defesa.appendChild(criar('span', 'destaque__defesa-rotulo', 'Defesa'));
-      defesa.appendChild(criar('span', 'destaque__defesa-valor', resumo.defesa));
-      painel.appendChild(defesa);
-    }
-    cartao.appendChild(painel);
-
-    const rodape = criar('div', 'destaque__rodape');
-    rodape.appendChild(criarTempo(resumo));
-    const abrir = criar('a', 'botao botao--primario');
-    abrir.href = '#/ficha/' + encodeURIComponent(resumo.id);
-    abrir.appendChild(document.createTextNode(resumo.aberta ? 'Continuar na ficha' : 'Abrir ficha'));
-    abrir.appendChild(icone('seta'));
-    abrir.setAttribute('aria-label', (resumo.aberta ? 'Continuar na ficha de ' : 'Abrir a ficha de ') + resumo.nome);
-    rodape.appendChild(abrir);
-    cartao.appendChild(rodape);
-    return cartao;
+  /** "Marcos Valente · Combatente · NEX 40%" (o começo do nome acessível do link). */
+  function rotuloBase(resumo) {
+    return resumo.nome + (resumo.classeTexto ? ' · ' + resumo.classeTexto : '');
   }
 
-  function criarLinhaRecente(resumo) {
-    const item = criar('li', 'recente');
-    aplicarCorTema(item, resumo);
-    const link = criar('a', 'recente__link');
-    link.href = '#/ficha/' + encodeURIComponent(resumo.id);
-    link.appendChild(criarMonograma(resumo, 'monograma--pequeno'));
-    const textos = criar('span', 'recente__textos');
-    textos.appendChild(criar('span', 'recente__nome' + (resumo.nomeVazio ? ' recente__nome--vazio' : ''), resumo.nome));
-    textos.appendChild(criar('span', 'recente__classe', resumo.classeTexto));
-    link.appendChild(textos);
-    const tempo = criarTempo(resumo, ' ');
-    tempo.classList.add('recente__tempo');
-    tempo.textContent = resumo.atualizadoEm ? tempoRelativo(resumo.atualizadoEm) : '—';
-    link.appendChild(tempo);
-    link.appendChild(icone('seta', 'icone-ui recente__seta'));
-    item.appendChild(link);
-    return item;
+  /** Cartão da Central: o "continuar" (article, com seta) ou um dos recentes (li). */
+  function cartaoDaCentral(resumo, continuar) {
+    const selos = [];
+    if (continuar && resumo.aberta) selos.push({ texto: 'Em uso' });
+    if (resumo.corrompida) selos.push({ texto: 'Ilegível', erro: true });
+    return criarCartaoFicha(resumo, {
+      variante: 'central',
+      elemento: continuar ? 'article' : 'li',
+      classes: continuar ? 'cartao-agente--continuar' + (resumo.aberta ? ' cartao-agente--aberta' : '') : '',
+      href: '#/ficha/' + encodeURIComponent(resumo.id),
+      rotulo: rotuloBase(resumo) + (continuar && resumo.aberta ? ', continuar na ficha' : ', abrir'),
+      selos: selos,
+      seta: continuar === true,
+      semVitais: resumo.corrompida ? 'Não foi possível ler esta ficha.' : '',
+      tema: true
+    });
   }
 
   function linhaStatus(rotulo, valor, tipo) {
@@ -459,12 +479,12 @@ window.OP = window.OP || {};
       substituirFilhos(refs.continuar, [criarEstadoVazio('Nenhum agente no arquivo ainda.',
         'Registre o primeiro agente para começar, ou importe um .json exportado de outro navegador.')]);
     } else {
-      substituirFilhos(refs.continuar, [criarDestaque(principal)]);
+      substituirFilhos(refs.continuar, [cartaoDaCentral(principal, true)]);
     }
 
     const outras = ordenadas.filter(function (r) { return !principal || r.id !== principal.id; }).slice(0, MAXIMO_RECENTES);
     refs.blocoRecentes.hidden = outras.length === 0;
-    substituirFilhos(refs.recentes, outras.map(criarLinhaRecente));
+    substituirFilhos(refs.recentes, outras.map(function (r) { return cartaoDaCentral(r, false); }));
 
     // Situação do arquivo neste navegador (dados reais)
     const memoria = OP.storage.modo() === 'memoria';
@@ -507,64 +527,37 @@ window.OP = window.OP || {};
      ------------------------------------------------------------------------ */
 
   const ACOES_CARTAO = [
-    { id: 'duplicar', rotulo: 'Duplicar', icone: 'duplicar' },
-    { id: 'exportar', rotulo: 'Exportar', icone: 'exportar' },
-    { id: 'excluir', rotulo: 'Excluir', icone: 'lixeira' }
+    { id: 'duplicar', rotulo: 'Duplicar a ficha ', sufixo: '', dica: 'Duplicar', icone: 'duplicar' },
+    { id: 'exportar', rotulo: 'Exportar a ficha ', sufixo: ' (.json)', dica: 'Exportar', icone: 'exportar' },
+    { id: 'excluir', rotulo: 'Excluir a ficha ', sufixo: '', dica: 'Excluir', icone: 'lixeira' }
   ];
 
-  function criarCartao(resumo) {
-    const item = criar('li', 'cartao-agente' + (resumo.aberta ? ' cartao-agente--aberta' : '') +
-      (resumo.corrompida ? ' cartao-agente--corrompida' : ''));
-    aplicarCorTema(item, resumo);
-    item.setAttribute('data-ficha', resumo.id);
-
-    const topo = criar('div', 'cartao-agente__topo');
-    topo.appendChild(criar('span', 'cartao-agente__codigo', 'Reg. ' + resumo.codigo));
-    if (resumo.aberta) topo.appendChild(criar('span', 'cartao-agente__selo', 'Em uso'));
-    if (resumo.corrompida) topo.appendChild(criar('span', 'cartao-agente__selo cartao-agente__selo--erro', 'Ilegível'));
-    item.appendChild(topo);
-
-    const identidade = criar('div', 'cartao-agente__identidade');
-    identidade.appendChild(criarMonograma(resumo));
-    const textos = criar('div', 'cartao-agente__textos');
-    const titulo = criar('h3', 'cartao-agente__nome');
-    const link = criar('a', 'cartao-agente__link' + (resumo.nomeVazio ? ' cartao-agente__link--vazio' : ''), resumo.nome);
-    link.href = '#/ficha/' + encodeURIComponent(resumo.id);
-    link.setAttribute('data-abrir-ficha', resumo.id);
-    titulo.appendChild(link);
-    textos.appendChild(titulo);
-    textos.appendChild(criar('p', 'cartao-agente__classe', resumo.classeTexto));
-    identidade.appendChild(textos);
-    item.appendChild(identidade);
-
-    const detalhes = criar('dl', 'cartao-agente__detalhes');
-    [['Origem · trilha', textoOrigemTrilha(resumo) || '—'], ['Jogador', resumo.jogador || '—']].forEach(function (par) {
-      const linha = criar('div', 'cartao-agente__detalhe');
-      linha.appendChild(criar('dt', '', par[0]));
-      linha.appendChild(criar('dd', '', par[1]));
-      detalhes.appendChild(linha);
+  /** Cartão do Arquivo: o cartão abre a ficha; Duplicar, Exportar e Excluir são ícones. */
+  function cartaoDoArquivo(resumo) {
+    const selos = [];
+    if (resumo.aberta) selos.push({ texto: 'Em uso' });
+    if (resumo.corrompida) selos.push({ texto: 'Ilegível', erro: true });
+    return criarCartaoFicha(resumo, {
+      variante: 'arquivo',
+      classes: (resumo.aberta ? 'cartao-agente--aberta' : '') + (resumo.corrompida ? ' cartao-agente--corrompida' : ''),
+      atributos: { 'data-ficha': resumo.id },
+      href: '#/ficha/' + encodeURIComponent(resumo.id),
+      atributosLink: { 'data-abrir-ficha': resumo.id },
+      rotulo: rotuloBase(resumo) + (resumo.aberta ? ', em uso' : '') + (resumo.corrompida ? ', ilegível' : '') + ', abrir',
+      selos: selos,
+      semVitais: resumo.corrompida ? 'Não foi possível ler esta ficha.' : '',
+      tema: true,
+      acoes: ACOES_CARTAO.map(function (acao) {
+        return {
+          icone: acao.icone,
+          rotulo: acao.rotulo + resumo.nome + acao.sufixo,
+          dica: acao.dica,
+          perigo: acao.id === 'excluir',
+          desativado: acao.id !== 'excluir' && resumo.corrompida,
+          atributos: { 'data-ficha-acao': acao.id, 'data-ficha-id': resumo.id }
+        };
+      })
     });
-    item.appendChild(detalhes);
-
-    item.appendChild(criarVitais(resumo));
-
-    const rodape = criar('div', 'cartao-agente__rodape');
-    rodape.appendChild(criarTempo(resumo));
-    const acoes = criar('div', 'cartao-agente__acoes');
-    ACOES_CARTAO.forEach(function (acao) {
-      const botao = criar('button', 'botao-icone' + (acao.id === 'excluir' ? ' botao-icone--perigo' : ''));
-      botao.type = 'button';
-      botao.setAttribute('data-ficha-acao', acao.id);
-      botao.setAttribute('data-ficha-id', resumo.id);
-      botao.setAttribute('aria-label', acao.rotulo + ' a ficha ' + resumo.nome);
-      botao.title = acao.rotulo;
-      if (acao.id !== 'excluir' && resumo.corrompida) botao.disabled = true;
-      botao.appendChild(icone(acao.icone));
-      acoes.appendChild(botao);
-    });
-    rodape.appendChild(acoes);
-    item.appendChild(rodape);
-    return item;
   }
 
   function casaFiltros(resumo, termo) {
@@ -617,7 +610,7 @@ window.OP = window.OP || {};
       botao.setAttribute('aria-pressed', String(botao.getAttribute('data-filtro-classe') === filtros.classe));
     });
 
-    substituirFilhos(refs.lista, visiveis.map(criarCartao));
+    substituirFilhos(refs.lista, visiveis.map(cartaoDoArquivo));
     refs.lista.hidden = visiveis.length === 0;
     if (refs.tituloLista) refs.tituloLista.hidden = refs.lista.hidden;
     refs.ferramentas.hidden = lista.length === 0;
@@ -640,9 +633,21 @@ window.OP = window.OP || {};
     if (vista === 'arquivo') desenharArquivo();
   }
 
+  /** Seletor de atributo com o valor escapado. */
+  function porAtributo(nome, valor) {
+    return '[' + nome + '="' + (window.CSS && CSS.escape ? CSS.escape(valor) : valor) + '"]';
+  }
+
+  /** Foco no link de um cartão do Arquivo ou, sem ele, no título da tela (a lista foi redesenhada). */
+  function focarCartaoDoArquivo(id) {
+    const link = id ? refs.lista.querySelector(porAtributo('data-ficha', id) + ' .cartao-agente__link') : null;
+    const alvo = link || document.getElementById('arquivo-titulo');
+    if (alvo) alvo.focus();
+  }
+
   /** Destaca um cartão por um instante (ex.: a cópia recém-criada). */
   function destacarCartao(id) {
-    const cartao = refs.lista.querySelector('[data-ficha="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    const cartao = refs.lista.querySelector(porAtributo('data-ficha', id));
     if (!cartao) return;
     cartao.classList.add('cartao-agente--novo');
     setTimeout(function () { cartao.classList.remove('cartao-agente--novo'); }, 1600);
@@ -677,6 +682,11 @@ window.OP = window.OP || {};
     if (tema !== OP.prefs.temaPadrao()) OP.prefs.definirTema(novo, tema);
     atualizarListas();
     destacarCartao(novo);
+    // O botão sumiu no redesenho: o foco volta ao Duplicar do mesmo cartão
+    if (vistaAtual() === 'arquivo') {
+      const botao = refs.lista.querySelector(porAtributo('data-ficha-id', id) + '[data-ficha-acao="duplicar"]');
+      if (botao) botao.focus();
+    }
     const copia = OP.fichas.listar().find(function (linha) { return linha.id === novo; });
     aviso('ok', 'Cópia criada: ' + nomeExibido(copia && copia.nome) + '.', {
       acao: { rotulo: 'Abrir', fazer: function () { irPara('ficha', novo); } }
@@ -731,11 +741,21 @@ window.OP = window.OP || {};
         const guardada = copia ? JSON.parse(JSON.stringify(copia)) : null;
         const posicao = OP.fichas.posicao(id);
         const tema = OP.prefs.tema(id);
+        // No Arquivo, o foco vai para o cartão seguinte (ou o anterior, se era o último)
+        const noArquivo = vistaAtual() === 'arquivo';
+        let seguinte = null;
+        if (noArquivo) {
+          const itens = Array.prototype.slice.call(refs.lista.children);
+          const lugar = itens.findIndex(function (li) { return li.getAttribute('data-ficha') === id; });
+          const vizinho = lugar >= 0 ? (itens[lugar + 1] || itens[lugar - 1]) : null;
+          seguinte = vizinho ? vizinho.getAttribute('data-ficha') : null;
+        }
 
         const resultado = OP.fichas.excluir(id);
         OP.prefs.esquecerTema(id);
         atualizarListas();
         OP.uiApp.atualizarNav();
+        if (noArquivo) focarCartaoDoArquivo(seguinte);
         const texto = 'Ficha "' + nome + '" excluída.' + (eraAberta && resultado.abriuId ? ' Outra ficha ficou aberta.' : '');
         aviso('ok', texto, guardada ? {
           duracao: 10000,
@@ -1170,7 +1190,10 @@ window.OP = window.OP || {};
       resumoDeFicha: resumoDeFicha,
       criarVitais: criarVitais,
       criarMonograma: criarMonograma,
-      criarTempo: criarTempo,
+      criarFoto: criarFoto,
+      criarCartaoFicha: criarCartaoFicha,
+      cartaoDoArquivo: cartaoDoArquivo,
+      cartaoDaCentral: cartaoDaCentral,
       nomeExibido: nomeExibido
     }
   };

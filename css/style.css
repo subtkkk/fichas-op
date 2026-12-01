@@ -4378,13 +4378,6 @@ body.arrastando-arquivo::after {
   gap: var(--e2-5) var(--e4);
 }
 
-.dossie__acoes {
-  display: flex;
-  flex-wrap: wrap; /* no celular a fileira (Compartilhar, Exportar, Baixar .md, Imprimir) quebra linha em vez de alargar a página */
-  max-width: 100%;
-  gap: var(--e1-5);
-}
-
 /* Indicador do tema da ficha: mostra o elemento atual e abre o diálogo Aparência */
 .dossie__tema {
   display: inline-flex;
@@ -12040,8 +12033,9 @@ kbd {
     color: var(--papel-2);
   }
 
-  /* Folha do índice: sobe de baixo */
-  .dialogo--paginas {
+  /* Ir para e Ações da ficha: sobem de baixo (a 04b os transforma em tela cheia e gaveta) */
+  .dialogo--ir-para,
+  .dialogo--acoes {
     width: 100%;
     max-width: none;
     margin: auto 0 0;
@@ -12049,7 +12043,8 @@ kbd {
     border-radius: var(--raio-4) var(--raio-4) 0 0;
   }
 
-  .dialogo--paginas .dialogo__corpo {
+  .dialogo--ir-para .dialogo__corpo,
+  .dialogo--acoes .dialogo__corpo {
     padding-bottom: calc(var(--e4) + var(--seguro-base));
   }
 }
@@ -12069,77 +12064,6 @@ kbd {
 
 @keyframes pagina-entra {
   from { opacity: 0; }
-}
-
-/* Índice da folha (lista de páginas) */
-.paginas-indice {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--e2-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.paginas-indice__botao {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--e2-5);
-  width: 100%;
-  min-height: 76px;
-  padding: var(--e3);
-  font: inherit;
-  color: var(--papel);
-  text-align: left;
-  background: transparent;
-  border: 1px solid var(--linha-1);
-  border-radius: var(--raio-3);
-  cursor: pointer;
-}
-
-.paginas-indice__botao:hover {
-  background: color-mix(in srgb, var(--cor-texto) 4%, transparent);
-}
-
-.paginas-indice__botao[aria-current="page"] {
-  background: var(--acento-suave);
-  border-color: var(--acento);
-}
-
-.paginas-indice__num {
-  flex: none;
-  padding-top: var(--e0-5);
-  font: 600 var(--t-rotulo)/1 var(--fonte-mono);
-  letter-spacing: 0.06em;
-  color: var(--acento);
-}
-
-.paginas-indice__texto {
-  min-width: 0;
-}
-
-.paginas-indice__texto strong {
-  display: block;
-  font-size: var(--t-corpo);
-  font-weight: 600;
-}
-
-.paginas-indice__texto small {
-  display: block;
-  margin-top: var(--e0-5);
-  font-size: var(--t-micro);
-  line-height: 1.35;
-  color: var(--papel-3);
-}
-
-.paginas-indice__selo {
-  margin-left: auto;
-}
-
-@media (max-width: 380px) {
-  .paginas-indice {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* ---- Computador: três zonas fixas na tela + abas ---- */
@@ -12322,8 +12246,7 @@ kbd {
     margin-bottom: var(--e1);
   }
 
-  .dock,
-  .dialogo--paginas {
+  .dock {
     display: none;
   }
 
@@ -12979,17 +12902,9 @@ body[data-vista="ficha"] .rodape {
 }
 
 @media (min-width: 1280px) {
-  /* O jogador cabe na linha do nome (o rótulo continua para leitor de tela) */
+  /* O jogador cabe na linha do nome, com o rótulo "Jogador" sempre visível (A.7) */
   .zona--info .campo--jogador {
     align-self: end;
-  }
-
-  .zona--info .campo--jogador label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
   }
 
   .zona--info .campo--jogador input {
@@ -13663,23 +13578,6 @@ button.trilho__agente::after {
   }
 }
 
-/* ---- Folha-índice: nas telas estreitas as nove páginas continuam em duas colunas e cabem sem rolar ---- */
-@media (max-width: 380px) {
-  .paginas-indice {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--e2);
-  }
-
-  .paginas-indice__botao {
-    min-height: 56px;
-    padding: var(--e2) var(--e2-5);
-  }
-
-  .paginas-indice__texto small {
-    display: none;
-  }
-}
-
 /* ---- Celular deitado (pouca altura): vitais e resultado rolam junto, só o rodapé fica preso e fica mais baixo ---- */
 @media (max-width: 1279px) and (max-height: 520px) {
   :root {
@@ -14270,49 +14168,10 @@ body {
   position: relative;
 }
 
-.regras-opcionais {
-  position: absolute;
-  top: var(--e0-5);
-  right: var(--e4);
-  z-index: var(--z-elevado);
-  padding: 0 var(--e1);
-  font: 500 var(--t-rotulo)/1.4 var(--fonte-mono);
-  letter-spacing: 0.06em;
-  color: var(--papel-3);
-  background: none;
-  border: 0;
-  border-radius: var(--raio-1);
-  opacity: 0.7;
-  cursor: pointer;
-  transition: opacity var(--dur-1) var(--curva), color var(--dur-1) var(--curva);
-}
-
-.regras-opcionais:hover,
-.regras-opcionais:focus-visible {
-  opacity: 1;
-  color: var(--acento);
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-}
-
+/* O botão é um .botao--pequeno (B.9.1) dentro do grupo .identificacao__ferramentas; só a marca "· n ligada" leva o acento */
 .regras-opcionais__marca {
+  margin-left: var(--e1);
   color: var(--acento);
-}
-
-/* Faixa do agente no computador: o campo do jogador desce um pouco para não encostar no texto */
-@media (min-width: 1280px) {
-  .zona--info .secao--dossie .campo--jogador {
-    position: relative;
-    top: var(--e3);
-  }
-}
-
-/* Toque: alvo de 44px (o texto continua pequeno) */
-@media (pointer: coarse) {
-  .regras-opcionais {
-    min-height: 44px;
-    top: calc(-1 * var(--e1-5));
-  }
 }
 
 .dialogo--regras .dialogo__corpo {
@@ -15957,6 +15816,380 @@ body[data-externa="sim"] #botao-compartilhar {
 body[data-somente-leitura="sim"] #ficha :is(input, select, textarea):disabled {
   opacity: 0.85;
   cursor: default;
+}
+
+/* ==========================================================================
+   30. ETAPA 02 — navegação: Ações da ficha, Ir para, Cena e ferramentas da identificação
+   (só tokens; a 03 leva as ferramentas para a faixa do agente e a 04a para a linha de identidade)
+   ========================================================================== */
+
+/* ---- Ferramentas da identificação: Regras opcionais · Verificações (n) · Ações da ficha ---- */
+.identificacao__ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-alvos);
+  margin-bottom: var(--e3);
+}
+
+.identificacao__ferramentas .botao {
+  color: var(--papel);
+  border-color: var(--linha-2);
+}
+
+.acoes-ficha__ancora {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Faixa do agente no computador: o grupo fica no canto superior direito, sem aumentar a altura da faixa (como estava o
+   texto "regras opcionais"); o campo do jogador desce um pouco para não encostar nele */
+@media (min-width: 1280px) {
+  .zona--info .identificacao__ferramentas {
+    position: absolute;
+    top: var(--e1-5);
+    right: var(--e4);
+    z-index: var(--z-preso-local);
+    margin: 0;
+  }
+
+  /* o grupo ocupa a faixa do topo; o resto da faixa desce para ele caber (o rótulo "Jogador" agora é visível) */
+  .ficha-layout .zona--info .secao--dossie.secao {
+    padding-top: var(--e10);
+  }
+}
+
+/* ---- Lista de Ações da ficha (a mesma no menu do computador e no diálogo) ---- */
+.acoes-ficha__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+}
+
+.acoes-ficha__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e0-5);
+}
+
+.acoes-ficha__grupo-titulo {
+  margin: 0;
+  padding: var(--e1) var(--e3);
+  font: 500 var(--t-rotulo) / 1.2 var(--fonte-mono);
+  letter-spacing: var(--tr-rotulo);
+  text-transform: uppercase;
+  color: var(--papel-3);
+}
+
+.acoes-ficha__item {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--e2) var(--e3);
+  font: 500 var(--t-controle) / 1.2 var(--fonte-ui);
+  color: var(--papel);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: var(--raio-2);
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--curva);
+}
+
+.acoes-ficha__item .icone-ui {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--papel-2);
+}
+
+.acoes-ficha__item[hidden] {
+  display: none;
+}
+
+.acoes-ficha__nome {
+  flex: 1;
+  min-width: 0;
+}
+
+.acoes-ficha__estado {
+  font: 500 var(--t-rotulo) / 1.2 var(--fonte-mono);
+  color: var(--papel-3);
+}
+
+.acoes-ficha__estado:empty {
+  display: none;
+}
+
+.acoes-ficha__item--perigo,
+.acoes-ficha__item--perigo .icone-ui {
+  color: var(--erro);
+}
+
+.acoes-ficha__item:active {
+  background: var(--estado-pressionado);
+}
+
+.acoes-ficha__item:focus-visible,
+.acoes-ficha__item[role="menuitem"]:focus {
+  background: var(--estado-selecionado);
+  outline: var(--foco-largura) solid var(--cor-foco);
+  outline-offset: calc(-1 * var(--foco-largura));
+}
+
+@media (hover: hover) {
+  .acoes-ficha__item:hover {
+    background: var(--estado-hover);
+  }
+}
+
+/* Menu sob o botão (computador): fica solto na tela, fora do corte da faixa do agente */
+.menu-acoes {
+  position: fixed;
+  z-index: var(--z-painel);
+  width: max-content;
+  min-width: 16rem;
+  max-width: calc(100vw - var(--e4));
+  max-height: calc(100dvh - var(--e8));
+  padding: var(--e1-5);
+  overflow: auto;
+  background: var(--tinta-2);
+  border: 1px solid var(--linha-3);
+  border-radius: var(--raio-3);
+  box-shadow: var(--sombra-3);
+}
+
+.menu-acoes[hidden] {
+  display: none;
+}
+
+.menu-acoes .acoes-ficha__item {
+  min-height: 36px;
+  padding: var(--e1-5) var(--e3);
+}
+
+.menu-acoes .acoes-ficha__grupo + .acoes-ficha__grupo {
+  padding-top: var(--e1-5);
+  border-top: 1px solid var(--linha-1);
+}
+
+.dialogo--acoes {
+  width: min(480px, calc(100vw - 24px));
+}
+
+/* ---- Ir para ---- */
+.dialogo--ir-para {
+  width: min(640px, calc(100vw - 24px));
+  overflow: hidden;
+}
+
+@media (min-width: 1280px) {
+  .dialogo--ir-para {
+    margin-top: 12vh;
+    margin-bottom: auto;
+  }
+}
+
+.ir-para {
+  gap: var(--e3);
+  max-height: min(34rem, calc(100dvh - var(--e16)));
+}
+
+.ir-para__busca {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ir-para__busca .icone-ui {
+  position: absolute;
+  left: var(--e3);
+  width: 18px;
+  height: 18px;
+  color: var(--papel-3);
+  pointer-events: none;
+}
+
+.ir-para__campo {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--e3) 0 var(--e10);
+  font: 500 var(--t-campo) / 1.2 var(--fonte-ui);
+  color: var(--papel);
+  background: var(--campo-fundo);
+  border: 1px solid var(--linha-3);
+  border-radius: var(--raio-2);
+}
+
+.ir-para__campo::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ir-para__contagem {
+  margin: 0;
+  font: 500 var(--t-rotulo) / 1.2 var(--fonte-mono);
+  color: var(--papel-3);
+}
+
+.ir-para__lista {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ir-para__lista[hidden],
+.ir-para__vazio[hidden] {
+  display: none;
+}
+
+.ir-para__grupo + .ir-para__grupo {
+  margin-top: var(--e2);
+}
+
+.ir-para__grupo-titulo {
+  margin: 0;
+  padding: var(--e1) var(--e3);
+  font: 500 var(--t-rotulo) / 1.2 var(--fonte-mono);
+  letter-spacing: var(--tr-rotulo);
+  text-transform: uppercase;
+  color: var(--papel-3);
+}
+
+.ir-para__opcao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  min-height: 48px;
+  padding: var(--e1-5) var(--e3);
+  border-radius: var(--raio-2);
+  cursor: pointer;
+}
+
+.ir-para__opcao[aria-selected="true"] {
+  background: var(--estado-selecionado);
+  box-shadow: var(--filete);
+}
+
+.ir-para__texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ir-para__nome {
+  font: 500 var(--t-corpo) / 1.3 var(--fonte-ui);
+  color: var(--papel);
+}
+
+.ir-para__nota {
+  font-size: var(--t-micro);
+  color: var(--papel-3);
+}
+
+.ir-para__lado {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--e2);
+}
+
+.ir-para__grupo-tag {
+  font: 500 var(--t-rotulo) / 1.2 var(--fonte-mono);
+  color: var(--papel-3);
+}
+
+.ir-para__tecla,
+.app-barra__ir-para::after {
+  padding: var(--e0-5) var(--e1-5);
+  font: 500 var(--t-rotulo) / 1.2 var(--fonte-mono);
+  color: var(--papel-2);
+  border: 1px solid var(--linha-3);
+  border-radius: var(--raio-1);
+}
+
+.ir-para__vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e2);
+  padding: var(--e3);
+  color: var(--papel-2);
+}
+
+.ir-para__vazio p {
+  margin: 0;
+}
+
+/* Botão Ir para da barra: texto e a dica "Ctrl K" no computador; só o ícone no celular */
+.app-barra__ir-para {
+  gap: var(--e2);
+}
+
+.app-barra__ir-para::after {
+  content: attr(data-tecla); /* a dica "Ctrl K" é desenho: o nome do botão fica "Ir para" */
+  margin-left: var(--e1);
+}
+
+@media (max-width: 1023px) {
+  .app-barra__ir-para::after {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .app-barra__ir-para::after {
+    display: none;
+  }
+}
+
+/* Rodapé do celular: o botão-índice agora se chama Ir para */
+.dock__rotulo {
+  font: 600 var(--t-corpo) / 1 var(--fonte-ui);
+}
+
+.dock__nome {
+  font: 500 var(--t-rotulo) / 1 var(--fonte-mono);
+  color: var(--papel-2);
+}
+
+/* ---- Cena (topo de Combate) ---- */
+.cena__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-alvos);
+}
+
+@media (max-width: 719px) {
+  .cena__botoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cena__botoes .botao {
+    width: 100%;
+  }
+}
+
+.vital-folha__novo-turno {
+  align-self: flex-start;
+}
+
+.vital-folha__novo-turno[hidden] {
+  display: none;
+}
+
+/* ---- Destino de Ir para: realce de 600 ms (sem animação em movimento reduzido: o JS nem põe a classe) ---- */
+.destino-realce {
+  animation: destino-realce var(--dur-4) var(--curva);
+}
+
+@keyframes destino-realce {
+  0% { box-shadow: 0 0 0 2px var(--acento); }
+  100% { box-shadow: 0 0 0 2px transparent; }
 }
 
 @media (max-width: 719px) {

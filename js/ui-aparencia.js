@@ -9,7 +9,7 @@
      montado por js/ui-dossie.js), tamanho do texto, animações e som. Guarda
      em OP.prefs (op_prefs) — NUNCA na ficha — e vale na hora.
    - Diálogo "Sobre": projeto de fã, versões e atalho para o backup.
-   - Tecla "?" (fora de campos de texto) abre a "Ajuda de teclado".
+   - Tecla "?" (fora de campos de texto) abre a "Ajuda de teclado" (texto = tabela A.8 de docs/redesign/02-arquitetura.md).
    - Diálogos: showModal(), título por aria-labelledby, Esc fecha e o foco
      volta ao botão que abriu.
    ========================================================================== */
@@ -62,7 +62,14 @@ window.OP = window.OP || {};
   /** Abre um <dialog> como modal e devolve o foco a quem abriu quando ele fecha. */
   function abrirDialogo(dialogo, quemAbriu) {
     if (!dialogo || typeof dialogo.showModal !== 'function' || dialogo.open) return false;
-    const origem = quemAbriu || document.activeElement;
+    let origem = quemAbriu || document.activeElement;
+    // Quem abriu pode estar escondido (item de um menu que já fechou, botão de outra página): o foco volta a
+    // "Ações da ficha", se o item era dele, ou ao Ir para
+    if (origem && origem.getClientRects && !origem.getClientRects().length) {
+      const doMenu = origem.closest && origem.closest('.acoes-ficha__lista') ? 'botao-acoes-ficha' : null;
+      origem = [doMenu, 'botao-ir-para', 'dock-indice'].filter(Boolean).map(function (id) { return document.getElementById(id); })
+        .filter(function (el) { return el && el.getClientRects().length; })[0] || null;
+    }
     dialogo.showModal();
     dialogo.addEventListener('close', function devolver() {
       dialogo.removeEventListener('close', devolver);

@@ -113,8 +113,8 @@
       </nav>
 
       <div class="app-barra__acoes">
-        <button type="button" class="botao-barra botao-barra--pequeno app-barra__botao app-barra__ir-para" id="botao-ir-para" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
-          <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-busca"/></svg><span class="app-barra__botao-texto">Ir para</span><kbd class="app-barra__tecla" aria-hidden="true">Ctrl K</kbd>
+        <button type="button" class="botao-barra botao-barra--pequeno app-barra__botao app-barra__ir-para" id="botao-ir-para" aria-haspopup="dialog" aria-label="Ir para" aria-keyshortcuts="Control+K Meta+K" data-tecla="Ctrl K">
+          <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-busca"/></svg><span class="app-barra__botao-texto">Ir para</span>
         </button>
         <p class="status-salvamento" id="status-salvamento" role="status"></p>
         <button type="button" class="botao-barra botao-barra--pequeno app-barra__botao" id="botao-conta" aria-haspopup="dialog" aria-label="Conta" hidden>
@@ -330,7 +330,7 @@
                  A 03 leva o grupo para a faixa do agente; a 04a, para a linha de identidade. -->
             <div class="identificacao__ferramentas" role="group" aria-label="Ferramentas da ficha">
               <button type="button" class="botao botao--pequeno regras-opcionais" id="botao-regras-opcionais" aria-haspopup="dialog">Regras opcionais<span class="regras-opcionais__marca" id="regras-opcionais-marca" hidden></span></button>
-              <button type="button" class="botao botao--pequeno" id="botao-verificacoes" aria-controls="verificacoes">Verificações (<span id="botao-verificacoes-n">0</span>)</button>
+              <button type="button" class="botao botao--pequeno" id="botao-verificacoes" aria-controls="verificacoes"><span>Verificações (<span id="botao-verificacoes-n">0</span>)</span></button>
               <span class="acoes-ficha__ancora">
                 <button type="button" class="botao botao--pequeno" id="botao-acoes-ficha" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-acoes-ficha">
                   <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-ficha"/></svg>Ações da ficha

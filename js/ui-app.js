@@ -373,16 +373,27 @@ window.OP = window.OP || {};
       }
     });
 
-    // "/" foca a busca do Arquivo (fora de campos de texto)
+    // Atalhos de busca (A.8): Ctrl K / ⌘ K abre o Ir para em qualquer tela, inclusive dentro de campos;
+    // "/" (fora de campos) vai à busca do Arquivo ou, na ficha, abre o Ir para.
     document.addEventListener('keydown', function (evento) {
-      if (evento.key !== '/' || evento.ctrlKey || evento.metaKey || evento.altKey) return;
+      if (evento.defaultPrevented || evento.altKey) return;
       const alvo = evento.target;
       const digitando = alvo && (alvo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName));
-      if (digitando || vistaAtual() !== 'arquivo') return;
-      const busca = document.getElementById('arquivo-busca');
-      if (busca) {
+      if ((evento.ctrlKey || evento.metaKey) && !evento.shiftKey && String(evento.key).toLowerCase() === 'k') {
+        evento.preventDefault(); // o navegador usaria Ctrl K para a própria busca
+        if (OP.uiPaginas) OP.uiPaginas.abrirIrPara(null, { teclado: true });
+        return;
+      }
+      if (evento.key !== '/' || evento.ctrlKey || evento.metaKey || digitando) return;
+      if (vistaAtual() === 'arquivo') {
+        const busca = document.getElementById('arquivo-busca');
+        if (busca) {
+          evento.preventDefault();
+          busca.focus();
+        }
+      } else if (vistaAtual() === 'ficha' && !document.querySelector('dialog[open]') && OP.uiPaginas) {
         evento.preventDefault();
-        busca.focus();
+        OP.uiPaginas.abrirIrPara(null, { teclado: true });
       }
     });
 

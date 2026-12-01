@@ -1493,7 +1493,11 @@ html[data-diario-impressao="sim"] .bio__diario {
 .rolagens,
 .indice,
 .dock,
-.dialogo--paginas,
+.dialogo--ir-para,
+.dialogo--acoes,
+.menu-acoes,
+.identificacao__ferramentas,
+.secao--cena,
 .agente__ferramentas {
   display: none !important;
 }

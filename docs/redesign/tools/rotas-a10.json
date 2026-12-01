@@ -444,25 +444,19 @@
      },
      {
       "nome": "Cena",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "Combate › Cena (A.10: 0 no desktop)"
+      "passos": [],
+      "alvo": "#botao-descansar",
+      "nota": "Combate › Cena, topo (0 toques)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "descansar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#descanso-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -508,14 +502,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "descansar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#descanso-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -545,25 +538,19 @@
      },
      {
       "nome": "Cena",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "Combate › Cena"
+      "passos": [],
+      "alvo": "#secao-cena #cond-passar-rodada",
+      "nota": "Combate › Cena (0 toques)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "passar rodada"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#cond-passar-rodada",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -595,14 +582,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "passar rodada"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#cond-passar-rodada",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -636,25 +622,19 @@
      },
      {
       "nome": "Cena",
-      "futura": true,
-      "passos": [
-       {
-        "clicar": null
-       }
-      ],
-      "alvo": null,
-      "nota": "Cena (02)"
+      "passos": [],
+      "alvo": "#secao-cena #cena-novo-turno",
+      "nota": "Combate › Cena (0 toques)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "novo turno"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#cena-novo-turno",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -692,25 +672,23 @@
      },
      {
       "nome": "Gaveta do PE",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "[data-abrir-vital=\"pe\"]"
        }
       ],
-      "alvo": null,
-      "nota": "gaveta do PE (existe hoje; seletor do botão a conferir)"
+      "alvo": "#vital-novo-turno",
+      "nota": "Gaveta do PE (1 toque): Novo turno no rodapé da folha"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "novo turno"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#cena-novo-turno",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -2968,14 +2946,23 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "verificações"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#verificacoes > summary",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
+     },
+     {
+      "nome": "Botão Verificações (n)",
+      "passos": [
+       {
+        "clicar": "#aba-agente"
+       }
+      ],
+      "alvo": "#botao-verificacoes",
+      "nota": "botão com contagem na zona de identificação"
      }
     ]
    },
@@ -3031,14 +3018,23 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "verificações"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#verificacoes > summary",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
+     },
+     {
+      "nome": "Botão Verificações (n)",
+      "passos": [
+       {
+        "clicar": "#trilho-agente"
+       }
+      ],
+      "alvo": "#botao-verificacoes",
+      "nota": "botão com contagem na zona de identificação"
      }
     ]
    },
@@ -3112,28 +3108,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha [data-acao-ficha=\"regras\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Regras opcionais (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#regras-titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "regras opcionais"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#regras-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -3189,28 +3183,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha [data-acao-ficha=\"regras\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Regras opcionais (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#regras-titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "regras opcionais"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#regras-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -3244,28 +3239,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha [data-acao-ficha=\"tema\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Tema da ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#aparencia-titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "tema da ficha"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#aparencia-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -3321,28 +3314,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha [data-acao-ficha=\"tema\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Tema da ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#aparencia-titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "tema da ficha"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#aparencia-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -3383,28 +3377,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha #botao-fontes"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Fontes (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#dialogo-fontes-titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "fontes"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#dialogo-fontes-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -3467,28 +3459,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha #botao-fontes"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Fontes (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#dialogo-fontes-titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "fontes"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#dialogo-fontes-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -3522,28 +3515,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha [data-acao-ficha=\"termos\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Termos da ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": ".glossario__titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "termos da ficha"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": ".glossario__titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -3599,28 +3590,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha [data-acao-ficha=\"termos\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Termos da ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": ".glossario__titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "termos da ficha"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": ".glossario__titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -3663,28 +3655,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha #botao-exportar-ficha"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Exportar ficha (.json) (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "exportar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -3749,28 +3739,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha #botao-exportar-ficha"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Exportar ficha (.json) (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "exportar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -3804,28 +3795,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha #botao-exportar-md"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Baixar .md (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "baixar md"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -3881,28 +3870,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha #botao-exportar-md"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Baixar .md (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "baixar md"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -3936,28 +3926,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha #botao-imprimir"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Imprimir / PDF (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#vista-ficha",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "pdf"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#vista-ficha",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4013,28 +4001,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha #botao-imprimir"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Imprimir / PDF (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#vista-ficha",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "pdf"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#vista-ficha",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -4068,28 +4057,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha #botao-compartilhar"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Compartilhar ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#compartilhar-titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "compartilhar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#compartilhar-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4145,28 +4132,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha #botao-compartilhar"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Compartilhar ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#compartilhar-titulo",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "compartilhar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#compartilhar-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -4200,28 +4188,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha [data-acao-ficha=\"duplicar\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Duplicar ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "duplicar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4238,28 +4224,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha [data-acao-ficha=\"duplicar\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Duplicar ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "duplicar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -4293,28 +4280,26 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
        },
        {
-        "clicar": null
+        "clicar": "#menu-acoes-ficha [data-acao-ficha=\"excluir\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Excluir ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#confirmar-ok",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "excluir"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#confirmar-ok",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4331,28 +4316,29 @@
      },
      {
       "nome": "Ações da ficha",
-      "futura": true,
       "passos": [
        {
-        "clicar": null
+        "clicar": "#trilho-agente"
        },
        {
-        "clicar": null
+        "clicar": "#botao-acoes-ficha"
+       },
+       {
+        "clicar": "#dialogo-acoes-ficha [data-acao-ficha=\"excluir\"]"
        }
       ],
-      "alvo": null,
-      "nota": "Ações da ficha › Excluir ficha (A.10: 2 toques); seletores a completar quando a UI existir"
+      "alvo": "#confirmar-ok",
+      "nota": "Ações da ficha: botão + item (menu no desktop; no celular a página Agente abre pelo trilho e a lista é um diálogo)"
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "excluir"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques"
+      "alvo": "#confirmar-ok",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -4393,14 +4379,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "importar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#vista-ficha",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4424,14 +4409,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "importar"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#vista-ficha",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -4481,14 +4465,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "backup"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4521,14 +4504,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "backup"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -4562,14 +4544,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "aparência"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#aparencia-tema-opcoes input",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4586,14 +4567,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "aparência"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#aparencia-tema-opcoes input",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4628,14 +4608,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "sobre"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#sobre-versao",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4652,14 +4631,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "sobre"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#sobre-versao",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4706,14 +4684,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "ajuda de teclado"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#ajuda-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4733,14 +4710,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "ajuda de teclado"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#ajuda-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4787,14 +4763,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "atalhos"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#ajuda-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4814,14 +4789,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "atalhos"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#ajuda-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4856,14 +4830,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "modo livre"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#botao-modo-livre",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -4880,14 +4853,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "modo livre"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#botao-modo-livre",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    }
@@ -4912,14 +4884,13 @@
     "rotas": [
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "conta"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#conta-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ],
     "naoAlcancada": "o botão #botao-conta fica oculto sem Worker (js/conta.js); servidor local estático não tem /api"
@@ -4928,14 +4899,13 @@
     "rotas": [
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "conta"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#conta-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ],
     "naoAlcancada": "idem desktop"
@@ -4962,14 +4932,13 @@
     "rotas": [
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "admin"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#conta-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ],
     "naoAlcancada": "depende da Conta (oculta sem Worker)"
@@ -4978,14 +4947,13 @@
     "rotas": [
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "admin"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#conta-titulo",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ],
     "naoAlcancada": "idem desktop"
@@ -5012,14 +4980,13 @@
     "rotas": [
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "salvar cópia"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#faixa-compartilhada",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ],
     "naoAlcancada": "rota de compartilhamento exige Worker (/api); não há como semear no servidor estático"
@@ -5028,14 +4995,13 @@
     "rotas": [
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "salvar cópia"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": "#faixa-compartilhada",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ],
     "naoAlcancada": "idem desktop"
@@ -5072,14 +5038,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "backup"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },
@@ -5097,14 +5062,13 @@
      },
      {
       "nome": "Ir para",
-      "futura": true,
       "passos": [
        {
         "buscarIrPara": "backup"
        }
       ],
-      "alvo": null,
-      "nota": "Ir para (A.6): abrir + escolher = 2 toques; seletor do alvo a completar quando a UI existir"
+      "alvo": ".aviso-app__texto",
+      "nota": "Ir para: Ctrl K, termo, Enter (2 toques); alvo = o que aparece depois da escolha"
      }
     ]
    },

@@ -876,11 +876,23 @@ window.OP = window.OP || {};
           OP.uiPaginas.ir(antes, { rolar: false, anunciar: false });
         }
       }, esperado: 'inventario' },
-      { nome: 'E11 · Dock: setas e botão-índice com rótulo; a folha do índice lista as 9 páginas', obtido: function () {
-        const setas = document.querySelectorAll('[data-pagina-delta]');
-        const rotulos = Array.prototype.every.call(setas, function (b) { return /pagina/i.test((b.getAttribute('aria-label') || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')); });
-        return setas.length + '/' + rotulos + '/' + document.querySelectorAll('#paginas-indice [data-ir-pagina]').length + '/' + /^Índice da ficha/.test(document.getElementById('dock-indice').getAttribute('aria-label'));
-      }, esperado: '2/true/9/true' },
+      { nome: 'E11 · Ir para: o botão do dock se chama Ir para e abre a busca pelo dock e por Ctrl K, com os grupos da tela; as setas continuam', obtido: function () {
+        const dock = document.getElementById('dock-indice');
+        const dialogo = document.getElementById('dialogo-paginas');
+        const setas = document.querySelectorAll('[data-pagina-delta]').length;
+        const rotulo = /^Ir para/.test(dock.getAttribute('aria-label') || '') && dock.querySelector('.dock__rotulo').textContent === 'Ir para';
+        dock.click();
+        const pelaDock = dialogo.open;
+        const campo = document.getElementById('ir-para-campo');
+        const combobox = campo.getAttribute('role') === 'combobox' && campo.type === 'search';
+        const grupos = dialogo.querySelectorAll('.ir-para__grupo-titulo').length;
+        dialogo.close();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true }));
+        const peloAtalho = dialogo.open;
+        dialogo.close();
+        const esperadoGrupos = document.body.dataset.vista === 'ficha' ? 6 : 2;
+        return setas + '/' + rotulo + '/' + pelaDock + '/' + peloAtalho + '/' + combobox + '/' + (grupos === esperadoGrupos);
+      }, esperado: '2/true/true/true/true/true' },
 
       { nome: 'E10 · Existe um único <h1>', obtido: function () { return document.querySelectorAll('h1').length; }, esperado: 1 },
       { nome: 'E10 · Títulos h2 e h3 sem pular nível', obtido: function () { return OP.ui.auditarTitulos().map(function (t) { return t.de + '→' + t.para; }).join(','); }, esperado: '' },

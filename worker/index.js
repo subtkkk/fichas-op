@@ -482,6 +482,10 @@ async function apagarFichaNuvem(env, usuario, id) {
     env.DB.prepare('DELETE FROM links_ficha WHERE discord_id = ? AND ficha_id = ?').bind(usuario.discord_id, id),
     env.DB.prepare('DELETE FROM fichas_nuvem WHERE discord_id = ? AND id = ?').bind(usuario.discord_id, id)
   ]);
+  // A ficha sai das campanhas. Fora do batch e num try: sem as tabelas de campanha, excluir continua funcionando
+  try {
+    await env.DB.prepare('DELETE FROM campanha_fichas WHERE discord_id = ? AND ficha_id = ?').bind(usuario.discord_id, id).run();
+  } catch (e) { /* tabelas de campanha ainda não criadas */ }
   return resposta({ ok: true });
 }
 
@@ -832,6 +836,100 @@ async function entrarPorConvite(env, usuario, token) {
   return erro(403, 'Você já participa de ' + LIMITE_PARTICIPACOES + ' campanhas. Saia de alguma para entrar em outra.');
 }
 
+/* ---------- Fichas da campanha (referências às fichas da conta) ---------- */
+
+/** O mestre vê todas; o jogador, as próprias e, com a chave ligada, as dos outros. */
+function veFichaDaCampanha(a, usuario, donoId) {
+  return a.papel === 'mestre' || donoId === usuario.discord_id || !!a.c.fichas_abertas;
+}
+
+async function listarFichasCampanha(env, usuario, id) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  // O JOIN descarta referências a fichas que não existem mais na conta
+  const { results } = await env.DB.prepare(
+    'SELECT cf.id AS ref, cf.discord_id, cf.ficha_id, f.nome, f.classe, f.nex, f.rev, f.atualizado_em, u.nome AS dono ' +
+    'FROM campanha_fichas cf JOIN fichas_nuvem f ON f.discord_id = cf.discord_id AND f.id = cf.ficha_id ' +
+    'LEFT JOIN usuarios u ON u.discord_id = cf.discord_id WHERE cf.campanha_id = ?'
+  ).bind(id).all();
+  const fichas = [];
+  let ocultas = 0;
+  (results || []).forEach(function (f) {
+    if (!veFichaDaCampanha(a, usuario, f.discord_id)) { ocultas++; return; }
+    const minha = f.discord_id === usuario.discord_id;
+    const item = { ref: f.ref, nome: f.nome, classe: f.classe, nex: f.nex, dono: f.dono || 'Jogador', minha: minha, rev: f.rev, atualizado_em: f.atualizado_em };
+    if (minha) item.ficha_id = f.ficha_id;
+    fichas.push(item);
+  });
+  return resposta({ fichas_abertas: !!a.c.fichas_abertas, fichas: ordenarPorNome(fichas, 'nome'), ocultas: ocultas });
+}
+
+/** Só o jogador adiciona, e só uma ficha da própria conta. */
+async function adicionarFichaCampanha(request, env, usuario, id) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  if (a.papel === 'mestre') return erro(403, 'Só os jogadores adicionam fichas à campanha.');
+  const lido = await lerCorpoCampanha(request, LIMITE_BYTES_PEDIDO_CURTO);
+  if (lido.erro) return lido.erro;
+  const fichaId = lido.corpo.fichaId;
+  if (typeof fichaId !== 'string' || !ID_FICHA_VALIDO.test(fichaId)) return erro(400, 'Id de ficha inválido.');
+  const foraDaConta = erro(404, 'Essa ficha não está na sua conta. Ligue "Salvar minhas fichas na conta" e tente de novo.');
+  const naConta = async function () {
+    return env.DB.prepare('SELECT 1 AS x FROM fichas_nuvem WHERE discord_id = ? AND id = ?').bind(usuario.discord_id, fichaId).first();
+  };
+  if (!(await naConta())) return foraDaConta;
+  const repetida = erro(409, 'Essa ficha já está na campanha.');
+  if (await env.DB.prepare('SELECT 1 AS x FROM campanha_fichas WHERE campanha_id = ? AND discord_id = ? AND ficha_id = ?').bind(id, usuario.discord_id, fichaId).first()) return repetida;
+  let feito;
+  try {
+    // O limite e a ficha na conta são conferidos no próprio INSERT
+    feito = await env.DB.prepare(
+      'INSERT INTO campanha_fichas (campanha_id, discord_id, ficha_id, adicionada_em) SELECT ?, ?, ?, ? ' +
+      'WHERE (SELECT COUNT(*) FROM campanha_fichas WHERE campanha_id = ?) < ? AND EXISTS (SELECT 1 FROM fichas_nuvem WHERE discord_id = ? AND id = ?)'
+    ).bind(id, usuario.discord_id, fichaId, agora(env), id, LIMITE_FICHAS_CAMPANHA, usuario.discord_id, fichaId).run();
+  } catch (e) {
+    if (/UNIQUE constraint failed/i.test(String(e && e.message))) return repetida;
+    throw e;
+  }
+  if (!feito.meta || feito.meta.changes !== 1) {
+    if (!(await naConta())) return foraDaConta;
+    return erro(403, 'Esta campanha já tem ' + LIMITE_FICHAS_CAMPANHA + ' fichas. Tire alguma para pôr outra.');
+  }
+  return resposta({ ref: feito.meta.last_row_id });
+}
+
+/** A ficha, só para ler. ?rev=N devolve só { igual: true, rev } se nada mudou. */
+async function lerFichaCampanha(request, env, usuario, id, ref) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  const f = await env.DB.prepare(
+    'SELECT cf.id AS ref, cf.discord_id, cf.ficha_id, f.rev, f.atualizado_em, u.nome AS dono ' +
+    'FROM campanha_fichas cf JOIN fichas_nuvem f ON f.discord_id = cf.discord_id AND f.id = cf.ficha_id ' +
+    'LEFT JOIN usuarios u ON u.discord_id = cf.discord_id WHERE cf.campanha_id = ? AND cf.id = ?'
+  ).bind(id, Number(ref)).first();
+  if (!f || !veFichaDaCampanha(a, usuario, f.discord_id)) return erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
+  const visto = new URL(request.url).searchParams.get('rev');
+  if (visto !== null && Number(visto) === f.rev) return resposta({ igual: true, rev: f.rev });
+  const d = await env.DB.prepare('SELECT dados, rev, atualizado_em FROM fichas_nuvem WHERE discord_id = ? AND id = ?').bind(f.discord_id, f.ficha_id).first();
+  if (!d) return erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
+  const minha = f.discord_id === usuario.discord_id;
+  return resposta({ ref: f.ref, dono: f.dono || 'Jogador', minha: minha, ficha_id: minha ? f.ficha_id : null, rev: d.rev, atualizado_em: d.atualizado_em, dados: JSON.parse(d.dados) });
+}
+
+/** Tirar da campanha: o dono tira a própria; o mestre, qualquer uma. A ficha continua na conta. */
+async function tirarFichaCampanha(env, usuario, id, ref) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  const f = await env.DB.prepare('SELECT id, discord_id FROM campanha_fichas WHERE campanha_id = ? AND id = ?').bind(id, Number(ref)).first();
+  if (!f) return erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
+  if (a.papel !== 'mestre' && f.discord_id !== usuario.discord_id) {
+    // Quem não vê a ficha nem fica sabendo que ela existe
+    return a.c.fichas_abertas ? erro(403, 'Só o dono da ficha ou o mestre pode tirá-la da campanha.') : erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
+  }
+  await env.DB.prepare('DELETE FROM campanha_fichas WHERE campanha_id = ? AND id = ?').bind(id, f.id).run();
+  return resposta({ ok: true });
+}
+
 /* ------------------------------------------------------------------------
    Roteador
    ------------------------------------------------------------------------ */
@@ -898,6 +996,14 @@ async function tratar(request, env) {
     }
     if (parte === 'convite' && metodo === 'POST') return novoConvite(env, usuario, idCampanha);
     if (parte === 'sair' && metodo === 'POST') return sairDaCampanha(env, usuario, idCampanha);
+    if (parte === 'fichas' && ref === undefined) {
+      if (metodo === 'GET') return listarFichasCampanha(env, usuario, idCampanha);
+      if (metodo === 'POST') return adicionarFichaCampanha(request, env, usuario, idCampanha);
+    }
+    if (parte === 'fichas' && ref !== undefined) {
+      if (metodo === 'GET') return lerFichaCampanha(request, env, usuario, idCampanha, ref);
+      if (metodo === 'DELETE') return tirarFichaCampanha(env, usuario, idCampanha, ref);
+    }
   }
   achado = caminho.match(/^\/api\/convites\/([^/]+)$/);
   if (metodo === 'POST' && achado) return entrarPorConvite(env, usuario, achado[1]);

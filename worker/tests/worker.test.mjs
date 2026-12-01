@@ -719,3 +719,199 @@ test('campanhas: formatos inválidos de id e de ref dão 400', async () => {
   assert.equal((await chamar(env, 'PUT', '/api/campanhas/' + id, { cookie: mestre, json: { nome: 'x' } })).status, 404);
   assert.equal((await chamar(env, 'GET', '/api/campanhas/' + id + '/outra', { cookie: mestre })).status, 404);
 });
+
+/* ---------- Fichas da campanha ---------- */
+
+const fichaDe = (nome, pv) => ({ identificacao: { nome, classe: 'ocultista', nex: 35 }, recursos: { pv: { atual: pv || 10 } } });
+
+async function porNaConta(env, cookie, id, dados) {
+  assert.equal((await chamar(env, 'PUT', '/api/fichas/' + id, { cookie, json: { dados, baseRev: 0 } })).status, 200);
+}
+
+async function adicionar(env, cookie, campanha, fichaId) {
+  return json(await chamar(env, 'POST', '/api/campanhas/' + campanha + '/fichas', { cookie, json: { fichaId } }));
+}
+
+test('fichas da campanha: só o jogador adiciona, e só fichas da própria conta', async () => {
+  const env = ambiente();
+  const { mestre, marina, dante, fora, id } = await mesa(env);
+  await porNaConta(env, marina, 'f-marina', fichaDe('Ana Lima'));
+  await porNaConta(env, dante, 'f-dante', fichaDe('Dante Moreira'));
+  await porNaConta(env, mestre, 'f-mestre', fichaDe('NPC'));
+  await porNaConta(env, fora, 'f-fora', fichaDe('Intrusa'));
+
+  const ok = await adicionar(env, marina, id, 'f-marina');
+  assert.equal(ok.status, 200);
+  assert.match(String(ok.corpo.ref), /^[1-9][0-9]*$/);
+  assert.equal((await adicionar(env, marina, id, 'f-marina')).status, 409);
+  // ficha de outra conta (o id existe, mas na conta do Dante) ou inexistente
+  const alheia = await adicionar(env, marina, id, 'f-dante');
+  assert.equal(alheia.status, 404);
+  assert.match(alheia.corpo.erro, /Salvar minhas fichas na conta/);
+  assert.equal((await adicionar(env, marina, id, 'nao-existe')).status, 404);
+  assert.equal((await adicionar(env, mestre, id, 'f-mestre')).status, 403);
+  assert.equal((await adicionar(env, fora, id, 'f-fora')).status, 404);
+  for (const ruim of [undefined, '', 'x'.repeat(65), 'a b', 12, ['f-marina'], { id: 'f' }]) {
+    assert.equal((await adicionar(env, dante, id, ruim)).status, 400, JSON.stringify(ruim));
+  }
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/fichas', { cookie: dante, json: { fichaId: 'f-dante', lixo: 'x'.repeat(3000) } })).status, 413);
+  const invalido = await trabalhador.fetch(new Request(ORIGEM + '/api/campanhas/' + id + '/fichas', { method: 'POST', headers: { cookie: dante, origin: ORIGEM }, body: '{fichaId' }), env);
+  assert.equal(invalido.status, 400);
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/fichas', { cookie: dante, origem: 'https://mal.exemplo', json: { fichaId: 'f-dante' } })).status, 403);
+  assert.equal((await adicionar(env, dante, id, 'f-dante')).status, 200);
+  const linhas = env.DB.bruto.prepare('SELECT discord_id, ficha_id FROM campanha_fichas ORDER BY id').all().map((l) => [l.discord_id, l.ficha_id]);
+  assert.deepEqual(linhas, [[JOGADOR, 'f-marina'], [OUTRO, 'f-dante']]);
+});
+
+test('fichas da campanha: limite de 30 fichas', async () => {
+  const env = ambiente();
+  const { marina, dante, id } = await mesa(env);
+  for (let i = 0; i < 30; i++) {
+    await porNaConta(env, marina, 'f' + i, fichaDe('F' + i));
+    assert.equal((await adicionar(env, marina, id, 'f' + i)).status, 200);
+  }
+  await porNaConta(env, dante, 'f-dante', fichaDe('Dante'));
+  const cheia = await adicionar(env, dante, id, 'f-dante');
+  assert.equal(cheia.status, 403);
+  assert.match(cheia.corpo.erro, /30 fichas/);
+});
+
+test('fichas da campanha: visibilidade (chave desligada, ligada e o mestre); referência de outra campanha não vale', async () => {
+  const env = ambiente();
+  const { mestre, marina, dante, fora, id } = await mesa(env);
+  await porNaConta(env, marina, 'f-marina', fichaDe('Ana Lima'));
+  await porNaConta(env, dante, 'f-dante', fichaDe('Bruno Dante'));
+  await porNaConta(env, dante, 'f-dante2', fichaDe('Álvaro'));
+  const refMarina = (await adicionar(env, marina, id, 'f-marina')).corpo.ref;
+  const refDante = (await adicionar(env, dante, id, 'f-dante')).corpo.ref;
+  await adicionar(env, dante, id, 'f-dante2');
+  const listar = async (cookie) => json(await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas', { cookie }));
+  const ler = async (cookie, ref, q) => json(await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas/' + ref + (q || ''), { cookie }));
+
+  // chave desligada
+  const daMarina = await listar(marina);
+  assert.equal(daMarina.corpo.fichas_abertas, false);
+  assert.deepEqual(daMarina.corpo.fichas.map((f) => [f.nome, f.minha, f.ficha_id, f.dono]), [['Ana Lima', true, 'f-marina', 'Marina']]);
+  assert.equal(daMarina.corpo.ocultas, 2);
+  semDiscordId(daMarina.corpo);
+  assert.equal((await ler(marina, refDante)).status, 404);
+  assert.equal((await ler(marina, refMarina)).status, 200);
+  assert.equal((await listar(fora)).status, 404);
+  assert.equal((await ler(fora, refMarina)).status, 404);
+
+  // o mestre sempre vê e lê todas, em ordem alfabética; ficha_id só na própria (ele não tem nenhuma)
+  const doMestre = await listar(mestre);
+  assert.deepEqual(doMestre.corpo.fichas.map((f) => f.nome), ['Álvaro', 'Ana Lima', 'Bruno Dante']);
+  assert.equal(doMestre.corpo.ocultas, 0);
+  doMestre.corpo.fichas.forEach((f) => { assert.equal(f.minha, false); assert.equal('ficha_id' in f, false); });
+  semDiscordId(doMestre.corpo);
+  const lidaMestre = await ler(mestre, refMarina);
+  assert.equal(lidaMestre.status, 200);
+  assert.deepEqual(lidaMestre.corpo.dados, fichaDe('Ana Lima'));
+  assert.equal(lidaMestre.corpo.minha, false);
+  assert.equal(lidaMestre.corpo.ficha_id, null);
+  assert.equal(lidaMestre.corpo.dono, 'Marina');
+  semDiscordId(lidaMestre.corpo);
+  const propria = await ler(marina, refMarina);
+  assert.equal(propria.corpo.minha, true);
+  assert.equal(propria.corpo.ficha_id, 'f-marina');
+
+  // chave ligada: o jogador lista e lê todas, mas ficha_id só da própria
+  assert.equal((await chamar(env, 'PATCH', '/api/campanhas/' + id, { cookie: mestre, json: { fichas_abertas: true } })).status, 200);
+  const aberta = await listar(marina);
+  assert.equal(aberta.corpo.fichas_abertas, true);
+  assert.equal(aberta.corpo.ocultas, 0);
+  assert.deepEqual(aberta.corpo.fichas.map((f) => [f.nome, f.minha, f.ficha_id]), [['Álvaro', false, undefined], ['Ana Lima', true, 'f-marina'], ['Bruno Dante', false, undefined]]);
+  const outra = await ler(marina, refDante);
+  assert.equal(outra.status, 200);
+  assert.equal(outra.corpo.ficha_id, null);
+  semDiscordId(outra.corpo);
+
+  // ref de outra campanha: 404 mesmo para quem é mestre das duas
+  const segunda = await criarCampanhaTeste(env, mestre, { nome: 'Segunda' });
+  assert.equal((await json(await chamar(env, 'GET', '/api/campanhas/' + segunda.campanha.id + '/fichas/' + refMarina, { cookie: mestre }))).status, 404);
+  assert.equal((await chamar(env, 'DELETE', '/api/campanhas/' + segunda.campanha.id + '/fichas/' + refMarina, { cookie: mestre })).status, 404);
+  assert.equal((await ler(mestre, 999)).status, 404);
+});
+
+test('fichas da campanha: sempre atualizada (rev e nome novos; ?rev= igual não manda os dados)', async () => {
+  const env = ambiente();
+  const { mestre, marina, id } = await mesa(env);
+  await porNaConta(env, marina, 'f-marina', fichaDe('Ana Lima'));
+  const ref = (await adicionar(env, marina, id, 'f-marina')).corpo.ref;
+  assert.equal((await chamar(env, 'PUT', '/api/fichas/f-marina', { cookie: marina, json: { dados: fichaDe('Ana Lima Souza', 3), baseRev: 1 } })).status, 200);
+  const lista = await json(await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas', { cookie: mestre }));
+  assert.deepEqual(lista.corpo.fichas.map((f) => [f.nome, f.rev]), [['Ana Lima Souza', 2]]);
+  const igual = await json(await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas/' + ref + '?rev=2', { cookie: mestre }));
+  assert.deepEqual(igual.corpo, { igual: true, rev: 2 });
+  const velha = await json(await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas/' + ref + '?rev=1', { cookie: mestre }));
+  assert.equal(velha.corpo.rev, 2);
+  assert.equal(velha.corpo.dados.recursos.pv.atual, 3);
+  // ler pela campanha não deixa gravar: não há PUT
+  assert.equal((await chamar(env, 'PUT', '/api/campanhas/' + id + '/fichas/' + ref, { cookie: mestre, json: { dados: FICHA, baseRev: 2 } })).status, 404);
+});
+
+test('fichas da campanha: tirar (o dono a própria, o mestre qualquer uma) e sair leva as fichas junto', async () => {
+  const env = ambiente();
+  const { mestre, marina, dante, fora, id } = await mesa(env);
+  await porNaConta(env, marina, 'f-marina', fichaDe('Ana'));
+  await porNaConta(env, marina, 'f-marina2', fichaDe('Ana 2'));
+  await porNaConta(env, dante, 'f-dante', fichaDe('Dante'));
+  const refMarina = (await adicionar(env, marina, id, 'f-marina')).corpo.ref;
+  const refMarina2 = (await adicionar(env, marina, id, 'f-marina2')).corpo.ref;
+  const refDante = (await adicionar(env, dante, id, 'f-dante')).corpo.ref;
+  const tirar = (cookie, ref, extras) => chamar(env, 'DELETE', '/api/campanhas/' + id + '/fichas/' + ref, Object.assign({ cookie }, extras));
+
+  assert.equal((await tirar(dante, refMarina)).status, 404); // chave desligada: nem sabe que existe
+  assert.equal((await tirar(fora, refMarina)).status, 404);
+  await chamar(env, 'PATCH', '/api/campanhas/' + id, { cookie: mestre, json: { fichas_abertas: true } });
+  assert.equal((await tirar(dante, refMarina)).status, 403);
+  assert.equal((await tirar(marina, refMarina, { origem: 'https://mal.exemplo' })).status, 403);
+  assert.equal((await tirar(marina, refMarina)).status, 200);
+  assert.equal((await tirar(marina, refMarina)).status, 404);
+  assert.equal((await tirar(mestre, refDante)).status, 200);
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM fichas_nuvem').get().n, 3); // as fichas continuam nas contas
+
+  // sair: a participação e as fichas dela na campanha saem
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM campanha_fichas WHERE id = ?').get(refMarina2).n, 1);
+  assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/sair', { cookie: marina })).status, 200);
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM campanha_fichas').get().n, 0);
+  assert.equal((await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas', { cookie: marina })).status, 404);
+  assert.equal((await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas/' + refMarina2, { cookie: marina })).status, 404);
+  assert.equal((await adicionar(env, marina, id, 'f-marina')).status, 404);
+});
+
+test('excluir a campanha apaga as fichas dela, mas não as fichas da conta', async () => {
+  const env = ambiente();
+  const { mestre, marina, id } = await mesa(env);
+  await porNaConta(env, marina, 'f-marina', fichaDe('Ana'));
+  await adicionar(env, marina, id, 'f-marina');
+  assert.equal((await chamar(env, 'DELETE', '/api/campanhas/' + id, { cookie: mestre })).status, 200);
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM campanha_fichas').get().n, 0);
+  assert.equal(env.DB.bruto.prepare('SELECT COUNT(*) AS n FROM campanha_membros').get().n, 0);
+  assert.equal((await chamar(env, 'GET', '/api/fichas/f-marina', { cookie: marina })).status, 200);
+});
+
+test('apagar a ficha da conta tira ela das campanhas; sem as tabelas de campanha, apagar continua dando 200', async () => {
+  const env = ambiente();
+  const { mestre, marina, id } = await mesa(env);
+  const outra = await criarCampanhaTeste(env, mestre, { nome: 'Outra' });
+  await chamar(env, 'POST', '/api/convites/' + outra.convite, { cookie: marina });
+  await porNaConta(env, marina, 'f-marina', fichaDe('Ana'));
+  await porNaConta(env, marina, 'f-fica', fichaDe('Fica'));
+  await adicionar(env, marina, id, 'f-marina');
+  await adicionar(env, marina, outra.campanha.id, 'f-marina');
+  await adicionar(env, marina, id, 'f-fica');
+  assert.equal((await chamar(env, 'DELETE', '/api/fichas/f-marina', { cookie: marina })).status, 200);
+  assert.deepEqual(env.DB.bruto.prepare('SELECT ficha_id FROM campanha_fichas').all().map((l) => l.ficha_id), ['f-fica']);
+  // enviar de novo com o mesmo id não traz a ficha de volta à campanha
+  await porNaConta(env, marina, 'f-marina', fichaDe('Ana'));
+  assert.deepEqual((await json(await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas', { cookie: mestre }))).corpo.fichas.map((f) => f.nome), ['Fica']);
+
+  const semTabelas = ambiente();
+  const jog = await entrar(semTabelas, JOGADOR, 'Marina');
+  await porNaConta(semTabelas, jog, 'f1', FICHA);
+  semTabelas.DB.bruto.exec('DROP TABLE campanhas; DROP TABLE campanha_membros; DROP TABLE campanha_fichas;');
+  assert.equal((await chamar(semTabelas, 'DELETE', '/api/fichas/f1', { cookie: jog })).status, 200);
+  assert.equal((await chamar(semTabelas, 'GET', '/api/fichas/f1', { cookie: jog })).status, 404);
+});

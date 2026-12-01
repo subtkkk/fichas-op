@@ -18410,6 +18410,7 @@ html[data-teclado="aberto"] {
   }
 
   .dialogo--confirmar .dialogo__botoes,
+  .dialogo--campanha .dialogo__botoes,
   .dialogo--descanso .dialogo__botoes {
     flex-direction: column-reverse;
     align-items: stretch;
@@ -18424,6 +18425,7 @@ html[data-teclado="aberto"] {
   .dialogo--aparencia,
   .dialogo--sobre,
   .dialogo--conta,
+  .dialogo--campanha,
   .dialogo--compartilhar,
   .dialogo--ajuda {
     inset: 0;
@@ -18446,6 +18448,7 @@ html[data-teclado="aberto"] {
   .dialogo--aparencia[open],
   .dialogo--sobre[open],
   .dialogo--conta[open],
+  .dialogo--campanha[open],
   .dialogo--compartilhar[open],
   .dialogo--ajuda[open] {
     animation: fundo-abrir var(--dur-3) var(--curva);
@@ -18458,6 +18461,7 @@ html[data-teclado="aberto"] {
   .dialogo--aparencia .dialogo__corpo,
   .dialogo--sobre .dialogo__corpo,
   .dialogo--conta .dialogo__corpo,
+  .dialogo--campanha .dialogo__corpo,
   .dialogo--compartilhar .dialogo__corpo,
   .dialogo--ajuda .dialogo__corpo {
     min-height: 100%;
@@ -18505,6 +18509,7 @@ html[data-teclado="aberto"] {
   html[data-teclado="aberto"] .dialogo--aparencia,
   html[data-teclado="aberto"] .dialogo--sobre,
   html[data-teclado="aberto"] .dialogo--conta,
+  html[data-teclado="aberto"] .dialogo--campanha,
   html[data-teclado="aberto"] .dialogo--compartilhar,
   html[data-teclado="aberto"] .dialogo--ajuda {
     top: var(--vv-topo);
@@ -18612,5 +18617,335 @@ body[data-vista="campanha"] .vista--campanha {
 
   .campanhas__acoes .botao {
     flex: 1 1 auto;
+  }
+}
+
+/* ---- Lista de campanhas: blocos com a anatomia de pasta do cartão de agente (§7.1) ---- */
+.campanhas__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e4);
+  margin-top: var(--e5);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .campanhas__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .campanhas__grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.bloco-campanha {
+  --cor-tema: var(--latao);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--tinta-2);
+  border: 1px solid var(--linha-1);
+  border-radius: var(--raio-3);
+  box-shadow: var(--sombra-2);
+  transition:
+    transform var(--dur-2) var(--curva),
+    border-color var(--dur-2) var(--curva),
+    box-shadow var(--dur-3) var(--curva);
+}
+
+/* Traço de latão no alto e a orelha dobrada no canto */
+.bloco-campanha::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--e0-5) * -0.5);
+  left: var(--e4);
+  z-index: var(--z-elevado);
+  width: 54px;
+  height: 2px;
+  border-radius: var(--raio-1);
+  background: var(--cor-tema);
+}
+
+.bloco-campanha::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--e0-5) * -0.5);
+  right: calc(var(--e0-5) * -0.5);
+  z-index: var(--z-elevado);
+  width: 20px;
+  height: 20px;
+  border-top-right-radius: var(--raio-3);
+  border-bottom-left-radius: var(--raio-1);
+  background: linear-gradient(225deg, var(--tinta-1) 50%, color-mix(in srgb, var(--cor-texto) 7%, transparent) 50%);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .bloco-campanha:hover {
+    transform: translateY(-3px);
+    border-color: var(--linha-2);
+    box-shadow: var(--sombra-3), var(--anel-selecao);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-movimento="sim"]) .bloco-campanha:hover {
+    transform: none;
+  }
+}
+
+:root[data-movimento="nao"] .bloco-campanha:hover {
+  transform: none;
+}
+
+.bloco-campanha:has(.bloco-campanha__link:focus-visible) {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 3px;
+}
+
+.bloco-campanha__banner {
+  position: relative;
+  aspect-ratio: 5 / 2;
+  overflow: hidden;
+  background: var(--tinta-3);
+  border-radius: var(--raio-3) var(--raio-3) 0 0;
+}
+
+.bloco-campanha__banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* O degradê para o fundo do bloco faz a junção com o texto */
+.bloco-campanha__banner::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent, var(--tinta-2));
+  pointer-events: none;
+}
+
+.bloco-campanha__banner[data-vazio="sim"] {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 90% at 50% 50%, color-mix(in srgb, var(--latao) 7%, transparent), transparent),
+    var(--tinta-3);
+}
+
+.bloco-campanha__icone {
+  width: 40px;
+  height: 40px;
+  color: var(--papel-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+
+.bloco-campanha__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2-5);
+  min-width: 0;
+  padding: var(--e3) var(--e4) var(--e4);
+}
+
+.bloco-campanha__nome {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 600 var(--t-titulo-bloco)/1.1 var(--fonte-display);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.bloco-campanha__link {
+  color: var(--papel);
+  text-decoration: none;
+}
+
+/* O bloco inteiro abre a campanha (o link se estende sobre ele) */
+.bloco-campanha__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-elevado);
+  border-radius: inherit;
+}
+
+.bloco-campanha__link:focus-visible {
+  outline: none;
+}
+
+.bloco-campanha__papel {
+  font-size: var(--t-pequeno);
+  color: var(--papel-3);
+  overflow-wrap: anywhere;
+}
+
+.bloco-campanha__papel .cartao-agente__selo {
+  display: inline-block;
+  font: 600 var(--t-rotulo)/1.2 var(--fonte-mono);
+  letter-spacing: 0.11em;
+}
+
+/* ---- Capa da campanha (§7.3) ---- */
+.campanha__voltar {
+  margin-bottom: var(--e5);
+}
+
+.campanha__voltar .icone-ui {
+  transform: scaleX(-1);
+}
+
+.campanha__banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 1;
+  max-height: 300px;
+  margin-bottom: var(--e6);
+  overflow: hidden;
+  background: var(--tinta-3);
+  border: 1px solid var(--linha-1);
+  border-radius: var(--raio-3);
+}
+
+.campanha__banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campanha__banner::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(180deg, transparent, var(--tinta-1));
+  pointer-events: none;
+}
+
+.campanha__titulo {
+  margin-top: var(--e4);
+  font: 500 var(--t-tela) / 0.95 var(--fonte-display);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.campanha__papel {
+  margin-top: var(--e3);
+  font-size: var(--t-pequeno);
+  color: var(--papel-2);
+}
+
+.campanha__descricao {
+  max-width: 70ch;
+  margin-top: var(--e4);
+  font-size: var(--t-corpo);
+  color: var(--papel-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.campanha__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2-5);
+  margin-top: var(--e5);
+}
+
+.campanha__acoes:empty {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .campanha__banner {
+    aspect-ratio: 2 / 1;
+  }
+
+  .campanha__acoes .botao {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---- Janela Nova / Editar campanha (§7.2) ---- */
+.campanha-dlg__rotulo {
+  display: block;
+  margin-bottom: var(--e1-5);
+  font: 500 var(--t-micro) / 1.2 var(--fonte-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--papel-3);
+}
+
+.campanha-dlg__previa {
+  position: relative;
+  aspect-ratio: 5 / 2;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--tinta-3) 80%, transparent);
+  border: 1px dashed var(--linha-3);
+  border-radius: var(--raio-2);
+}
+
+.campanha-dlg__previa[data-vazia="nao"] {
+  border-style: solid;
+}
+
+.campanha-dlg__previa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campanha-dlg__sem-banner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 500 var(--t-micro) / 1.25 var(--fonte-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--papel-3);
+}
+
+.campanha-dlg__banner-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  margin-top: var(--e2);
+}
+
+.campanha-dlg__aviso {
+  margin-top: var(--e1-5);
+  color: var(--erro);
+}
+
+.campanha-dlg__botoes .campanha-dlg__excluir {
+  margin-right: auto;
+  color: var(--erro);
+}
+
+.dialogo--campanha .campo input.controle,
+.dialogo--campanha textarea.controle {
+  width: 100%;
+}
+
+.dialogo--campanha textarea.controle {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+@media (pointer: coarse) {
+  .campanha-dlg__botoes .botao,
+  .campanha-dlg__banner-acoes .botao {
+    min-height: var(--cel-alvo);
   }
 }

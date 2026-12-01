@@ -2038,6 +2038,55 @@
     </div>
   </dialog>
 
+  <!-- ================= NOVA / EDITAR CAMPANHA (js/ui-campanhas.js) ================= -->
+  <dialog class="dialogo dialogo--campanha" id="dialogo-campanha" data-fundo="manter" aria-labelledby="campanha-dlg-titulo">
+    <form class="dialogo__corpo" id="campanha-dlg-form" novalidate autocomplete="off">
+      <div class="dialogo__topo">
+        <h2 class="dialogo__titulo" id="campanha-dlg-titulo">Nova campanha</h2>
+        <button type="button" class="botao-icone" data-fechar-dialogo aria-label="Fechar">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+        </button>
+      </div>
+      <p class="aviso-neutro aviso-neutro--erro" id="campanha-dlg-erro" role="status" hidden></p>
+
+      <div class="campo">
+        <label for="campanha-dlg-nome">Nome</label>
+        <input type="text" class="controle" id="campanha-dlg-nome" maxlength="80" autocomplete="off" enterkeyhint="next" aria-describedby="campanha-dlg-nome-aviso">
+        <p class="secao__nota campanha-dlg__aviso" id="campanha-dlg-nome-aviso" role="status" hidden></p>
+      </div>
+
+      <div class="campanha-dlg__banner">
+        <span class="campanha-dlg__rotulo" id="campanha-dlg-banner-rotulo">Banner (opcional)</span>
+        <div class="campanha-dlg__previa" id="campanha-dlg-previa" data-vazia="sim" role="img" aria-labelledby="campanha-dlg-banner-rotulo">
+          <img alt="" id="campanha-dlg-previa-img" hidden>
+          <span class="campanha-dlg__sem-banner" id="campanha-dlg-sem-banner">Sem banner</span>
+        </div>
+        <div class="campanha-dlg__banner-acoes">
+          <span class="bio__arquivo">
+            <input id="campanha-dlg-arquivo" class="bio__arquivo-campo" type="file" accept="image/png,image/jpeg,image/webp">
+            <label class="botao botao--pequeno" for="campanha-dlg-arquivo">Escolher imagem</label>
+          </span>
+          <button type="button" class="botao botao--pequeno botao--fantasma" id="campanha-dlg-remover" hidden>Remover</button>
+        </div>
+        <p class="secao__nota" id="campanha-dlg-banner-msg" role="status">PNG, JPEG ou WEBP. A imagem é reduzida e aparece cortada nas bordas, como na prévia.</p>
+      </div>
+
+      <div class="campo">
+        <label for="campanha-dlg-descricao">Descrição (opcional)</label>
+        <textarea class="controle" id="campanha-dlg-descricao" rows="5" maxlength="2000" aria-describedby="campanha-dlg-descricao-ajuda"></textarea>
+        <p class="secao__nota" id="campanha-dlg-descricao-ajuda">Aparece dentro da campanha, para o mestre e os jogadores. Até 2.000 caracteres.</p>
+      </div>
+
+      <div class="dialogo__botoes campanha-dlg__botoes">
+        <button type="button" class="botao botao--fantasma campanha-dlg__excluir" id="campanha-dlg-excluir" hidden>
+          <svg class="icone-ui" aria-hidden="true" focusable="false"><use href="#ic-lixeira"/></svg>Excluir campanha
+        </button>
+        <button type="button" class="botao" data-fechar-dialogo id="campanha-dlg-cancelar">Cancelar</button>
+        <button type="submit" class="botao botao--primario" id="campanha-dlg-enviar">Criar campanha</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- ================= ESCOLHER DO LIVRO (origens, poderes e rituais; js/ui-livro.js) ================= -->
   <dialog class="dialogo dialogo--livro" id="dialogo-livro" aria-labelledby="livro-titulo-dialogo">
     <div class="dialogo__corpo">

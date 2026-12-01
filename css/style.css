@@ -986,6 +986,7 @@ body[data-vista="ficha"] .atmosfera[data-elemento="medo"] .atmosfera__base {
 .link-seta {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   gap: var(--e1-5);
   font-size: var(--t-pequeno);
   font-weight: 600;
@@ -1620,7 +1621,9 @@ textarea.controle {
 .caixa {
   display: inline-flex;
   align-items: center;
+  min-width: 24px;
   gap: var(--e2);
+  min-height: 24px; /* o rótulo é o alvo da caixa de marcação: ao menos 24 px (WCAG 2.5.8) */
   font-size: var(--t-controle);
   color: var(--papel-2);
   cursor: pointer;
@@ -7420,6 +7423,7 @@ body.arrastando-arquivo::after {
 .inv-patente,
 .inv-carga {
   padding: 0;
+  min-height: 24px;
   font: inherit;
   text-align: left;
   color: var(--papel);
@@ -7529,7 +7533,7 @@ body.arrastando-arquivo::after {
   align-items: baseline;
   gap: var(--e0-5) var(--e2);
   min-width: 96px;
-  min-height: 22px;
+  min-height: 24px;
 }
 
 .inv-carga .inv-faixa__rotulo { grid-area: rotulo; }

@@ -492,7 +492,7 @@ window.OP = window.OP || {};
         selo.hidden = !texto;
         if (selo.textContent !== texto) selo.textContent = texto;
         selo.setAttribute('data-estado', critico ? 'critico' : falha ? 'falha' : 'total');
-        refs.baseRolagens.setAttribute('aria-label', texto ? 'Rolagens, último resultado ' + texto + (critico ? ', crítico' : falha ? ', falha' : '') : 'Rolagens');
+        refs.baseRolagens.setAttribute('aria-label', texto ? 'Rolagens ' + texto + ', último resultado' + (critico ? ', crítico' : falha ? ', falha' : '') : 'Rolagens');
         // Uma rolagem nova substitui um aviso sem ação (B.9.11); o com ação espera a vez e o total segue no selo
         if (!vazio) {
           const atual = avisoVisivel();

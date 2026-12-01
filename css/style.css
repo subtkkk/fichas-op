@@ -18873,7 +18873,16 @@ body[data-vista="campanha"] .vista--campanha {
   z-index: var(--z-elevado); /* acima do link estendido */
   display: flex;
   gap: var(--cartao-entre);
+}
+
+/* O grupo de ícones encosta o glifo na borda do texto: o corpo avança pela folga do alvo (12 ou 6 px) sobre o padding */
+.cartao-agente__corpo:has(> .cartao-agente__acoes) {
   margin-inline-end: var(--cartao-recuo);
+}
+
+/* … sem levar os vitais junto: as barras terminam na borda do texto */
+.cartao-agente__corpo:has(> .cartao-agente__acoes) > .mini-vitais {
+  margin-inline-end: calc(-1 * var(--cartao-recuo));
 }
 
 .botao-icone.cartao-agente__acao {

@@ -915,11 +915,16 @@ window.OP = window.OP || {};
       { nome: 'E9 · Importar ficha da versão 8 com afinidade antiga', obtido: function () { const r = importarTexto(JSON.stringify({ formato: 'op-ficha', versao: 8, ficha: { versaoModelo: 8, conjuracao: { afinidade: 'energia' }, identificacao: { origem: 'Militar' } } })); return r.ok + '/' + r.fichas[0].conjuracao.elementoConectado + '/' + r.fichas[0].identificacao.origem; }, esperado: 'true/energia/militar' },
 
       { nome: 'Gerador restaurado após os testes', obtido: function () { const g = OP.dados.getRng(); return comDados([0], function () { return true; }) && OP.dados.getRng() === g; }, esperado: true }
-    ]).concat(OP.testesEtapa10 ? OP.testesEtapa10({ fichaDeTeste: fichaDeTeste }) : [], OP.testesEtapa11 ? OP.testesEtapa11({ fichaDeTeste: fichaDeTeste }) : [], OP.testesItens ? OP.testesItens({ fichaDeTeste: fichaDeTeste }) : [], OP.testesAtmosfera ? OP.testesAtmosfera() : []);
+    ]).concat(OP.testesEtapa10 ? OP.testesEtapa10({ fichaDeTeste: fichaDeTeste }) : [], OP.testesEtapa11 ? OP.testesEtapa11({ fichaDeTeste: fichaDeTeste }) : [], OP.testesItens ? OP.testesItens({ fichaDeTeste: fichaDeTeste }) : [], OP.testesAtmosfera ? OP.testesAtmosfera() : [], OP.testesCampanhas ? OP.testesCampanhas({ fichaDeTeste: fichaDeTeste }) : []);
   }
 
   /** Roda todas as verificações e mostra o resultado no console. */
   function runTests() {
+    // Os testes mexem na ficha aberta: com uma ficha de outra pessoa (link ou campanha), só leitura, eles não rodam
+    if (OP.fichas && OP.fichas.ehExterna && OP.fichas.ehExterna()) {
+      console.warn('[OP] Testes não rodam com uma ficha de outra pessoa aberta (link ou campanha). Abra uma ficha sua ou a Central.');
+      return { total: 0, aprovados: 0, falhas: 0, aviso: 'ficha externa aberta' };
+    }
     let aprovados = 0;
     const lista = casos();
     if (OP.som) OP.som.silenciar(true); // os testes clicam em botões de rolar

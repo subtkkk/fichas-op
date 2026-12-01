@@ -7,7 +7,8 @@
      escolhe "só visualizar" ou "visualizar e editar", copia o link e gera um
      novo.
    - Faixa no alto quando a ficha na tela veio de um link: de quem é, se dá
-     para editar, "Entrar para editar", "Salvar uma cópia" e "Sair".
+     para editar, "Entrar para editar", "Salvar uma cópia" e "Sair". Se veio de uma
+     campanha: só leitura, sem cópia, e "Voltar à campanha" no lugar de "Sair".
    - Modo "só visualizar": os campos da ficha ficam desativados (o estado
      também recusa qualquer mudança: ver OP.state.definirSomenteLeitura).
    Aqui só tem tela; a lógica fica em js/nuvem.js. Tudo por textContent.
@@ -224,13 +225,17 @@ window.OP = window.OP || {};
     refs.faixa.hidden = !e;
     if (!e) return;
     const conectado = Boolean(conta() && conta().conectado);
-    definirTexto(refs.faixaTitulo, 'Ficha de ' + e.dono + '.');
+    const daCampanha = e.origem === 'campanha';
+    definirTexto(refs.faixaTitulo, 'Ficha de ' + e.dono + (daCampanha && e.campanhaNome ? ' · ' + e.campanhaNome : '') + '.');
     let detalhe;
-    if (e.editavel) detalhe = 'Você pode editar: o que mudar vai para a ficha do dono.';
+    if (daCampanha) detalhe = 'Somente visualização.';
+    else if (e.editavel) detalhe = 'Você pode editar: o que mudar vai para a ficha do dono.';
     else if (e.modo === 'editar' && !conectado) detalhe = 'O dono liberou a edição. Entre com o Discord para editar.';
     else detalhe = 'Somente visualização: o dono não liberou a edição.';
     definirTexto(refs.faixaDetalhe, detalhe);
-    refs.faixaEntrar.hidden = !(e.modo === 'editar' && !conectado && Boolean(conta() && conta().disponivel));
+    refs.faixaEntrar.hidden = daCampanha || !(e.modo === 'editar' && !conectado && Boolean(conta() && conta().disponivel));
+    refs.faixaCopia.hidden = daCampanha; // a ficha de outro jogador não vira cópia
+    definirTexto(refs.faixaSair, daCampanha ? 'Voltar à campanha' : 'Sair');
   }
 
   /** Desativa (ou devolve) os campos da ficha conforme o modo "só visualizar". */
@@ -298,6 +303,8 @@ window.OP = window.OP || {};
     refs.faixaTitulo = document.getElementById('faixa-compartilhada-titulo');
     refs.faixaDetalhe = document.getElementById('faixa-compartilhada-detalhe');
     refs.faixaEntrar = document.getElementById('faixa-compartilhada-entrar');
+    refs.faixaCopia = document.getElementById('faixa-compartilhada-copia');
+    refs.faixaSair = document.getElementById('faixa-compartilhada-sair');
     if (!refs.dialogo || !refs.botao || !refs.faixa || !refs.secaoNuvem) return;
 
     refs.nuvemAtivo.addEventListener('change', function () { OP.nuvem.definirAtivo(refs.nuvemAtivo.checked); });
@@ -317,8 +324,12 @@ window.OP = window.OP || {};
     refs.dialogo.addEventListener('close', function () { pedidoAtual += 1; });
 
     refs.faixaEntrar.addEventListener('click', function () { OP.conta.abrir(); });
-    document.getElementById('faixa-compartilhada-copia').addEventListener('click', salvarCopia);
-    document.getElementById('faixa-compartilhada-sair').addEventListener('click', function () { OP.uiApp.irPara('central'); });
+    refs.faixaCopia.addEventListener('click', salvarCopia);
+    refs.faixaSair.addEventListener('click', function () {
+      const e = OP.nuvem.estado.externa;
+      if (e && e.origem === 'campanha') OP.uiApp.irPara('campanha', e.campanhaId);
+      else OP.uiApp.irPara('central');
+    });
 
     OP.nuvem.aoMudar(aoMudarNuvem);
     OP.ui.registrarExtensao({ desenhar: aplicarSomenteLeitura });

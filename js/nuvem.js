@@ -41,6 +41,7 @@ window.OP = window.OP || {};
   const ESPERA_ENVIO_LINK = 900;
   const TOKEN_VALIDO = /^[0-9a-f]{48}$/;
   const MAX_PASSADAS = 3;
+  const MSG_FICHA_SAIU = 'Esta ficha saiu da campanha ou você não tem mais acesso.';
 
   const estado = {
     disponivel: false,    // conta conectada e nuvem ativa no servidor
@@ -48,7 +49,7 @@ window.OP = window.OP || {};
     sincronizando: false,
     ultimo: null,         // Date da última sincronização que deu certo
     erro: '',             // última falha (vazio = tudo certo)
-    externa: null         // ficha de link aberta: { token, modo, editavel, dono, id, rev, conectado }
+    externa: null         // ficha de outra pessoa aberta, só na memória: { origem: 'link' | 'campanha', chave, url, rota, token, modo, editavel, dono, id, rev, enviando, campanhaId?, campanhaNome? }
   };
   const ouvintes = [];
   const falhas = Object.create(null); // id → { h, msg }: o servidor recusou esta versão (não repete até mudar)
@@ -508,8 +509,46 @@ window.OP = window.OP || {};
     const d = r.dados;
     if (d.seu && OP.fichas.existe(d.id)) return { ok: true, redirecionar: d.id };
     pararRelogiosDoLink();
-    estado.externa = { token: token, modo: d.modo, editavel: false, dono: d.dono, id: d.id, rev: d.rev, enviando: false };
+    estado.externa = {
+      origem: 'link', chave: token, url: '/api/link/' + token, rota: '#/compartilhada/' + token,
+      token: token, modo: d.modo, editavel: false, dono: d.dono, id: d.id, rev: d.rev, enviando: false
+    };
     OP.fichas.abrirExterna(fichaDaNuvem(d.dados, d.id), true);
+    reavaliarExterna();
+    intervaloLink = setInterval(conferirLink, INTERVALO_LINK);
+    emitir();
+    return { ok: true };
+  }
+
+  /**
+   * Abre na tela a ficha de uma campanha, só para ler (o mesmo mecanismo da ficha de um link).
+   * Devolve { ok, redirecionar?, erro? }. redirecionar: é uma ficha da própria pessoa que já está neste navegador.
+   */
+  async function abrirFichaDeCampanha(campanhaId, ref) {
+    let d;
+    try {
+      d = await OP.campanhas.lerFicha(campanhaId, ref);
+    } catch (erro) {
+      return { ok: false, erro: erro.status === 404 ? MSG_FICHA_SAIU : erro.message };
+    }
+    if (d.minha && d.ficha_id && OP.fichas.existe(d.ficha_id)) return { ok: true, redirecionar: d.ficha_id };
+    let nomeCampanha = '';
+    const atual = OP.campanhas.estado.atual;
+    if (atual && atual.campanha && atual.campanha.id === campanhaId) {
+      nomeCampanha = atual.campanha.nome;
+    } else {
+      try {
+        nomeCampanha = (await OP.campanhas.ler(campanhaId)).campanha.nome;
+      } catch (erro) { /* a faixa fica sem o nome da campanha */ }
+    }
+    pararRelogiosDoLink();
+    const id = 'campanha-' + ref;
+    estado.externa = {
+      origem: 'campanha', chave: campanhaId + '/' + ref, url: '/api/campanhas/' + campanhaId + '/fichas/' + ref,
+      rota: '#/campanha/' + campanhaId + '/ficha/' + ref, token: '', campanhaId: campanhaId, campanhaNome: nomeCampanha,
+      modo: 'ver', editavel: false, dono: d.dono, id: id, rev: d.rev, enviando: false
+    };
+    OP.fichas.abrirExterna(fichaDaNuvem(d.dados, id), true);
     reavaliarExterna();
     intervaloLink = setInterval(conferirLink, INTERVALO_LINK);
     emitir();
@@ -536,13 +575,13 @@ window.OP = window.OP || {};
     if (!e || document.visibilityState !== 'visible' || externaComEnvioPendente()) return;
     let r;
     try {
-      r = await OP.conta.pedir('/api/link/' + e.token + '?rev=' + e.rev);
+      r = await OP.conta.pedir(e.url + '?rev=' + e.rev);
     } catch (erro) {
       return;
     }
     if (estado.externa !== e) return;
     if (r.status === 404) {
-      aviso('erro', 'Este link foi desativado pelo dono da ficha.');
+      aviso('erro', e.origem === 'campanha' ? MSG_FICHA_SAIU : 'Este link foi desativado pelo dono da ficha.');
       pararRelogiosDoLink();
       OP.state.definirSomenteLeitura(true);
       e.editavel = false;
@@ -551,7 +590,7 @@ window.OP = window.OP || {};
     }
     if (!r.ok || r.dados.igual) return;
     if (externaComEnvioPendente()) return;
-    e.modo = r.dados.modo;
+    if (e.origem === 'link') e.modo = r.dados.modo;
     e.dono = r.dados.dono;
     e.rev = r.dados.rev;
     OP.state.definirSomenteLeitura(false); // para poder trocar a ficha por dentro; reavaliarExterna volta o modo certo
@@ -634,9 +673,10 @@ window.OP = window.OP || {};
       const t = Date.now();
       if (t - ultimoAvisoLeitura < 4000) return;
       ultimoAvisoLeitura = t;
-      aviso('aviso', estado.externa && estado.externa.modo === 'editar'
-        ? 'Entre com o Discord para editar esta ficha.'
-        : 'Esta ficha é só para visualizar: o dono não liberou a edição.');
+      const e = estado.externa;
+      aviso('aviso', e && e.origem === 'campanha' ? 'Ficha de campanha: só para ver.'
+        : e && e.modo === 'editar' ? 'Entre com o Discord para editar esta ficha.'
+          : 'Esta ficha é só para visualizar: o dono não liberou a edição.');
     });
   }
 
@@ -646,11 +686,13 @@ window.OP = window.OP || {};
     aoMudar: aoMudar,
     atualizar: atualizar,
     sincronizar: sincronizar,
+    garantirNaNuvem: garantirNaNuvem,
     definirAtivo: definirAtivo,
     lerLink: lerLink,
     definirLink: definirLink,
     pararLink: pararLink,
     abrirLink: abrirLink,
+    abrirFichaDeCampanha: abrirFichaDeCampanha,
     sairDoLink: sairDoLink,
     atualizarLink: atualizarLink,
     textoDoStatus: textoDoStatus,

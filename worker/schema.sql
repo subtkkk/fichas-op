@@ -75,3 +75,34 @@ CREATE TABLE IF NOT EXISTS links_ficha (
   criado_em  INTEGER NOT NULL
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_links_ficha ON links_ficha (discord_id, ficha_id);
+
+CREATE TABLE IF NOT EXISTS campanhas (
+  id             TEXT PRIMARY KEY,
+  mestre_id      TEXT NOT NULL,
+  nome           TEXT NOT NULL,
+  descricao      TEXT NOT NULL DEFAULT '',
+  banner         TEXT NOT NULL DEFAULT '',
+  convite        TEXT NOT NULL UNIQUE,
+  fichas_abertas INTEGER NOT NULL DEFAULT 0,
+  criado_em      INTEGER NOT NULL,
+  atualizado_em  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_campanhas_mestre ON campanhas (mestre_id);
+
+CREATE TABLE IF NOT EXISTS campanha_membros (
+  campanha_id TEXT NOT NULL,
+  discord_id  TEXT NOT NULL,
+  entrou_em   INTEGER NOT NULL,
+  PRIMARY KEY (campanha_id, discord_id)
+);
+CREATE INDEX IF NOT EXISTS idx_campanha_membros_conta ON campanha_membros (discord_id);
+
+CREATE TABLE IF NOT EXISTS campanha_fichas (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  campanha_id   TEXT NOT NULL,
+  discord_id    TEXT NOT NULL,
+  ficha_id      TEXT NOT NULL,
+  adicionada_em INTEGER NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_campanha_fichas_unica ON campanha_fichas (campanha_id, discord_id, ficha_id);
+CREATE INDEX IF NOT EXISTS idx_campanha_fichas_dono ON campanha_fichas (discord_id, ficha_id);

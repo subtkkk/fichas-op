@@ -118,7 +118,7 @@ function telasModais(vp) {
     f('fontes', null, ['[data-acao-app="fontes"]'], { rota: '#/central' }),
     f('confirmar', null, ['[data-ficha-acao="excluir"]'], { rota: '#/arquivo' })
   ];
-  if (!vp.desktop) lista.push(f('indice', 'resumo', ['#nav-base-ir-para']));
+  if (!vp.desktop) lista.push(f('indice', 'resumo', ['#botao-ir-para-topo', '#botao-ir-para-ficha']));
   lista.push({ id: 'toast-ok', tipo: 'estado', conjunto: 'cheio', fx: 'combatente', pagina: pg('resumo', 'combate'), toast: ['ok', 'Ficha salva neste navegador.'] });
   lista.push({ id: 'toast-erro', tipo: 'estado', conjunto: 'cheio', fx: 'combatente', pagina: pg('resumo', 'combate'), toast: ['erro', 'Não foi possível concluir a ação.'] });
   lista.push({ id: 'rolagem-dado', tipo: 'estado', conjunto: 'cheio', fx: 'combatente', pagina: pg('resumo', 'combate'), rolar: true });

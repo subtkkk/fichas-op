@@ -222,7 +222,8 @@ async function quemSou(request, env) {
     nuvem: await nuvemAtiva(env),
     usuario: { id: usuario.discord_id, nome: usuario.nome, avatar: usuario.avatar },
     admin: ehAdmin(env, usuario.discord_id),
-    acessos: await acessosAtivos(env, usuario.discord_id)
+    acessos: await acessosAtivos(env, usuario.discord_id),
+    campanhas: await campanhasAtivas(env)
   });
 }
 
@@ -481,6 +482,10 @@ async function apagarFichaNuvem(env, usuario, id) {
     env.DB.prepare('DELETE FROM links_ficha WHERE discord_id = ? AND ficha_id = ?').bind(usuario.discord_id, id),
     env.DB.prepare('DELETE FROM fichas_nuvem WHERE discord_id = ? AND id = ?').bind(usuario.discord_id, id)
   ]);
+  // A ficha sai das campanhas. Fora do batch e num try: sem as tabelas de campanha, excluir continua funcionando
+  try {
+    await env.DB.prepare('DELETE FROM campanha_fichas WHERE discord_id = ? AND ficha_id = ?').bind(usuario.discord_id, id).run();
+  } catch (e) { /* tabelas de campanha ainda não criadas */ }
   return resposta({ ok: true });
 }
 
@@ -561,6 +566,371 @@ async function nuvemAtiva(env) {
 }
 
 /* ------------------------------------------------------------------------
+   Campanhas
+   Quem cria é o mestre (campanhas.mestre_id); quem entra pelo link de convite
+   é jogador (campanha_membros). A ficha na campanha é uma referência à ficha
+   da conta (fichas_nuvem), não uma cópia. Quem não participa recebe sempre o
+   mesmo 404, e nenhuma resposta traz o discord_id de ninguém.
+   ------------------------------------------------------------------------ */
+
+const ID_CAMPANHA_VALIDO = /^[0-9a-f]{32}$/;
+const TOKEN_CONVITE_VALIDO = /^[0-9a-f]{48}$/;
+const REF_VALIDA = /^[1-9][0-9]{0,11}$/;
+const BANNER_VALIDO = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/;
+const LIMITE_NOME_CAMPANHA = 80;
+const LIMITE_DESCRICAO = 2000;
+const LIMITE_BANNER = 200000;
+const LIMITE_BYTES_CAMPANHA = 300000;
+const LIMITE_BYTES_PEDIDO_CURTO = 2000;  // { fichaId }
+const LIMITE_CAMPANHAS_CRIADAS = 10;
+const LIMITE_PARTICIPACOES = 50;
+const LIMITE_JOGADORES = 20;
+const LIMITE_FICHAS_CAMPANHA = 30;
+const MSG_SEM_CAMPANHAS = 'As campanhas ainda não foram ativadas neste banco (rode o worker/schema.sql de novo no Console do D1).';
+const MSG_CAMPANHA_NAO_ENCONTRADA = 'Campanha não encontrada (ou você não participa dela).';
+const MSG_SO_MESTRE = 'Só o mestre pode fazer isso.';
+const MSG_CONVITE_NAO_EXISTE = 'Este convite não existe mais: a campanha foi excluída ou o mestre gerou um link novo.';
+const MSG_FICHA_CAMPANHA_NAO_ENCONTRADA = 'Ficha não encontrada nesta campanha.';
+const CONTROLES = /[\u0000-\u0008\u000B-\u001F\u007F]/g; // caracteres de controle, menos tab e quebra de linha
+
+/** Lê o corpo até `limite` bytes (para no meio se passar). Devolve o texto ou null se for grande demais. */
+async function lerTextoLimitado(request, limite) {
+  if (Number(request.headers.get('content-length')) > limite) return null;
+  if (!request.body) return '';
+  const leitor = request.body.getReader();
+  const partes = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await leitor.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limite) {
+      await leitor.cancel();
+      return null;
+    }
+    partes.push(value);
+  }
+  const junto = new Uint8Array(total);
+  let pos = 0;
+  partes.forEach(function (p) { junto.set(p, pos); pos += p.byteLength; });
+  return new TextDecoder().decode(junto);
+}
+
+/** Lê um objeto JSON do corpo (padrão de lerFichaDoCorpo). Devolve { corpo } ou { erro: Response }. */
+async function lerCorpoCampanha(request, limite) {
+  const texto = await lerTextoLimitado(request, limite || LIMITE_BYTES_CAMPANHA);
+  if (texto === null) return { erro: erro(413, 'O pedido é grande demais (o banner pesa bastante).') };
+  let corpo = null;
+  try { corpo = JSON.parse(texto); } catch (e) { corpo = null; }
+  if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) return { erro: erro(400, 'Pedido inválido.') };
+  return { corpo: corpo };
+}
+
+/** Valida e normaliza nome, descrição, banner e (só ao editar) fichas_abertas. Devolve { campos } ou { erro }. */
+function limparCamposCampanha(corpo, parcial) {
+  const campos = {};
+  if (!parcial || corpo.nome !== undefined) {
+    if (typeof corpo.nome !== 'string') return { erro: erro(400, 'Dê um nome à campanha.') };
+    const nome = corpo.nome.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!nome) return { erro: erro(400, 'Dê um nome à campanha.') };
+    if (nome.length > LIMITE_NOME_CAMPANHA) return { erro: erro(400, 'O nome da campanha pode ter até ' + LIMITE_NOME_CAMPANHA + ' caracteres.') };
+    campos.nome = nome;
+  }
+  if (corpo.descricao !== undefined) {
+    if (typeof corpo.descricao !== 'string') return { erro: erro(400, 'A descrição precisa ser um texto.') };
+    const descricao = corpo.descricao.replace(/\r\n?/g, '\n').replace(CONTROLES, '').trim();
+    if (descricao.length > LIMITE_DESCRICAO) return { erro: erro(400, 'A descrição pode ter até 2.000 caracteres.') };
+    campos.descricao = descricao;
+  }
+  if (corpo.banner !== undefined) {
+    const banner = corpo.banner;
+    if (typeof banner !== 'string' || (banner !== '' && (banner.length > LIMITE_BANNER || !BANNER_VALIDO.test(banner)))) {
+      return { erro: erro(400, 'O banner precisa ser uma imagem JPEG reduzida (até ' + Math.round(LIMITE_BANNER / 1000) + ' mil caracteres).') };
+    }
+    campos.banner = banner;
+  }
+  if (parcial && corpo.fichas_abertas !== undefined) {
+    if (typeof corpo.fichas_abertas !== 'boolean') return { erro: erro(400, 'fichas_abertas precisa ser verdadeiro ou falso.') };
+    campos.fichas_abertas = corpo.fichas_abertas ? 1 : 0;
+  }
+  if (parcial && !Object.keys(campos).length) return { erro: erro(400, 'Nada para alterar.') };
+  return { campos: campos };
+}
+
+/** Papel de quem pede na campanha: { c, papel: 'mestre' | 'jogador' } ou null (não existe ou não participa). */
+async function acessoCampanha(env, usuario, id) {
+  const c = await env.DB.prepare('SELECT id, mestre_id, nome, fichas_abertas FROM campanhas WHERE id = ?').bind(id).first();
+  if (!c) return null;
+  if (c.mestre_id === usuario.discord_id) return { c: c, papel: 'mestre' };
+  const membro = await env.DB.prepare('SELECT 1 AS x FROM campanha_membros WHERE campanha_id = ? AND discord_id = ?').bind(id, usuario.discord_id).first();
+  return membro ? { c: c, papel: 'jogador' } : null;
+}
+
+function campanhaParaResposta(linha, mestreNome) {
+  return {
+    id: linha.id,
+    nome: linha.nome,
+    descricao: linha.descricao,
+    banner: linha.banner,
+    fichas_abertas: !!linha.fichas_abertas,
+    mestre: mestreNome || 'Jogador',
+    criado_em: linha.criado_em,
+    atualizado_em: linha.atualizado_em
+  };
+}
+
+/** { campanha, papel } e, só para o mestre, o token do convite. */
+async function respostaDaCampanha(env, id, papel) {
+  const c = await env.DB.prepare(
+    'SELECT c.id, c.nome, c.descricao, c.banner, c.convite, c.fichas_abertas, c.criado_em, c.atualizado_em, u.nome AS mestre_nome ' +
+    'FROM campanhas c LEFT JOIN usuarios u ON u.discord_id = c.mestre_id WHERE c.id = ?'
+  ).bind(id).first();
+  if (!c) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  const saida = { campanha: campanhaParaResposta(c, c.mestre_nome), papel: papel };
+  if (papel === 'mestre') saida.convite = c.convite;
+  return resposta(saida);
+}
+
+async function campanhasAtivas(env) {
+  try {
+    await env.DB.prepare('SELECT 1 AS x FROM campanhas LIMIT 1').first();
+    await env.DB.prepare('SELECT 1 AS x FROM campanha_membros LIMIT 1').first();
+    await env.DB.prepare('SELECT 1 AS x FROM campanha_fichas LIMIT 1').first();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+/** Ordem alfabética do português (acentos e maiúsculas não contam); nome vazio vai para o fim. */
+function ordenarPorNome(lista, campo) {
+  return lista.slice().sort(function (a, b) {
+    const x = String(a[campo] || '');
+    const y = String(b[campo] || '');
+    if (!x || !y) return x ? -1 : (y ? 1 : 0);
+    return x.localeCompare(y, 'pt-BR', { sensitivity: 'base' });
+  });
+}
+
+async function listarCampanhas(env, usuario) {
+  const { results } = await env.DB.prepare(
+    'SELECT c.id, c.nome, c.banner, c.mestre_id, u.nome AS mestre_nome ' +
+    'FROM campanhas c LEFT JOIN usuarios u ON u.discord_id = c.mestre_id ' +
+    'WHERE c.mestre_id = ? OR c.id IN (SELECT campanha_id FROM campanha_membros WHERE discord_id = ?)'
+  ).bind(usuario.discord_id, usuario.discord_id).all();
+  const lista = (results || []).map(function (c) {
+    return { id: c.id, nome: c.nome, banner: c.banner, papel: c.mestre_id === usuario.discord_id ? 'mestre' : 'jogador', mestre: c.mestre_nome || 'Jogador' };
+  });
+  return resposta({ campanhas: ordenarPorNome(lista, 'nome') });
+}
+
+async function criarCampanha(request, env, usuario) {
+  const lido = await lerCorpoCampanha(request);
+  if (lido.erro) return lido.erro;
+  const limpo = limparCamposCampanha(lido.corpo, false);
+  if (limpo.erro) return limpo.erro;
+  const c = Object.assign({ descricao: '', banner: '' }, limpo.campos, {
+    id: aleatorioHex(16), convite: aleatorioHex(24), fichas_abertas: 0, criado_em: agora(env)
+  });
+  c.atualizado_em = c.criado_em;
+  // O limite é conferido no próprio INSERT: dois pedidos ao mesmo tempo não passam dele
+  const feito = await env.DB.prepare(
+    'INSERT INTO campanhas (id, mestre_id, nome, descricao, banner, convite, fichas_abertas, criado_em, atualizado_em) ' +
+    'SELECT ?, ?, ?, ?, ?, ?, 0, ?, ? WHERE (SELECT COUNT(*) FROM campanhas WHERE mestre_id = ?) < ?'
+  ).bind(c.id, usuario.discord_id, c.nome, c.descricao, c.banner, c.convite, c.criado_em, c.atualizado_em, usuario.discord_id, LIMITE_CAMPANHAS_CRIADAS).run();
+  if (!feito.meta || feito.meta.changes !== 1) return erro(403, 'Limite de ' + LIMITE_CAMPANHAS_CRIADAS + ' campanhas criadas atingido. Exclua alguma para criar outra.');
+  return resposta({ campanha: campanhaParaResposta(c, usuario.nome), papel: 'mestre', convite: c.convite });
+}
+
+async function lerCampanha(env, usuario, id) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  return respostaDaCampanha(env, id, a.papel);
+}
+
+async function editarCampanha(request, env, usuario, id) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  if (a.papel !== 'mestre') return erro(403, MSG_SO_MESTRE);
+  const lido = await lerCorpoCampanha(request);
+  if (lido.erro) return lido.erro;
+  const limpo = limparCamposCampanha(lido.corpo, true);
+  if (limpo.erro) return limpo.erro;
+  // Os nomes das colunas vêm só de limparCamposCampanha (lista fixa), nunca do pedido
+  const colunas = Object.keys(limpo.campos);
+  const valores = colunas.map(function (k) { return limpo.campos[k]; });
+  await env.DB.prepare('UPDATE campanhas SET ' + colunas.map(function (k) { return k + ' = ?'; }).join(', ') + ', atualizado_em = ? WHERE id = ? AND mestre_id = ?')
+    .bind(...valores, agora(env), id, usuario.discord_id).run();
+  return respostaDaCampanha(env, id, 'mestre');
+}
+
+async function excluirCampanha(env, usuario, id) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  if (a.papel !== 'mestre') return erro(403, MSG_SO_MESTRE);
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM campanha_fichas WHERE campanha_id = ?').bind(id),
+    env.DB.prepare('DELETE FROM campanha_membros WHERE campanha_id = ?').bind(id),
+    env.DB.prepare('DELETE FROM campanhas WHERE id = ? AND mestre_id = ?').bind(id, usuario.discord_id)
+  ]);
+  return resposta({ ok: true });
+}
+
+/** Gerar link novo: o token antigo para de valer; quem já entrou continua. */
+async function novoConvite(env, usuario, id) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  if (a.papel !== 'mestre') return erro(403, MSG_SO_MESTRE);
+  const convite = aleatorioHex(24);
+  await env.DB.prepare('UPDATE campanhas SET convite = ? WHERE id = ? AND mestre_id = ?').bind(convite, id, usuario.discord_id).run();
+  return resposta({ convite: convite });
+}
+
+async function sairDaCampanha(env, usuario, id) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  if (a.papel === 'mestre') return erro(400, 'O mestre não sai da campanha; para encerrá-la, exclua a campanha.');
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM campanha_fichas WHERE campanha_id = ? AND discord_id = ?').bind(id, usuario.discord_id),
+    env.DB.prepare('DELETE FROM campanha_membros WHERE campanha_id = ? AND discord_id = ?').bind(id, usuario.discord_id)
+  ]);
+  return resposta({ ok: true });
+}
+
+async function acharConvite(env, token) {
+  if (!TOKEN_CONVITE_VALIDO.test(token)) return null;
+  return env.DB.prepare(
+    'SELECT c.id, c.mestre_id, c.nome, c.banner, u.nome AS mestre_nome FROM campanhas c LEFT JOIN usuarios u ON u.discord_id = c.mestre_id WHERE c.convite = ?'
+  ).bind(token).first();
+}
+
+/** Prévia do convite, sem login (o token de 192 bits é a chave). O id só vai para quem já participa. */
+async function verConvite(request, env, token) {
+  const c = await acharConvite(env, token);
+  if (!c) return erro(404, MSG_CONVITE_NAO_EXISTE);
+  const usuario = await usuarioDaSessao(request, env);
+  const a = usuario ? await acessoCampanha(env, usuario, c.id) : null;
+  const saida = { nome: c.nome, banner: c.banner, mestre: c.mestre_nome || 'Jogador', conectado: Boolean(usuario), papel: a ? a.papel : null };
+  if (a) saida.id = c.id;
+  return resposta(saida);
+}
+
+/** Entrar pelo convite: vira jogador (idempotente). O mestre não entra na própria campanha. */
+async function entrarPorConvite(env, usuario, token) {
+  const c = await acharConvite(env, token);
+  if (!c) return erro(404, MSG_CONVITE_NAO_EXISTE);
+  if (c.mestre_id === usuario.discord_id) return resposta({ id: c.id, papel: 'mestre' });
+  const jaMembro = async function () {
+    return env.DB.prepare('SELECT 1 AS x FROM campanha_membros WHERE campanha_id = ? AND discord_id = ?').bind(c.id, usuario.discord_id).first();
+  };
+  if (await jaMembro()) return resposta({ id: c.id, papel: 'jogador' });
+  // Os dois limites são conferidos no próprio INSERT
+  const feito = await env.DB.prepare(
+    'INSERT OR IGNORE INTO campanha_membros (campanha_id, discord_id, entrou_em) SELECT ?, ?, ? ' +
+    'WHERE (SELECT COUNT(*) FROM campanha_membros WHERE campanha_id = ?) < ? AND (SELECT COUNT(*) FROM campanha_membros WHERE discord_id = ?) < ?'
+  ).bind(c.id, usuario.discord_id, agora(env), c.id, LIMITE_JOGADORES, usuario.discord_id, LIMITE_PARTICIPACOES).run();
+  if (feito.meta && feito.meta.changes === 1) return resposta({ id: c.id, papel: 'jogador' });
+  if (await jaMembro()) return resposta({ id: c.id, papel: 'jogador' }); // entrou por outro pedido ao mesmo tempo
+  const jogadores = await env.DB.prepare('SELECT COUNT(*) AS n FROM campanha_membros WHERE campanha_id = ?').bind(c.id).first();
+  if (jogadores && jogadores.n >= LIMITE_JOGADORES) return erro(403, 'Esta campanha já tem ' + LIMITE_JOGADORES + ' jogadores.');
+  return erro(403, 'Você já participa de ' + LIMITE_PARTICIPACOES + ' campanhas. Saia de alguma para entrar em outra.');
+}
+
+/* ---------- Fichas da campanha (referências às fichas da conta) ---------- */
+
+/** O mestre vê todas; o jogador, as próprias e, com a chave ligada, as dos outros. */
+function veFichaDaCampanha(a, usuario, donoId) {
+  return a.papel === 'mestre' || donoId === usuario.discord_id || !!a.c.fichas_abertas;
+}
+
+async function listarFichasCampanha(env, usuario, id) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  // O JOIN descarta referências a fichas que não existem mais na conta
+  const { results } = await env.DB.prepare(
+    'SELECT cf.id AS ref, cf.discord_id, cf.ficha_id, f.nome, f.classe, f.nex, f.rev, f.atualizado_em, u.nome AS dono ' +
+    'FROM campanha_fichas cf JOIN fichas_nuvem f ON f.discord_id = cf.discord_id AND f.id = cf.ficha_id ' +
+    'LEFT JOIN usuarios u ON u.discord_id = cf.discord_id WHERE cf.campanha_id = ?'
+  ).bind(id).all();
+  const fichas = [];
+  let ocultas = 0;
+  (results || []).forEach(function (f) {
+    if (!veFichaDaCampanha(a, usuario, f.discord_id)) { ocultas++; return; }
+    const minha = f.discord_id === usuario.discord_id;
+    const item = { ref: f.ref, nome: f.nome, classe: f.classe, nex: f.nex, dono: f.dono || 'Jogador', minha: minha, rev: f.rev, atualizado_em: f.atualizado_em };
+    if (minha) item.ficha_id = f.ficha_id;
+    fichas.push(item);
+  });
+  return resposta({ fichas_abertas: !!a.c.fichas_abertas, fichas: ordenarPorNome(fichas, 'nome'), ocultas: ocultas });
+}
+
+/** Só o jogador adiciona, e só uma ficha da própria conta. */
+async function adicionarFichaCampanha(request, env, usuario, id) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  if (a.papel === 'mestre') return erro(403, 'Só os jogadores adicionam fichas à campanha.');
+  const lido = await lerCorpoCampanha(request, LIMITE_BYTES_PEDIDO_CURTO);
+  if (lido.erro) return lido.erro;
+  const fichaId = lido.corpo.fichaId;
+  if (typeof fichaId !== 'string' || !ID_FICHA_VALIDO.test(fichaId)) return erro(400, 'Id de ficha inválido.');
+  const foraDaConta = erro(404, 'Essa ficha não está na sua conta. Ligue "Salvar minhas fichas na conta" e tente de novo.');
+  const naConta = async function () {
+    return env.DB.prepare('SELECT 1 AS x FROM fichas_nuvem WHERE discord_id = ? AND id = ?').bind(usuario.discord_id, fichaId).first();
+  };
+  if (!(await naConta())) return foraDaConta;
+  const repetida = erro(409, 'Essa ficha já está na campanha.');
+  if (await env.DB.prepare('SELECT 1 AS x FROM campanha_fichas WHERE campanha_id = ? AND discord_id = ? AND ficha_id = ?').bind(id, usuario.discord_id, fichaId).first()) return repetida;
+  let feito;
+  try {
+    // O limite e a ficha na conta são conferidos no próprio INSERT
+    feito = await env.DB.prepare(
+      'INSERT INTO campanha_fichas (campanha_id, discord_id, ficha_id, adicionada_em) SELECT ?, ?, ?, ? ' +
+      'WHERE (SELECT COUNT(*) FROM campanha_fichas WHERE campanha_id = ?) < ? AND EXISTS (SELECT 1 FROM fichas_nuvem WHERE discord_id = ? AND id = ?)'
+    ).bind(id, usuario.discord_id, fichaId, agora(env), id, LIMITE_FICHAS_CAMPANHA, usuario.discord_id, fichaId).run();
+  } catch (e) {
+    if (/UNIQUE constraint failed/i.test(String(e && e.message))) return repetida;
+    throw e;
+  }
+  if (!feito.meta || feito.meta.changes !== 1) {
+    if (!(await naConta())) return foraDaConta;
+    return erro(403, 'Esta campanha já tem ' + LIMITE_FICHAS_CAMPANHA + ' fichas. Tire alguma para pôr outra.');
+  }
+  return resposta({ ref: feito.meta.last_row_id });
+}
+
+/** A ficha, só para ler. ?rev=N devolve só { igual: true, rev } se nada mudou. */
+async function lerFichaCampanha(request, env, usuario, id, ref) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  const f = await env.DB.prepare(
+    'SELECT cf.id AS ref, cf.discord_id, cf.ficha_id, f.rev, f.atualizado_em, u.nome AS dono ' +
+    'FROM campanha_fichas cf JOIN fichas_nuvem f ON f.discord_id = cf.discord_id AND f.id = cf.ficha_id ' +
+    'LEFT JOIN usuarios u ON u.discord_id = cf.discord_id WHERE cf.campanha_id = ? AND cf.id = ?'
+  ).bind(id, Number(ref)).first();
+  if (!f || !veFichaDaCampanha(a, usuario, f.discord_id)) return erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
+  const visto = new URL(request.url).searchParams.get('rev');
+  if (visto !== null && Number(visto) === f.rev) return resposta({ igual: true, rev: f.rev });
+  const d = await env.DB.prepare('SELECT dados, rev, atualizado_em FROM fichas_nuvem WHERE discord_id = ? AND id = ?').bind(f.discord_id, f.ficha_id).first();
+  if (!d) return erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
+  const minha = f.discord_id === usuario.discord_id;
+  return resposta({ ref: f.ref, dono: f.dono || 'Jogador', minha: minha, ficha_id: minha ? f.ficha_id : null, rev: d.rev, atualizado_em: d.atualizado_em, dados: JSON.parse(d.dados) });
+}
+
+/** Tirar da campanha: o dono tira a própria; o mestre, qualquer uma. A ficha continua na conta. */
+async function tirarFichaCampanha(env, usuario, id, ref) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  const f = await env.DB.prepare('SELECT id, discord_id FROM campanha_fichas WHERE campanha_id = ? AND id = ?').bind(id, Number(ref)).first();
+  if (!f) return erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
+  if (a.papel !== 'mestre' && f.discord_id !== usuario.discord_id) {
+    // Quem não vê a ficha nem fica sabendo que ela existe
+    return a.c.fichas_abertas ? erro(403, 'Só o dono da ficha ou o mestre pode tirá-la da campanha.') : erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
+  }
+  await env.DB.prepare('DELETE FROM campanha_fichas WHERE campanha_id = ? AND id = ?').bind(id, f.id).run();
+  return resposta({ ok: true });
+}
+
+/* ------------------------------------------------------------------------
    Roteador
    ------------------------------------------------------------------------ */
 
@@ -582,6 +952,9 @@ async function tratar(request, env) {
   // Quem tem o link vê a ficha sem entrar (o token de 192 bits é a chave)
   let achado = caminho.match(/^\/api\/link\/([^/]+)$/);
   if (metodo === 'GET' && achado) return abrirLink(request, env, achado[1]);
+  // Prévia do convite de campanha, também sem login (o token de 192 bits é a chave)
+  achado = caminho.match(/^\/api\/convites\/([^/]+)$/);
+  if (metodo === 'GET' && achado) return verConvite(request, env, achado[1]);
 
   const usuario = await usuarioDaSessao(request, env);
   if (!usuario) return erro(401, 'Entre com o Discord para continuar.');
@@ -606,6 +979,34 @@ async function tratar(request, env) {
       if (metodo === 'DELETE') return apagarLinkDaFicha(env, usuario, achado[1]);
     }
   }
+
+  if (caminho === '/api/campanhas') {
+    if (metodo === 'GET') return listarCampanhas(env, usuario);
+    if (metodo === 'POST') return criarCampanha(request, env, usuario);
+  }
+  achado = caminho.match(/^\/api\/campanhas\/([^/]+)(?:\/(convite|sair|fichas)(?:\/([^/]+))?)?$/);
+  if (achado) {
+    const [, idCampanha, parte, ref] = achado;
+    if (!ID_CAMPANHA_VALIDO.test(idCampanha)) return erro(400, 'Id de campanha inválido.');
+    if (ref !== undefined && (parte !== 'fichas' || !REF_VALIDA.test(ref))) return erro(400, 'Ficha da campanha inválida.');
+    if (!parte) {
+      if (metodo === 'GET') return lerCampanha(env, usuario, idCampanha);
+      if (metodo === 'PATCH') return editarCampanha(request, env, usuario, idCampanha);
+      if (metodo === 'DELETE') return excluirCampanha(env, usuario, idCampanha);
+    }
+    if (parte === 'convite' && metodo === 'POST') return novoConvite(env, usuario, idCampanha);
+    if (parte === 'sair' && metodo === 'POST') return sairDaCampanha(env, usuario, idCampanha);
+    if (parte === 'fichas' && ref === undefined) {
+      if (metodo === 'GET') return listarFichasCampanha(env, usuario, idCampanha);
+      if (metodo === 'POST') return adicionarFichaCampanha(request, env, usuario, idCampanha);
+    }
+    if (parte === 'fichas' && ref !== undefined) {
+      if (metodo === 'GET') return lerFichaCampanha(request, env, usuario, idCampanha, ref);
+      if (metodo === 'DELETE') return tirarFichaCampanha(env, usuario, idCampanha, ref);
+    }
+  }
+  achado = caminho.match(/^\/api\/convites\/([^/]+)$/);
+  if (metodo === 'POST' && achado) return entrarPorConvite(env, usuario, achado[1]);
 
   achado = caminho.match(/^\/api\/conteudo\/([^/]+)$/);
   if (metodo === 'GET' && achado) return lerConteudo(env, usuario, achado[1]);
@@ -633,6 +1034,7 @@ export default {
     } catch (e) {
       console.error('Erro no Worker:', e && e.message);
       if (/no such table: (fichas_nuvem|links_ficha)/i.test(String(e && e.message))) return erro(503, MSG_SEM_NUVEM);
+      if (/no such table: (campanhas|campanha_membros|campanha_fichas)\b/i.test(String(e && e.message))) return erro(503, MSG_SEM_CAMPANHAS);
       return erro(500, 'Erro interno. Tente de novo.');
     }
   }

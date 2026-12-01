@@ -545,6 +545,13 @@ window.OP = window.OP || {};
     const externa = Boolean(OP.fichas.ehExterna && OP.fichas.ehExterna());
     refs.listaAcoes.querySelectorAll('[data-so-propria]').forEach(function (item) { item.hidden = externa; });
     refs.listaAcoes.querySelectorAll('[data-so-externa]').forEach(function (item) { item.hidden = !externa; });
+    // Ficha aberta pela campanha: sem "Salvar uma cópia" e o "Sair" vira "Voltar à campanha"
+    const dados = externa && OP.nuvem ? OP.nuvem.estado.externa : null;
+    const daCampanha = Boolean(dados && dados.origem === 'campanha');
+    const copia = refs.listaAcoes.querySelector('[data-acao-ficha="copia"]');
+    const sair = refs.listaAcoes.querySelector('[data-acao-ficha="sair"] .acoes-ficha__nome');
+    if (copia) copia.hidden = !externa || daCampanha;
+    definirTexto(sair, daCampanha ? 'Voltar à campanha' : 'Sair');
     definirTexto(document.getElementById('acoes-estado-regras'), textoRegras());
     definirTexto(document.getElementById('acoes-estado-tema'), refs.temaNome ? refs.temaNome.textContent : '');
     const n = refs.verificacoesN ? refs.verificacoesN.textContent : '0';

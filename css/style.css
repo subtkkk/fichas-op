@@ -19137,3 +19137,35 @@ body[data-vista="campanha"] .vista--campanha {
     }
   }
 }
+
+
+/* ==========================================================================
+   37. FAIXA DO ÚLTIMO RESULTADO — o dano do ataque com número próprio
+   O total do dano usa a mesma classe do total do teste (mesmos tamanhos em
+   cada largura), na cor do PV e com o rótulo "dano". Antes o dano ia só no
+   detalhe, que a faixa do celular esconde.
+   ========================================================================== */
+.resultado-rapido__dano {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--e1);
+  margin: 0;
+}
+
+.resultado-rapido__dano[hidden] {
+  display: none;
+}
+
+.resultado-rapido .resultado-rapido__dano .resultado-rapido__total {
+  min-width: 0;
+  color: var(--pv);
+  text-shadow: none;
+}
+
+.resultado-rapido__dano-rotulo {
+  font: 600 var(--t-rotulo)/1 var(--fonte-mono);
+  letter-spacing: var(--tr-rotulo);
+  text-transform: uppercase;
+  color: var(--pv);
+}

@@ -2512,6 +2512,8 @@ window.OP = window.OP || {};
     refs.rrDetalhe = document.getElementById('rr-detalhe');
     refs.rrAlvo = document.getElementById('rr-alvo');
     refs.rrCritico = document.getElementById('rr-critico');
+    refs.rrDano = document.getElementById('rr-dano');
+    refs.rrDanoTotal = document.getElementById('rr-dano-total');
     document.getElementById('rr-detalhes').addEventListener('click', function () { abrirPainel(true); });
 
     // Modificador de dados: de −3 a +3
@@ -2791,11 +2793,16 @@ window.OP = window.OP || {};
     return resultado.termos.map(termoCurto).join(' ');
   }
 
-  /** "30 (crítico) · Balístico 27 + Perfuração 3" | "17 · Balístico" | "8". */
-  function textoDanoCurto(dano) {
-    const g = dano.grupos || [];
-    const partes = g.length > 1 ? g.map(function (x) { return x.nome + ' ' + x.subtotal; }).join(' + ') : (g[0] && g[0].tipo ? g[0].nome : '');
-    return dano.total + (dano.critico ? ' (crítico)' : '') + (partes ? ' · ' + partes : '');
+  /**
+   * Detalhe da faixa num ataque com dano (o total do dano já tem número próprio ao lado):
+   * "Balístico 27 + Perfuração 3 · 1d20 [19] → 19 +5", "Dano balístico · 1d20 [12] → 12 +5" ou só o d20.
+   */
+  function detalheComDano(resultado) {
+    const g = resultado.dano.grupos || [];
+    const partes = g.length > 1
+      ? g.map(function (x) { return x.nome + ' ' + x.subtotal; }).join(' + ')
+      : (g[0] && g[0].tipo ? 'Dano ' + String(g[0].nome).toLowerCase() : '');
+    return (partes ? partes + ' · ' : '') + resumoHistorico(resultado);
   }
 
   /** Para o leitor de tela: "Dano 30, crítico: Balístico 27, Perfuração 3." */
@@ -2853,9 +2860,12 @@ window.OP = window.OP || {};
     definirTexto(refs.rrTotal, String(resultado.total));
     definirTexto(refs.rrTitulo, resultado.titulo);
     // O dano vem primeiro: sobrevive às reticências da faixa no celular
-    definirTexto(refs.rrDetalhe, resultado.dano ? 'Dano ' + textoDanoCurto(resultado.dano) : resumoHistorico(resultado) + sufixoDanoPulado(resultado));
+    definirTexto(refs.rrDetalhe, resultado.dano ? detalheComDano(resultado) : resumoHistorico(resultado) + sufixoDanoPulado(resultado));
     definirTexto(refs.rrAlvo, alvo);
     refs.rrAlvo.hidden = !alvo;
+    // Ataque com dano: o total do dano fica ao lado, com o rótulo "dano", em qualquer largura
+    definirTexto(refs.rrDanoTotal, resultado.dano ? String(resultado.dano.total) : '');
+    refs.rrDano.hidden = !resultado.dano;
     refs.rrAlvo.setAttribute('data-resultado', resultado.acertou === true ? 'acerto' : (resultado.acertou === false ? 'falha' : ''));
     // 20 ou 1 natural num teste (sem ser crítico de ataque) também ganha destaque
     const natural = resultado.tipo === 'teste' && resultado.critico !== true
@@ -2881,6 +2891,8 @@ window.OP = window.OP || {};
     definirTexto(refs.rrDetalhe, 'Role uma perícia, um ataque ou um dado');
     definirTexto(refs.rrAlvo, '');
     refs.rrAlvo.hidden = true;
+    definirTexto(refs.rrDanoTotal, '');
+    refs.rrDano.hidden = true;
     refs.rrCritico.hidden = true;
     refs.rrCaixa.setAttribute('data-falha', 'nao');
     refs.rrCaixa.setAttribute('data-critico', 'nao');

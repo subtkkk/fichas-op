@@ -812,6 +812,19 @@ window.OP = window.OP || {};
         const total = Number(document.getElementById('rr-total').textContent);
         return caixa.getAttribute('data-vazio') === 'nao' && total >= 1 && total <= 6;
       }, esperado: true },
+      { nome: 'E12 · Ataque com dano: a faixa de resultado mostra o total do dano com número próprio', obtido: function () {
+        const atq = OP.state.novoAtaque({ nome: 'Teste da faixa', pericia: 'luta', dano: '1d6' });
+        const r = OP.rolagens.rolarAtaqueComDano(OP.state.ficha, atq, {});
+        OP.ui.mostrarResultado(r);
+        const caixa = document.getElementById('rr-dano');
+        const texto = document.getElementById('rr-dano-total').textContent;
+        // Sem dano rolado (ex.: poder preparado na ficha aberta), o número fica escondido
+        return r.dano ? (!caixa.hidden && texto === String(r.dano.total)) : caixa.hidden;
+      }, esperado: true },
+      { nome: 'E12 · Rolagem sem dano esconde o número de dano da faixa', obtido: function () {
+        document.querySelector('[data-dado-rapido="1d6"]').click();
+        return document.getElementById('rr-dano').hidden && document.getElementById('rr-dano-total').textContent === '';
+      }, esperado: true },
       { nome: 'E12 · Defesa e derivados: composição, reações e resistências ficam recolhidas (e abrem para o campo pedido)', obtido: function () {
         const d = document.getElementById('defesa-detalhes');
         const fechadaAntes = !d.open;

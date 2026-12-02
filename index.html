@@ -725,8 +725,6 @@
 
           <div class="paginas" id="paginas">
           <div class="pagina-painel ficha__conteudo" role="tabpanel" id="pagina-combate" aria-label="Combate" data-pagina="combate" tabindex="-1" data-oculta>
-          <!-- =================== CONDIÇÕES E ESTADOS =================== -->
-          <!-- Etapa 10 · js/ui-condicoes.js. Os efeitos numéricos são SUGESTÕES a conferir no livro. -->
           <!-- =================== CENA (etapa 02) ===================
                As ações da rodada no topo de Combate. Os botões subiram do cabeçalho de Condições e estados (mesmos ids e handlers).
                Morrendo continua em Condições e estados (#cond-morrendo). Não vai ao papel. -->
@@ -742,6 +740,7 @@
             </div>
           </section>
 
+          <!-- ======================== ATAQUES ======================== -->
           <section class="secao secao--ataques" id="secao-ataques" aria-labelledby="titulo-ataques">
             <div class="secao__cabecalho">
               <h2 class="secao__titulo" id="titulo-ataques">Ataques</h2>
@@ -754,7 +753,8 @@
             <button type="button" class="botao botao--adicionar" data-acao="adicionar-ataque">+ Adicionar ataque</button>
           </section>
 
-          <!-- =================== DEFESA E DERIVADOS =================== -->
+          <!-- =================== CONDIÇÕES E ESTADOS =================== -->
+          <!-- Etapa 10 · js/ui-condicoes.js. Os efeitos numéricos são SUGESTÕES a conferir no livro. -->
           <section class="secao secao--condicoes" id="secao-condicoes" aria-labelledby="titulo-condicoes">
             <div class="secao__cabecalho">
               <h2 class="secao__titulo" id="titulo-condicoes">Condições e estados</h2>
@@ -862,7 +862,7 @@
             </form>
           </section>
 
-          <!-- ======================== ATAQUES ======================== -->
+          <!-- =================== DEFESA E DERIVADOS =================== -->
           <section class="secao secao--defesa" id="secao-defesa" aria-labelledby="titulo-defesa">
             <h2 class="secao__titulo" id="titulo-defesa">Cálculo da defesa</h2>
 

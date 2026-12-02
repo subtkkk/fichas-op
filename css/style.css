@@ -19100,3 +19100,40 @@ body[data-vista="campanha"] .vista--campanha {
 .resultado__fim--dano .resultado__total {
   font-size: var(--t-titulo); /* o total do ataque continua o maior */
 }
+
+/* ---- "Rolar dano" no cartão: ação de apoio (o "Rolar ataque" já rola o dano), contorno na cor do PV ---- */
+.ataque .botao-rolagem--dano {
+  color: var(--pv);
+  background: transparent;
+  border-color: color-mix(in srgb, var(--pv) 55%, transparent);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .ataque .botao-rolagem--dano:hover {
+    filter: none;
+    background: color-mix(in srgb, var(--pv) 12%, transparent);
+    box-shadow: none;
+  }
+}
+
+:root[data-tema="contraste"] .ataque .botao-rolagem--dano {
+  border: 2px solid var(--pv);
+}
+
+/* ---- Condições: com o cartão estreito (tablet com 2 por linha, coluna do computador), a nota ganha a linha toda ---- */
+.cond-cartao {
+  container: cond-cartao / inline-size;
+}
+
+@media (min-width: 720px) { /* abaixo disso os campos já ficam um por linha */
+  @container cond-cartao (max-width: 479px) {
+    .cond-cartao__campos {
+      grid-template-columns: 110px minmax(0, 1fr);
+    }
+
+    .cond-cartao__campos .campo-texto--largo {
+      grid-column: 1 / -1;
+    }
+  }
+}

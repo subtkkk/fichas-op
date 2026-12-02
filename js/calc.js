@@ -1569,18 +1569,25 @@ window.OP = window.OP || {};
 
   /**
    * Tudo o que a interface precisa de cada ataque (mesma ordem de ficha.ataques):
-   * teste (dados e bônus), crítico, validade da fórmula de dano e munição.
+   * teste (dados e bônus), crítico, validade da fórmula de dano e de cada dano extra (vazio vale) e munição.
    * A fórmula é conferida pelo analisador de js/dados.js (sem rolar nada).
    */
   function estadoAtaques(ficha) {
     return ataquesDaFicha(ficha).map(function (ataque) {
       const analise = OP.dados.analisarFormula(ataque.dano);
+      const extras = (Array.isArray(ataque.danosExtras) ? ataque.danosExtras : []).map(function (e) {
+        const texto = String((e && e.formula) || '').trim();
+        const a = texto ? OP.dados.analisarFormula(texto) : { ok: true, erro: '' };
+        return { valido: a.ok, erro: a.ok ? '' : a.erro };
+      });
       const arma = armaDoAtaque(ficha, ataque);
       return {
         teste: ataqueTeste(ficha, ataque, 0),
         critico: { margem: numero(ataque.critMargem), mult: numero(ataque.critMult) },
         danoValido: analise.ok,
         danoErro: analise.ok ? '' : analise.erro,
+        danosExtras: extras,                                              // mesma ordem de ataque.danosExtras
+        danosExtrasValidos: extras.every(function (e) { return e.valido; }),
         semMunicao: ataque.usaMunicao === true && numero(ataque.municao) <= 0,
         nomeArma: arma ? arma.nome : ''
       };
@@ -1589,7 +1596,7 @@ window.OP = window.OP || {};
 
   /**
    * Correções para dados de ataque inválidos: perícia fora de Luta/Pontaria,
-   * crítico fora da faixa, tipo de dano desconhecido, munição negativa e
+   * crítico fora da faixa, tipo de dano desconhecido (no ataque ou num dano extra), munição negativa e
    * arma que não existe mais (ou deixou de ser arma) no inventário.
    */
   function correcoesAtaques(ficha) {
@@ -1608,6 +1615,11 @@ window.OP = window.OP || {};
       if (ataque.tipoDano !== '' && !tipoDanoValido(ataque.tipoDano)) {
         correcoes.push({ caminho: caminho + '.tipoDano', valor: '' });
       }
+      (Array.isArray(ataque.danosExtras) ? ataque.danosExtras : []).forEach(function (extra, j) {
+        if (extra && typeof extra === 'object' && extra.tipoDano !== '' && !tipoDanoValido(extra.tipoDano)) {
+          correcoes.push({ caminho: caminho + '.danosExtras.' + j + '.tipoDano', valor: '' });
+        }
+      });
       const municao = Math.max(0, Math.trunc(numero(ataque.municao)));
       if (municao !== ataque.municao) correcoes.push({ caminho: caminho + '.municao', valor: municao });
       if (ataque.itemId !== null && !armaDoAtaque(ficha, ataque)) {

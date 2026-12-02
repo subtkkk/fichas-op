@@ -23,6 +23,8 @@
                            botões que rolam e mostram o resultado no painel de rolagens
    - data-acao="adicionar-ataque", data-remover-ataque="id", data-dano-critico="id"
                            botões e caixa "crítico" dos ataques
+   - data-adicionar-extra="id" (do ataque), data-remover-extra="id" (do dano extra)
+                           "+ Dano extra" e remover uma linha de dano extra
    - data-filtro-lista="habilidades-busca|rituais-busca|rituais-elemento", data-aba-fonte="id"
                            filtros das listas de habilidades e rituais (só da tela)
    - data-usar-habilidade, data-rolar-dano-ritual + data-forma,
@@ -944,6 +946,28 @@ window.OP = window.OP || {};
     }).join('');
   }
 
+  function htmlOpcoesTipoExtra() {
+    return '<option value="">Mesmo tipo</option>' + OP.data.tiposDano.map(function (t) {
+      return '<option value="' + escaparHtml(t.id) + '">' + escaparHtml(t.nome) + '</option>';
+    }).join('');
+  }
+
+  /** Linha j dos danos extras do ataque i: fórmula, tipo e remover (o erro da fórmula embaixo). */
+  function htmlExtra(i, j) {
+    const c = 'ataques.' + i + '.danosExtras.' + j;
+    const n = j + 1;
+    return '<li class="extra" data-extra>' +
+      '<input type="text" class="controle extra__formula" spellcheck="false" autocomplete="off" autocapitalize="off"' +
+        ' inputmode="text" enterkeyhint="done" placeholder="Ex.: 1d6" aria-label="Fórmula do dano extra ' + n + '"' +
+        ' data-campo="' + c + '.formula" data-tipo="texto">' +
+      '<select class="controle extra__tipo" aria-label="Tipo do dano extra ' + n + '" data-campo="' + c + '.tipoDano" data-tipo="texto">' +
+        htmlOpcoesTipoExtra() + '</select>' +
+      '<button type="button" class="botao-icone botao-icone--perigo extra__remover" data-remover-extra title="Remover dano extra ' + n + '">' +
+        ICONES_ITEM.remover + '<span class="visualmente-oculto">Remover dano extra ' + n + '</span></button>' +
+      '<span class="ataque__erro extra__erro" data-erro-extra hidden></span>' +
+    '</li>';
+  }
+
   /** Campo de ataque com rótulo em cima (o <label> envolve o controle). */
   function htmlCampoAtaque(classe, rotulo, controle) {
     return '<label class="ataque__campo ataque__campo--' + classe + '">' +
@@ -951,7 +975,7 @@ window.OP = window.OP || {};
   }
 
   // Atributos que recebem o id do ataque (por setAttribute, em criarComIds).
-  const IDS_ATAQUE = ['data-ataque', 'data-rolar-ataque', 'data-dano-critico', 'data-rolar-dano', 'data-remover-ataque', 'data-alternar-edicao'];
+  const IDS_ATAQUE = ['data-ataque', 'data-rolar-ataque', 'data-dano-critico', 'data-rolar-dano', 'data-remover-ataque', 'data-alternar-edicao', 'data-adicionar-extra'];
 
   /** HTML FIXO de um ataque (cartão com 4 linhas: teste, dano, detalhes, notas). */
   function htmlAtaque(indice) {
@@ -974,7 +998,7 @@ window.OP = window.OP || {};
           '</div>' +
         '</div>' +
 
-        // Linha 2: dano e crítico (no resumo: só a linha de resumo e os botões)
+        // Linha 2: dano principal, crítico e danos extras (no resumo: só a linha de resumo e os botões)
         '<div class="ataque__linha ataque__linha--dano">' +
           '<p class="cartao-resumo" data-resumo-mesa></p>' +
           htmlCampoAtaque('dano', 'Dano',
@@ -983,6 +1007,8 @@ window.OP = window.OP || {};
             '<span class="ataque__erro" data-erro-dano hidden></span>') +
           htmlCampoAtaque('dano-bonus', 'Bônus de dano',
             '<input type="number" step="1" class="controle controle--numero" data-campo="' + c + '.danoBonus" data-tipo="inteiro">') +
+          htmlCampoAtaque('tipo-dano', 'Tipo de dano',
+            '<select class="controle" data-campo="' + c + '.tipoDano" data-tipo="texto">' + htmlOpcoesTipoDano() + '</select>') +
           '<div class="ataque__campo ataque__campo--critico">' +
             '<span class="ataque__rotulo">Crítico <output class="ataque__crit-rotulo" data-saida="ataques.' + indice + '.critico" data-formato="critico"></output></span>' +
             '<div class="ataque__critico">' +
@@ -993,10 +1019,18 @@ window.OP = window.OP || {};
                 ' data-campo="' + c + '.critMult" data-tipo="inteiro">' +
             '</div>' +
           '</div>' +
-          htmlCampoAtaque('tipo-dano', 'Tipo de dano',
-            '<select class="controle" data-campo="' + c + '.tipoDano" data-tipo="texto">' + htmlOpcoesTipoDano() + '</select>') +
+          // No papel, os danos extras saem nesta linha (o editor abaixo não vai ao papel); some vazia (prepararImpressao)
+          '<div class="ataque__campo ataque__campo--extras-impresso" data-extras-impresso>' +
+            '<span class="ataque__rotulo">Dano extra</span><output class="ataque__extras-texto"></output></div>' +
+          // Danos extras: NÃO fica dentro de .ataque__campo (um select vazio esconderia o bloco no papel)
+          '<div class="ataque__extras" role="group" aria-label="Dano extra">' +
+            '<p class="ataque__extras-titulo"><span class="ataque__rotulo">Dano extra</span>' +
+              '<span class="ataque__extras-ajuda">Soma ao dano; o crítico não multiplica.</span></p>' +
+            '<ul class="ataque__extras-lista" data-lista-extras></ul>' +
+            '<button type="button" class="botao botao--pequeno botao--fantasma ataque__extras-adicionar" data-adicionar-extra>+ Dano extra</button>' +
+          '</div>' +
           '<div class="ataque__acoes">' +
-            '<label class="caixa" title="Multiplica os dados de dano pelo multiplicador de crítico">' +
+            '<label class="caixa" title="Multiplica os dados do dano principal (os danos extras não)">' +
               '<input type="checkbox" data-dano-critico><span>Crítico</span></label>' +
             '<button type="button" class="botao-rolagem botao-rolagem--dano" data-rolar-dano>' + ICONE_DADO + '<span>Rolar dano</span></button>' +
           '</div>' +
@@ -1320,10 +1354,36 @@ window.OP = window.OP || {};
     removerComDesfazer('ataques', idAtaque);
   }
 
+  function adicionarExtra(idAtaque) {
+    const achado = acharAtaque(idAtaque);
+    if (!achado) return;
+    const lista = Array.isArray(achado.ataque.danosExtras) ? achado.ataque.danosExtras : [];
+    if (lista.length >= OP.state.MAX_DANOS_EXTRAS) return;
+    const novo = OP.state.novoDanoExtra();
+    OP.state.atualizar('ataques.' + achado.indice + '.danosExtras', lista.concat([novo]));
+    const campo = refs.listaAtaques.querySelector('[data-ataque="' + idAtaque + '"] [data-extra="' + novo.id + '"] .extra__formula');
+    if (campo) campo.focus();
+  }
+
+  /** Remove com Desfazer; o foco vai à linha seguinte, à anterior ou, se a lista esvaziou, ao "+ Dano extra" (B.9.12). */
+  function removerExtra(idAtaque, idExtra) {
+    const achado = acharAtaque(idAtaque);
+    if (!achado) return;
+    const lista = achado.ataque.danosExtras || [];
+    const j = lista.findIndex(function (e) { return e.id === idExtra; });
+    if (j === -1) return;
+    const vizinho = lista[j + 1] || lista[j - 1] || null;
+    removerComDesfazer('ataques.' + achado.indice + '.danosExtras', idExtra);
+    const cartao = refs.listaAtaques.querySelector('[data-ataque="' + idAtaque + '"]');
+    const alvo = cartao && (vizinho ? cartao.querySelector('[data-extra="' + vizinho.id + '"] .extra__formula') : cartao.querySelector('[data-adicionar-extra]'));
+    if (alvo) alvo.focus();
+  }
+
   // Como cada lista se chama no aviso de remoção
   // chave: campo que identifica o elemento (padrão "id"); campoNome: campo que o nomeia (padrão "nome")
   const REMOCOES = {
     'ataques': { removido: 'Ataque removido', semNome: 'ataque sem nome' },
+    'ataques.danosExtras': { removido: 'Dano extra removido', semNome: 'dano extra vazio', campoNome: 'formula' },
     'inventario.itens': { removido: 'Item removido', semNome: 'item sem nome' },
     'inventario.itens.melhorias': { removido: 'Melhoria removida', semNome: 'melhoria sem nome' },
     'inventario.itens.modCategoria': { removido: 'Modificador de categoria removido', semNome: 'modificador de categoria', campoNome: 'fonte' },
@@ -1471,6 +1531,10 @@ window.OP = window.OP || {};
       abrirEdicao(lapis.id === 'botao-editar-atributos' ? refs.dlgEditarAtributos : refs.dlgEditarPericias, lapis);
       return;
     }
+    const addExtra = evento.target.closest('[data-adicionar-extra]');
+    if (addExtra) { adicionarExtra(addExtra.getAttribute('data-adicionar-extra')); return; }
+    const remExtra = evento.target.closest('[data-remover-extra]');
+    if (remExtra) { removerExtra(remExtra.closest('[data-ataque]').getAttribute('data-ataque'), remExtra.getAttribute('data-remover-extra')); return; }
     const removerAtq = evento.target.closest('[data-remover-ataque]');
     if (removerAtq) {
       removerAtaque(removerAtq.dataset.removerAtaque);
@@ -2252,28 +2316,62 @@ window.OP = window.OP || {};
 
   /** Recria os cartões de ataque quando a lista muda (novo, removido, reordenado). */
   function sincronizarAtaques(ficha) {
+    let mudou = false;
     const assinatura = ficha.ataques.map(function (ataque) { return ataque.id; }).join('|');
-    if (assinatura === refs.ataquesRenderizados) return;
-    refs.ataquesRenderizados = assinatura;
+    if (assinatura !== refs.ataquesRenderizados) {
+      refs.ataquesRenderizados = assinatura;
+      substituirFilhos(refs.listaAtaques, ficha.ataques.map(function (ataque, indice) {
+        return criarComIds(htmlAtaque(indice), ataque.id, IDS_ATAQUE);
+      }));
+      refs.elementosAtaques = Object.create(null);
+      selecionarTodos('[data-ataque]', refs.listaAtaques).forEach(function (cartao) {
+        refs.elementosAtaques[cartao.dataset.ataque] = {
+          cartao: cartao,
+          nome: cartao.querySelector('.ataque__nome'),
+          formula: cartao.querySelector('.ataque__formula'),
+          erroDano: cartao.querySelector('[data-erro-dano]'),
+          marcaCritico: cartao.querySelector('[data-dano-critico]'),
+          botaoAtaque: cartao.querySelector('[data-rolar-ataque]'),
+          resumo: cartao.querySelector('[data-resumo-mesa]'),
+          editar: cartao.querySelector('[data-alternar-edicao]'),
+          listaExtras: cartao.querySelector('[data-lista-extras]'),
+          adicionarExtra: cartao.querySelector('[data-adicionar-extra]'),
+          extrasTexto: cartao.querySelector('.ataque__extras-texto'),
+          extras: Object.create(null),
+          extrasAssinatura: null
+        };
+      });
+      refs.armasRenderizadas = null; // selects novos: recriar as opções de arma
+      mudou = true;
+    }
+    if (sincronizarExtras(ficha)) mudou = true;
+    if (mudou) coletarLigacoes();
+  }
 
-    substituirFilhos(refs.listaAtaques, ficha.ataques.map(function (ataque, indice) {
-      return criarComIds(htmlAtaque(indice), ataque.id, IDS_ATAQUE);
-    }));
-    refs.elementosAtaques = Object.create(null);
-    selecionarTodos('[data-ataque]', refs.listaAtaques).forEach(function (cartao) {
-      refs.elementosAtaques[cartao.dataset.ataque] = {
-        cartao: cartao,
-        nome: cartao.querySelector('.ataque__nome'),
-        formula: cartao.querySelector('.ataque__formula'),
-        erroDano: cartao.querySelector('[data-erro-dano]'),
-        marcaCritico: cartao.querySelector('[data-dano-critico]'),
-        botaoAtaque: cartao.querySelector('[data-rolar-ataque]'),
-        resumo: cartao.querySelector('[data-resumo-mesa]'),
-        editar: cartao.querySelector('[data-alternar-edicao]')
-      };
+  /** Recria as linhas de danos extras de um cartão quando a lista muda (ids). Devolve true se recriou alguma. */
+  function sincronizarExtras(ficha) {
+    let recriou = false;
+    ficha.ataques.forEach(function (ataque, i) {
+      const el = refs.elementosAtaques[ataque.id];
+      if (!el) return;
+      const lista = Array.isArray(ataque.danosExtras) ? ataque.danosExtras : [];
+      const assinatura = lista.map(function (e) { return e.id; }).join('|');
+      if (el.extrasAssinatura === assinatura) return;
+      el.extrasAssinatura = assinatura;
+      el.extras = Object.create(null);
+      substituirFilhos(el.listaExtras, lista.map(function (extra, j) {
+        const li = criarComIds(htmlExtra(i, j), extra.id, ['data-extra', 'data-remover-extra']);
+        const idErro = 'erro-extra-' + ataque.id + '-' + extra.id; // ids da ficha passam por idValido (PADRAO_ID)
+        const erro = li.querySelector('[data-erro-extra]');
+        const formula = li.querySelector('.extra__formula');
+        erro.id = idErro;
+        formula.setAttribute('aria-describedby', idErro);
+        el.extras[extra.id] = { formula: formula, erro: erro };
+        return li;
+      }));
+      recriou = true;
     });
-    refs.armasRenderizadas = null; // selects novos: recriar as opções de arma
-    coletarLigacoes();
+    return recriou;
   }
 
   /** <option> com valor e texto vindos da ficha (por .value e textContent). */
@@ -2298,15 +2396,47 @@ window.OP = window.OP || {};
     });
   }
 
-  /** "Dano 2d6+2 · crítico 19/x3 · Balístico · curto · munição 6" (o que a mesa precisa ver). */
-  function resumoAtaque(ataque, estado) {
-    const partes = [];
+  /** "2d10+2" e "1d6" → "2d10+2+1d6" (parte que já começa com sinal não ganha "+"). */
+  function somarPartes(partes) {
+    return partes.reduce(function (t, p) { return !t ? p : t + (/^[+\-−]/.test(p) ? '' : '+') + p; }, '');
+  }
+
+  /** "2d10+2+1d6 Balístico + 1d4 Perfuração": o tipo do ataque primeiro; extra sem tipo fica nele. */
+  function textoDanoPorTipo(ataque) {
+    const tipoAtaque = nomeNaLista(OP.data.tiposDano, ataque.tipoDano) ? ataque.tipoDano : '';
+    const grupos = [{ tipo: tipoAtaque, partes: [] }];
     const dano = String(ataque.dano || '').trim();
     const bonus = OP.calc.numero(ataque.danoBonus);
-    if (dano) partes.push('Dano ' + dano + (bonus ? formatarComSinal(bonus) : ''));
+    if (dano) grupos[0].partes.push(dano + (bonus ? formatarComSinal(bonus) : ''));
+    (ataque.danosExtras || []).forEach(function (e) {
+      const formula = String((e && e.formula) || '').trim();
+      if (!formula) return;
+      const tipo = nomeNaLista(OP.data.tiposDano, e.tipoDano) ? e.tipoDano : tipoAtaque;
+      let g = grupos.find(function (x) { return x.tipo === tipo; });
+      if (!g) { g = { tipo: tipo, partes: [] }; grupos.push(g); }
+      g.partes.push(formula);
+    });
+    return grupos.filter(function (g) { return g.partes.length; }).map(function (g) {
+      const nome = nomeNaLista(OP.data.tiposDano, g.tipo);
+      return somarPartes(g.partes) + (nome ? ' ' + nome : '');
+    }).join(' + ');
+  }
+
+  /** "1d6, 1d4 Perfuração" (o tipo só aparece quando não é "Mesmo tipo"; linhas vazias não entram). */
+  function textoExtrasImpresso(ataque) {
+    return (ataque.danosExtras || []).map(function (e) {
+      const formula = String((e && e.formula) || '').trim();
+      const nome = formula ? nomeNaLista(OP.data.tiposDano, e.tipoDano) : '';
+      return formula ? formula + (nome ? ' ' + nome : '') : '';
+    }).filter(Boolean).join(', ');
+  }
+
+  /** "Dano 2d10+2+1d6 Balístico + 1d4 Perfuração · crítico 19/x2 · curto · munição 6" (o que a mesa precisa ver). */
+  function resumoAtaque(ataque, estado) {
+    const partes = [];
+    const d = textoDanoPorTipo(ataque);
+    if (d) partes.push('Dano ' + d);
     if (estado && estado.critico) partes.push('crítico ' + formatarSaida(estado.critico, 'critico'));
-    const tipo = nomeNaLista(OP.data.tiposDano, ataque.tipoDano);
-    if (tipo) partes.push(tipo);
     const alcance = String(ataque.alcance || '').trim();
     if (alcance) partes.push(alcance);
     if (ataque.usaMunicao === true) partes.push('munição ' + OP.calc.numero(ataque.municao));
@@ -2325,6 +2455,21 @@ window.OP = window.OP || {};
       elementos.formula.setAttribute('aria-invalid', String(!estado.danoValido));
       if (elementos.erroDano.hidden === !estado.danoValido) elementos.erroDano.hidden = estado.danoValido;
       definirTexto(elementos.erroDano, estado.danoErro);
+
+      // Danos extras: validação por linha, "+ Dano extra" some no limite e a linha do papel
+      const extrasEstado = estado.danosExtras || [];
+      (ataque.danosExtras || []).forEach(function (extra, j) {
+        const linha = elementos.extras[extra.id];
+        if (!linha) return;
+        const e = extrasEstado[j] || { valido: true, erro: '' };
+        linha.formula.classList.toggle('controle--invalido', !e.valido);
+        linha.formula.setAttribute('aria-invalid', String(!e.valido));
+        if (linha.erro.hidden === !e.valido) linha.erro.hidden = e.valido;
+        definirTexto(linha.erro, e.erro);
+      });
+      const cheio = (ataque.danosExtras || []).length >= OP.state.MAX_DANOS_EXTRAS;
+      if (elementos.adicionarExtra.hidden !== cheio) elementos.adicionarExtra.hidden = cheio; // no limite o "+" some (A.10: o que não se aplica some)
+      definirTexto(elementos.extrasTexto, textoExtrasImpresso(ataque));
 
       // Munição: o contador só aparece quando "usa munição" está marcado
       const usa = ataque.usaMunicao === true ? 'sim' : 'nao';
@@ -2398,7 +2543,7 @@ window.OP = window.OP || {};
     refs.formula.addEventListener('input', function () { refs.formulaErro.hidden = true; });
     refs.resultado.addEventListener('click', function (evento) {
       const botao = evento.target.closest('[data-rolar-dano-painel]');
-      if (botao) rolarDanoNaTela(botao.dataset.rolarDanoPainel);
+      if (botao) rolarDanoNaTela(botao.dataset.rolarDanoPainel, botao.dataset.critico === 'sim');
     });
     // Usar habilidade e conjurar ritual entram no histórico como eventos (sem total)
     OP.rolagens.aoRegistrarEvento(registrarEventoNoHistorico);
@@ -2472,12 +2617,12 @@ window.OP = window.OP || {};
     return topo;
   }
 
-  /** Rodapé do resultado: a conta à esquerda e o total grande à direita. */
-  function criarFimResultado(conta, total) {
+  /** Rodapé do resultado: a conta à esquerda e o total grande à direita (rotuloOculto: "Total: " por padrão). */
+  function criarFimResultado(conta, total, rotuloOculto) {
     const fim = criarElemento('div', 'resultado__fim');
     fim.appendChild(criarElemento('p', 'resultado__conta', conta));
     const caixaTotal = criarElemento('p', 'resultado__total');
-    caixaTotal.appendChild(criarElemento('span', 'visualmente-oculto', 'Total: '));
+    caixaTotal.appendChild(criarElemento('span', 'visualmente-oculto', rotuloOculto || 'Total: '));
     caixaTotal.appendChild(document.createTextNode(String(total)));
     fim.appendChild(caixaTotal);
     return fim;
@@ -2516,21 +2661,27 @@ window.OP = window.OP || {};
     }
     caixa.appendChild(criarFimResultado(conta, resultado.total));
     if (alvo) caixa.appendChild(criarElemento('p', 'resultado__alvo resultado__alvo--' + (resultado.acertou ? 'sim' : 'nao'), alvo));
+    // "Rolar ataque" já rola o dano: o bloco do dano vem logo abaixo do teste (ou o porquê de não ter rolado)
+    if (resultado.dano) caixa.appendChild(criarBlocoDano(resultado.dano));
+    else if (resultado.danoPulado === 'errou') caixa.appendChild(criarElemento('p', 'resultado__regra', 'Dano não rolado: errou a Defesa.'));
+    else if (resultado.danoPulado === 'preparado') caixa.appendChild(criarElemento('p', 'resultado__aviso', 'Aviso: há poder preparado para o dano. Role o dano se acertou (o PE só sai nessa hora).'));
+    else if (resultado.danoPulado === 'erro') caixa.appendChild(criarElemento('p', 'resultado__aviso', 'Aviso: dano não rolado. ' + resultado.danoErro));
     const acoes = criarAcoesResultado(resultado);
     if (acoes) caixa.appendChild(acoes);
     return caixa;
   }
 
   /**
-   * Depois de um ataque, o próprio painel oferece "Rolar dano"
-   * (assim o botão do cartão pode ficar coberto pelo painel sem atrapalhar).
+   * Depois de um ataque cujo dano NÃO rolou junto (errou, preparado, erro), o próprio painel
+   * oferece "Rolar dano" (crítico se o teste foi). Se o dano rolou, não há botão: rerrolar é no cartão.
    */
   function criarAcoesResultado(resultado) {
-    if (resultado.subtipo !== 'ataque' || !resultado.idAtaque) return null;
+    if (resultado.subtipo !== 'ataque' || !resultado.idAtaque || resultado.dano || resultado.danoPulado === 'sem-dano') return null;
     const acoes = criarElemento('div', 'resultado__acoes');
     const botao = criarElemento('button', 'botao-rolagem botao-rolagem--dano');
     botao.type = 'button';
     botao.setAttribute('data-rolar-dano-painel', resultado.idAtaque);
+    botao.setAttribute('data-critico', resultado.critico ? 'sim' : 'nao');
     botao.appendChild(elementoDeHtml(ICONE_DADO));
     botao.appendChild(criarElemento('span', '', 'Rolar dano' + (resultado.critico ? ' (crítico)' : '')));
     acoes.appendChild(botao);
@@ -2542,16 +2693,70 @@ window.OP = window.OP || {};
     if (termo.tipo === 'fixo') {
       return criarElemento('span', 'termo termo--fixo', (termo.rotulo ? termo.rotulo + ' ' : '') + formatarComSinal(termo.valor));
     }
-    const sinal = termo.sinal < 0 ? '−' : (indice > 0 ? '+' : '');
+    // Com rótulo ("extra 1d6"), o "+" sai: o rótulo já separa o termo do anterior
+    const sinal = termo.sinal < 0 ? '−' : (indice > 0 && !termo.rotulo ? '+' : '');
     const caixa = criarElemento('span', 'termo');
-    caixa.appendChild(criarElemento('span', 'termo__rotulo', sinal + termo.qtd + 'd' + termo.faces));
+    caixa.appendChild(criarElemento('span', 'termo__rotulo', (termo.rotulo ? termo.rotulo + ' ' : '') + sinal + termo.qtd + 'd' + termo.faces));
     termo.resultados.forEach(function (valor) {
       caixa.appendChild(criarElemento('span', 'dado dado--pequeno' + (valor === termo.faces ? ' dado--maximo' : ''), valor));
     });
     return caixa;
   }
 
+  /** Conta do pé: com 2+ tipos "Balístico 27 + Perfuração 3"; com 1, a fórmula e o tipo ("2d10 + 1d6 · Balístico"). */
+  function contaDano(dano) {
+    const g = dano.grupos || [];
+    if (g.length > 1) return g.map(function (x) { return x.nome + ' ' + x.subtotal; }).join(' + ');
+    return (dano.formula || '') + (g[0] && g[0].tipo ? ' · ' + g[0].nome : '');
+  }
+
+  function criarTermos(termos) {
+    const caixa = criarElemento('div', 'resultado__termos');
+    termos.forEach(function (t, i) { caixa.appendChild(criarTermo(t, i)); });
+    return caixa;
+  }
+
+  /** Grupos por tipo (só com 2+ tipos; com 1, os termos direto) + pé com o total. dentroDoAtaque: subtítulo "Dano". */
+  function preencherDano(caixa, dano, dentroDoAtaque) {
+    if (dentroDoAtaque) {
+      caixa.appendChild(criarElemento('p', 'resultado__secao', 'Dano' + (dano.critico ? ' · crítico, dados do dano ×' + dano.multDados : '')));
+    }
+    const g = dano.grupos || [];
+    if (g.length > 1) {
+      const lista = criarElemento('ul', 'resultado__grupos');
+      g.forEach(function (x) {
+        const li = criarElemento('li', 'grupo-dano' + (x.tipo ? '' : ' grupo-dano--sem-tipo'));
+        li.appendChild(criarElemento('span', 'grupo-dano__tipo', x.nome));
+        li.appendChild(criarElemento('span', 'grupo-dano__subtotal', x.subtotal));
+        li.appendChild(criarTermos(x.termos));
+        lista.appendChild(li);
+      });
+      caixa.appendChild(lista);
+    } else {
+      caixa.appendChild(criarTermos(dano.termos));
+    }
+    const fim = criarFimResultado(contaDano(dano), dano.total, dentroDoAtaque ? 'Dano total: ' : 'Total: ');
+    if (dentroDoAtaque) fim.classList.add('resultado__fim--dano');
+    caixa.appendChild(fim);
+    if (dano.poderes) {
+      caixa.appendChild(criarElemento('p', 'resultado__aviso', 'Poderes usados: ' + dano.poderes.join(', ') + (dano.poderesCusto ? ' (−' + dano.poderesCusto + ' PE)' : '') + '.'));
+    }
+  }
+
+  function criarBlocoDano(dano) {
+    const bloco = criarElemento('div', 'resultado__dano'); // div, não section (section com nome viraria região)
+    preencherDano(bloco, dano, true);
+    return bloco;
+  }
+
   function criarResultadoFormula(resultado) {
+    if (resultado.grupos) {
+      // Dano de ataque (agrupado por tipo)
+      const caixaDano = criarElemento('div', 'resultado' + (resultado.critico ? ' resultado--critico' : ''));
+      caixaDano.appendChild(criarTopoResultado(resultado.titulo, resultado.critico ? 'CRÍTICO ×' + resultado.multDados : ''));
+      preencherDano(caixaDano, resultado, false);
+      return caixaDano;
+    }
     const tipo = resultado.tipoDano ? OP.data.tiposDano.find(function (t) { return t.id === resultado.tipoDano; }) : null;
     const caixa = criarElemento('div', 'resultado' + (resultado.critico ? ' resultado--critico' : ''));
     caixa.appendChild(criarTopoResultado(resultado.titulo, resultado.critico ? 'CRÍTICO ×' + resultado.multDados : ''));
@@ -2577,9 +2782,31 @@ window.OP = window.OP || {};
       const bonus = resultado.bonus ? ' ' + formatarComSinal(resultado.bonus) : '';
       return resultado.qtd + 'd20 [' + resultado.resultados.join(', ') + '] → ' + resultado.escolhido + bonus;
     }
-    return resultado.termos.map(function (termo) {
-      return termo.tipo === 'fixo' ? formatarComSinal(termo.valor) : termo.qtd + 'd' + termo.faces + ' [' + termo.resultados.join(', ') + ']';
-    }).join(' ');
+    function termoCurto(termo) {
+      return (termo.extra ? 'extra ' : '') + (termo.tipo === 'fixo' ? formatarComSinal(termo.valor) : termo.qtd + 'd' + termo.faces + ' [' + termo.resultados.join(', ') + ']');
+    }
+    if (resultado.grupos && resultado.grupos.length > 1) {
+      return resultado.grupos.map(function (g) { return g.nome + ' ' + g.termos.map(termoCurto).join(' ') + ' = ' + g.subtotal; }).join(' · ');
+    }
+    return resultado.termos.map(termoCurto).join(' ');
+  }
+
+  /** "30 (crítico) · Balístico 27 + Perfuração 3" | "17 · Balístico" | "8". */
+  function textoDanoCurto(dano) {
+    const g = dano.grupos || [];
+    const partes = g.length > 1 ? g.map(function (x) { return x.nome + ' ' + x.subtotal; }).join(' + ') : (g[0] && g[0].tipo ? g[0].nome : '');
+    return dano.total + (dano.critico ? ' (crítico)' : '') + (partes ? ' · ' + partes : '');
+  }
+
+  /** Para o leitor de tela: "Dano 30, crítico: Balístico 27, Perfuração 3." */
+  function fraseDano(dano) {
+    const g = dano.grupos || [];
+    return 'Dano ' + dano.total + (dano.critico ? ', crítico' : '') +
+      (g.length > 1 ? ': ' + g.map(function (x) { return x.nome + ' ' + x.subtotal; }).join(', ') : (g[0] && g[0].tipo ? ', ' + g[0].nome : '')) + '.';
+  }
+
+  function sufixoDanoPulado(r) {
+    return ['errou', 'preparado', 'erro'].indexOf(r.danoPulado) !== -1 ? ' · dano não rolado' : '';
   }
 
   function criarItemHistorico(entrada) {
@@ -2604,6 +2831,8 @@ window.OP = window.OP || {};
     if (resultado.critico) frase += ', crítico';
     const alvo = resultado.tipo === 'teste' ? textoAlvo(resultado) : '';
     if (alvo) frase += '. ' + alvo;
+    if (resultado.dano) frase += '. ' + fraseDano(resultado.dano);
+    else if (sufixoDanoPulado(resultado)) frase += '. Dano não rolado';
     OP.uiApp.anunciar(frase);
   }
 
@@ -2623,7 +2852,8 @@ window.OP = window.OP || {};
     const alvo = resultado.tipo === 'teste' ? textoAlvo(resultado) : '';
     definirTexto(refs.rrTotal, String(resultado.total));
     definirTexto(refs.rrTitulo, resultado.titulo);
-    definirTexto(refs.rrDetalhe, resumoHistorico(resultado));
+    // O dano vem primeiro: sobrevive às reticências da faixa no celular
+    definirTexto(refs.rrDetalhe, resultado.dano ? 'Dano ' + textoDanoCurto(resultado.dano) : resumoHistorico(resultado) + sufixoDanoPulado(resultado));
     definirTexto(refs.rrAlvo, alvo);
     refs.rrAlvo.hidden = !alvo;
     refs.rrAlvo.setAttribute('data-resultado', resultado.acertou === true ? 'acerto' : (resultado.acertou === false ? 'falha' : ''));
@@ -2668,17 +2898,21 @@ window.OP = window.OP || {};
     if (OP.som) OP.som.tocarResultado(resultado); // dados chacoalhando (e um som especial no 20 natural)
     if (resultado.avisoEnergia && OP.uiApp) OP.uiApp.aviso('aviso', 'Aviso: ' + resultado.avisoEnergia);
     substituirFilhos(refs.resultado, [resultado.tipo === 'teste' ? criarResultadoTeste(resultado) : criarResultadoFormula(resultado)]);
-    definirTexto(refs.ultimo, 'último: ' + resultado.total + (resultado.critico ? ' (crítico)' : ''));
+    definirTexto(refs.ultimo, 'último: ' + resultado.total + (resultado.critico ? ' (crítico)' : '') + (resultado.dano ? ' · dano ' + resultado.dano.total : ''));
     mostrarResultadoRapido(resultado);
     anunciarResultado(resultado);
 
     historico.unshift({
       titulo: resultado.titulo,
-      detalhe: resumoHistorico(resultado),
+      detalhe: resumoHistorico(resultado) + sufixoDanoPulado(resultado),
       alvo: resultado.tipo === 'teste' ? textoAlvo(resultado) : '',
       total: resultado.total,
       critico: resultado.critico === true
     });
+    // Ataque com dano: o dano vira a linha de cima (o mais recente primeiro, como toda a lista)
+    if (resultado.dano) {
+      historico.unshift({ titulo: resultado.dano.titulo, detalhe: resumoHistorico(resultado.dano), alvo: '', total: resultado.dano.total, critico: resultado.dano.critico });
+    }
     if (historico.length > HISTORICO_MAXIMO) historico.length = HISTORICO_MAXIMO;
     desenharHistorico();
   }
@@ -2712,13 +2946,14 @@ window.OP = window.OP || {};
     return null;
   }
 
-  /** Rola o ataque; gasta munição pelo estado e marca o próximo dano como crítico. */
+  /** Rola o ataque e o dano junto; gasta munição pelo estado. */
   function rolarAtaqueNaTela(idAtaque) {
     const achado = acharAtaque(idAtaque);
     if (!achado) return;
-    const resultado = OP.rolagens.rolarAtaque(OP.state.ficha, achado.ataque, opcoesRolagem());
+    const resultado = OP.rolagens.rolarAtaqueComDano(OP.state.ficha, achado.ataque, opcoesRolagem());
     if (resultado.ok) {
-      refs.danoCritico[idAtaque] = resultado.critico === true;
+      // A caixa "Crítico" só se marca sozinha quando o teste foi crítico e o dano NÃO rolou junto
+      refs.danoCritico[idAtaque] = resultado.critico === true && !resultado.dano && resultado.danoPulado !== 'sem-dano';
       if (resultado.municaoRestante !== null) {
         OP.state.atualizar('ataques.' + achado.indice + '.municao', resultado.municaoRestante);
       } else {
@@ -2728,12 +2963,12 @@ window.OP = window.OP || {};
     mostrarResultado(resultado);
   }
 
-  /** Rola o dano (crítico se a caixa estiver marcada) e desmarca a caixa. */
-  function rolarDanoNaTela(idAtaque) {
+  /** Rola só o dano (crítico se pedido pelo painel ou se a caixa estiver marcada) e desmarca a caixa. */
+  function rolarDanoNaTela(idAtaque, critico) {
     const achado = acharAtaque(idAtaque);
     if (!achado) return;
-    const critico = refs.danoCritico[idAtaque] === true;
-    const resultado = OP.rolagens.rolarDano(OP.state.ficha, achado.ataque, { critico: critico });
+    const marcado = typeof critico === 'boolean' ? critico : refs.danoCritico[idAtaque] === true;
+    const resultado = OP.rolagens.rolarDano(OP.state.ficha, achado.ataque, { critico: marcado });
     if (resultado.ok) {
       refs.danoCritico[idAtaque] = false;
       desenharAtaques(OP.state.ficha, refs.derivados);
@@ -3895,12 +4130,17 @@ window.OP = window.OP || {};
     // Sem RD cadastrada, a seção some do papel
     if (!refs.raiz.querySelector('#rd-resumo-lista li')) marcarVazio(refs.raiz.querySelector('#rd-resumo'));
     // Nos cartões e painéis, campos de texto vazios não vão para o papel
-    selecionarTodos('.ataque input[type="text"], .habilidade input[type="text"], .ritual input[type="text"], .painel input[type="text"]', refs.raiz).forEach(function (campo) {
+    selecionarTodos('.ataque input[type="text"]:not(.extra__formula), .habilidade input[type="text"], .ritual input[type="text"], .painel input[type="text"]', refs.raiz).forEach(function (campo) {
       if (campo.value.trim() === '') marcarVazio(campo.closest('.ataque__campo, .campo-texto'));
     });
     // Nos ataques e rituais: seleção vazia (arma "Nenhuma", tipo "—"), bônus de dano 0 e munição não usada
-    selecionarTodos('.ataque select, .ritual select', refs.raiz).forEach(function (campo) {
+    selecionarTodos('.ataque select:not(.extra__tipo), .ritual select', refs.raiz).forEach(function (campo) {
       if (campo.value === '') marcarVazio(campo.closest('.ataque__campo'));
+    });
+    // Danos extras: a linha do papel ("1d6, 1d4 Perfuração") some sem nenhum preenchido
+    selecionarTodos('.ataque [data-extras-impresso]', refs.raiz).forEach(function (campo) {
+      const saida = campo.querySelector('output');
+      if (!saida || saida.textContent.trim() === '') marcarVazio(campo);
     });
     selecionarTodos('.ataque [data-campo$=".danoBonus"]', refs.raiz).forEach(function (campo) {
       if (OP.calc.numero(campo.value) === 0) marcarVazio(campo.closest('.ataque__campo'));
@@ -3911,7 +4151,7 @@ window.OP = window.OP || {};
 
     // Campos de texto dos cartões com a largura do próprio texto (o print.css usa width: auto)
     impressao.textosLongos = [];
-    impressao.tamanhos = selecionarTodos('.ataque input[type="text"], .ritual input[type="text"], .painel input[type="text"]', refs.raiz).map(function (campo) {
+    impressao.tamanhos = selecionarTodos('.ataque input[type="text"]:not(.extra__formula), .ritual input[type="text"], .painel input[type="text"]', refs.raiz).map(function (campo) {
       const anterior = { campo: campo, size: campo.getAttribute('size') };
       if (campo.value.length > LIMITE_TEXTO_LINHA_IMPRESSAO) {
         // Texto longo (ex.: notas): uma linha de input cortaria no papel; vira texto que quebra linha

@@ -13,6 +13,9 @@
    - bonusExtra: inteiro, somado ao total dos TESTES (perícia e ataque)
    - defesaAlvo: número; se informado, o resultado diz se acerta/passa
 
+   "Rolar ataque" usa rolarAtaqueComDano: o teste e o dano numa ação só (a
+   munição sai uma vez, no teste; os preparados de dano só quando o dano rola).
+
    Eventos sem dados (uso de habilidade, conjuração) vão para o histórico
    do painel por registrarEvento.
    ========================================================================== */
@@ -198,58 +201,110 @@ window.OP = window.OP || {};
     return resultado;
   }
 
+  /** Nome do tipo de dano pelo id ('' se não existir). */
+  function nomeTipoDano(id) {
+    const t = OP.data.tiposDano.find(function (x) { return x.id === id; });
+    return t ? t.nome : '';
+  }
+
+  /** Danos extras com fórmula, na ordem da ficha: [{ numero (1, 2…), formula, tipoDano ('' = o do ataque) }]. */
+  function extrasPreenchidos(ataque) {
+    return (Array.isArray(ataque.danosExtras) ? ataque.danosExtras : []).map(function (extra, i) {
+      const e = extra && typeof extra === 'object' ? extra : {};
+      return { numero: i + 1, formula: String(e.formula || '').trim(), tipoDano: nomeTipoDano(e.tipoDano) ? e.tipoDano : '' };
+    }).filter(function (e) { return e.formula !== ''; });
+  }
+
+  function termoFixo(rotulo, valor, origem) {
+    return { tipo: 'fixo', rotulo: rotulo, sinal: valor < 0 ? -1 : 1, qtd: null, faces: null, resultados: [], valor: valor, origem: origem };
+  }
+
   /**
-   * Dano de um ataque: fórmula `dano` + danoBonus + danoExtra.
-   * Com { critico: true }, os dados de `dano` são multiplicados por critMult
-   * (o bônus fixo e o dano extra não).
+   * Dano de um ataque, agrupado por tipo: dano principal + bônus de dano + poderes no tipo do ataque;
+   * cada dano extra no tipo dele ('' = o do ataque). Com { critico: true } só os DADOS do dano principal
+   * são multiplicados por critMult. Ordem dos dados: principal, depois os extras na ordem da ficha.
+   * Devolve { ok, tipo: 'dano', titulo, idAtaque, formula, termos, grupos: [{ tipo, nome, termos, subtotal }],
+   *           total, critico, multDados, tipoDano } (+ poderes, quando houver).
    */
   function rolarDano(ficha, ataque, opcoes) {
     const o = normalizarOpcoes(opcoes);
     const mult = o.critico ? Math.max(2, inteiro(ataque.critMult)) : 1;
     const titulo = 'Dano: ' + (String(ataque.nome || '').trim() || 'sem nome');
-    const textoExtra = String(ataque.danoExtra || '').trim();
-    // Confere as duas fórmulas antes de cobrar poderes preparados
-    const erroDano = OP.dados.analisarFormula(ataque.dano);
-    if (!erroDano.ok) return { ok: false, tipo: 'dano', titulo: titulo, erro: 'Fórmula de dano inválida: ' + erroDano.erro };
-    const erroExtra = textoExtra ? OP.dados.analisarFormula(textoExtra) : { ok: true };
-    if (!erroExtra.ok) return { ok: false, tipo: 'dano', titulo: titulo, erro: 'Fórmula de dano extra inválida: ' + erroExtra.erro };
-    const tipoAtaque = ataque.pericia === 'luta' ? 'corpo' : 'distancia';
-    const cobro = cobrarPreparados(ficha, { tipo: 'dano', ataque: tipoAtaque });
+    const extras = extrasPreenchidos(ataque);
+    // 1) Confere todas as fórmulas antes de cobrar poderes preparados (nada muda se alguma estiver errada)
+    const analise = OP.dados.analisarFormula(ataque.dano);
+    if (!analise.ok) return { ok: false, tipo: 'dano', titulo: titulo, erro: 'Fórmula de dano inválida: ' + analise.erro };
+    for (let i = 0; i < extras.length; i++) {
+      const a = OP.dados.analisarFormula(extras[i].formula);
+      if (!a.ok) return { ok: false, tipo: 'dano', titulo: titulo, erro: 'Fórmula do dano extra ' + extras[i].numero + ' inválida: ' + a.erro };
+    }
+    // 2) Poderes preparados para o dano
+    const cobro = cobrarPreparados(ficha, { tipo: 'dano', ataque: ataque.pericia === 'luta' ? 'corpo' : 'distancia' });
     if (!cobro.ok) return { ok: false, tipo: 'dano', titulo: titulo, erro: cobro.erro };
-    const formula = OP.dados.rolarFormula(ataque.dano, { multDados: mult });
-    if (!formula.ok) {
-      return { ok: false, tipo: 'dano', titulo: titulo, erro: 'Fórmula de dano inválida: ' + formula.erro };
+    // 3) Rola: o principal (com o crítico) e depois cada extra (sem o crítico)
+    const principal = OP.dados.rolarFormula(ataque.dano, { multDados: mult });
+    if (!principal.ok) return { ok: false, tipo: 'dano', titulo: titulo, erro: 'Fórmula de dano inválida: ' + principal.erro };
+    const rolados = extras.map(function (e) { return { tipoDano: e.tipoDano, rolagem: OP.dados.rolarFormula(e.formula) }; });
+    // 4) Grupos por tipo (o do ataque primeiro; '' = "sem tipo")
+    const tipoAtaque = nomeTipoDano(ataque.tipoDano) ? ataque.tipoDano : '';
+    const grupos = [];
+    function grupo(tipo) {
+      let g = grupos.find(function (x) { return x.tipo === tipo; });
+      if (!g) { g = { tipo: tipo, nome: nomeTipoDano(tipo) || 'sem tipo', termos: [], subtotal: 0 }; grupos.push(g); }
+      return g;
     }
-    const termos = formula.termos.slice();
-    let total = formula.total;
-    if (textoExtra) {
-      const extra = OP.dados.rolarFormula(textoExtra); // sem multDados: o crítico não multiplica o dano extra
-      extra.termos.forEach(function (termo) { termos.push(Object.assign({}, termo, { rotulo: 'extra', extra: true })); });
-      total += extra.total;
-    }
+    const g0 = grupo(tipoAtaque);
+    principal.termos.forEach(function (t) { g0.termos.push(Object.assign({}, t, { origem: 'principal' })); });
+    rolados.forEach(function (r) {
+      const g = grupo(r.tipoDano || tipoAtaque);
+      r.rolagem.termos.forEach(function (t) { g.termos.push(Object.assign({}, t, { rotulo: 'extra', extra: true, origem: 'extra' })); });
+    });
     const danoBonus = inteiro(ataque.danoBonus);
-    if (danoBonus) {
-      termos.push({ tipo: 'fixo', rotulo: 'bônus de dano', sinal: danoBonus < 0 ? -1 : 1, qtd: null, faces: null, resultados: [], valor: danoBonus });
-      total += danoBonus;
-    }
+    if (danoBonus) g0.termos.push(termoFixo('bônus de dano', danoBonus, 'bonus'));
     const danoEfeitos = OP.calc.bonusEfeitosAtaque(ficha, ataque).dano + cobro.prep.dano;
-    if (danoEfeitos) {
-      termos.push({ tipo: 'fixo', rotulo: 'poderes', sinal: danoEfeitos < 0 ? -1 : 1, qtd: null, faces: null, resultados: [], valor: danoEfeitos });
-      total += danoEfeitos;
-    }
+    if (danoEfeitos) g0.termos.push(termoFixo('poderes', danoEfeitos, 'poderes'));
+    let total = 0;
+    grupos.forEach(function (g) {
+      g.subtotal = g.termos.reduce(function (s, t) { return s + t.valor; }, 0);
+      total += g.subtotal;
+    });
     const resultadoDano = {
-      ok: true,
-      tipo: 'dano',
-      titulo: titulo,
-      formula: String(ataque.dano) + (textoExtra ? ' + ' + textoExtra + ' extra' : ''),
-      termos: termos,
-      total: total,
-      critico: o.critico,
-      multDados: mult,
-      tipoDano: ataque.tipoDano || ''
+      ok: true, tipo: 'dano', titulo: titulo, idAtaque: ataque.id,
+      formula: [String(ataque.dano).trim()].concat(extras.map(function (e) { return e.formula; })).join(' + '),
+      termos: [].concat.apply([], grupos.map(function (g) { return g.termos; })),
+      grupos: grupos, total: total, critico: o.critico, multDados: mult, tipoDano: tipoAtaque
     };
     marcarPreparados(resultadoDano, cobro);
     return resultadoDano;
+  }
+
+  /**
+   * "Rolar ataque": o teste e, na mesma ação, o dano (crítico se o teste foi crítico).
+   * Devolve o resultado de rolarAtaque (tipo 'teste', subtipo 'ataque') com:
+   *   dano: resultado de rolarDano, ou null;
+   *   danoPulado: '' (rolou) | 'sem-dano' (ataque sem fórmula de dano) | 'errou' (abaixo da Defesa informada)
+   *     | 'preparado' (há poder preparado para o dano e a Defesa não foi informada: o PE só sai quando se sabe que acertou)
+   *     | 'erro' (fórmula inválida ou PE insuficiente para o preparado de dano; mensagem em danoErro).
+   * Munição e preparados do ataque: os de rolarAtaque (uma vez). Preparados do dano: só se o dano rolar.
+   * Bloqueado (sem munição) ou PE insuficiente no teste: devolve o erro do teste e nada rola.
+   */
+  function rolarAtaqueComDano(ficha, ataque, opcoes) {
+    const resultado = rolarAtaque(ficha, ataque, opcoes);
+    if (!resultado.ok) return resultado;
+    resultado.dano = null;
+    resultado.danoPulado = '';
+    resultado.danoErro = '';
+    if (String(ataque.dano || '').trim() === '' && !extrasPreenchidos(ataque).length) { resultado.danoPulado = 'sem-dano'; return resultado; }
+    if (resultado.acertou === false) { resultado.danoPulado = 'errou'; return resultado; }
+    const tipoAtaque = ataque.pericia === 'luta' ? 'corpo' : 'distancia';
+    if (resultado.acertou === null && OP.calc.efeitoDosPreparados(ficha, { tipo: 'dano', ataque: tipoAtaque }).itens.length) {
+      resultado.danoPulado = 'preparado';
+      return resultado;
+    }
+    const dano = rolarDano(ficha, ataque, { critico: resultado.critico === true });
+    if (!dano.ok) { resultado.danoPulado = 'erro'; resultado.danoErro = dano.erro; return resultado; }
+    resultado.dano = dano;
+    return resultado;
   }
 
   /** Fórmula digitada pelo usuário ("2d6+3"). */
@@ -549,6 +604,7 @@ window.OP = window.OP || {};
     rolarPericia: rolarPericia,
     rolarAtributo: rolarAtributo,
     rolarAtaque: rolarAtaque,
+    rolarAtaqueComDano: rolarAtaqueComDano,
     rolarDano: rolarDano,
     rolarLivre: rolarLivre,
     aoRegistrarEvento: aoRegistrarEvento,

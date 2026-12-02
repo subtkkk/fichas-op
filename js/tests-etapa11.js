@@ -168,6 +168,55 @@ window.OP = window.OP || {};
           return [t.bonus - calc.periciaBonus(f, 'luta'), t.partesBonus.length, d.total, f.efeitos.preparados.length].join('|');
         });
       }, esperado: '10|2|8|0' },
+      // Rolar ataque com dano: o preparado de dano só é cobrado quando o dano rola
+      { nome: 'E11 · Ataque com dano: cobra o preparado de ataque e o de dano uma vez cada', obtido: function () {
+        return comEfeitos(DEFS, CAT, function () {
+          const f = comPoder(agente(), 'teste-geral');
+          const atq = OP.state.novoAtaque({ nome: 'x', pericia: 'luta', dano: '1d6' });
+          f.ataques.push(atq);
+          const pe0 = calc.estadoRecurso(f, 'pe').atual;
+          OP.rolagens.prepararGasto(f, 'teste-geral__ataque', 1);
+          OP.rolagens.prepararGasto(f, 'teste-geral__dano', 1);
+          const t = comDados([r(10, 20), r(1, 20), r(3, 6)], function () { return OP.rolagens.rolarAtaqueComDano(f, atq, { defesaAlvo: 1 }); });
+          return [t.bonus - calc.periciaBonus(f, 'luta'), t.dano.total, pe0 - calc.estadoRecurso(f, 'pe').atual, f.efeitos.preparados.length].join('|');
+        });
+      }, esperado: '5|8|4|0' },
+      { nome: 'E11 · Ataque com dano que erra: o preparado de dano fica e não gasta PE', obtido: function () {
+        return comEfeitos(DEFS, CAT, function () {
+          const f = comPoder(agente(), 'teste-geral');
+          const atq = OP.state.novoAtaque({ nome: 'x', pericia: 'luta', dano: '1d6' });
+          f.ataques.push(atq);
+          const pe0 = calc.estadoRecurso(f, 'pe').atual;
+          OP.rolagens.prepararGasto(f, 'teste-geral__ataque', 1);
+          OP.rolagens.prepararGasto(f, 'teste-geral__dano', 1);
+          const t = comDados([r(10, 20), r(1, 20), r(3, 6)], function () { return OP.rolagens.rolarAtaqueComDano(f, atq, { defesaAlvo: 99 }); });
+          return [pe0 - calc.estadoRecurso(f, 'pe').atual, f.efeitos.preparados.map(function (p) { return p.id; }).join(','), t.danoPulado].join('|');
+        });
+      }, esperado: '2|teste-geral__dano|errou' },
+      { nome: 'E11 · Ataque com dano sem PE para o dano: o teste vale e o dano fica de fora', obtido: function () {
+        return comEfeitos(DEFS, CAT, function () {
+          const f = comPoder(agente(), 'teste-geral');
+          const atq = OP.state.novoAtaque({ nome: 'x', pericia: 'luta', dano: '1d6' });
+          f.ataques.push(atq);
+          f.recursos.pe.atual = 2;
+          OP.rolagens.prepararGasto(f, 'teste-geral__ataque', 1);
+          OP.rolagens.prepararGasto(f, 'teste-geral__dano', 1);
+          const t = comDados([r(10, 20), r(1, 20), r(3, 6)], function () { return OP.rolagens.rolarAtaqueComDano(f, atq, { defesaAlvo: 1 }); });
+          return [t.ok, t.danoPulado, /PE insuficiente/.test(t.danoErro), f.efeitos.preparados.length, calc.estadoRecurso(f, 'pe').atual].join('|');
+        });
+      }, esperado: 'true|erro|true|1|0' },
+      { nome: 'E11 · Sem Defesa informada e com dano preparado: só o teste rola (o PE do dano espera)', obtido: function () {
+        return comEfeitos(DEFS, CAT, function () {
+          const f = comPoder(agente(), 'teste-geral');
+          const atq = OP.state.novoAtaque({ nome: 'x', pericia: 'luta', dano: '1d6' });
+          f.ataques.push(atq);
+          const pe0 = calc.estadoRecurso(f, 'pe').atual;
+          OP.rolagens.prepararGasto(f, 'teste-geral__ataque', 1);
+          OP.rolagens.prepararGasto(f, 'teste-geral__dano', 1);
+          const t = comDados([r(10, 20), r(1, 20), r(3, 6)], function () { return OP.rolagens.rolarAtaqueComDano(f, atq, {}); });
+          return [t.ok, t.danoPulado, f.efeitos.preparados.map(function (p) { return p.id; }).join(','), pe0 - calc.estadoRecurso(f, 'pe').atual].join('|');
+        });
+      }, esperado: 'true|preparado|teste-geral__dano|2' },
       { nome: 'E11 · Ativável: gasta PE, soma Defesa, conta rodadas e sai no fim', obtido: function () {
         return comEfeitos(DEFS, CAT, function () {
           const f = comPoder(agente(), 'teste-geral');

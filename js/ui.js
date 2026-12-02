@@ -2693,7 +2693,8 @@ window.OP = window.OP || {};
     if (termo.tipo === 'fixo') {
       return criarElemento('span', 'termo termo--fixo', (termo.rotulo ? termo.rotulo + ' ' : '') + formatarComSinal(termo.valor));
     }
-    const sinal = termo.sinal < 0 ? '−' : (indice > 0 ? '+' : '');
+    // Com rótulo ("extra 1d6"), o "+" sai: o rótulo já separa o termo do anterior
+    const sinal = termo.sinal < 0 ? '−' : (indice > 0 && !termo.rotulo ? '+' : '');
     const caixa = criarElemento('span', 'termo');
     caixa.appendChild(criarElemento('span', 'termo__rotulo', (termo.rotulo ? termo.rotulo + ' ' : '') + sinal + termo.qtd + 'd' + termo.faces));
     termo.resultados.forEach(function (valor) {

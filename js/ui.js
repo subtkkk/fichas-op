@@ -2543,7 +2543,7 @@ window.OP = window.OP || {};
     refs.formula.addEventListener('input', function () { refs.formulaErro.hidden = true; });
     refs.resultado.addEventListener('click', function (evento) {
       const botao = evento.target.closest('[data-rolar-dano-painel]');
-      if (botao) rolarDanoNaTela(botao.dataset.rolarDanoPainel);
+      if (botao) rolarDanoNaTela(botao.dataset.rolarDanoPainel, botao.dataset.critico === 'sim');
     });
     // Usar habilidade e conjurar ritual entram no histórico como eventos (sem total)
     OP.rolagens.aoRegistrarEvento(registrarEventoNoHistorico);
@@ -2617,12 +2617,12 @@ window.OP = window.OP || {};
     return topo;
   }
 
-  /** Rodapé do resultado: a conta à esquerda e o total grande à direita. */
-  function criarFimResultado(conta, total) {
+  /** Rodapé do resultado: a conta à esquerda e o total grande à direita (rotuloOculto: "Total: " por padrão). */
+  function criarFimResultado(conta, total, rotuloOculto) {
     const fim = criarElemento('div', 'resultado__fim');
     fim.appendChild(criarElemento('p', 'resultado__conta', conta));
     const caixaTotal = criarElemento('p', 'resultado__total');
-    caixaTotal.appendChild(criarElemento('span', 'visualmente-oculto', 'Total: '));
+    caixaTotal.appendChild(criarElemento('span', 'visualmente-oculto', rotuloOculto || 'Total: '));
     caixaTotal.appendChild(document.createTextNode(String(total)));
     fim.appendChild(caixaTotal);
     return fim;
@@ -2661,21 +2661,27 @@ window.OP = window.OP || {};
     }
     caixa.appendChild(criarFimResultado(conta, resultado.total));
     if (alvo) caixa.appendChild(criarElemento('p', 'resultado__alvo resultado__alvo--' + (resultado.acertou ? 'sim' : 'nao'), alvo));
+    // "Rolar ataque" já rola o dano: o bloco do dano vem logo abaixo do teste (ou o porquê de não ter rolado)
+    if (resultado.dano) caixa.appendChild(criarBlocoDano(resultado.dano));
+    else if (resultado.danoPulado === 'errou') caixa.appendChild(criarElemento('p', 'resultado__regra', 'Dano não rolado: errou a Defesa.'));
+    else if (resultado.danoPulado === 'preparado') caixa.appendChild(criarElemento('p', 'resultado__aviso', 'Aviso: há poder preparado para o dano. Role o dano se acertou (o PE só sai nessa hora).'));
+    else if (resultado.danoPulado === 'erro') caixa.appendChild(criarElemento('p', 'resultado__aviso', 'Aviso: dano não rolado. ' + resultado.danoErro));
     const acoes = criarAcoesResultado(resultado);
     if (acoes) caixa.appendChild(acoes);
     return caixa;
   }
 
   /**
-   * Depois de um ataque, o próprio painel oferece "Rolar dano"
-   * (assim o botão do cartão pode ficar coberto pelo painel sem atrapalhar).
+   * Depois de um ataque cujo dano NÃO rolou junto (errou, preparado, erro), o próprio painel
+   * oferece "Rolar dano" (crítico se o teste foi). Se o dano rolou, não há botão: rerrolar é no cartão.
    */
   function criarAcoesResultado(resultado) {
-    if (resultado.subtipo !== 'ataque' || !resultado.idAtaque) return null;
+    if (resultado.subtipo !== 'ataque' || !resultado.idAtaque || resultado.dano || resultado.danoPulado === 'sem-dano') return null;
     const acoes = criarElemento('div', 'resultado__acoes');
     const botao = criarElemento('button', 'botao-rolagem botao-rolagem--dano');
     botao.type = 'button';
     botao.setAttribute('data-rolar-dano-painel', resultado.idAtaque);
+    botao.setAttribute('data-critico', resultado.critico ? 'sim' : 'nao');
     botao.appendChild(elementoDeHtml(ICONE_DADO));
     botao.appendChild(criarElemento('span', '', 'Rolar dano' + (resultado.critico ? ' (crítico)' : '')));
     acoes.appendChild(botao);
@@ -2696,7 +2702,60 @@ window.OP = window.OP || {};
     return caixa;
   }
 
+  /** Conta do pé: com 2+ tipos "Balístico 27 + Perfuração 3"; com 1, a fórmula e o tipo ("2d10 + 1d6 · Balístico"). */
+  function contaDano(dano) {
+    const g = dano.grupos || [];
+    if (g.length > 1) return g.map(function (x) { return x.nome + ' ' + x.subtotal; }).join(' + ');
+    return (dano.formula || '') + (g[0] && g[0].tipo ? ' · ' + g[0].nome : '');
+  }
+
+  function criarTermos(termos) {
+    const caixa = criarElemento('div', 'resultado__termos');
+    termos.forEach(function (t, i) { caixa.appendChild(criarTermo(t, i)); });
+    return caixa;
+  }
+
+  /** Grupos por tipo (só com 2+ tipos; com 1, os termos direto) + pé com o total. dentroDoAtaque: subtítulo "Dano". */
+  function preencherDano(caixa, dano, dentroDoAtaque) {
+    if (dentroDoAtaque) {
+      caixa.appendChild(criarElemento('p', 'resultado__secao', 'Dano' + (dano.critico ? ' · crítico, dados do dano ×' + dano.multDados : '')));
+    }
+    const g = dano.grupos || [];
+    if (g.length > 1) {
+      const lista = criarElemento('ul', 'resultado__grupos');
+      g.forEach(function (x) {
+        const li = criarElemento('li', 'grupo-dano' + (x.tipo ? '' : ' grupo-dano--sem-tipo'));
+        li.appendChild(criarElemento('span', 'grupo-dano__tipo', x.nome));
+        li.appendChild(criarElemento('span', 'grupo-dano__subtotal', x.subtotal));
+        li.appendChild(criarTermos(x.termos));
+        lista.appendChild(li);
+      });
+      caixa.appendChild(lista);
+    } else {
+      caixa.appendChild(criarTermos(dano.termos));
+    }
+    const fim = criarFimResultado(contaDano(dano), dano.total, dentroDoAtaque ? 'Dano total: ' : 'Total: ');
+    if (dentroDoAtaque) fim.classList.add('resultado__fim--dano');
+    caixa.appendChild(fim);
+    if (dano.poderes) {
+      caixa.appendChild(criarElemento('p', 'resultado__aviso', 'Poderes usados: ' + dano.poderes.join(', ') + (dano.poderesCusto ? ' (−' + dano.poderesCusto + ' PE)' : '') + '.'));
+    }
+  }
+
+  function criarBlocoDano(dano) {
+    const bloco = criarElemento('div', 'resultado__dano'); // div, não section (section com nome viraria região)
+    preencherDano(bloco, dano, true);
+    return bloco;
+  }
+
   function criarResultadoFormula(resultado) {
+    if (resultado.grupos) {
+      // Dano de ataque (agrupado por tipo)
+      const caixaDano = criarElemento('div', 'resultado' + (resultado.critico ? ' resultado--critico' : ''));
+      caixaDano.appendChild(criarTopoResultado(resultado.titulo, resultado.critico ? 'CRÍTICO ×' + resultado.multDados : ''));
+      preencherDano(caixaDano, resultado, false);
+      return caixaDano;
+    }
     const tipo = resultado.tipoDano ? OP.data.tiposDano.find(function (t) { return t.id === resultado.tipoDano; }) : null;
     const caixa = criarElemento('div', 'resultado' + (resultado.critico ? ' resultado--critico' : ''));
     caixa.appendChild(criarTopoResultado(resultado.titulo, resultado.critico ? 'CRÍTICO ×' + resultado.multDados : ''));
@@ -2722,9 +2781,31 @@ window.OP = window.OP || {};
       const bonus = resultado.bonus ? ' ' + formatarComSinal(resultado.bonus) : '';
       return resultado.qtd + 'd20 [' + resultado.resultados.join(', ') + '] → ' + resultado.escolhido + bonus;
     }
-    return resultado.termos.map(function (termo) {
+    function termoCurto(termo) {
       return (termo.extra ? 'extra ' : '') + (termo.tipo === 'fixo' ? formatarComSinal(termo.valor) : termo.qtd + 'd' + termo.faces + ' [' + termo.resultados.join(', ') + ']');
-    }).join(' ');
+    }
+    if (resultado.grupos && resultado.grupos.length > 1) {
+      return resultado.grupos.map(function (g) { return g.nome + ' ' + g.termos.map(termoCurto).join(' ') + ' = ' + g.subtotal; }).join(' · ');
+    }
+    return resultado.termos.map(termoCurto).join(' ');
+  }
+
+  /** "30 (crítico) · Balístico 27 + Perfuração 3" | "17 · Balístico" | "8". */
+  function textoDanoCurto(dano) {
+    const g = dano.grupos || [];
+    const partes = g.length > 1 ? g.map(function (x) { return x.nome + ' ' + x.subtotal; }).join(' + ') : (g[0] && g[0].tipo ? g[0].nome : '');
+    return dano.total + (dano.critico ? ' (crítico)' : '') + (partes ? ' · ' + partes : '');
+  }
+
+  /** Para o leitor de tela: "Dano 30, crítico: Balístico 27, Perfuração 3." */
+  function fraseDano(dano) {
+    const g = dano.grupos || [];
+    return 'Dano ' + dano.total + (dano.critico ? ', crítico' : '') +
+      (g.length > 1 ? ': ' + g.map(function (x) { return x.nome + ' ' + x.subtotal; }).join(', ') : (g[0] && g[0].tipo ? ', ' + g[0].nome : '')) + '.';
+  }
+
+  function sufixoDanoPulado(r) {
+    return ['errou', 'preparado', 'erro'].indexOf(r.danoPulado) !== -1 ? ' · dano não rolado' : '';
   }
 
   function criarItemHistorico(entrada) {
@@ -2749,6 +2830,8 @@ window.OP = window.OP || {};
     if (resultado.critico) frase += ', crítico';
     const alvo = resultado.tipo === 'teste' ? textoAlvo(resultado) : '';
     if (alvo) frase += '. ' + alvo;
+    if (resultado.dano) frase += '. ' + fraseDano(resultado.dano);
+    else if (sufixoDanoPulado(resultado)) frase += '. Dano não rolado';
     OP.uiApp.anunciar(frase);
   }
 
@@ -2768,7 +2851,8 @@ window.OP = window.OP || {};
     const alvo = resultado.tipo === 'teste' ? textoAlvo(resultado) : '';
     definirTexto(refs.rrTotal, String(resultado.total));
     definirTexto(refs.rrTitulo, resultado.titulo);
-    definirTexto(refs.rrDetalhe, resumoHistorico(resultado));
+    // O dano vem primeiro: sobrevive às reticências da faixa no celular
+    definirTexto(refs.rrDetalhe, resultado.dano ? 'Dano ' + textoDanoCurto(resultado.dano) : resumoHistorico(resultado) + sufixoDanoPulado(resultado));
     definirTexto(refs.rrAlvo, alvo);
     refs.rrAlvo.hidden = !alvo;
     refs.rrAlvo.setAttribute('data-resultado', resultado.acertou === true ? 'acerto' : (resultado.acertou === false ? 'falha' : ''));
@@ -2813,17 +2897,21 @@ window.OP = window.OP || {};
     if (OP.som) OP.som.tocarResultado(resultado); // dados chacoalhando (e um som especial no 20 natural)
     if (resultado.avisoEnergia && OP.uiApp) OP.uiApp.aviso('aviso', 'Aviso: ' + resultado.avisoEnergia);
     substituirFilhos(refs.resultado, [resultado.tipo === 'teste' ? criarResultadoTeste(resultado) : criarResultadoFormula(resultado)]);
-    definirTexto(refs.ultimo, 'último: ' + resultado.total + (resultado.critico ? ' (crítico)' : ''));
+    definirTexto(refs.ultimo, 'último: ' + resultado.total + (resultado.critico ? ' (crítico)' : '') + (resultado.dano ? ' · dano ' + resultado.dano.total : ''));
     mostrarResultadoRapido(resultado);
     anunciarResultado(resultado);
 
     historico.unshift({
       titulo: resultado.titulo,
-      detalhe: resumoHistorico(resultado),
+      detalhe: resumoHistorico(resultado) + sufixoDanoPulado(resultado),
       alvo: resultado.tipo === 'teste' ? textoAlvo(resultado) : '',
       total: resultado.total,
       critico: resultado.critico === true
     });
+    // Ataque com dano: o dano vira a linha de cima (o mais recente primeiro, como toda a lista)
+    if (resultado.dano) {
+      historico.unshift({ titulo: resultado.dano.titulo, detalhe: resumoHistorico(resultado.dano), alvo: '', total: resultado.dano.total, critico: resultado.dano.critico });
+    }
     if (historico.length > HISTORICO_MAXIMO) historico.length = HISTORICO_MAXIMO;
     desenharHistorico();
   }
@@ -2857,13 +2945,14 @@ window.OP = window.OP || {};
     return null;
   }
 
-  /** Rola o ataque; gasta munição pelo estado e marca o próximo dano como crítico. */
+  /** Rola o ataque e o dano junto; gasta munição pelo estado. */
   function rolarAtaqueNaTela(idAtaque) {
     const achado = acharAtaque(idAtaque);
     if (!achado) return;
-    const resultado = OP.rolagens.rolarAtaque(OP.state.ficha, achado.ataque, opcoesRolagem());
+    const resultado = OP.rolagens.rolarAtaqueComDano(OP.state.ficha, achado.ataque, opcoesRolagem());
     if (resultado.ok) {
-      refs.danoCritico[idAtaque] = resultado.critico === true;
+      // A caixa "Crítico" só se marca sozinha quando o teste foi crítico e o dano NÃO rolou junto
+      refs.danoCritico[idAtaque] = resultado.critico === true && !resultado.dano && resultado.danoPulado !== 'sem-dano';
       if (resultado.municaoRestante !== null) {
         OP.state.atualizar('ataques.' + achado.indice + '.municao', resultado.municaoRestante);
       } else {
@@ -2873,12 +2962,12 @@ window.OP = window.OP || {};
     mostrarResultado(resultado);
   }
 
-  /** Rola o dano (crítico se a caixa estiver marcada) e desmarca a caixa. */
-  function rolarDanoNaTela(idAtaque) {
+  /** Rola só o dano (crítico se pedido pelo painel ou se a caixa estiver marcada) e desmarca a caixa. */
+  function rolarDanoNaTela(idAtaque, critico) {
     const achado = acharAtaque(idAtaque);
     if (!achado) return;
-    const critico = refs.danoCritico[idAtaque] === true;
-    const resultado = OP.rolagens.rolarDano(OP.state.ficha, achado.ataque, { critico: critico });
+    const marcado = typeof critico === 'boolean' ? critico : refs.danoCritico[idAtaque] === true;
+    const resultado = OP.rolagens.rolarDano(OP.state.ficha, achado.ataque, { critico: marcado });
     if (resultado.ok) {
       refs.danoCritico[idAtaque] = false;
       desenharAtaques(OP.state.ficha, refs.derivados);

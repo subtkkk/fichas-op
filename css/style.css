@@ -19038,3 +19038,65 @@ body[data-vista="campanha"] .vista--campanha {
     grid-row: 2;
   }
 }
+
+/* ---- Resultado: o dano junto do ataque, agrupado por tipo ---- */
+.resultado__dano {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  padding-top: var(--e2-5);
+  border-top: 1px solid var(--linha-1);
+}
+
+.resultado__secao {
+  margin: 0;
+  font: 600 var(--t-rotulo)/1.2 var(--fonte-mono);
+  letter-spacing: var(--tr-rotulo);
+  text-transform: uppercase;
+  color: var(--papel-3);
+}
+
+.resultado__grupos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grupo-dano {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "tipo subtotal" "termos termos";
+  align-items: baseline;
+  gap: var(--e1) var(--e2);
+  padding: var(--e2) var(--e2-5);
+  background: var(--estado-hover); /* fundo sem borda: nada de cartão com borda dentro de cartão com borda (B.9.5) */
+  border-radius: var(--raio-2);
+}
+
+.grupo-dano__tipo {
+  grid-area: tipo;
+  font: 600 var(--t-controle)/1.2 var(--fonte-ui);
+  color: var(--papel);
+}
+
+.grupo-dano--sem-tipo .grupo-dano__tipo {
+  color: var(--papel-3);
+}
+
+.grupo-dano__subtotal {
+  grid-area: subtotal;
+  font: 600 var(--t-grande)/1 var(--fonte-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--papel);
+}
+
+.grupo-dano .resultado__termos {
+  grid-area: termos;
+}
+
+.resultado__fim--dano .resultado__total {
+  font-size: var(--t-titulo); /* o total do ataque continua o maior */
+}

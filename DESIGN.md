@@ -134,6 +134,12 @@ components:
     rounded: "{rounded.raio-2}"
     height: "36px"
     padding: "0 14px"
+  button-roll-damage-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.pv}"
+    rounded: "{rounded.raio-2}"
+    height: "36px"
+    padding: "0 14px"
   input:
     backgroundColor: "{colors.fundo-de-campo}"
     textColor: "{colors.papel}"
@@ -347,7 +353,10 @@ Um componente só, `criarCartaoFicha` (`js/ui-fichas.js`), para o Arquivo (`--ar
 - **Grade** (`.grade-fichas`): 1 coluna até 767, 2 até 1279, 3 até 1599 e 4 a partir de 1600. O "Continuar" da Central tem moldura de cartão em todas as larguras e vira uma faixa de uma linha (foto, nome e classe, vitais e uma seta em ouro) a partir de 40rem de largura.
 
 ### Cartões em resumo
-Ataques e rituais na mesa: o nome lê como título (o campo continua editável), uma linha de resumo em mono (dano, crítico, tipo, alcance, munição; ou elemento, execução, alcance) e os botões de rolar ou conjurar. O botão "Editar" (contorno de 1px, `raio-2`) vira "Recolher" com borda de acento. Remover só aparece na edição.
+Ataques e rituais na mesa: o nome lê como título (o campo continua editável), uma linha de resumo em mono (dano com o tipo junto e agrupado por tipo, crítico, alcance, munição; ou elemento, execução, alcance) e os botões de rolar ou conjurar. No ataque, "Rolar ataque" é o primário (já rola o dano) e "Rolar dano" é contorno na cor do PV (`button-roll-damage-outline`; fundo `pv` a 12% no hover, borda de 2px em alto contraste); o "Rolar dano" do painel de Rolagens continua cheio. O botão "Editar" (contorno de 1px, `raio-2`) vira "Concluir" com borda de acento. Remover só aparece na edição.
+
+### Dano extra e dano por tipo
+Na edição do ataque, depois de Dano, Bônus de dano, Tipo de dano e Crítico, vem o bloco "Dano extra" (rótulo mono e a ajuda "Soma ao dano; o crítico não multiplica." em `papel-3`): uma linha por dano extra com a fórmula em mono (2fr), o tipo (3fr, "Mesmo tipo" no topo da lista) e Remover (ícone `--erro`), o erro da fórmula embaixo na largura toda; com o cartão abaixo de 340px o tipo desce para a segunda linha. "+ Dano extra" é fantasma pequeno, depois da lista, e some no limite de 10. No papel o editor some e sai a linha "Dano extra 1d6, 1d4 Perfuração". No resultado, o dano de um ataque vem abaixo do teste, depois de um fio `linha-1`, com o subtítulo mono "Dano" (e "crítico, dados do dano ×2"); com 2 ou mais tipos, cada tipo é um bloco com fundo `--estado-hover`, sem borda, `raio-2`: nome do tipo em sans 600, subtotal em mono `t-grande` à direita e os dados embaixo ("extra" marca os extras); "sem tipo" em `papel-3`. O pé soma os tipos ("Balístico 27 + Perfuração 3") e o total do dano usa `t-titulo`, para o total do ataque continuar o maior.
 
 ### Faixa do inventário (signature)
 Presa no topo da página Inventário (no computador gruda no topo do cartão; no celular e no tablet, logo abaixo da faixa de vitais e do "Último resultado"). Fundo sólido (`tinta-superficie`), um fio `linha-1` embaixo e nenhuma caixa: patente e carga são texto. À esquerda, o rótulo mono "Patente", o nome em sans 600 com sublinhado pontilhado (é o botão que abre a janela de patente, PP e crédito) e os PP em mono; embaixo, um traço por categoria (I a IV): algarismo mono e um quadradinho de 6×11px por item permitido (cheio em `acento` = usado, vazio de contorno = livre, `erro` além do limite). Categoria que a patente não permite e sem itens vira só um traço. À direita, a carga: rótulo, `usados/capacidade` em mono 600 com sublinhado pontilhado (abre a janela da carga) e uma barra de 3px (`ok`; `erro` e número em `erro` quando sobrecarregado). Nada nela depende só de cor: cada categoria tem `title` e texto oculto ("Categoria II: 1 item de 2", "acima do limite"). Avisos de limite e de sobrecarga ficam logo abaixo da faixa, fora dela, para ela continuar baixa.

@@ -1006,6 +1006,29 @@ window.OP = window.OP || {};
           OP.state.atualizar('ataques', OP.state.ficha.ataques.slice(0, antes));
         }
       }, esperado: '1|0' },
+      { nome: 'E21 · Cartão do ataque: o resumo junta o dano por tipo', obtido: function () {
+        const atq = OP.state.novoAtaque({ nome: 'Teste extras', dano: '2d10', danoBonus: 2, tipoDano: 'balistico', critMargem: 19, critMult: 2, danosExtras: [{ formula: '1d6' }, { formula: '1d4', tipoDano: 'perfurante' }, { formula: '' }] });
+        OP.state.atualizar('ataques', OP.state.ficha.ataques.concat([atq]));
+        try {
+          return document.querySelector('[data-ataque="' + atq.id + '"] [data-resumo-mesa]').textContent;
+        } finally {
+          OP.state.atualizar('ataques', OP.state.ficha.ataques.filter(function (a) { return a.id !== atq.id; }));
+        }
+      }, esperado: 'Dano 2d10+2+1d6 Balístico + 1d4 Perfuração · crítico 19/x2' },
+      { nome: 'E21 · Danos extras: linha do papel e "+ Dano extra" some no limite de 10', obtido: function () {
+        const atq = OP.state.novoAtaque({ nome: 'Teste extras', dano: '2d10', danoBonus: 2, tipoDano: 'balistico', critMargem: 19, critMult: 2, danosExtras: [{ formula: '1d6' }, { formula: '1d4', tipoDano: 'perfurante' }, { formula: '' }] });
+        OP.state.atualizar('ataques', OP.state.ficha.ataques.concat([atq]));
+        try {
+          const i = OP.state.ficha.ataques.findIndex(function (a) { return a.id === atq.id; });
+          const cartao = function () { return document.querySelector('[data-ataque="' + atq.id + '"]'); };
+          const texto = cartao().querySelector('.ataque__extras-texto').textContent;
+          const antes = cartao().querySelector('[data-adicionar-extra]').hidden;
+          OP.state.atualizar('ataques.' + i + '.danosExtras', Array.from({ length: 10 }, function () { return OP.state.novoDanoExtra({ formula: '1' }); }));
+          return [texto, antes, cartao().querySelector('[data-adicionar-extra]').hidden].join('|');
+        } finally {
+          OP.state.atualizar('ataques', OP.state.ficha.ataques.filter(function (a) { return a.id !== atq.id; }));
+        }
+      }, esperado: '1d6, 1d4 Perfuração|false|true' },
       { nome: 'E16 · Perícia: marcador de grau e seta do "menor" vêm antes da sigla do atributo (a sigla não se move)', obtido: function () {
         return Array.prototype.filter.call(document.querySelectorAll('.pericia__dados'), function (celula) {
           const filhos = Array.prototype.map.call(celula.children, function (f) { return f.className.split(' ')[0]; });

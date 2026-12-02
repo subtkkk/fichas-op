@@ -6265,7 +6265,6 @@ body.arrastando-arquivo::after {
 .ataque__campo--teste { flex: 1 1 140px; }
 .ataque__campo--outros { flex: 0 0 90px; }
 .ataque__campo--dano-bonus { flex: 0 0 116px; }
-.ataque__campo--dano-extra { flex: 1 1 120px; }
 .ataque__campo--dano { flex: 1 1 150px; }
 .ataque__campo--critico { flex: 0 0 150px; }
 .ataque__campo--tipo-dano { flex: 1 1 140px; }
@@ -6284,8 +6283,7 @@ body.arrastando-arquivo::after {
   text-shadow: 0 0 16px var(--brilho);
 }
 
-.ataque__formula,
-.ataque__formula-extra {
+.ataque__formula {
   font-family: var(--fonte-mono);
 }
 
@@ -18962,4 +18960,81 @@ body[data-vista="campanha"] .vista--campanha {
 
 :root[data-tema="contraste"] .botao-icone.cartao-agente__acao {
   border-color: var(--cor-borda);
+}
+
+/* ==========================================================================
+   36. ATAQUES — danos extras, ataque com dano e dano por tipo (docs/dano-extra/PLANO.md)
+   ========================================================================== */
+
+/* ---- Danos extras no formulário (só em edição; no papel, a linha "Dano extra") ---- */
+.ataque__extras {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: var(--e2);
+  min-width: 0;
+}
+
+.ataque[data-modo="resumo"] .ataque__extras,
+.ataque__campo--extras-impresso {
+  display: none;
+}
+
+.ataque__extras-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e0-5) var(--e2-5);
+  margin: 0;
+}
+
+.ataque__extras-ajuda {
+  font-size: var(--t-micro);
+  color: var(--papel-3);
+}
+
+.ataque__extras-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ataque__extras-lista:empty {
+  display: none;
+}
+
+/* Uma linha: fórmula (curta), tipo e remover; o erro embaixo, na largura toda */
+.extra {
+  position: relative; /* o <select> escondido pelo seletor fica preso à linha */
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+  align-items: center;
+  gap: var(--e1) var(--e2);
+}
+
+.ataque .extra__formula {
+  font-family: var(--fonte-mono);
+}
+
+.extra__erro {
+  grid-column: 1 / -1;
+}
+
+.ataque__extras-adicionar {
+  align-self: flex-start;
+}
+
+/* Cartão estreito (celular de até ~370 px): o tipo desce para a segunda linha */
+@container ficha (max-width: 339px) {
+  .extra {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .extra__tipo {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }

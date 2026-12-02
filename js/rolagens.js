@@ -199,13 +199,20 @@ window.OP = window.OP || {};
   }
 
   /**
-   * Dano de um ataque: fórmula `dano` + danoBonus.
-   * Com { critico: true }, os dados são multiplicados por critMult (o bônus fixo não).
+   * Dano de um ataque: fórmula `dano` + danoBonus + danoExtra.
+   * Com { critico: true }, os dados de `dano` são multiplicados por critMult
+   * (o bônus fixo e o dano extra não).
    */
   function rolarDano(ficha, ataque, opcoes) {
     const o = normalizarOpcoes(opcoes);
     const mult = o.critico ? Math.max(2, inteiro(ataque.critMult)) : 1;
     const titulo = 'Dano: ' + (String(ataque.nome || '').trim() || 'sem nome');
+    const textoExtra = String(ataque.danoExtra || '').trim();
+    // Confere as duas fórmulas antes de cobrar poderes preparados
+    const erroDano = OP.dados.analisarFormula(ataque.dano);
+    if (!erroDano.ok) return { ok: false, tipo: 'dano', titulo: titulo, erro: 'Fórmula de dano inválida: ' + erroDano.erro };
+    const erroExtra = textoExtra ? OP.dados.analisarFormula(textoExtra) : { ok: true };
+    if (!erroExtra.ok) return { ok: false, tipo: 'dano', titulo: titulo, erro: 'Fórmula de dano extra inválida: ' + erroExtra.erro };
     const tipoAtaque = ataque.pericia === 'luta' ? 'corpo' : 'distancia';
     const cobro = cobrarPreparados(ficha, { tipo: 'dano', ataque: tipoAtaque });
     if (!cobro.ok) return { ok: false, tipo: 'dano', titulo: titulo, erro: cobro.erro };
@@ -215,6 +222,11 @@ window.OP = window.OP || {};
     }
     const termos = formula.termos.slice();
     let total = formula.total;
+    if (textoExtra) {
+      const extra = OP.dados.rolarFormula(textoExtra); // sem multDados: o crítico não multiplica o dano extra
+      extra.termos.forEach(function (termo) { termos.push(Object.assign({}, termo, { rotulo: 'extra', extra: true })); });
+      total += extra.total;
+    }
     const danoBonus = inteiro(ataque.danoBonus);
     if (danoBonus) {
       termos.push({ tipo: 'fixo', rotulo: 'bônus de dano', sinal: danoBonus < 0 ? -1 : 1, qtd: null, faces: null, resultados: [], valor: danoBonus });
@@ -229,7 +241,7 @@ window.OP = window.OP || {};
       ok: true,
       tipo: 'dano',
       titulo: titulo,
-      formula: String(ataque.dano),
+      formula: String(ataque.dano) + (textoExtra ? ' + ' + textoExtra + ' extra' : ''),
       termos: termos,
       total: total,
       critico: o.critico,

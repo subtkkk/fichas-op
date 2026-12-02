@@ -326,6 +326,7 @@ window.OP = window.OP || {};
    * Ataque com todos os campos (o id é preenchido por novoAtaque).
    * pericia: 'luta' (corpo a corpo) ou 'pontaria' (à distância).
    * critMargem/critMult: notação "margem/xmultiplicador" (19/x2 → 19 e 2).
+   * danoExtra: fórmula opcional ("1d6", "2d8+2") somada ao dano, mas que o crítico não multiplica.
    * itemId: id opcional de um item do inventário do tipo "arma".
    */
   function ataquePadrao() {
@@ -336,6 +337,7 @@ window.OP = window.OP || {};
       testeBonus: 0,
       dano: '1d6',
       danoBonus: 0,
+      danoExtra: '',
       critMargem: 20,
       critMult: 2,
       alcance: '',

@@ -234,6 +234,8 @@ window.OP = window.OP || {};
     const ataqueSemMunicao = OP.state.novoAtaque({ nome: 'Pistola', pericia: 'pontaria', usaMunicao: true, municao: 0 });
     const ataqueComMunicao = OP.state.novoAtaque({ nome: 'Pistola', pericia: 'pontaria', usaMunicao: true, municao: 3 });
     const ataqueCritico = OP.state.novoAtaque({ nome: 'Machado', pericia: 'luta', dano: '1d8+2', danoBonus: 1, critMargem: 19, critMult: 2 });
+    const ataqueExtra = OP.state.novoAtaque({ nome: 'Faca', pericia: 'luta', dano: '1d8+2', danoBonus: 1, danoExtra: '1d6', critMargem: 19, critMult: 2 });
+    const ataqueExtraRuim = OP.state.novoAtaque({ nome: 'Faca', pericia: 'luta', dano: '1d8', danoExtra: 'abc' });
 
     // --- Etapa 7: rituais e conjuração ---
     const dtCfg = cfg.dtRitual;
@@ -648,6 +650,13 @@ window.OP = window.OP || {};
       { nome: 'rolarAtaque contra Defesa 20 com total 25 → acertou', obtido: function () { return comDados(d20s(19, 3), function () { return OP.rolagens.rolarAtaque(lutaFor2, ataqueLuta, { defesaAlvo: 20 }).acertou; }); }, esperado: true },
       { nome: 'rolarDano crítico: "1d8+2" + bônus 1 com [3, 6] → total', obtido: function () { return comDados([r(3, 8), r(6, 8)], function () { return OP.rolagens.rolarDano(lutaFor2, ataqueCritico, { critico: true }).total; }); }, esperado: 12 },
       { nome: 'rolarDano normal: "1d8+2" + bônus 1 com [5] → total', obtido: function () { return comDados([r(5, 8)], function () { return OP.rolagens.rolarDano(lutaFor2, ataqueCritico, {}).total; }); }, esperado: 8 },
+      // Dano extra: soma ao dano, mas o crítico não multiplica
+      { nome: 'Ataque novo ou salvo sem dano extra → danoExtra vazio', obtido: function () { return OP.state.novoAtaque({ nome: 'Antigo', dano: '1d6' }).danoExtra; }, esperado: '' },
+      { nome: 'rolarDano normal com dano extra "1d6": [5] + [4] → total', obtido: function () { return comDados([r(5, 8), r(4, 6)], function () { return OP.rolagens.rolarDano(lutaFor2, ataqueExtra, {}).total; }); }, esperado: 12 },
+      { nome: 'rolarDano crítico com dano extra: [3, 6] + [4] → total (o extra não dobra)', obtido: function () { return comDados([r(3, 8), r(6, 8), r(4, 6)], function () { return OP.rolagens.rolarDano(lutaFor2, ataqueExtra, { critico: true }).total; }); }, esperado: 16 },
+      { nome: 'rolarDano crítico: dado do dano extra continua 1d6 e marcado como extra', obtido: function () { return comDados([r(3, 8), r(6, 8), r(4, 6)], function () { const t = OP.rolagens.rolarDano(lutaFor2, ataqueExtra, { critico: true }).termos.filter(function (x) { return x.extra && x.tipo === 'dado'; }); return t.length + ':' + t[0].qtd + 'd' + t[0].faces + ':' + t[0].rotulo; }); }, esperado: '1:1d6:extra' },
+      { nome: 'rolarDano com dano extra inválido → erro sem rolar', obtido: function () { const d = OP.rolagens.rolarDano(lutaFor2, ataqueExtraRuim, {}); return d.ok + ':' + /extra/.test(d.erro); }, esperado: 'false:true' },
+      { nome: 'estadoAtaques: dano extra vazio vale, "abc" não', obtido: function () { const f = Object.assign({}, lutaFor2, { ataques: [ataqueCritico, ataqueExtraRuim] }); return calc.estadoAtaques(f).map(function (e) { return e.danoExtraValido; }).join(','); }, esperado: 'true,false' },
 
       // --- Etapa 7: círculos e afinidade (valores de config.circulosPorNex / config.nexAfinidade) ---
       { nome: 'circulosLiberados(5)', obtido: function () { return calc.circulosLiberados(5); }, esperado: 1 },

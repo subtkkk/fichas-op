@@ -1575,12 +1575,16 @@ window.OP = window.OP || {};
   function estadoAtaques(ficha) {
     return ataquesDaFicha(ficha).map(function (ataque) {
       const analise = OP.dados.analisarFormula(ataque.dano);
+      const extra = String(ataque.danoExtra || '').trim();
+      const analiseExtra = extra ? OP.dados.analisarFormula(extra) : { ok: true };
       const arma = armaDoAtaque(ficha, ataque);
       return {
         teste: ataqueTeste(ficha, ataque, 0),
         critico: { margem: numero(ataque.critMargem), mult: numero(ataque.critMult) },
         danoValido: analise.ok,
         danoErro: analise.ok ? '' : analise.erro,
+        danoExtraValido: analiseExtra.ok,
+        danoExtraErro: analiseExtra.ok ? '' : analiseExtra.erro,
         semMunicao: ataque.usaMunicao === true && numero(ataque.municao) <= 0,
         nomeArma: arma ? arma.nome : ''
       };

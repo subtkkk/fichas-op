@@ -983,6 +983,10 @@ window.OP = window.OP || {};
             '<span class="ataque__erro" data-erro-dano hidden></span>') +
           htmlCampoAtaque('dano-bonus', 'Bônus de dano',
             '<input type="number" step="1" class="controle controle--numero" data-campo="' + c + '.danoBonus" data-tipo="inteiro">') +
+          htmlCampoAtaque('dano-extra', 'Dano extra',
+            '<input type="text" class="controle ataque__formula-extra" spellcheck="false" autocomplete="off" placeholder="Ex.: 1d6"' +
+              ' title="Soma ao dano, mas não é multiplicado no crítico" data-campo="' + c + '.danoExtra" data-tipo="texto">' +
+            '<span class="ataque__erro" data-erro-dano-extra hidden></span>') +
           '<div class="ataque__campo ataque__campo--critico">' +
             '<span class="ataque__rotulo">Crítico <output class="ataque__crit-rotulo" data-saida="ataques.' + indice + '.critico" data-formato="critico"></output></span>' +
             '<div class="ataque__critico">' +
@@ -996,7 +1000,7 @@ window.OP = window.OP || {};
           htmlCampoAtaque('tipo-dano', 'Tipo de dano',
             '<select class="controle" data-campo="' + c + '.tipoDano" data-tipo="texto">' + htmlOpcoesTipoDano() + '</select>') +
           '<div class="ataque__acoes">' +
-            '<label class="caixa" title="Multiplica os dados de dano pelo multiplicador de crítico">' +
+            '<label class="caixa" title="Multiplica os dados de dano pelo multiplicador de crítico (o dano extra não)">' +
               '<input type="checkbox" data-dano-critico><span>Crítico</span></label>' +
             '<button type="button" class="botao-rolagem botao-rolagem--dano" data-rolar-dano>' + ICONE_DADO + '<span>Rolar dano</span></button>' +
           '</div>' +
@@ -2266,6 +2270,8 @@ window.OP = window.OP || {};
         nome: cartao.querySelector('.ataque__nome'),
         formula: cartao.querySelector('.ataque__formula'),
         erroDano: cartao.querySelector('[data-erro-dano]'),
+        formulaExtra: cartao.querySelector('.ataque__formula-extra'),
+        erroDanoExtra: cartao.querySelector('[data-erro-dano-extra]'),
         marcaCritico: cartao.querySelector('[data-dano-critico]'),
         botaoAtaque: cartao.querySelector('[data-rolar-ataque]'),
         resumo: cartao.querySelector('[data-resumo-mesa]'),
@@ -2298,12 +2304,13 @@ window.OP = window.OP || {};
     });
   }
 
-  /** "Dano 2d6+2 · crítico 19/x3 · Balístico · curto · munição 6" (o que a mesa precisa ver). */
+  /** "Dano 2d6+2 + 1d6 extra · crítico 19/x3 · Balístico · curto · munição 6" (o que a mesa precisa ver). */
   function resumoAtaque(ataque, estado) {
     const partes = [];
     const dano = String(ataque.dano || '').trim();
     const bonus = OP.calc.numero(ataque.danoBonus);
-    if (dano) partes.push('Dano ' + dano + (bonus ? formatarComSinal(bonus) : ''));
+    const extra = String(ataque.danoExtra || '').trim();
+    if (dano) partes.push('Dano ' + dano + (bonus ? formatarComSinal(bonus) : '') + (extra ? ' + ' + extra + ' extra' : ''));
     if (estado && estado.critico) partes.push('crítico ' + formatarSaida(estado.critico, 'critico'));
     const tipo = nomeNaLista(OP.data.tiposDano, ataque.tipoDano);
     if (tipo) partes.push(tipo);
@@ -2325,6 +2332,10 @@ window.OP = window.OP || {};
       elementos.formula.setAttribute('aria-invalid', String(!estado.danoValido));
       if (elementos.erroDano.hidden === !estado.danoValido) elementos.erroDano.hidden = estado.danoValido;
       definirTexto(elementos.erroDano, estado.danoErro);
+      elementos.formulaExtra.classList.toggle('controle--invalido', !estado.danoExtraValido);
+      elementos.formulaExtra.setAttribute('aria-invalid', String(!estado.danoExtraValido));
+      if (elementos.erroDanoExtra.hidden === !estado.danoExtraValido) elementos.erroDanoExtra.hidden = estado.danoExtraValido;
+      definirTexto(elementos.erroDanoExtra, estado.danoExtraErro);
 
       // Munição: o contador só aparece quando "usa munição" está marcado
       const usa = ataque.usaMunicao === true ? 'sim' : 'nao';
@@ -2544,7 +2555,7 @@ window.OP = window.OP || {};
     }
     const sinal = termo.sinal < 0 ? '−' : (indice > 0 ? '+' : '');
     const caixa = criarElemento('span', 'termo');
-    caixa.appendChild(criarElemento('span', 'termo__rotulo', sinal + termo.qtd + 'd' + termo.faces));
+    caixa.appendChild(criarElemento('span', 'termo__rotulo', (termo.rotulo ? termo.rotulo + ' ' : '') + sinal + termo.qtd + 'd' + termo.faces));
     termo.resultados.forEach(function (valor) {
       caixa.appendChild(criarElemento('span', 'dado dado--pequeno' + (valor === termo.faces ? ' dado--maximo' : ''), valor));
     });
@@ -2578,7 +2589,7 @@ window.OP = window.OP || {};
       return resultado.qtd + 'd20 [' + resultado.resultados.join(', ') + '] → ' + resultado.escolhido + bonus;
     }
     return resultado.termos.map(function (termo) {
-      return termo.tipo === 'fixo' ? formatarComSinal(termo.valor) : termo.qtd + 'd' + termo.faces + ' [' + termo.resultados.join(', ') + ']';
+      return (termo.extra ? 'extra ' : '') + (termo.tipo === 'fixo' ? formatarComSinal(termo.valor) : termo.qtd + 'd' + termo.faces + ' [' + termo.resultados.join(', ') + ']');
     }).join(' ');
   }
 

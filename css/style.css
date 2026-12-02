@@ -6265,6 +6265,7 @@ body.arrastando-arquivo::after {
 .ataque__campo--teste { flex: 1 1 140px; }
 .ataque__campo--outros { flex: 0 0 90px; }
 .ataque__campo--dano-bonus { flex: 0 0 116px; }
+.ataque__campo--dano-extra { flex: 1 1 120px; }
 .ataque__campo--dano { flex: 1 1 150px; }
 .ataque__campo--critico { flex: 0 0 150px; }
 .ataque__campo--tipo-dano { flex: 1 1 140px; }
@@ -6283,7 +6284,8 @@ body.arrastando-arquivo::after {
   text-shadow: 0 0 16px var(--brilho);
 }
 
-.ataque__formula {
+.ataque__formula,
+.ataque__formula-extra {
   font-family: var(--fonte-mono);
 }
 

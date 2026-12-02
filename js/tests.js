@@ -234,8 +234,16 @@ window.OP = window.OP || {};
     const ataqueSemMunicao = OP.state.novoAtaque({ nome: 'Pistola', pericia: 'pontaria', usaMunicao: true, municao: 0 });
     const ataqueComMunicao = OP.state.novoAtaque({ nome: 'Pistola', pericia: 'pontaria', usaMunicao: true, municao: 3 });
     const ataqueCritico = OP.state.novoAtaque({ nome: 'Machado', pericia: 'luta', dano: '1d8+2', danoBonus: 1, critMargem: 19, critMult: 2 });
-    const ataqueExtra = OP.state.novoAtaque({ nome: 'Faca', pericia: 'luta', dano: '1d8+2', danoBonus: 1, danoExtra: '1d6', critMargem: 19, critMult: 2 });
-    const ataqueExtraRuim = OP.state.novoAtaque({ nome: 'Faca', pericia: 'luta', dano: '1d8', danoExtra: 'abc' });
+    // Danos extras: lista de fórmulas com tipo próprio ('' = o do ataque); o crítico não multiplica
+    const ataqueGrupos = OP.state.novoAtaque({ nome: 'Fuzil', pericia: 'luta', dano: '1d8+2', danoBonus: 1, tipoDano: 'balistico', critMargem: 19, critMult: 2,
+      danosExtras: [{ formula: '1d6', tipoDano: 'balistico' }, { formula: '1d4', tipoDano: 'perfurante' }, { formula: '2', tipoDano: '' }] });
+    const ataqueSemTipo = OP.state.novoAtaque({ nome: 'Soco', pericia: 'luta', dano: '1d4',
+      danosExtras: [{ formula: '1d6', tipoDano: 'fogo' }, { formula: '1', tipoDano: '' }, { formula: '', tipoDano: 'frio' }] });
+    const ataqueExtraRuim = OP.state.novoAtaque({ nome: 'Faca', pericia: 'luta', dano: '1d8', danosExtras: [{ formula: '' }, { formula: 'abc' }, { formula: '1d6' }] });
+    const ataqueMunicaoExtra = OP.state.novoAtaque({ nome: 'Pistola', pericia: 'pontaria', dano: '1d12', usaMunicao: true, municao: 3, danosExtras: [{ formula: '1d6' }] });
+    const ataqueSemDano = OP.state.novoAtaque({ nome: 'Agarrar', pericia: 'luta', dano: '' });
+    function fichaComAtaqueBruto(ataque) { const f = OP.state.criarFichaVazia(); f.ataques = [ataque]; return f; }
+    const doze = Array.from({ length: 12 }, function () { return { formula: '1' }; });
 
     // --- Etapa 7: rituais e conjuração ---
     const dtCfg = cfg.dtRitual;
@@ -650,13 +658,15 @@ window.OP = window.OP || {};
       { nome: 'rolarAtaque contra Defesa 20 com total 25 → acertou', obtido: function () { return comDados(d20s(19, 3), function () { return OP.rolagens.rolarAtaque(lutaFor2, ataqueLuta, { defesaAlvo: 20 }).acertou; }); }, esperado: true },
       { nome: 'rolarDano crítico: "1d8+2" + bônus 1 com [3, 6] → total', obtido: function () { return comDados([r(3, 8), r(6, 8)], function () { return OP.rolagens.rolarDano(lutaFor2, ataqueCritico, { critico: true }).total; }); }, esperado: 12 },
       { nome: 'rolarDano normal: "1d8+2" + bônus 1 com [5] → total', obtido: function () { return comDados([r(5, 8)], function () { return OP.rolagens.rolarDano(lutaFor2, ataqueCritico, {}).total; }); }, esperado: 8 },
-      // Dano extra: soma ao dano, mas o crítico não multiplica
-      { nome: 'Ataque novo ou salvo sem dano extra → danoExtra vazio', obtido: function () { return OP.state.novoAtaque({ nome: 'Antigo', dano: '1d6' }).danoExtra; }, esperado: '' },
-      { nome: 'rolarDano normal com dano extra "1d6": [5] + [4] → total', obtido: function () { return comDados([r(5, 8), r(4, 6)], function () { return OP.rolagens.rolarDano(lutaFor2, ataqueExtra, {}).total; }); }, esperado: 12 },
-      { nome: 'rolarDano crítico com dano extra: [3, 6] + [4] → total (o extra não dobra)', obtido: function () { return comDados([r(3, 8), r(6, 8), r(4, 6)], function () { return OP.rolagens.rolarDano(lutaFor2, ataqueExtra, { critico: true }).total; }); }, esperado: 16 },
-      { nome: 'rolarDano crítico: dado do dano extra continua 1d6 e marcado como extra', obtido: function () { return comDados([r(3, 8), r(6, 8), r(4, 6)], function () { const t = OP.rolagens.rolarDano(lutaFor2, ataqueExtra, { critico: true }).termos.filter(function (x) { return x.extra && x.tipo === 'dado'; }); return t.length + ':' + t[0].qtd + 'd' + t[0].faces + ':' + t[0].rotulo; }); }, esperado: '1:1d6:extra' },
-      { nome: 'rolarDano com dano extra inválido → erro sem rolar', obtido: function () { const d = OP.rolagens.rolarDano(lutaFor2, ataqueExtraRuim, {}); return d.ok + ':' + /extra/.test(d.erro); }, esperado: 'false:true' },
-      { nome: 'estadoAtaques: dano extra vazio vale, "abc" não', obtido: function () { const f = Object.assign({}, lutaFor2, { ataques: [ataqueCritico, ataqueExtraRuim] }); return calc.estadoAtaques(f).map(function (e) { return e.danoExtraValido; }).join(','); }, esperado: 'true,false' },
+      // Danos extras (lista com tipo; o crítico não multiplica)
+      { nome: 'Ataque novo: sem danos extras', obtido: function () { return JSON.stringify(OP.state.novoAtaque({}).danosExtras); }, esperado: '[]' },
+      { nome: 'Dano extra novo: id "dex-", fórmula e tipo vazios', obtido: function () { return OP.state.novoAtaque({ danosExtras: [{}] }).danosExtras.map(function (e) { return /^dex-/.test(e.id) + ':' + e.formula + ':' + e.tipoDano; }).join(); }, esperado: 'true::' },
+      { nome: 'Conversão: danoExtra (texto) vira o 1º dano extra, sem tipo, e o campo antigo sai', obtido: function () { const a = OP.state.completarPadroes(fichaComAtaqueBruto({ id: 'atq-velho', nome: 'Faca', dano: '1d4', danoExtra: ' 1d6 ' })).ataques[0]; return [a.danosExtras.length, a.danosExtras[0].formula, a.danosExtras[0].tipoDano, 'danoExtra' in a].join('|'); }, esperado: '1|1d6||false' },
+      { nome: 'Conversão: danoExtra vazio não cria linha', obtido: function () { const a = OP.state.completarPadroes(fichaComAtaqueBruto({ id: 'atq-velho', nome: 'Faca', dano: '1d4', danoExtra: '' })).ataques[0]; return [a.danosExtras.length, 'danoExtra' in a].join('|'); }, esperado: '0|false' },
+      { nome: 'Conversão é idempotente', obtido: function () { const c1 = OP.state.completarPadroes(fichaComAtaqueBruto({ id: 'atq-velho', nome: 'Faca', dano: '1d4', danoExtra: '1d6' })); return JSON.stringify(OP.state.completarPadroes(c1).ataques) === JSON.stringify(c1.ataques); }, esperado: true },
+      { nome: 'Importar (sanitizar) converte danoExtra sem avisar campo ignorado', obtido: function () { const av = []; const s = OP.state.sanitizar({ ataques: [{ nome: 'Faca', dano: '1d4', danoExtra: '2d6' }] }, av); return s.ataques[0].danosExtras[0].formula + '|' + av.join(' ').indexOf('danoExtra'); }, esperado: '2d6|-1' },
+      { nome: 'No máximo 10 danos extras por ataque', obtido: function () { const av = []; return [OP.state.novoAtaque({ danosExtras: doze }).danosExtras.length, OP.state.sanitizar({ ataques: [{ danosExtras: doze }] }, av).ataques[0].danosExtras.length, /Listas cortadas/.test(av.join(' '))].join('|'); }, esperado: '10|10|true' },
+      { nome: 'Exportar e importar: os danos extras voltam iguais', obtido: function () { const f = fichaDeTeste({}); f.ataques = [ataqueGrupos]; const r = OP.state.lerImportacao(JSON.stringify(OP.state.envelopeFicha(f))); return r.ok + '|' + r.fichas[0].ataques[0].danosExtras.map(function (e) { return e.formula + '/' + e.tipoDano; }).join(','); }, esperado: 'true|1d6/balistico,1d4/perfurante,2/' },
 
       // --- Etapa 7: círculos e afinidade (valores de config.circulosPorNex / config.nexAfinidade) ---
       { nome: 'circulosLiberados(5)', obtido: function () { return calc.circulosLiberados(5); }, esperado: 1 },

@@ -57,10 +57,12 @@ window.OP = window.OP || {};
   const MAX_MELHORIAS = 30; // melhorias por item
   const MAX_MOD_CATEGORIA = 20; // modificadores de categoria por item
   const MAX_BONUS_ITEM = 10; // bônus de um item equipado (RD, Defesa, perícia)
+  const MAX_DANOS_EXTRAS = 10; // danos extras por ataque
   const LIMITES_LISTA = {
     'inventario.itens[].melhorias': MAX_MELHORIAS,
     'inventario.itens[].modCategoria': MAX_MOD_CATEGORIA,
     'inventario.itens[].bonus': MAX_BONUS_ITEM,
+    'ataques[].danosExtras': MAX_DANOS_EXTRAS,
     'condicoes.ativas': MAX_CONDICOES,
     'efeitos.ativos': 100,
     'efeitos.preparados': 100,
@@ -86,7 +88,9 @@ window.OP = window.OP || {};
     'inventario.itens[].modCategoria[].fonte': 200,
     'inventario.itens[].bonus[].alvo': 10,
     'inventario.itens[].bonus[].tipo': 20,
-    'inventario.itens[].bonus[].pericia': 40
+    'inventario.itens[].bonus[].pericia': 40,
+    'ataques[].danosExtras[].formula': 200,
+    'ataques[].danosExtras[].tipoDano': 20
   };
 
   const ouvintes = [];
@@ -323,10 +327,18 @@ window.OP = window.OP || {};
   }
 
   /**
+   * Dano extra de um ataque: fórmula somada ao dano que o crítico NÃO multiplica.
+   * tipoDano: id de OP.data.tiposDano ou '' ("Mesmo tipo": o do ataque, mesmo que ele mude depois).
+   */
+  function danoExtraPadrao() {
+    return { id: '', formula: '', tipoDano: '' };
+  }
+
+  /**
    * Ataque com todos os campos (o id é preenchido por novoAtaque).
    * pericia: 'luta' (corpo a corpo) ou 'pontaria' (à distância).
    * critMargem/critMult: notação "margem/xmultiplicador" (19/x2 → 19 e 2).
-   * danoExtra: fórmula opcional ("1d6", "2d8+2") somada ao dano, mas que o crítico não multiplica.
+   * danosExtras: fórmulas somadas ao dano, cada uma com o seu tipo; o crítico não as multiplica.
    * itemId: id opcional de um item do inventário do tipo "arma".
    */
   function ataquePadrao() {
@@ -337,7 +349,7 @@ window.OP = window.OP || {};
       testeBonus: 0,
       dano: '1d6',
       danoBonus: 0,
-      danoExtra: '',
+      danosExtras: [], // danos extras (ver danoExtraPadrao)
       critMargem: 20,
       critMult: 2,
       alcance: '',
@@ -612,6 +624,7 @@ window.OP = window.OP || {};
     'inventario.itens.modCategoria': modCategoriaPadrao,
     'inventario.itens.bonus': bonusItemPadrao,
     ataques: ataquePadrao,
+    'ataques.danosExtras': danoExtraPadrao,
     habilidades: habilidadePadrao,
     rituais: ritualPadrao,
     'condicoes.ativas': condicaoAtivaPadrao,
@@ -662,8 +675,15 @@ window.OP = window.OP || {};
     return item;
   }
 
+  function novoDanoExtra(dados) {
+    return criarComMolde(danoExtraPadrao, 'dex', dados);
+  }
+
+  /** Ataque completo; os danos extras ganham ids únicos e o limite por ataque (o "danoExtra" antigo vira o 1º). */
   function novoAtaque(dados) {
-    return criarComMolde(ataquePadrao, 'atq', dados);
+    const ataque = criarComMolde(ataquePadrao, 'atq', migrarAtaque(dados));
+    ataque.danosExtras = normalizarLista(ataque.danosExtras, novoDanoExtra, 'dex').slice(0, MAX_DANOS_EXTRAS);
+    return ataque;
   }
 
   function novaHabilidade(dados) {
@@ -815,6 +835,24 @@ window.OP = window.OP || {};
   function semChave(objeto, chave) {
     const copia = Object.assign({}, objeto);
     delete copia[chave];
+    return copia;
+  }
+
+  /**
+   * Migração de um ataque (confere o conteúdo, não a versão; pode rodar de novo sem efeito; não altera o recebido):
+   * o campo "danoExtra" (uma fórmula só, da branch claude/dano-extra) vira o 1º item de "danosExtras",
+   * sem tipo (= o do ataque). Texto vazio só some.
+   */
+  function migrarAtaque(dados) {
+    if (!ehObjetoSimples(dados) || !temPropria(dados, 'danoExtra')) return dados;
+    const copia = semChave(dados, 'danoExtra');
+    const texto = typeof dados.danoExtra === 'string' ? dados.danoExtra.trim() : '';
+    if (texto) {
+      const lista = Array.isArray(copia.danosExtras) ? copia.danosExtras.slice() : [];
+      const repetido = lista.some(function (e) { return ehObjetoSimples(e) && String(e.formula || '').trim() === texto && !e.tipoDano; });
+      if (!repetido) lista.unshift({ formula: texto, tipoDano: '' });
+      copia.danosExtras = lista;
+    }
     return copia;
   }
 
@@ -1005,6 +1043,7 @@ window.OP = window.OP || {};
 
     // v7 → v9: resistência e custos dos rituais (confere o conteúdo, não a versão).
     if (Array.isArray(salvo.rituais)) salvo.rituais = salvo.rituais.map(migrarRitual);
+    if (Array.isArray(salvo.ataques)) salvo.ataques = salvo.ataques.map(migrarAtaque);
 
     // v8 → v9: origem/trilha por id e afinidade → elemento conectado.
     if (ehObjetoSimples(salvo.identificacao)) migrarIdentificacao(salvo.identificacao);
@@ -1548,6 +1587,8 @@ window.OP = window.OP || {};
     novaMelhoria: novaMelhoria,
     novoModCategoria: novoModCategoria,
     novoBonusItem: novoBonusItem,
+    novoDanoExtra: novoDanoExtra,
+    MAX_DANOS_EXTRAS: MAX_DANOS_EXTRAS,
     novoAtaque: novoAtaque,
     novaRd: novaRd,
     novaHabilidade: novaHabilidade,

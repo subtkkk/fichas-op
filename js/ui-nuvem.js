@@ -228,7 +228,7 @@ window.OP = window.OP || {};
     const daCampanha = e.origem === 'campanha';
     definirTexto(refs.faixaTitulo, 'Ficha de ' + e.dono + (daCampanha && e.campanhaNome ? ' · ' + e.campanhaNome : '') + '.');
     let detalhe;
-    if (daCampanha) detalhe = 'Somente visualização.';
+    if (daCampanha) detalhe = e.editavel ? 'Você é o mestre: o que mudar vai para a ficha do jogador.' : 'Somente visualização.';
     else if (e.editavel) detalhe = 'Você pode editar: o que mudar vai para a ficha do dono.';
     else if (e.modo === 'editar' && !conectado) detalhe = 'O dono liberou a edição. Entre com o Discord para editar.';
     else detalhe = 'Somente visualização: o dono não liberou a edição.';

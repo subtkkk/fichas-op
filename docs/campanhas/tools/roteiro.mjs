@@ -314,9 +314,9 @@ try {
   await marina.keyboard.press('Escape');
 
   /* ------------------------------------------------------------------
-     3. Mestre: vê o cartão, abre a ficha só para ler e volta
+     3. Mestre: vê o cartão, abre a ficha editável, muda o PV e volta
      ------------------------------------------------------------------ */
-  titulo('3. Mestre abre a ficha de Marina só para ler');
+  titulo('3. Mestre abre e edita a ficha de Marina');
   await rafa.reload();
   await rafa.waitForSelector('#campanha-grade li', { timeout: 15000 });
   const cartaoNoMestre = rafa.locator('#campanha-grade li').first();
@@ -327,10 +327,25 @@ try {
   await cartaoNoMestre.locator('a.cartao-agente__link').click();
   await rafa.waitForFunction(() => document.body.dataset.vista === 'ficha' && document.body.dataset.externa === 'sim', null, { timeout: 15000 });
   const faixa = await rafa.locator('#faixa-compartilhada').innerText();
-  conferir('a faixa diz "Somente visualização" e tem Voltar à campanha', /Somente visualização/.test(faixa) && /Voltar à campanha/.test(faixa), faixa.replace(/\n/g, ' | '));
+  conferir('a faixa diz que o mestre edita a ficha do jogador e tem Voltar à campanha', /Você é o mestre/.test(faixa) && /Voltar à campanha/.test(faixa), faixa.replace(/\n/g, ' | '));
   conferir('a faixa não tem Salvar uma cópia', !(await rafa.locator('#faixa-compartilhada-copia').isVisible()));
-  conferir('os campos estão desativados', await rafa.evaluate(() => document.body.dataset.somenteLeitura === 'sim' && document.querySelectorAll('#ficha input:disabled').length > 5));
+  conferir('os campos estão liberados para o mestre', await rafa.evaluate(() => document.body.dataset.somenteLeitura === 'nao' && !OP.state.somenteLeitura() && document.querySelectorAll('#ficha input:disabled').length === 0));
   await foto(rafa, '09-ficha-aberta-pela-campanha');
+  // O mestre muda o PV: vai para a ficha de Marina na conta e chega ao navegador dela
+  const pvMestre = await rafa.evaluate(() => (Number(OP.state.ficha.recursos.pv.atual) === 7 ? 8 : 7));
+  const revAntes = await rafa.evaluate(() => OP.nuvem.estado.externa.rev);
+  await rafa.evaluate(valor => OP.state.atualizar('recursos.pv.atual', valor), pvMestre);
+  await rafa.waitForFunction(rev => OP.nuvem.estado.externa && OP.nuvem.estado.externa.rev > rev && !OP.nuvem.estado.externa.enviando, revAntes, { timeout: 15000 });
+  conferir('a edição do mestre subiu (rev ' + revAntes + ' → ' + (await rafa.evaluate(() => OP.nuvem.estado.externa.rev)) + ')', true);
+  const statusMestre = await rafa.evaluate(() => OP.nuvem.textoDoStatus());
+  conferir('o indicador diz que a mudança vai para a ficha do jogador', /ficha do jogador/.test(statusMestre), statusMestre);
+  await marina.evaluate(() => OP.nuvem.sincronizar());
+  await marina.waitForFunction(valor => {
+    const ficha = OP.fichas.ler(OP.fichas.listar()[0].id);
+    return ficha && Number(ficha.recursos.pv.atual) === valor;
+  }, pvMestre, { timeout: 20000 });
+  conferir('o PV que o mestre mudou chegou à ficha de Marina (' + pvMestre + ')', true);
+  conferir('Marina não ganhou cópia de conflito', await marina.evaluate(() => OP.fichas.listar().length === 1));
   // Ações da ficha (abre o menu/gaveta para os itens se atualizarem)
   await rafa.locator('#botao-acoes-ficha:visible').first().click();
   await rafa.waitForTimeout(400);

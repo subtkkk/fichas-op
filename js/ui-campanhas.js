@@ -423,7 +423,7 @@ window.OP = window.OP || {};
     return n + (n === 1 ? ' ficha' : ' fichas');
   }
 
-  /** Para onde o cartão leva: a ficha própria que existe neste navegador abre editável; as outras, só para ler. */
+  /** Para onde o cartão leva: a ficha própria que existe neste navegador abre direto; as outras, pela campanha (o mestre edita, o jogador só lê). */
   function destinoDoCartao(f, campanhaId) {
     if (f.minha && f.ficha_id && OP.fichas.existe(f.ficha_id)) return '#/ficha/' + encodeURIComponent(f.ficha_id);
     return '#/campanha/' + campanhaId + '/ficha/' + f.ref;
@@ -457,7 +457,7 @@ window.OP = window.OP || {};
       atributos: { 'data-ref': ref },
       href: destino,
       rotulo: nome + (classe ? ' · ' + classe : '') + ', ' +
-        (f.minha ? 'sua ficha, abrir' + (editavel ? '' : ' só para ler') : 'de ' + dono + ', abrir só para ler'),
+        (f.minha ? 'sua ficha, abrir' + (editavel ? '' : ' só para ler') : 'de ' + dono + (papel === 'mestre' ? ', abrir para editar' : ', abrir só para ler')),
       selos: f.minha ? [{ texto: 'Sua ficha' }] : [],
       dono: f.minha ? '' : dono,
       acoes: f.minha || papel === 'mestre' ? [{
@@ -481,7 +481,7 @@ window.OP = window.OP || {};
       marca.addEventListener('change', function () { mudarVisibilidade(marca); });
       const texto = criar('span', 'alternar-regra__texto');
       texto.appendChild(criar('strong', '', 'Jogadores veem as fichas uns dos outros'));
-      texto.appendChild(criar('small', '', 'Desligado: só você vê as fichas. Ligado: cada jogador também abre as dos outros, só para ler.'));
+      texto.appendChild(criar('small', '', 'Desligado: só você vê as fichas. Ligado: cada jogador também abre as dos outros, só para ler. Você sempre pode editar qualquer ficha da campanha.'));
       rotulo.appendChild(marca);
       rotulo.appendChild(texto);
       refs.visibilidade.appendChild(rotulo);
@@ -545,7 +545,7 @@ window.OP = window.OP || {};
       const texto = refs.visibilidade.querySelector('.campanha__visibilidade-texto');
       if (texto) {
         texto.textContent = (E.fichasAbertas ? 'As fichas dos outros jogadores estão visíveis.' : 'O mestre deixou as fichas dos outros jogadores visíveis só para ele.') +
-          (E.ocultas ? ' (' + textoFichas(E.ocultas) + ')' : '');
+          (E.ocultas ? ' (' + textoFichas(E.ocultas) + ')' : '') + ' O mestre pode editar as fichas da campanha.';
       }
     }
     refs.grade2.textContent = '';

@@ -570,8 +570,9 @@ async function nuvemAtiva(env) {
    Campanhas
    Quem cria é o mestre (campanhas.mestre_id); quem entra pelo link de convite
    é jogador (campanha_membros). A ficha na campanha é uma referência à ficha
-   da conta (fichas_nuvem), não uma cópia. Quem não participa recebe sempre o
-   mesmo 404, e nenhuma resposta traz o discord_id de ninguém.
+   da conta (fichas_nuvem), não uma cópia: o mestre lê e edita a ficha do
+   jogador, e a edição vai para a conta do dono. Quem não participa recebe
+   sempre o mesmo 404, e nenhuma resposta traz o discord_id de ninguém.
    ------------------------------------------------------------------------ */
 
 const ID_CAMPANHA_VALIDO = /^[0-9a-f]{32}$/;
@@ -902,7 +903,7 @@ async function adicionarFichaCampanha(request, env, usuario, id) {
   return resposta({ ref: feito.meta.last_row_id });
 }
 
-/** A ficha, só para ler. ?rev=N devolve só { igual: true, rev } se nada mudou. */
+/** A ficha (editavel: true para o mestre). ?rev=N devolve só { igual: true, rev } se nada mudou. */
 async function lerFichaCampanha(request, env, usuario, id, ref) {
   const a = await acessoCampanha(env, usuario, id);
   if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
@@ -917,7 +918,31 @@ async function lerFichaCampanha(request, env, usuario, id, ref) {
   const d = await env.DB.prepare('SELECT dados, rev, atualizado_em FROM fichas_nuvem WHERE discord_id = ? AND id = ?').bind(f.discord_id, f.ficha_id).first();
   if (!d) return erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
   const minha = f.discord_id === usuario.discord_id;
-  return resposta({ ref: f.ref, dono: f.dono || 'Jogador', minha: minha, ficha_id: minha ? f.ficha_id : null, rev: d.rev, atualizado_em: d.atualizado_em, dados: JSON.parse(d.dados) });
+  return resposta({ ref: f.ref, dono: f.dono || 'Jogador', minha: minha, ficha_id: minha ? f.ficha_id : null, editavel: a.papel === 'mestre', rev: d.rev, atualizado_em: d.atualizado_em, dados: JSON.parse(d.dados) });
+}
+
+/**
+ * O mestre edita a ficha de um jogador pela campanha. Grava na ficha da conta
+ * do dono, com a mesma regra de versão do link de edição (409 se mudou).
+ * O jogador edita a própria pela rota da conta, não por aqui.
+ */
+async function editarFichaCampanha(request, env, usuario, id, ref) {
+  const a = await acessoCampanha(env, usuario, id);
+  if (!a) return erro(404, MSG_CAMPANHA_NAO_ENCONTRADA);
+  const f = await env.DB.prepare('SELECT discord_id, ficha_id FROM campanha_fichas WHERE campanha_id = ? AND id = ?').bind(id, Number(ref)).first();
+  // Quem não vê a ficha nem fica sabendo que ela existe
+  if (!f || !veFichaDaCampanha(a, usuario, f.discord_id)) return erro(404, MSG_FICHA_CAMPANHA_NAO_ENCONTRADA);
+  if (a.papel !== 'mestre') return erro(403, 'Só o mestre edita as fichas pela campanha.');
+  const entrada = await lerFichaDoCorpo(request);
+  if (entrada.erro) return entrada.erro;
+  // Nunca cria ficha na conta de outra pessoa: só grava por cima de uma versão que existe
+  if (entrada.baseRev < 1) return erro(400, 'baseRev inválido.');
+  // Na tela do mestre a ficha tem um id provisório ("campanha-<ref>"); na conta do dono fica o id dela
+  if (entrada.dados.id !== f.ficha_id) {
+    entrada.dados.id = f.ficha_id;
+    entrada.texto = JSON.stringify(entrada.dados);
+  }
+  return gravarFichaNuvem(env, f.discord_id, f.ficha_id, entrada, usuario.discord_id);
 }
 
 /** Tirar da campanha: o dono tira a própria; o mestre, qualquer uma. A ficha continua na conta. */
@@ -1351,6 +1376,7 @@ async function tratar(request, env) {
     }
     if (parte === 'fichas' && ref !== undefined) {
       if (metodo === 'GET') return lerFichaCampanha(request, env, usuario, idCampanha, ref);
+      if (metodo === 'PUT') return editarFichaCampanha(request, env, usuario, idCampanha, ref);
       if (metodo === 'DELETE') return tirarFichaCampanha(env, usuario, idCampanha, ref);
     }
   }

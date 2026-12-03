@@ -450,7 +450,7 @@ test('campanhas: toda rota exige login (menos a prévia do convite); /api/eu diz
     ['GET', '/api/campanhas/' + id], ['PATCH', '/api/campanhas/' + id], ['DELETE', '/api/campanhas/' + id],
     ['POST', '/api/campanhas/' + id + '/convite'], ['POST', '/api/campanhas/' + id + '/sair'],
     ['GET', '/api/campanhas/' + id + '/fichas'], ['POST', '/api/campanhas/' + id + '/fichas'],
-    ['GET', '/api/campanhas/' + id + '/fichas/1'], ['DELETE', '/api/campanhas/' + id + '/fichas/1'],
+    ['GET', '/api/campanhas/' + id + '/fichas/1'], ['PUT', '/api/campanhas/' + id + '/fichas/1'], ['DELETE', '/api/campanhas/' + id + '/fichas/1'],
     ['POST', '/api/convites/' + convite]
   ];
   for (const [metodo, caminho] of rotas) {
@@ -716,6 +716,7 @@ test('campanhas: formatos inválidos de id e de ref dão 400', async () => {
   for (const ref of ['0', 'abc', '-1', '01', '1.5', '1234567890123', '1e3']) {
     assert.equal((await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas/' + ref, { cookie: mestre })).status, 400, ref);
     assert.equal((await chamar(env, 'DELETE', '/api/campanhas/' + id + '/fichas/' + ref, { cookie: mestre })).status, 400, ref);
+    assert.equal((await chamar(env, 'PUT', '/api/campanhas/' + id + '/fichas/' + ref, { cookie: mestre, json: { dados: FICHA, baseRev: 1 } })).status, 400, ref);
   }
   assert.equal((await chamar(env, 'POST', '/api/campanhas/' + id + '/convite/1', { cookie: mestre })).status, 400);
   assert.equal((await chamar(env, 'PUT', '/api/campanhas/' + id, { cookie: mestre, json: { nome: 'x' } })).status, 404);
@@ -849,8 +850,65 @@ test('fichas da campanha: sempre atualizada (rev e nome novos; ?rev= igual não 
   const velha = await json(await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas/' + ref + '?rev=1', { cookie: mestre }));
   assert.equal(velha.corpo.rev, 2);
   assert.equal(velha.corpo.dados.recursos.pv.atual, 3);
-  // ler pela campanha não deixa gravar: não há PUT
-  assert.equal((await chamar(env, 'PUT', '/api/campanhas/' + id + '/fichas/' + ref, { cookie: mestre, json: { dados: FICHA, baseRev: 2 } })).status, 404);
+  assert.equal(velha.corpo.editavel, true); // o mestre edita
+});
+
+test('fichas da campanha: o mestre edita a ficha do jogador (vai para a conta do dono, com controle de versão)', async () => {
+  const env = ambiente();
+  const { mestre, marina, dante, fora, id } = await mesa(env);
+  await porNaConta(env, marina, 'f-marina', fichaDe('Ana Lima', 10));
+  await porNaConta(env, dante, 'f-dante', fichaDe('Dante', 10));
+  const ref = (await adicionar(env, marina, id, 'f-marina')).corpo.ref;
+  const refDante = (await adicionar(env, dante, id, 'f-dante')).corpo.ref;
+  const editar = (cookie, r, corpo, extras) => chamar(env, 'PUT', '/api/campanhas/' + id + '/fichas/' + r, Object.assign({ cookie, json: corpo }, extras));
+  const ler = async (cookie, r) => json(await chamar(env, 'GET', '/api/campanhas/' + id + '/fichas/' + r, { cookie }));
+
+  // só o mestre recebe editavel: true
+  assert.equal((await ler(mestre, ref)).corpo.editavel, true);
+  assert.equal((await ler(marina, ref)).corpo.editavel, false);
+
+  // o mestre grava: a ficha da conta de Marina muda, e fica registrado quem editou
+  const ok = await editar(mestre, ref, { dados: Object.assign({ id: 'campanha-' + ref }, fichaDe('Ana Lima', 4)), baseRev: 1 });
+  assert.equal(ok.status, 200);
+  assert.equal((await ok.json()).rev, 2);
+  const naConta = await json(await chamar(env, 'GET', '/api/fichas/f-marina', { cookie: marina }));
+  assert.equal(naConta.corpo.rev, 2);
+  assert.equal(naConta.corpo.dados.recursos.pv.atual, 4);
+  assert.equal(naConta.corpo.dados.id, 'f-marina'); // o id provisório da tela do mestre não vai para a conta
+  assert.equal(env.DB.bruto.prepare("SELECT atualizado_por FROM fichas_nuvem WHERE id = 'f-marina'").get().atualizado_por, MESTRE);
+  assert.equal(env.DB.bruto.prepare("SELECT COUNT(*) AS n FROM fichas_nuvem WHERE discord_id = ?").get(MESTRE).n, 0); // nada vai para a conta do mestre
+
+  // versão velha: 409 para o mestre; a jogadora com a versão velha também leva 409 (nada se perde)
+  const velha = await editar(mestre, ref, { dados: fichaDe('Ana Lima', 1), baseRev: 1 });
+  assert.equal(velha.status, 409);
+  assert.equal((await velha.json()).rev, 2);
+  assert.equal((await chamar(env, 'PUT', '/api/fichas/f-marina', { cookie: marina, json: { dados: fichaDe('Ana Lima', 9), baseRev: 1 } })).status, 409);
+  // baseRev 0 nunca cria ficha na conta de outra pessoa
+  assert.equal((await editar(mestre, ref, { dados: fichaDe('Ana Lima', 1), baseRev: 0 })).status, 400);
+  assert.equal((await editar(mestre, ref, { dados: fichaDe('Ana Lima', 1) })).status, 400);
+
+  // jogadores não editam pela campanha: a própria (403) nem a dos outros (404 com a chave desligada, 403 ligada)
+  assert.equal((await editar(marina, ref, { dados: fichaDe('Ana Lima', 1), baseRev: 2 })).status, 403);
+  assert.equal((await editar(marina, refDante, { dados: fichaDe('Dante', 1), baseRev: 1 })).status, 404);
+  await chamar(env, 'PATCH', '/api/campanhas/' + id, { cookie: mestre, json: { fichas_abertas: true } });
+  assert.equal((await editar(marina, refDante, { dados: fichaDe('Dante', 1), baseRev: 1 })).status, 403);
+  // quem não participa, sem login ou de outra origem
+  assert.equal((await editar(fora, ref, { dados: fichaDe('Ana Lima', 1), baseRev: 2 })).status, 404);
+  assert.equal((await chamar(env, 'PUT', '/api/campanhas/' + id + '/fichas/' + ref, { json: { dados: fichaDe('Ana Lima', 1), baseRev: 2 } })).status, 401);
+  assert.equal((await editar(mestre, ref, { dados: fichaDe('Ana Lima', 1), baseRev: 2 }, { origem: 'https://mal.exemplo' })).status, 403);
+  // corpo inválido ou grande demais
+  assert.equal((await editar(mestre, ref, { dados: 'x', baseRev: 2 })).status, 400);
+  assert.equal((await editar(mestre, ref, { dados: { texto: 'x'.repeat(1600000) }, baseRev: 2 })).status, 413);
+  // ref de outra campanha do mesmo mestre, ou que não existe
+  const segunda = await criarCampanhaTeste(env, mestre, { nome: 'Segunda' });
+  assert.equal((await chamar(env, 'PUT', '/api/campanhas/' + segunda.campanha.id + '/fichas/' + ref, { cookie: mestre, json: { dados: fichaDe('Ana Lima', 1), baseRev: 2 } })).status, 404);
+  assert.equal((await editar(mestre, 999, { dados: fichaDe('Ana Lima', 1), baseRev: 2 })).status, 404);
+  // nenhuma das tentativas recusadas mudou a ficha
+  assert.equal((await json(await chamar(env, 'GET', '/api/fichas/f-marina', { cookie: marina }))).corpo.dados.recursos.pv.atual, 4);
+
+  // tirada da campanha, o mestre não edita mais
+  assert.equal((await chamar(env, 'DELETE', '/api/campanhas/' + id + '/fichas/' + ref, { cookie: marina })).status, 200);
+  assert.equal((await editar(mestre, ref, { dados: fichaDe('Ana Lima', 1), baseRev: 2 })).status, 404);
 });
 
 test('fichas da campanha: tirar (o dono a própria, o mestre qualquer uma) e sair leva as fichas junto', async () => {

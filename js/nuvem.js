@@ -527,7 +527,8 @@ window.OP = window.OP || {};
   }
 
   /**
-   * Abre na tela a ficha de uma campanha, só para ler (o mesmo mecanismo da ficha de um link).
+   * Abre na tela a ficha de uma campanha (o mesmo mecanismo da ficha de um link):
+   * o mestre edita (vai para a ficha do jogador); os jogadores só leem.
    * Devolve { ok, redirecionar?, erro? }. redirecionar: é uma ficha da própria pessoa que já está neste navegador.
    */
   async function abrirFichaDeCampanha(campanhaId, ref) {
@@ -552,13 +553,18 @@ window.OP = window.OP || {};
     estado.externa = {
       origem: 'campanha', chave: campanhaId + '/' + ref, url: '/api/campanhas/' + campanhaId + '/fichas/' + ref,
       rota: '#/campanha/' + campanhaId + '/ficha/' + ref, token: '', campanhaId: campanhaId, campanhaNome: nomeCampanha,
-      modo: 'ver', editavel: false, dono: d.dono, id: id, rev: d.rev, enviando: false
+      modo: modoDaCampanha(d), editavel: false, dono: d.dono, id: id, rev: d.rev, enviando: false
     };
     OP.fichas.abrirExterna(fichaDaNuvem(d.dados, id), true);
     reavaliarExterna();
     intervaloLink = setInterval(conferirLink, INTERVALO_LINK);
     emitir();
     return { ok: true };
+  }
+
+  /** O servidor diz se esta pessoa (o mestre) pode editar a ficha da campanha. */
+  function modoDaCampanha(d) {
+    return d && d.editavel === true ? 'editar' : 'ver';
   }
 
   function sairDoLink() {
@@ -596,7 +602,7 @@ window.OP = window.OP || {};
     }
     if (!r.ok || r.dados.igual) return;
     if (externaComEnvioPendente()) return;
-    if (e.origem === 'link') e.modo = r.dados.modo;
+    e.modo = e.origem === 'link' ? r.dados.modo : modoDaCampanha(r.dados);
     e.dono = r.dados.dono;
     e.rev = r.dados.rev;
     OP.state.definirSomenteLeitura(false); // para poder trocar a ficha por dentro; reavaliarExterna volta o modo certo
@@ -605,7 +611,7 @@ window.OP = window.OP || {};
     emitir();
   }
 
-  /** Chamado a cada mudança na ficha de link (main.js). Só vale em "editar" com login. */
+  /** Chamado a cada mudança na ficha de link ou de campanha (main.js). Só vale em "editar" com login. */
   function aoEditarExterna() {
     const e = estado.externa;
     if (!e || !e.editavel) return;
@@ -619,12 +625,13 @@ window.OP = window.OP || {};
     if (!e || !e.editavel || e.enviando) return;
     e.enviando = true;
     try {
-      const r = await pedirJson('PUT', '/api/link/' + e.token, { dados: OP.state.ficha, baseRev: e.rev });
+      // e.url é a mesma rota da leitura: /api/link/<token> ou /api/campanhas/<id>/fichas/<ref>
+      const r = await pedirJson('PUT', e.url, { dados: OP.state.ficha, baseRev: e.rev });
       if (r.ok) {
         e.rev = r.dados.rev;
       } else if (r.status === 409) {
         aviso('aviso', 'Outra pessoa mexeu na ficha ao mesmo tempo. A versão mais recente foi carregada.');
-        const atual = await OP.conta.pedir('/api/link/' + e.token);
+        const atual = await OP.conta.pedir(e.url);
         if (atual.ok && estado.externa === e) {
           e.rev = atual.dados.rev;
           OP.state.definirSomenteLeitura(false);
@@ -632,7 +639,7 @@ window.OP = window.OP || {};
           reavaliarExterna();
         }
       } else if (r.status === 403 || r.status === 404) {
-        aviso('erro', r.dados.erro || 'O dono não permite mais editar esta ficha.');
+        aviso('erro', r.dados.erro || (e.origem === 'campanha' ? MSG_FICHA_SAIU : 'O dono não permite mais editar esta ficha.'));
         e.editavel = false;
         OP.state.definirSomenteLeitura(true);
       } else if (r.status === 401) {
@@ -654,7 +661,8 @@ window.OP = window.OP || {};
     const e = estado.externa;
     if (!e) return '';
     if (!e.editavel) return 'Só visualização';
-    return externaComEnvioPendente() ? 'Enviando…' : 'Mudanças vão para a ficha do dono';
+    if (externaComEnvioPendente()) return 'Enviando…';
+    return e.origem === 'campanha' ? 'Mudanças vão para a ficha do jogador' : 'Mudanças vão para a ficha do dono';
   }
 
   /** Atualiza agora a ficha de link (botão "Atualizar"). */

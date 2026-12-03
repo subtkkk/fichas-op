@@ -88,6 +88,16 @@ window.OP = window.OP || {};
           texto(jogador, '.cartao-agente__dono'), mestre.querySelectorAll('time').length + jogador.querySelectorAll('time').length
         ].join('/');
       }, esperado: '1/#ic-tirar/Tirar Ana Lima da campanha/Tirar da campanha/0/1/Sua ficha/0/Jogador: Marina/0' },
+      { nome: 'Cartões · campanha: a ficha de outra pessoa abre pela campanha; o rótulo diz "para editar" ao mestre e "só para ler" ao jogador', obtido: function () {
+        if (!OP.uiCampanhas || !OP.uiCampanhas.criarCartaoDeFicha) return 'sem construtor';
+        const guardado = { resumo: resumoDoArquivo() };
+        const f = { ref: 7, nome: 'Ana Lima', dono: 'Marina', minha: false, ficha_id: '' };
+        return ['mestre', 'jogador'].map(function (papel) {
+          const link = OP.uiCampanhas.criarCartaoDeFicha(f, { campanhaId: 'c1', papel: papel, guardado: guardado }).querySelector('.cartao-agente__link');
+          const rotulo = link.getAttribute('aria-label');
+          return link.getAttribute('href') + ' ' + rotulo.slice(rotulo.indexOf(', de ') + 2);
+        }).join(' | ');
+      }, esperado: '#/campanha/c1/ficha/7 de Marina, abrir para editar | #/campanha/c1/ficha/7 de Marina, abrir só para ler' },
       { nome: 'Cartões · Central: o "Continuar" é um article sem botões, com seta e "continuar na ficha"; os recentes são li sem botões', obtido: function () {
         const principal = pecas.cartaoDaCentral(resumoDoArquivo(null, { resumo: { aberta: true } }), true);
         const recente = pecas.cartaoDaCentral(resumoDoArquivo(), false);

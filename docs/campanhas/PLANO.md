@@ -850,7 +850,7 @@ Cada passo termina com `node … --test worker/tests/worker.test.mjs` e `OP.runT
 1. **No celular e no tablet, Campanhas não entrou na navegação inferior.** Os 5 destinos ficaram (Central · Arquivo · Ficha · Rolagens · Ir para) e Campanhas está no Ir para, a 2 toques. No computador está na barra.
 2. **"Jogadores veem as fichas uns dos outros" começa desligado.**
 3. **Quem já está logado entra na campanha só por abrir o link,** sem um botão "Participar".
-4. **O mestre não adiciona fichas,** nem de NPC, e **ninguém edita a ficha de outro** pela campanha. É só leitura, e sem "Salvar uma cópia".
+4. **O mestre não adiciona fichas,** nem de NPC, e **ninguém edita a ficha de outro** pela campanha. É só leitura, e sem "Salvar uma cópia". *(Mudou depois: o mestre passou a editar as fichas da campanha; veja o README e worker/LEIA-ME.md.)*
 5. **A ficha na campanha é a ficha da conta, sempre atualizada, e não uma cópia.** Exige "Salvar minhas fichas na conta" ligado; excluir a ficha da conta tira a ficha da campanha.
 6. **Ciclo de vida mínimo:** "Excluir campanha" (mestre, sem Desfazer), "Sair da campanha" (jogador), "Tirar da campanha" (dono ou mestre) e "Gerar link novo". **Remover jogador ficou de fora.**
 7. **Banner** só em JPEG reduzido (até 1200×600, 200 mil caracteres), sem recorte manual. Aparece cortado em 5:2 na lista e 4:1 na capa (2:1 no celular).

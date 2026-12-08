@@ -22,7 +22,8 @@ window.OP = window.OP || {};
     const atmosfera = OP.atmosfera && OP.atmosfera.conhecimento;
     const morte = OP.atmosfera && OP.atmosfera.morte;
     const energia = OP.atmosfera && OP.atmosfera.energia;
-    if (!atmosfera || !morte || !energia) return [];
+    const sangue = OP.atmosfera && OP.atmosfera.sangue;
+    if (!atmosfera || !morte || !energia || !sangue) return [];
 
     /** Roda a simulação de Energia por "segundos" e devolve os arcos vistos (cada um uma vez). */
     function rodarEnergia(sim, segundos, aCada) {
@@ -277,7 +278,102 @@ window.OP = window.OP || {};
         const sim = energia.criarDescargas(1280, 800, sorteioFixo(13));
         sim.popular();
         return sim.arcos.length >= 2;
-      }, esperado: true }
+      }, esperado: true },
+      { nome: 'Sangue · Os vasos nascem dos corações e se ramificam (há ramos com pai)', obtido: function () {
+        const sim = sangue.criarTecido(1440, 900, sorteioFixo(3));
+        const troncos = sim.vasos.filter(function (v) { return v.pai < 0; });
+        const nascem = troncos.every(function (v) {
+          const c = sim.coracoes[v.coracao];
+          return Math.hypot(v.xs[0] - c.x, v.ys[0] - c.y) <= 23;
+        });
+        const ramos = sim.vasos.filter(function (v) { return v.pai >= 0; }).length;
+        return [sim.coracoes.length >= 2, nascem, ramos > troncos.length].join('/');
+      }, esperado: 'true/true/true' },
+      { nome: 'Sangue · Os vasos afinam: ao longo do caminho e de pai para ramo', obtido: function () {
+        const sim = sangue.criarTecido(1440, 900, sorteioFixo(5));
+        let afinam = true;
+        let ramoMaisFino = true;
+        sim.vasos.forEach(function (v) {
+          for (let i = 1; i < v.n; i++) if (v.ws[i] > v.ws[i - 1] + 1e-6) afinam = false;
+          if (v.pai >= 0 && v.ws[0] >= sim.vasos[v.pai].ws[0]) ramoMaisFino = false;
+        });
+        return afinam + '/' + ramoMaisFino;
+      }, esperado: 'true/true' },
+      { nome: 'Sangue · O centro fica em respiro: nenhum vaso entra na elipse do conteúdo (desktop e celular)', obtido: function () {
+        return [[1440, 900, 7], [390, 844, 8], [1024, 768, 9]].map(function (t) {
+          const sim = sangue.criarTecido(t[0], t[1], sorteioFixo(t[2]));
+          let dentro = 0;
+          sim.vasos.forEach(function (v) { for (let i = 0; i < v.n; i++) if (sim.dentroDoRespiro(v.xs[i], v.ys[i]) < 0.9) dentro++; });
+          return dentro;
+        }).join('/');
+      }, esperado: '0/0/0' },
+      { nome: 'Sangue · O ritmo é tum-tum: o segundo vem logo depois do primeiro, a pausa é longa e a frequência fica humana', obtido: function () {
+        const sim = sangue.criarTecido(1200, 800, sorteioFixo(11));
+        sim.nascimentos = false;
+        for (let t = 0; t < 600; t++) sim.passo(0.05);
+        const minhas = sim.batidas.filter(function (b) { return b.coracao === 0; });
+        const curtos = [];
+        const longos = [];
+        for (let i = 1; i < minhas.length; i++) {
+          const d = minhas[i].tempo - minhas[i - 1].tempo;
+          (minhas[i].segunda ? curtos : longos).push(d);
+        }
+        const media = function (l) { return l.reduce(function (a, b) { return a + b; }, 0) / (l.length || 1); };
+        const bpm = 60 * minhas.filter(function (b) { return !b.segunda; }).length / 30;
+        return [curtos.length > 10, media(curtos) * 1.8 < media(longos), bpm >= 40 && bpm <= 90].join('/');
+      }, esperado: 'true/true/true' },
+      { nome: 'Sangue · O ritmo não é um ciclo exato: os intervalos variam', obtido: function () {
+        const sim = sangue.criarTecido(1200, 800, sorteioFixo(13));
+        sim.nascimentos = false;
+        for (let t = 0; t < 3000; t++) sim.passo(0.01);
+        const primeiras = sim.batidas.filter(function (b) { return b.coracao === 0 && !b.segunda; }).map(function (b) { return b.tempo; });
+        const intervalos = [];
+        for (let i = 1; i < primeiras.length; i++) intervalos.push(primeiras[i] - primeiras[i - 1]);
+        const faixa = Math.max.apply(null, intervalos) - Math.min.apply(null, intervalos);
+        return intervalos.length > 10 && faixa > 0.08;
+      }, esperado: true },
+      { nome: 'Sangue · A onda da batida viaja do coração para fora', obtido: function () {
+        const sim = sangue.criarTecido(1440, 900, sorteioFixo(17));
+        sim.nascimentos = false;
+        sim.coracoes.forEach(function (c) { c.proxima = 1e9; });
+        sim.coracoes[0].proxima = 0;
+        sim.passo(0.01);
+        sim.coracoes[0].proxima = 1e9;
+        const vaso = sim.vasos.filter(function (v) { return v.coracao === 0 && v.pai < 0; }).sort(function (a, b) { return b.n - a.n; })[0];
+        function pico() {
+          let melhor = 0;
+          let onde = 0;
+          for (let i = 0; i < vaso.n; i++) { const q = sim.intensidade(vaso, i); if (q > melhor) { melhor = q; onde = vaso.ds[i]; } }
+          return onde;
+        }
+        sim.passo(0.2);
+        const a = pico();
+        sim.passo(0.3);
+        const b = pico();
+        return b > a + 50;
+      }, esperado: true },
+      { nome: 'Sangue · Surtos (o coração dispara) acontecem, mas raramente, e passam', obtido: function () {
+        const sim = sangue.criarTecido(1440, 900, sorteioFixo(19));
+        let maior = 0;
+        for (let t = 0; t < 12000; t++) {
+          sim.passo(0.05);
+          sim.coracoes.forEach(function (c) { maior = Math.max(maior, c.bpm); });
+        }
+        const acalmou = sim.coracoes.every(function (c) { return c.surto > 0 || c.bpm < 95; });
+        return [sim.surtos > 0, sim.surtos < 20, maior > 90, acalmou].join('/');
+      }, esperado: 'true/true/true/true' },
+      { nome: 'Sangue · Corpúsculos ficam nos vasos, e o quadro inicial já está logo depois de uma batida', obtido: function () {
+        const sim = sangue.criarTecido(1280, 800, sorteioFixo(23));
+        sim.popular();
+        let ok = sim.corpusculos.length > 0;
+        for (let t = 0; t < 200; t++) {
+          sim.passo(0.05);
+          sim.corpusculos.forEach(function (c) { if (!sim.vasos[c.v] || c.s < 0 || c.s >= sim.vasos[c.v].n || !isFinite(c.s)) ok = false; });
+        }
+        const s2 = sangue.criarTecido(1280, 800, sorteioFixo(23));
+        s2.popular();
+        return ok + '/' + (s2.envoltorio() > 0.05);
+      }, esperado: 'true/true' }
     ];
   }
 

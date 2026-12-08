@@ -51,13 +51,15 @@
     <canvas class="atmosfera__fundo atmosfera__sigilos" id="atmosfera-sigilos"></canvas>
     <canvas class="atmosfera__fundo atmosfera__espirais" id="atmosfera-espirais"></canvas>
     <canvas class="atmosfera__fundo atmosfera__raios" id="atmosfera-raios"></canvas>
+    <canvas class="atmosfera__fundo atmosfera__tecido atmosfera__tecido-base" id="atmosfera-tecido-base"></canvas>
+    <canvas class="atmosfera__fundo atmosfera__tecido" id="atmosfera-tecido"></canvas>
     <div class="atmosfera__grao"></div>
   </div>
 
   <!-- Símbolos reutilizados (ícones de elementos, interface). Nada aqui é dado de ficha. -->
   <svg class="simbolos" aria-hidden="true" focusable="false" width="0" height="0">
     <symbol id="ic-neutro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></symbol>
-    <symbol id="ic-sangue" viewBox="0 0 24 24"><path d="M12 2.8c3.6 4.5 6.2 7.9 6.2 10.9a6.2 6.2 0 0 1-12.4 0c0-3 2.6-6.4 6.2-10.9z"/><path d="M9.3 14.4a2.8 2.8 0 0 0 2.7 2.6"/></symbol>
+    <symbol id="ic-sangue" viewBox="0 0 24 24"><path d="M12.4 2.6c3.4 4.4 6 7.9 5.8 11.2a6.2 6.2 0 0 1-12.4-.2c.1-2.9 2.9-6.6 6.6-11z"/><path d="M12 19.8c0-2.4.3-3.9-1.8-6.2M12.2 15.6c.9-1.2 1.9-1.9 2.4-3.6"/></symbol>
     <symbol id="ic-morte" viewBox="0 0 24 24"><path d="M12 12a1.2 1.2 0 0 1 2.4 0a2.4 2.4 0 0 1-4.8 0a3.6 3.6 0 0 1 7.2 0a4.8 4.8 0 0 1-9.6 0a6 6 0 0 1 12 0a7.2 7.2 0 0 1-14.4 0"/></symbol>
     <symbol id="ic-conhecimento" viewBox="0 0 24 24"><path d="M12 2.5 21.5 19.5h-19z"/><circle cx="12" cy="13.6" r="3.1"/><path d="M12 2.5v8"/></symbol>
     <symbol id="ic-energia" viewBox="0 0 24 24"><path d="M14.4 1.8 6 12.9l5.3.7-2.1 8.6 8.9-12.2-5.4-.6z"/><path d="M15.6 14.2l3.6 1.4-1.4 2.6 2.6 1.1"/></symbol>
@@ -2488,6 +2490,7 @@
   <script src="js/atmosfera-conhecimento.js"></script>
   <script src="js/atmosfera-morte.js"></script>
   <script src="js/atmosfera-energia.js"></script>
+  <script src="js/atmosfera-sangue.js"></script>
   <script src="js/conta.js"></script>
   <script src="js/livro.js"></script>
   <script src="js/ui-livro.js"></script>

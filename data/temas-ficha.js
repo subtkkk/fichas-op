@@ -22,7 +22,7 @@ window.OP.data = window.OP.data || {};
    */
   data.temasFicha = [
     { id: 'neutro',       nome: 'Neutro',       cor: '#c9a45c', descricao: 'Grafite e ouro de arquivo. Sem elemento: o padrão.' },
-    { id: 'sangue',       nome: 'Sangue',       cor: '#e0473c', descricao: 'Carmesim, vermelho profundo e preto.' },
+    { id: 'sangue',       nome: 'Sangue',       cor: '#e0473c', descricao: 'Vinho, carmesim e quase-negro; um tecido que pulsa.' },
     { id: 'morte',        nome: 'Morte',        cor: '#a594c8', descricao: 'Violetas fechados, cinzas frios e névoa.' },
     { id: 'conhecimento', nome: 'Conhecimento', cor: '#d9b35a', descricao: 'Dourado envelhecido, grafite e diagramas.' },
     { id: 'energia',      nome: 'Energia',      cor: '#b06bff', descricao: 'Roxo profundo, violeta elétrico e magenta; raios instáveis.' },

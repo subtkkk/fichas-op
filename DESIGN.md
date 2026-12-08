@@ -36,7 +36,9 @@ colors:
   tema-morte: "#ab9bd3"
   tema-conhecimento: "#e3c04e"
   tema-energia: "#b571ff"
-  tema-energia-ciano: "#2fe0ff"
+  tema-energia-magenta: "#ff3fcf"
+  tema-energia-profundo: "#3a0f6e"
+  tema-energia-nucleo: "#fbf3ff"
   tema-medo: "#ebe8e1"
 typography:
   display:
@@ -201,7 +203,7 @@ O site é o arquivo de papel da Ordem que ganhou tecnologia. A linguagem de docu
 
 O clima é sóbrio e preciso. A atmosfera existe, mas como pano de fundo: luz ambiente parada, grão quase invisível (4,5% de opacidade) e escuridão profunda servem à leitura, nunca disputam com ela. A densidade é a de um instrumento: muita informação por tela, organizada por hierarquia tipográfica e por superfícies em camadas, não por cor. A cor aparece onde há ação ou estado.
 
-A identidade tem dois registros. Fora da ficha (barra global, Central e Arquivo), vale a voz institucional: grafite e Ouro de Arquivo. Dentro da ficha, o jogador escolhe um dos cinco temas elementais (Sangue, Morte, Conhecimento, Energia, Medo) ou o neutro, e o tema troca só cor, luz e textura, mantendo a mesma estrutura. O neutro se chama "Neutro" (não "Arquivo", que é a biblioteca). No tema claro o papel não fica creme para todos: a variável `--claro` (0 no escuro e no alto contraste, 1 no claro) faz o elemento tingir o papel (`--papel-tom` e `--papel-forca` de cada tema), a luz e o fio da barra global. Só o Conhecimento segue amarelado, de propósito: Morte fica cinza-violeta, Energia violeta com ciano, Medo cinza frio e Sangue vermelho (matiz de vermelho, não de rosa; o rosado de antes era do carmesim com azul).
+A identidade tem dois registros. Fora da ficha (barra global, Central e Arquivo), vale a voz institucional: grafite e Ouro de Arquivo. Dentro da ficha, o jogador escolhe um dos cinco temas elementais (Sangue, Morte, Conhecimento, Energia, Medo) ou o neutro, e o tema troca só cor, luz e textura, mantendo a mesma estrutura. O neutro se chama "Neutro" (não "Arquivo", que é a biblioteca). No tema claro o papel não fica creme para todos: a variável `--claro` (0 no escuro e no alto contraste, 1 no claro) faz o elemento tingir o papel (`--papel-tom` e `--papel-forca` de cada tema), a luz e o fio da barra global. Só o Conhecimento segue amarelado, de propósito: Morte fica cinza-violeta, Energia violeta, Medo cinza frio e Sangue vermelho (matiz de vermelho, não de rosa; o rosado de antes era do carmesim com azul).
 
 **Key Characteristics:**
 - Tinta escura em camadas (`tinta-0` a `tinta-5`) com texto em tom de papel, nunca branco puro.
@@ -226,7 +228,7 @@ Os acentos dos temas elementais, aplicados só dentro de `[data-tema]` (ficha, p
 - **Carmesim** (`tema-sangue`): luz avermelhada e orgânica. Puxado para o rosado de propósito, para não se confundir com o vermelho-alaranjado de PV.
 - **Violeta Fechado** (`tema-morte`): violetas e cinzas frios, névoa.
 - **Dourado Envelhecido** (`tema-conhecimento`): amarelo controlado sobre grafite, diagramas.
-- **Violeta Elétrico** (`tema-energia`), com **Ciano** (`tema-energia-ciano`) como segundo acento.
+- **Violeta Elétrico** (`tema-energia`): caos, eletricidade e combustão. **Magenta** (`tema-energia-magenta`) nos picos, ramos e explosões; **Roxo Profundo** (`tema-energia-profundo`) na base e nos halos; **Lilás** (`acento-claro`) nos filamentos; **Núcleo** (`tema-energia-nucleo`, quase branco) só no que é intenso. Sem ciano. A linguagem completa (raio, níveis, efeitos, eventos raros e movimento) está em `docs/tema-energia/LINGUAGEM.md`.
 - **Branco Pálido** (`tema-medo`): preto profundo e cinzas neutros, quase silêncio.
 
 ### Neutral
@@ -425,7 +427,7 @@ Variáveis CSS não entram em `@media`: os cortes são constantes documentadas, 
 
 ### Don't:
 - **Don't** pôr `backdrop-filter` em cartões de conteúdo; vidro é só estrutura.
-- **Don't** animar a atmosfera continuamente; luz e grão são estáticos. A única exceção são os fundos animados dos temas elementais (hoje Conhecimento, com sigilos subindo, e Morte, com espirais pretas crescendo, ambos em canvas): só com a ficha na tela, parado com movimento reduzido e escondido no alto contraste.
+- **Don't** animar a atmosfera continuamente; luz e grão são estáticos. A única exceção são os fundos animados dos temas elementais (hoje Conhecimento, com sigilos subindo, Morte, com espirais pretas crescendo, e Energia, com descargas entre pontos de condução, todos em canvas): só com a ficha na tela, parado com movimento reduzido e escondido no alto contraste.
 - **Don't** deixar o tema elemental alcançar a barra global, a Central ou o Arquivo.
 - **Don't** usar raio maior que 10px em cartões nem a pílula fora de medidores, contadores e interruptores.
 - **Don't** usar branco puro para texto; o tom mais claro é `papel`.

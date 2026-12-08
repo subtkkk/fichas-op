@@ -25,7 +25,7 @@ window.OP.data = window.OP.data || {};
     { id: 'sangue',       nome: 'Sangue',       cor: '#e0473c', descricao: 'Carmesim, vermelho profundo e preto.' },
     { id: 'morte',        nome: 'Morte',        cor: '#a594c8', descricao: 'Violetas fechados, cinzas frios e névoa.' },
     { id: 'conhecimento', nome: 'Conhecimento', cor: '#d9b35a', descricao: 'Dourado envelhecido, grafite e diagramas.' },
-    { id: 'energia',      nome: 'Energia',      cor: '#b06bff', descricao: 'Violeta elétrico, magenta e ciano.' },
+    { id: 'energia',      nome: 'Energia',      cor: '#b06bff', descricao: 'Roxo profundo, violeta elétrico e magenta; raios instáveis.' },
     { id: 'medo',         nome: 'Medo',         cor: '#e9e6df', descricao: 'Preto profundo, branco pálido e silêncio.' }
   ];
 })(window.OP.data);

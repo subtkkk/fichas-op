@@ -21,7 +21,19 @@ window.OP = window.OP || {};
   function testesAtmosfera() {
     const atmosfera = OP.atmosfera && OP.atmosfera.conhecimento;
     const morte = OP.atmosfera && OP.atmosfera.morte;
-    if (!atmosfera || !morte) return [];
+    const energia = OP.atmosfera && OP.atmosfera.energia;
+    if (!atmosfera || !morte || !energia) return [];
+
+    /** Roda a simulação de Energia por "segundos" e devolve os arcos vistos (cada um uma vez). */
+    function rodarEnergia(sim, segundos, aCada) {
+      const vistos = new Map();
+      for (let t = 0; t < segundos * 20; t++) {
+        sim.passo(0.05);
+        sim.arcos.forEach(function (a) { if (!vistos.has(a.id)) vistos.set(a.id, a); });
+        if (aCada) aCada(sim);
+      }
+      return Array.from(vistos.values());
+    }
 
     function acesas(sim) {
       let n = 0;
@@ -152,7 +164,120 @@ window.OP = window.OP || {};
           });
         }
         return (menor < 100) + '/' + (maior > 600);
-      }, esperado: 'true/true' }
+      }, esperado: 'true/true' },
+      { nome: 'Energia · Um arco liga os dois pontos de condução: o caminho começa num e termina no outro', obtido: function () {
+        const sim = energia.criarDescargas(900, 600, sorteioFixo(4));
+        sim.nascimentos = false;
+        const arco = sim.descarregar(0, { tipo: 'conexao', alvo: 1, curto: false });
+        const g = arco.geo;
+        const n = g.forma.n;
+        const a = sim.nos[0];
+        const b = sim.nos[1];
+        const inicio = Math.hypot(g.xs[0] - a.x, g.ys[0] - a.y) < 0.5;
+        const fim = Math.hypot(g.xs[n - 1] - b.x, g.ys[n - 1] - b.y) < 0.5;
+        return inicio + '/' + fim;
+      }, esperado: 'true/true' },
+      { nome: 'Energia · O raio é tortuoso e muda de espessura: sai da reta e alterna trechos finos e grossos', obtido: function () {
+        const sim = energia.criarDescargas(900, 600, sorteioFixo(8));
+        sim.nascimentos = false;
+        let tortuoso = 0;
+        let varia = 0;
+        for (let k = 0; k < 12; k++) {
+          const arco = sim.descarregar(k % sim.nos.length, { tipo: 'procura', curto: false });
+          const g = arco.geo;
+          const n = g.forma.n;
+          const dx = g.xs[n - 1] - g.xs[0];
+          const dy = g.ys[n - 1] - g.ys[0];
+          const comp = Math.hypot(dx, dy) || 1;
+          let maior = 0;
+          let fino = Infinity;
+          let grosso = 0;
+          for (let i = 0; i < n; i++) {
+            maior = Math.max(maior, Math.abs(((g.xs[i] - g.xs[0]) * dy - (g.ys[i] - g.ys[0]) * dx) / comp));
+            fino = Math.min(fino, g.ws[i]);
+            grosso = Math.max(grosso, g.ws[i]);
+          }
+          if (maior > comp * 0.04) tortuoso++;
+          if (fino < grosso * 0.6) varia++;
+        }
+        return (tortuoso >= 10) + '/' + (varia >= 10);
+      }, esperado: 'true/true' },
+      { nome: 'Energia · Há ramos, e alguns voltam a se ligar ao tronco', obtido: function () {
+        let ramos = 0;
+        let voltam = 0;
+        const rnd = sorteioFixo(12);
+        for (let k = 0; k < 60; k++) {
+          const forma = energia.gerarForma(60, 'ramificado', rnd, false, 0);
+          ramos += forma.ramos.length;
+          forma.ramos.forEach(function (r) { if (r.reconecta > r.i) voltam++; });
+        }
+        return (ramos > 60) + '/' + (voltam > 0);
+      }, esperado: 'true/true' },
+      { nome: 'Energia · As três personalidades existem (agressivo, sinuoso, ramificado) e o sinuoso se contorce com o tempo', obtido: function () {
+        const nomes = Object.keys(energia.PERSONALIDADES).sort().join(',');
+        const forma = energia.gerarForma(40, 'sinuoso', sorteioFixo(2), false, 0);
+        const a = { xs: new Float32Array(40), ys: new Float32Array(40), ws: new Float32Array(40) };
+        const b = { xs: new Float32Array(40), ys: new Float32Array(40), ws: new Float32Array(40) };
+        energia.tracarForma(forma, 0, 0, 300, 0, 0, a);
+        energia.tracarForma(forma, 0, 0, 300, 0, 0.5, b);
+        let mexeu = 0;
+        for (let i = 0; i < 40; i++) mexeu = Math.max(mexeu, Math.abs(a.ys[i] - b.ys[i]));
+        return nomes + '/' + (mexeu > 3) + '/' + (a.ys[0] === 0 && Math.abs(a.ys[39]) < 1e-6);
+      }, esperado: 'agressivo,ramificado,sinuoso/true/true' },
+      { nome: 'Energia · Descargas em ritmo irregular: intervalos desiguais, sem ciclo fixo', obtido: function () {
+        const sim = energia.criarDescargas(1200, 800, sorteioFixo(31));
+        rodarEnergia(sim, 90);
+        const t = sim.instantes;
+        const intervalos = [];
+        for (let i = 1; i < t.length; i++) intervalos.push(t[i] - t[i - 1]);
+        const media = intervalos.reduce(function (a, b) { return a + b; }, 0) / (intervalos.length || 1);
+        const desvio = Math.sqrt(intervalos.reduce(function (a, b) { return a + (b - media) * (b - media); }, 0) / (intervalos.length || 1));
+        return (t.length > 40) + '/' + (desvio > media * 0.5);
+      }, esperado: 'true/true' },
+      { nome: 'Energia · Comuns são a maioria, intensas menos e excepcionais raras (mas acontecem)', obtido: function () {
+        const sim = energia.criarDescargas(1400, 900, sorteioFixo(17));
+        rodarEnergia(sim, 400);
+        const c = sim.contagem;
+        return [c.comum > c.intensa, c.intensa > c.excepcional, c.excepcional > 0, c.excepcional < c.descargas * 0.12].join('/');
+      }, esperado: 'true/true/true/true' },
+      { nome: 'Energia · Curto-circuito, colisão e combustão acontecem, e a combustão é rara', obtido: function () {
+        const sim = energia.criarDescargas(1400, 900, sorteioFixo(23));
+        rodarEnergia(sim, 400);
+        const c = sim.contagem;
+        return [c.curto > 0, c.colisao > 0, c.combustao > 0, c.combustao < c.descargas * 0.15, c.reacendeu > 0].join('/');
+      }, esperado: 'true/true/true/true/true' },
+      { nome: 'Energia · Sem descargas novas tudo se apaga (arcos, faíscas, ondas, chamas, rastros e filamentos)', obtido: function () {
+        const sim = energia.criarDescargas(800, 500, sorteioFixo(6));
+        sim.popular();
+        sim.descarregar(0, { tipo: 'conexao', nivel: 'excepcional' });
+        const tinha = sim.faiscas.length > 0 && sim.ondas.length > 0;
+        sim.nascimentos = false;
+        for (let t = 0; t < 200; t++) sim.passo(0.05);
+        const restos = sim.arcos.length + sim.faiscas.length + sim.ondas.length + sim.claroes.length + sim.chamas.length + sim.rastros.length + sim.filamentos.length;
+        return tinha + '/' + restos;
+      }, esperado: 'true/0' },
+      { nome: 'Energia · Tudo fica finito e perto da tela; nunca passa do limite de raios ao mesmo tempo', obtido: function () {
+        const sim = energia.criarDescargas(1000, 700, sorteioFixo(41));
+        let ok = true;
+        let maisArcos = 0;
+        rodarEnergia(sim, 60, function (s) {
+          maisArcos = Math.max(maisArcos, s.arcos.length);
+          s.arcos.forEach(function (a) {
+            for (let i = 0; i < a.geo.forma.n; i++) {
+              const x = a.geo.xs[i];
+              const y = a.geo.ys[i];
+              if (!isFinite(x) || !isFinite(y) || x < -500 || y < -500 || x > 1500 || y > 1200) ok = false;
+            }
+          });
+          s.nos.forEach(function (no) { if (no.x < 0 || no.y < 0 || no.x > 1000 || no.y > 700) ok = false; });
+        });
+        return ok + '/' + (maisArcos > 0 && maisArcos <= sim.maxArcos + 2);
+      }, esperado: 'true/true' },
+      { nome: 'Energia · O quadro inicial (e o parado do movimento reduzido) já tem raios no ar', obtido: function () {
+        const sim = energia.criarDescargas(1280, 800, sorteioFixo(13));
+        sim.popular();
+        return sim.arcos.length >= 2;
+      }, esperado: true }
     ];
   }
 

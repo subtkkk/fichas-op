@@ -144,7 +144,7 @@
   --tema-sangue: #ec4636; --tema-sangue-claro: #ff7b68; --tema-sangue-2: #a41d16; --tema-sangue-3: #ff5a2a; --tema-sangue-texto: #1a0605;
   --tema-morte: #ab9bd3; --tema-morte-claro: #cfc3f0; --tema-morte-2: #5e5a6e; --tema-morte-3: #ab9bd3; --tema-morte-texto: #120f1a;
   --tema-conhecimento: #e3c04e; --tema-conhecimento-claro: #f7df8f; --tema-conhecimento-2: #8a6a2a; --tema-conhecimento-3: #e3c04e; --tema-conhecimento-texto: #191304;
-  --tema-energia: #b571ff; --tema-energia-claro: #d9adff; --tema-energia-2: #2fe0ff; --tema-energia-3: #ff4fd8; --tema-energia-texto: #12051f;
+  --tema-energia: #b571ff; --tema-energia-claro: #dcb6ff; --tema-energia-2: #ff3fcf; --tema-energia-3: #3a0f6e; --tema-energia-nucleo: #fbf3ff; --tema-energia-texto: #12051f;
   --tema-medo: #ebe8e1; --tema-medo-claro: #ffffff; --tema-medo-2: #7d7d7d; --tema-medo-3: #ebe8e1; --tema-medo-texto: #0a0a0a;
   /* Recursos e elementos (as marcas do jogo) */
   --cor-pv: #e65a50;
@@ -200,7 +200,7 @@
   --tema-sangue: #b5200f; --tema-sangue-claro: #d63a22; --tema-sangue-2: #c71f0d; --tema-sangue-3: #c2410c; --tema-sangue-texto: #ffffff;
   --tema-morte: #5b4a8f; --tema-morte-claro: #7d6bb3; --tema-morte-2: #5e5a6e; --tema-morte-3: #5b4a8f; --tema-morte-texto: #ffffff;
   --tema-conhecimento: #7a5a14; --tema-conhecimento-claro: #a07a22; --tema-conhecimento-2: #8a6a2a; --tema-conhecimento-3: #7a5a14; --tema-conhecimento-texto: #ffffff;
-  --tema-energia: #6a2fb8; --tema-energia-claro: #8c52d9; --tema-energia-2: #0a7a96; --tema-energia-3: #b0208f; --tema-energia-texto: #ffffff;
+  --tema-energia: #6a2fb8; --tema-energia-claro: #8c52d9; --tema-energia-2: #a8157f; --tema-energia-3: #2e0a57; --tema-energia-nucleo: #2e0a57; --tema-energia-texto: #ffffff;
   --tema-medo: #333333; --tema-medo-claro: #555555; --tema-medo-2: #6b6b6b; --tema-medo-3: #333333; --tema-medo-texto: #ffffff;
   --cor-pv: #b3302a;
   --cor-pe: #9a560f;
@@ -253,7 +253,7 @@
     --tema-sangue: #b5200f; --tema-sangue-claro: #d63a22; --tema-sangue-2: #c71f0d; --tema-sangue-3: #c2410c; --tema-sangue-texto: #ffffff;
     --tema-morte: #5b4a8f; --tema-morte-claro: #7d6bb3; --tema-morte-2: #5e5a6e; --tema-morte-3: #5b4a8f; --tema-morte-texto: #ffffff;
     --tema-conhecimento: #7a5a14; --tema-conhecimento-claro: #a07a22; --tema-conhecimento-2: #8a6a2a; --tema-conhecimento-3: #7a5a14; --tema-conhecimento-texto: #ffffff;
-    --tema-energia: #6a2fb8; --tema-energia-claro: #8c52d9; --tema-energia-2: #0a7a96; --tema-energia-3: #b0208f; --tema-energia-texto: #ffffff;
+    --tema-energia: #6a2fb8; --tema-energia-claro: #8c52d9; --tema-energia-2: #a8157f; --tema-energia-3: #2e0a57; --tema-energia-nucleo: #2e0a57; --tema-energia-texto: #ffffff;
     --tema-medo: #333333; --tema-medo-claro: #555555; --tema-medo-2: #6b6b6b; --tema-medo-3: #333333; --tema-medo-texto: #ffffff;
     --cor-pv: #b3302a;
     --cor-pe: #9a560f;
@@ -307,7 +307,7 @@
   --tema-sangue: #ff8a99; --tema-sangue-claro: #ffc0c8; --tema-sangue-2: #ff8a99; --tema-sangue-3: #ff8a99; --tema-sangue-texto: #000000;
   --tema-morte: #d2c4ff; --tema-morte-claro: #e6dcff; --tema-morte-2: #d2c4ff; --tema-morte-3: #d2c4ff; --tema-morte-texto: #000000;
   --tema-conhecimento: #ffd84d; --tema-conhecimento-claro: #fff0a0; --tema-conhecimento-2: #ffd84d; --tema-conhecimento-3: #ffd84d; --tema-conhecimento-texto: #000000;
-  --tema-energia: #d8b0ff; --tema-energia-claro: #ecd2ff; --tema-energia-2: #7ff0ff; --tema-energia-3: #ff9be8; --tema-energia-texto: #000000;
+  --tema-energia: #d8b0ff; --tema-energia-claro: #ecd2ff; --tema-energia-2: #ff9be8; --tema-energia-3: #d8b0ff; --tema-energia-nucleo: #ffffff; --tema-energia-texto: #000000;
   --tema-medo: #ffffff; --tema-medo-claro: #ffffff; --tema-medo-2: #d0d0d0; --tema-medo-3: #ffffff; --tema-medo-texto: #000000;
   --cor-pv: #ff8a80;
   --cor-pe: #ffb454;
@@ -576,18 +576,22 @@
   --tinta-superficie: color-mix(in srgb, var(--cor-superficie) 95%, var(--tema-conhecimento-2));
 }
 
-/* Energia: violeta elétrico, magenta e ciano; brilhos pontuais */
+/* Energia: caos, eletricidade e combustão. Roxo profundo na base, violeta elétrico nas descargas,
+   magenta nos picos e ramos, lilás nos filamentos e um núcleo quase branco só no que é intenso.
+   Sem ciano: a eletricidade é sobrenatural, não tecnológica (docs/tema-energia/LINGUAGEM.md). */
 [data-elemento="energia"] {
-  --acento: var(--tema-energia);
-  --acento-claro: var(--tema-energia-claro);
-  --acento-2: var(--tema-energia-2);
-  --acento-3: var(--tema-energia-3);
+  --acento: var(--tema-energia);              /* violeta elétrico */
+  --acento-claro: var(--tema-energia-claro);  /* lilás luminoso */
+  --acento-2: var(--tema-energia-2);          /* magenta vibrante */
+  --acento-3: var(--tema-energia-3);          /* roxo profundo */
+  --energia-nucleo: var(--tema-energia-nucleo); /* núcleo dos raios intensos */
   --acento-texto: var(--tema-energia-texto);
-  --papel-tom: #8d4dff;
+  --papel-tom: #8f45ff;
   --papel-forca: 16%;
-  --luz-a: color-mix(in srgb, var(--tema-energia) calc(17% + 15% * var(--claro)), transparent);
-  --luz-b: color-mix(in srgb, var(--tema-energia-2) calc(11% * (1 - var(--claro)) + 24% * var(--claro)), transparent);
-  --tinta-superficie: color-mix(in srgb, var(--cor-superficie) calc(94% - 8% * var(--claro)), var(--tema-energia));
+  --luz-a: color-mix(in srgb, var(--tema-energia) calc(16% + 14% * var(--claro)), transparent);
+  --luz-b: color-mix(in srgb, var(--tema-energia-2) calc(8% + 6% * var(--claro)), transparent);
+  /* No escuro a superfície puxa para o roxo profundo; no claro, para o violeta (o roxo profundo escureceria o papel) */
+  --tinta-superficie: color-mix(in srgb, var(--cor-superficie) calc(92% - 6% * var(--claro)), color-mix(in srgb, var(--tema-energia-3) calc(100% - 100% * var(--claro)), var(--tema-energia)));
 }
 
 /* Medo: preto profundo, branco pálido e cinzas neutros; quase silêncio */
@@ -893,6 +897,12 @@ body[data-vista="ficha"] .atmosfera[data-elemento="morte"] .atmosfera__espirais 
   opacity: calc(0.95 - 0.08 * var(--claro));
 }
 
+/* Energia: descargas entre pontos de condução, faíscas, ondas e combustão rara (js/atmosfera-energia.js).
+   No escuro a luz soma sobre o fundo; no claro é tinta violeta, mais discreta. */
+body[data-vista="ficha"] .atmosfera[data-elemento="energia"] .atmosfera__raios {
+  opacity: calc(0.85 - 0.3 * var(--claro));
+}
+
 body[data-vista="ficha"] .atmosfera__base {
   opacity: 0.55;
 }
@@ -934,12 +944,13 @@ body[data-vista="ficha"] .atmosfera__base {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' fill='none' stroke='black'%3E%3Ccircle cx='160' cy='160' r='110'/%3E%3Ccircle cx='160' cy='160' r='56'/%3E%3Cpath d='M0 160h320M160 0v320M42 42l236 236M278 42 42 278'/%3E%3Cpath d='M160 50 255 215H65z'/%3E%3C/svg%3E") 0 0 / 320px 320px repeat;
 }
 
-/* Energia: feixes direcionados de violeta, magenta e ciano */
+/* Energia: carga acumulada em bolsões desiguais (violeta, um ponto magenta) sobre uma borda de roxo profundo */
 .atmosfera[data-elemento="energia"] .atmosfera__detalhe {
   background:
-    linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--acento) 7%, transparent) 45%, transparent 60%),
-    linear-gradient(115deg, transparent 58%, color-mix(in srgb, var(--acento-3) 5%, transparent) 66%, transparent 74%),
-    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--acento-2) 10%, transparent), transparent 22%);
+    radial-gradient(ellipse 48% 36% at 84% 14%, color-mix(in srgb, var(--acento) 9%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 24% at 12% 86%, color-mix(in srgb, var(--acento-2) 6%, transparent), transparent 70%),
+    radial-gradient(ellipse 22% 30% at 58% 62%, color-mix(in srgb, var(--acento) 4%, transparent), transparent 70%),
+    radial-gradient(ellipse 140% 110% at 50% 50%, transparent 52%, color-mix(in srgb, var(--acento-3) calc(42% - 34% * var(--claro)), transparent) 100%);
 }
 
 /* Medo: escuridão quase total e um silêncio pálido no centro */
@@ -8763,46 +8774,108 @@ body.arrastando-arquivo::after {
   mask-image: linear-gradient(90deg, var(--cor-sombra) 30%, transparent);
 }
 
-/* ---- Energia: gradientes direcionados e brilhos pontuais nos ativos ---- */
+/* ---- Energia: descargas, ramos e curto-circuito na própria ficha ----
+   A mesma linguagem do fundo animado (js/atmosfera-energia.js): traço tortuoso de espessura variável,
+   violeta no tronco, magenta nos picos e ramos, lilás nos filamentos, núcleo quase branco só no intenso. */
 [data-elemento="energia"] .botao-rolagem:not(.botao-rolagem--dano):not(.botao-rolagem--usar):not(.botao-rolagem--conjurar):not(.botao-rolagem--secundario):not(.botao-rolagem--bloqueado),
 [data-elemento="energia"] .aba[aria-pressed="true"],
 [data-elemento="energia"] .botao-icone--rolar:hover:not(:disabled) {
   color: var(--cor-realce);
-  background: linear-gradient(115deg, color-mix(in srgb, var(--acento) 80%, var(--cor-sombra)) 0%, var(--acento-3) 50%, var(--acento-2) 100%);
+  /* Roxo profundo → violeta → magenta, sempre escurecidos o bastante para o texto branco ler (≥ 4,5:1).
+     No claro a base é o violeta (o roxo profundo pesaria sobre o papel). */
+  --energia-base: color-mix(in srgb, var(--acento-3) calc(100% - 70% * var(--claro)), var(--acento));
+  background: linear-gradient(115deg, var(--energia-base) 0%, color-mix(in srgb, var(--acento) 70%, var(--energia-base)) 48%, color-mix(in srgb, var(--acento-2) 65%, var(--energia-base)) 100%);
   background-size: 220% 100%;
   background-position: 0% 50%;
-  border-color: color-mix(in srgb, var(--acento-claro) 60%, transparent);
+  border-color: color-mix(in srgb, var(--acento-claro) 55%, transparent);
   transition: background-position var(--dur-4) var(--curva-saida), box-shadow var(--dur-2) var(--curva);
 }
 
 [data-elemento="energia"] .botao-rolagem:not(.botao-rolagem--dano):not(.botao-rolagem--usar):not(.botao-rolagem--conjurar):not(.botao-rolagem--secundario):not(.botao-rolagem--bloqueado):hover {
   background-position: 100% 50%;
-  box-shadow: var(--sombra-2);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--acento-2) 35%, transparent), 0 0 18px color-mix(in srgb, var(--acento) calc(38% - 20% * var(--claro)), transparent);
 }
 
+/* A descarga ao tocar: um tremor curto e irregular (o equivalente do batimento do Sangue) */
+[data-elemento="energia"] .botao-rolagem:hover,
+[data-elemento="energia"] .botao-icone--rolar:hover {
+  animation: energia-tremor 380ms linear 1;
+}
+
+@keyframes energia-tremor {
+  0% { transform: none; opacity: 1; }
+  7% { transform: translate(-0.6px, 0.2px); opacity: 0.74; }
+  11% { transform: translate(0.5px, -0.2px); opacity: 1; }
+  26% { transform: translate(0.2px, 0); opacity: 0.9; }
+  31% { transform: none; opacity: 1; }
+  58% { transform: translate(-0.3px, 0.3px); opacity: 0.84; }
+  63%, 100% { transform: none; opacity: 1; }
+}
+
+/* Fio da seção: uma descarga tortuosa, com dois ramos curtos, que perde força para a direita */
 [data-elemento="energia"] .ficha__conteudo .secao::before {
-  background: linear-gradient(90deg, var(--acento) 0%, var(--acento-3) 22%, var(--acento-2) 42%, transparent 78%);
+  top: -5px;
+  height: 10px;
+  background: linear-gradient(90deg, var(--acento-claro) 0%, var(--acento) 14%, var(--acento-2) 30%, color-mix(in srgb, var(--acento) 55%, transparent) 52%, transparent 82%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 10' preserveAspectRatio='none' fill='none' stroke='black' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M0 5.5 18 4 31 6.6 52 3.2 64 5.8 90 4.4 103 7.4 121 2.6 140 5.6 171 4.8 186 7 214 3.6 236 5.4 258 4.6 279 6.8 305 4 333 5.2 366 4.4 398 6 440 4.8 488 5.4 540 5 600 5.2' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M103 7.4 110 9.4 116 8.6M214 3.6 222 1.2 229 2M305 4 311 1.6' stroke-width='0.9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 10' preserveAspectRatio='none' fill='none' stroke='black' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M0 5.5 18 4 31 6.6 52 3.2 64 5.8 90 4.4 103 7.4 121 2.6 140 5.6 171 4.8 186 7 214 3.6 236 5.4 258 4.6 279 6.8 305 4 333 5.2 366 4.4 398 6 440 4.8 488 5.4 540 5 600 5.2' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M103 7.4 110 9.4 116 8.6M214 3.6 222 1.2 229 2M305 4 311 1.6' stroke-width='0.9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
 
+/* Marca-d'água: dois pontos de condução e o arco que os liga, com ramos (um volta ao tronco) e uma onda */
 [data-elemento="energia"] .ficha__conteudo .secao--dossie::after {
-  background:
-    radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--acento-2) 16%, transparent), transparent 40%),
-    repeating-linear-gradient(115deg, transparent 0 20px, color-mix(in srgb, var(--acento) 12%, transparent) 20px 21px);
+  top: calc(-30 * var(--e1));
+  right: calc(-12 * var(--e1));
+  width: 400px;
+  height: 400px;
+  border-radius: var(--raio-reto);
+  background: linear-gradient(225deg, var(--acento-claro) 8%, var(--acento) 38%, var(--acento-2) 72%, var(--acento) 100%);
+  opacity: calc(0.16 - 0.05 * var(--claro));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='black' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='38' cy='156' r='3.2' fill='black'/%3E%3Ccircle cx='164' cy='46' r='2.6' fill='black'/%3E%3Ccircle cx='38' cy='156' r='13' stroke-opacity='.35'/%3E%3Ccircle cx='38' cy='156' r='24' stroke-opacity='.15' stroke-dasharray='9 5 2 6'/%3E%3Cpath d='M38 156 47 141 44 132 58 121 55 110 71 104 79 89 76 80 93 74 101 61 116 63 124 50 141 52 150 44 164 46' stroke-width='2.4'/%3E%3Cpath d='M58 121 66 127 64 136 73 140M93 74 88 62 95 54 92 45M124 50 131 39 129 31M71 104 82 108 94 103 101 108 116 99 122 87 116 79 101 61' stroke-width='1.1' stroke-opacity='.75'/%3E%3Cpath d='M82 108 86 117 83 122M129 31 135 27M94 103 97 94' stroke-width='.7' stroke-opacity='.55'/%3E%3Cpath d='M164 46 171 33 168 24 178 15M164 46 178 50 184 45' stroke-width='1' stroke-opacity='.5'/%3E%3Cpath d='M142 92 147 89M151 99 153 95M60 70 64 72M26 128 29 124' stroke-width='.8' stroke-opacity='.45'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='black' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='38' cy='156' r='3.2' fill='black'/%3E%3Ccircle cx='164' cy='46' r='2.6' fill='black'/%3E%3Ccircle cx='38' cy='156' r='13' stroke-opacity='.35'/%3E%3Ccircle cx='38' cy='156' r='24' stroke-opacity='.15' stroke-dasharray='9 5 2 6'/%3E%3Cpath d='M38 156 47 141 44 132 58 121 55 110 71 104 79 89 76 80 93 74 101 61 116 63 124 50 141 52 150 44 164 46' stroke-width='2.4'/%3E%3Cpath d='M58 121 66 127 64 136 73 140M93 74 88 62 95 54 92 45M124 50 131 39 129 31M71 104 82 108 94 103 101 108 116 99 122 87 116 79 101 61' stroke-width='1.1' stroke-opacity='.75'/%3E%3Cpath d='M82 108 86 117 83 122M129 31 135 27M94 103 97 94' stroke-width='.7' stroke-opacity='.55'/%3E%3Cpath d='M164 46 171 33 168 24 178 15M164 46 178 50 184 45' stroke-width='1' stroke-opacity='.5'/%3E%3Cpath d='M142 92 147 89M151 99 153 95M60 70 64 72M26 128 29 124' stroke-width='.8' stroke-opacity='.45'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* Números: núcleo claro, halo violeta e magenta. O crítico é a manifestação excepcional: halo maior e núcleo branco */
 [data-elemento="energia"] .atributo__total output,
 [data-elemento="energia"] .painel__valor,
-[data-elemento="energia"] .resultado__total {
-  text-shadow: 0 0 18px color-mix(in srgb, var(--acento-2) 55%, transparent), 0 0 2px color-mix(in srgb, var(--acento) 80%, transparent);
+[data-elemento="energia"] .resultado__total,
+[data-elemento="energia"] .resultado-rapido__total {
+  text-shadow:
+    0 0 1px color-mix(in srgb, var(--energia-nucleo) calc(70% - 70% * var(--claro)), transparent),
+    0 0 10px color-mix(in srgb, var(--acento) calc(55% - 35% * var(--claro)), transparent),
+    0 0 22px color-mix(in srgb, var(--acento-2) calc(32% - 22% * var(--claro)), transparent);
+}
+
+[data-elemento="energia"] .resultado--critico .resultado__total,
+[data-elemento="energia"] .resultado-rapido[data-critico="sim"] .resultado-rapido__total {
+  text-shadow:
+    0 0 2px color-mix(in srgb, var(--energia-nucleo) calc(90% - 90% * var(--claro)), transparent),
+    0 0 9px color-mix(in srgb, var(--acento-claro) calc(70% - 45% * var(--claro)), transparent),
+    0 0 20px color-mix(in srgb, var(--acento-2) calc(60% - 40% * var(--claro)), transparent),
+    0 0 44px color-mix(in srgb, var(--acento) calc(45% - 30% * var(--claro)), transparent);
+}
+
+/* O total acende como uma lâmpada sob sobrecarga: pisca, falha e firma (só ao aparecer) */
+[data-elemento="energia"] .resultado .resultado__total {
+  animation: energia-acender 560ms linear 1 both;
+}
+
+@keyframes energia-acender {
+  0% { opacity: 0; }
+  6% { opacity: 0.95; }
+  10% { opacity: 0.2; }
+  17% { opacity: 1; }
+  23% { opacity: 0.5; }
+  30%, 100% { opacity: 1; }
 }
 
 [data-elemento="energia"] .painel::before,
 [data-elemento="energia"] .ataque::before {
-  background: linear-gradient(180deg, var(--acento-2), var(--acento) 50%, var(--acento-3));
+  background: linear-gradient(180deg, var(--acento-claro), var(--acento) 35%, var(--acento-2) 80%, color-mix(in srgb, var(--acento-2) 30%, transparent));
 }
 
 [data-elemento="energia"] .painel::before {
-  background: linear-gradient(90deg, var(--acento-2), var(--acento) 50%, var(--acento-3));
+  background: linear-gradient(90deg, var(--acento-claro), var(--acento) 35%, var(--acento-2) 80%, color-mix(in srgb, var(--acento-2) 30%, transparent));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--acento-2) calc(45% - 30% * var(--claro)), transparent);
 }
 
 /* ---- Medo: silêncio visual; quase nada brilha ---- */
@@ -10137,6 +10210,9 @@ html[data-transicao="tema"]::view-transition-new(root) {
   :root.app-pronto:not([data-movimento="sim"]) .selo-elementos__giro,
   :root:not([data-movimento="sim"]) .cartao-agente--novo,
   :root:not([data-movimento="sim"]) [data-elemento="sangue"] .botao-icone--rolar:hover,
+  :root:not([data-movimento="sim"]) [data-elemento="energia"] .botao-rolagem:hover,
+  :root:not([data-movimento="sim"]) [data-elemento="energia"] .botao-icone--rolar:hover,
+  :root:not([data-movimento="sim"]) [data-elemento="energia"] .resultado .resultado__total,
   :root:not([data-movimento="sim"]) .selo--critico,
   :root:not([data-movimento="sim"]) .resultado-rapido--novo .resultado-rapido__total {
     animation: none !important;
@@ -10174,6 +10250,9 @@ html[data-transicao="tema"]::view-transition-new(root) {
 :root.app-pronto[data-movimento="nao"] .selo-elementos__giro,
 :root[data-movimento="nao"] .cartao-agente--novo,
 :root[data-movimento="nao"] [data-elemento="sangue"] .botao-icone--rolar:hover,
+:root[data-movimento="nao"] [data-elemento="energia"] .botao-rolagem:hover,
+:root[data-movimento="nao"] [data-elemento="energia"] .botao-icone--rolar:hover,
+:root[data-movimento="nao"] [data-elemento="energia"] .resultado .resultado__total,
 :root[data-movimento="nao"] .selo--critico,
 :root[data-movimento="nao"] .resultado-rapido--novo .resultado-rapido__total {
   animation: none !important;

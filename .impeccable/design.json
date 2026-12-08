@@ -484,20 +484,15 @@
           "oklch(95.0% 0.033 303.5)"
         ]
       },
-      "tema-energia-ciano": {
+      "tema-energia-magenta": {
         "role": "tertiary",
-        "displayName": "Ciano",
-        "canonical": "#2fe0ff",
-        "tonalRamp": [
-          "oklch(15.0% 0.067 213.2)",
-          "oklch(26.4% 0.117 213.2)",
-          "oklch(37.9% 0.139 213.2)",
-          "oklch(49.3% 0.139 213.2)",
-          "oklch(60.7% 0.139 213.2)",
-          "oklch(72.1% 0.124 213.2)",
-          "oklch(83.6% 0.073 213.2)",
-          "oklch(95.0% 0.022 213.2)"
-        ]
+        "displayName": "Magenta Vibrante",
+        "canonical": "#ff3fcf"
+      },
+      "tema-energia-profundo": {
+        "role": "tertiary",
+        "displayName": "Roxo Profundo",
+        "canonical": "#3a0f6e"
       },
       "tema-medo": {
         "role": "tertiary",

@@ -427,7 +427,7 @@
       "tema-sangue": {
         "role": "tertiary",
         "displayName": "Carmesim",
-        "canonical": "#e5476f",
+        "canonical": "#ff4a6a",
         "tonalRamp": [
           "oklch(15.0% 0.093 9.7)",
           "oklch(26.4% 0.165 9.7)",
@@ -484,20 +484,40 @@
           "oklch(95.0% 0.033 303.5)"
         ]
       },
-      "tema-energia-ciano": {
+      "tema-energia-magenta": {
         "role": "tertiary",
-        "displayName": "Ciano",
-        "canonical": "#2fe0ff",
-        "tonalRamp": [
-          "oklch(15.0% 0.067 213.2)",
-          "oklch(26.4% 0.117 213.2)",
-          "oklch(37.9% 0.139 213.2)",
-          "oklch(49.3% 0.139 213.2)",
-          "oklch(60.7% 0.139 213.2)",
-          "oklch(72.1% 0.124 213.2)",
-          "oklch(83.6% 0.073 213.2)",
-          "oklch(95.0% 0.022 213.2)"
-        ]
+        "displayName": "Magenta Vibrante",
+        "canonical": "#ff3fcf"
+      },
+      "tema-energia-profundo": {
+        "role": "tertiary",
+        "displayName": "Roxo Profundo",
+        "canonical": "#3a0f6e"
+      },
+      "tema-sangue-claro": {
+        "role": "tertiary",
+        "displayName": "Rosa Queimado",
+        "canonical": "#ff9aa6"
+      },
+      "tema-sangue-vinho": {
+        "role": "tertiary",
+        "displayName": "Vinho",
+        "canonical": "#6e0d1f"
+      },
+      "tema-sangue-oxidado": {
+        "role": "tertiary",
+        "displayName": "Oxidado",
+        "canonical": "#a3301f"
+      },
+      "tema-sangue-fundo": {
+        "role": "tertiary",
+        "displayName": "Quase-negro de Sangue",
+        "canonical": "#120306"
+      },
+      "tema-sangue-purpura": {
+        "role": "tertiary",
+        "displayName": "Púrpura Avermelhado",
+        "canonical": "#4b0f2e"
       },
       "tema-medo": {
         "role": "tertiary",

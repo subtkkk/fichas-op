@@ -32,11 +32,18 @@ colors:
   el-conhecimento: "#d9b35a"
   el-energia: "#b06bff"
   el-medo: "#e9e6df"
-  tema-sangue: "#e5476f"
+  tema-sangue: "#ff4a6a"
+  tema-sangue-claro: "#ff9aa6"
+  tema-sangue-vinho: "#6e0d1f"
+  tema-sangue-oxidado: "#a3301f"
+  tema-sangue-fundo: "#120306"
+  tema-sangue-purpura: "#4b0f2e"
   tema-morte: "#ab9bd3"
   tema-conhecimento: "#e3c04e"
   tema-energia: "#b571ff"
-  tema-energia-ciano: "#2fe0ff"
+  tema-energia-magenta: "#ff3fcf"
+  tema-energia-profundo: "#3a0f6e"
+  tema-energia-nucleo: "#fbf3ff"
   tema-medo: "#ebe8e1"
 typography:
   display:
@@ -201,7 +208,7 @@ O site é o arquivo de papel da Ordem que ganhou tecnologia. A linguagem de docu
 
 O clima é sóbrio e preciso. A atmosfera existe, mas como pano de fundo: luz ambiente parada, grão quase invisível (4,5% de opacidade) e escuridão profunda servem à leitura, nunca disputam com ela. A densidade é a de um instrumento: muita informação por tela, organizada por hierarquia tipográfica e por superfícies em camadas, não por cor. A cor aparece onde há ação ou estado.
 
-A identidade tem dois registros. Fora da ficha (barra global, Central e Arquivo), vale a voz institucional: grafite e Ouro de Arquivo. Dentro da ficha, o jogador escolhe um dos cinco temas elementais (Sangue, Morte, Conhecimento, Energia, Medo) ou o neutro, e o tema troca só cor, luz e textura, mantendo a mesma estrutura. O neutro se chama "Neutro" (não "Arquivo", que é a biblioteca). No tema claro o papel não fica creme para todos: a variável `--claro` (0 no escuro e no alto contraste, 1 no claro) faz o elemento tingir o papel (`--papel-tom` e `--papel-forca` de cada tema), a luz e o fio da barra global. Só o Conhecimento segue amarelado, de propósito: Morte fica cinza-violeta, Energia violeta com ciano, Medo cinza frio e Sangue vermelho (matiz de vermelho, não de rosa; o rosado de antes era do carmesim com azul).
+A identidade tem dois registros. Fora da ficha (barra global, Central e Arquivo), vale a voz institucional: grafite e Ouro de Arquivo. Dentro da ficha, o jogador escolhe um dos cinco temas elementais (Sangue, Morte, Conhecimento, Energia, Medo) ou o neutro, e o tema troca só cor, luz e textura, mantendo a mesma estrutura. O neutro se chama "Neutro" (não "Arquivo", que é a biblioteca). No tema claro o papel não fica creme para todos: a variável `--claro` (0 no escuro e no alto contraste, 1 no claro) faz o elemento tingir o papel (`--papel-tom` e `--papel-forca` de cada tema), a luz e o fio da barra global. Só o Conhecimento segue amarelado, de propósito: Morte fica cinza-violeta, Energia violeta, Medo cinza frio e Sangue vermelho (matiz de vermelho, não de rosa; o rosado de antes era do carmesim com azul).
 
 **Key Characteristics:**
 - Tinta escura em camadas (`tinta-0` a `tinta-5`) com texto em tom de papel, nunca branco puro.
@@ -223,10 +230,10 @@ Uma paleta de tinta e papel quase monocromática, com um acento metálico e core
 
 ### Tertiary
 Os acentos dos temas elementais, aplicados só dentro de `[data-tema]` (ficha, painel de rolagens e atmosfera):
-- **Carmesim** (`tema-sangue`): luz avermelhada e orgânica. Puxado para o rosado de propósito, para não se confundir com o vermelho-alaranjado de PV.
+- **Carmesim** (`tema-sangue`): vitalidade, pulso e vínculo. Puxado para o carmesim (matiz 349°) de propósito, para não se confundir com o vermelho-alaranjado de PV. **Vinho** (`tema-sangue-vinho`) dá o corpo das superfícies e dos preenchimentos; **Oxidado** (`tema-sangue-oxidado`) entra nos fins de gradiente e nas cicatrizes; **Rosa Queimado** (`tema-sangue-claro`) só no pico da batida e no crítico; **Quase-negro** (`tema-sangue-fundo`) é a carne escura do fundo; **Púrpura** (`tema-sangue-purpura`) é a sombra fria nas bordas. No claro o acento vira `#9c0f33`. A linguagem completa (tecido, veias, cicatrizes, ritmo tum-tum e componentes) está em `docs/tema-sangue/LINGUAGEM.md`.
 - **Violeta Fechado** (`tema-morte`): violetas e cinzas frios, névoa.
 - **Dourado Envelhecido** (`tema-conhecimento`): amarelo controlado sobre grafite, diagramas.
-- **Violeta Elétrico** (`tema-energia`), com **Ciano** (`tema-energia-ciano`) como segundo acento.
+- **Violeta Elétrico** (`tema-energia`): caos, eletricidade e combustão. **Magenta** (`tema-energia-magenta`) nos picos, ramos e explosões; **Roxo Profundo** (`tema-energia-profundo`) na base e nos halos; **Lilás** (`acento-claro`) nos filamentos; **Núcleo** (`tema-energia-nucleo`, quase branco) só no que é intenso. Sem ciano. A linguagem completa (raio, níveis, efeitos, eventos raros e movimento) está em `docs/tema-energia/LINGUAGEM.md`.
 - **Branco Pálido** (`tema-medo`): preto profundo e cinzas neutros, quase silêncio.
 
 ### Neutral
@@ -403,7 +410,7 @@ Variáveis CSS não entram em `@media`: os cortes são constantes documentadas, 
 
 **Espaçamento.** Base 4: `--e0-5` (2), `--e1` (4), `--e1-5` (6), `--e2` (8, espaço mínimo entre alvos de toque), `--e2-5` (10), `--e3` (12), `--e3-5` (14), `--e4` (16), `--e5` (20), `--e6` (24), `--e8` (32), `--e10` (40), `--e12` (48), `--e16` (64). Papéis: `--gutter`, `--pad-controle` (`0 --e3-5`; pequeno `0 --e2-5`), `--pad-cartao` (`--e4`), `--gap-alvos` (`--e2`), `--gap-grupo` (`--e3`), `--gap-secao` (`--e8`). Valor literal em `px` só para bordas e fios de 1 a 2px e tamanhos de ícone; o resto arredonda para o token mais próximo (empate vai para o menor). Meio passo (`calc(var(--e0-5) * -0.5)`) é o 1px exato; deslocamentos e tamanhos acima de 64px (que não têm token) são múltiplos exatos de `--e1`, escritos `calc(N * var(--e1))`. O zero é sempre `0`.
 
-**Raio.** `--raio-1` 3px (campos, selos, chips, barras), `--raio-2` 6px (botões, abas, navegação), `--raio-3` 10px (cartões, painéis, janelas; teto), `--raio-4` 16px (só os cantos de cima da gaveta inferior), `--raio-pilula` 999px (contadores, interruptores, medidores), `--raio-circulo` 50% (monograma, selo redondo, ponto de status), `--raio-reto` 0. A forma orgânica decorativa do tema Sangue fica como literal.
+**Raio.** `--raio-1` 3px (campos, selos, chips, barras), `--raio-2` 6px (botões, abas, navegação), `--raio-3` 10px (cartões, painéis, janelas; teto), `--raio-4` 16px (só os cantos de cima da gaveta inferior), `--raio-pilula` 999px (contadores, interruptores, medidores), `--raio-circulo` 50% (monograma, selo redondo, ponto de status), `--raio-reto` 0. A forma orgânica decorativa do tema Sangue fica como literal, e o Sangue sobe `--raio-2` para 8px e `--raio-3` para 14px (cantos mais macios, de tecido).
 
 **Sombras e foco.** `--sombra-1` (assentada: painéis e recursos), `--sombra-2` (destacada: cartão de agente, cartão sob o cursor), `--sombra-3` (flutuante: janelas, menus, avisos), `--sombra-gaveta` (`0 -18px 44px -18px`), `--filete` (`inset 2px 0 0` em `--acento`: filete lateral de testes e ataques, assinatura), `--anel-selecao` (`0 0 0 1px` em `--acento-linha`: item escolhido, nunca foco), `--sombra-continua` (degradê de `--tinta-superficie` no topo e no pé de zona que rola). Brilho em volta de marcador e de barra não existe mais: o estado vem do texto e da cor. **Foco** é sempre `outline: var(--foco-largura) solid var(--cor-foco)` com `outline-offset: 2px` (3px, 4px no alto contraste), nunca `box-shadow`, para valer em `forced-colors`. `--cor-foco`: `#e3c58a` no escuro, `#7a5a14` no claro, `#ffd84d` no alto contraste.
 
@@ -425,7 +432,7 @@ Variáveis CSS não entram em `@media`: os cortes são constantes documentadas, 
 
 ### Don't:
 - **Don't** pôr `backdrop-filter` em cartões de conteúdo; vidro é só estrutura.
-- **Don't** animar a atmosfera continuamente; luz e grão são estáticos. A única exceção são os fundos animados dos temas elementais (hoje Conhecimento, com sigilos subindo, e Morte, com espirais pretas crescendo, ambos em canvas): só com a ficha na tela, parado com movimento reduzido e escondido no alto contraste.
+- **Don't** animar a atmosfera continuamente; luz e grão são estáticos. A única exceção são os fundos animados dos temas elementais (hoje Conhecimento, com sigilos subindo, Morte, com espirais pretas crescendo, Energia, com descargas entre pontos de condução, e Sangue, com o pulso dos corações correndo pelas veias, todos em canvas): só com a ficha na tela, parado com movimento reduzido e escondido no alto contraste.
 - **Don't** deixar o tema elemental alcançar a barra global, a Central ou o Arquivo.
 - **Don't** usar raio maior que 10px em cartões nem a pílula fora de medidores, contadores e interruptores.
 - **Don't** usar branco puro para texto; o tom mais claro é `papel`.
